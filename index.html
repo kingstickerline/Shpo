@@ -175,6 +175,8 @@
 
 <script>
 const API_URL = "https://kingsticker-api.rarkzaza12346.workers.dev";
+const RAW_QR_PRIMARY = "https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/IMG_6825.jpeg";
+const RAW_QR_FALLBACK = "https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/IMG_6825.JPEG";
 
 const RATES = [
   { c: 50, p: 20, d: "สติกเกอร์ / ธีม / อิโมจิ / เพลงเมโลดี้ 50 เหรียญ" },
@@ -196,15 +198,14 @@ const PAIR_MAP = [
   { coin: 150, thbMin: 97, thbMax: 115 }
 ];
 
-let items = [], worker = null, shopCfg = { pp: "", qr: "" };
+let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY };
 
 async function loadShopConfig() {
   try {
     const r = await fetch(`${API_URL}/config`);
     if (r.ok) {
       const data = await r.json();
-      shopCfg.pp = data.pp || "";
-      shopCfg.qr = data.qr || "";
+      if (data.pp) shopCfg.pp = data.pp;
     }
   } catch (e) {}
 }
@@ -483,10 +484,8 @@ function openPay() {
     slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (จำเป็น)";
     if (shopCfg.pp) {
       qb.innerHTML = `<b>สแกน QR พร้อมเพย์ (${tp} บาท)</b><br><img src="https://promptpay.io/${shopCfg.pp.replace(/\D/g, "")}/${tp}.png" style="max-width:200px;margin-top:6px;border-radius:8px;"><div style="font-size:12px;color:#64746B;margin-top:4px;">พร้อมเพย์: ${shopCfg.pp}</div>`;
-    } else if (shopCfg.qr) {
-      qb.innerHTML = `<b>สแกน QR โอนเงิน (${tp} บาท)</b><br><img src="${shopCfg.qr}" style="max-width:200px;margin-top:6px;border-radius:8px;">`;
     } else {
-      qb.innerHTML = `<span style="color:#B45309;font-size:12.5px;font-weight:700;">⚠️ กำลังโหลดข้อมูลบัญชีร้าน กรุณาตั้งค่า SHOP_QR_URL บน Cloudflare</span>`;
+      qb.innerHTML = `<b>สแกน QR โอนเงิน (${tp} บาท)</b><br><img src="${RAW_QR_PRIMARY}" onerror="this.onerror=null;this.src='${RAW_QR_FALLBACK}';" style="max-width:230px;width:100%;margin-top:8px;border-radius:10px;border:1px solid #E2DDD0;">`;
     }
   }
   document.getElementById("payModal").classList.add("open");
