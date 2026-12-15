@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kingstickerline_sofast</title>
+  <title>Kingstickerline_sofast | รับส่งสติกเกอร์ไลน์ ธีม อิโมจิ เพลงเมโลดี้ ราคาถูก ส่งไว</title>
+  <meta name="description" content="ร้านรับส่งสติกเกอร์ไลน์ ธีมไลน์ อิโมจิ และเพลงเมโลดี้ (LINE Melody) เรทราคาถูก 50 เหรียญ 20 บาท ส่งไวทันใจ ไม่ต้องแอดเพื่อน อัปโหลดรูปคำนวณราคาอัตโนมัติ มีหลักฐานจัดส่งจริง 100%" />
+  <meta name="keywords" content="รับส่งสติกเกอร์ไลน์, สติกเกอร์ไลน์ราคาถูก, ซื้อเหรียญไลน์, ส่งของขวัญไลน์, ธีมไลน์, เพลงเมโลดี้ไลน์, LINE Melody, Kingstickerline" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph สำหรับแชร์ลิงก์สวยๆ ใน LINE / Facebook / X -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kingstickerline_sofast — ส่งสติกเกอร์ไลน์ ธีม เพลงเมโลดี้ ราคาถูก ส่งไว" />
+  <meta property="og:description" content="50 เหรียญเพียง 20 บาท! อัปโหลดรูปสินค้าคำนวณราคาอัตโนมัติ ไม่ต้องแอดเพื่อน ส่งไวทันใจ" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/IMG_6825.jpeg" />
+
+  <!-- หากยื่น Google Search Console สามารถนำแท็ก google-site-verification มาวางบรรทัดด้านล่างนี้ได้เลย -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,7 +59,6 @@
     .step-row { display: flex; align-items: flex-start; gap: 10px; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 12px; padding: 10px 11px; font-size: 14px; line-height: 1.55; }
     .step-num { width: 24px; height: 24px; border-radius: 50%; background: #1B4332; color: #FFF; font-family: "Prompt", sans-serif; font-weight: 600; font-size: 12.5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
 
-    /* แถบเปิดคู่มือรับในกล่องของขวัญ */
     .gift-banner {
       margin-top: 10px;
       background: #FFFBEB;
@@ -104,6 +115,14 @@
     .qr-drop-icon { width: 42px; height: 42px; border-radius: 10px; background: #FFF; border: 1px solid #B7D4C5; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
     .qr-prev-card { display: none; align-items: center; justify-content: space-between; background: #EEF6F1; border: 1.5px solid #8FB39E; border-radius: 12px; padding: 9px 11px; }
     .qr-prev-card.show { display: flex; }
+
+    /* กล่องโค้ดส่วนลด & ปุ่มคัดลอกเลขบัญชี */
+    .promo-box { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 11px; padding: 10px; margin-bottom: 10px; }
+    .promo-row { display: flex; gap: 6px; }
+    .promo-row input { text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+    .btn-promo { background: #1B4332; color: #FFF; border: none; border-radius: 9px; padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .copy-acc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFF; border: 1.5px solid #B7D4C5; border-radius: 10px; padding: 8px 11px; margin-top: 9px; text-align: left; }
+    .btn-copy-acc { background: #EEF6F1; color: #15803D; border: 1px solid #86EFAC; border-radius: 8px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
     /* กล่องรีวิวลูกค้า */
     .rev-summary { display: flex; align-items: center; justify-content: space-between; background: #F4F9F6; border: 1px solid #B7D4C5; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
@@ -219,8 +238,9 @@
       </div>
       <div class="rec-input-wrap">
         <span class="rec-prefix">@</span>
-        <input type="text" id="lineId" placeholder="พิมพ์ LINE ID หรือระบุว่า ส่งให้ตัวเอง" />
+        <input type="text" id="lineId" placeholder="พิมพ์ LINE ID (ระบบดึงแต้มสะสมให้อัตโนมัติ)" oninput="onLineIdTyping(this.value)" />
       </div>
+      <div id="ptsSyncStatus" style="font-size:12px;color:#15803D;font-weight:700;margin-top:5px;display:none;"></div>
       <div class="help-tip" id="idHelp">
         <b>วิธีดู LINE ID หรือ QR Code ของตัวเอง:</b><br>
         1. เปิดแอป LINE > แตะรูปโปรไฟล์ตัวเอง > เลือก <b>โปรไฟล์</b> > ดูช่อง <b>ID</b><br>
@@ -261,7 +281,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <div>
         <div style="font-family:'Prompt',sans-serif;font-weight:600;font-size:15.5px;">🎁 บัตรสะสมแต้ม Kingstickerline</div>
-        <div style="font-size:12.5px;opacity:0.9;">สั่งซื้อครบทุก 50 บาท รับ 1 แต้ม • ครบ 10 แต้ม แลกฟรี 50 เหรียญ!</div>
+        <div style="font-size:12.5px;opacity:0.9;">ครบทุก 50฿ รับ 1 แต้ม (รับแต้มเมื่อจัดส่งสำเร็จ) • ครบ 10 แต้ม แลกฟรี!</div>
       </div>
       <div style="background:#FAEDCD;color:#1B4332;font-family:'Prompt',sans-serif;font-weight:600;font-size:13px;padding:4px 11px;border-radius:99px;white-space:nowrap;">
         <span id="ptsVal">0</span> / 10 แต้ม
@@ -373,6 +393,17 @@
 <div class="modal" id="payModal">
   <div class="sheet">
     <div class="sec-head"><span>💳 ชำระเงิน & แจ้งโอน</span><button type="button" onclick="closeM('payModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:32px;height:32px;">✕</button></div>
+
+    <!-- ช่องกรอกโค้ดส่วนลด -->
+    <div class="promo-box" id="promoBoxArea">
+      <label class="lbl" style="font-size:12.5px;margin-bottom:5px;">🎟 มีโค้ดส่วนลดไหม? (ถ้ามีกรอกได้เลย)</label>
+      <div class="promo-row">
+        <input type="text" id="promoIn" placeholder="เช่น NEW5" />
+        <button type="button" class="btn-promo" id="promoBtn" onclick="applyPromoCode()">ใช้โค้ด</button>
+      </div>
+      <div id="promoMsg" style="font-size:12px;margin-top:5px;font-weight:700;"></div>
+    </div>
+
     <div id="sumBox" style="background:#F4F9F6;border:1px solid #B7D4C5;border-radius:10px;padding:11px;font-size:13.5px;margin-bottom:10px;line-height:1.55;"></div>
     <div id="qrBox" style="background:#F8F5EE;border:1px solid #E2DDD0;border-radius:10px;padding:12px;text-align:center;margin-bottom:10px;"></div>
     <label class="lbl" id="slipLabel">🧾 แนบสลิปโอนเงิน (จำเป็น)</label>
@@ -454,10 +485,90 @@ const DEFAULT_REVIEWS = [
   { name: "คุณมิ้นท์", stars: 5, comment: "สั่งเพลงเมโลดี้ 85 เหรียญ ได้ราคา 38 บาท คุ้มมากค่ะ มีรูปหลักฐานส่งให้ดูในเว็บด้วย", timeLabel: "สั่งซื้อสำเร็จ" }
 ];
 
-let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY }, selectedStars = 5;
+let items = [], worker = null, shopCfg = { pp: "", accNo: "", accName: "Kingstickerline_sofast", bank: "พร้อมเพย์", qr: RAW_QR_PRIMARY }, selectedStars = 5;
+let currentPromo = { code: "", discount: 0, label: "" };
+let ptsTimer = null;
 
 function openGiftModal() {
   document.getElementById("giftModal").classList.add("open");
+}
+
+// --- ซิงก์แต้มสะสมกับ LINE ID บน KV ---
+function getPts() { return parseInt(localStorage.getItem("ks_pts") || "0", 10); }
+function setPts(n) { localStorage.setItem("ks_pts", String(Math.max(0, n))); }
+
+function onLineIdTyping(val) {
+  const clean = val.trim().replace(/^@/, "");
+  localStorage.setItem("ks_saved_lineid", val);
+  clearTimeout(ptsTimer);
+  const st = document.getElementById("ptsSyncStatus");
+  if (!clean) {
+    st.style.display = "none";
+    return;
+  }
+  ptsTimer = setTimeout(() => syncPointsFromServer(clean), 500);
+}
+
+async function syncPointsFromServer(lid) {
+  const clean = (lid || "").trim().replace(/^@/, "");
+  if (!clean) return;
+  try {
+    const r = await fetch(`${API_URL}/points?lineId=${encodeURIComponent(clean)}`);
+    if (r.ok) {
+      const data = await r.json();
+      setPts(data.pts || 0);
+      const st = document.getElementById("ptsSyncStatus");
+      st.style.display = "block";
+      st.textContent = `👑 ยอดแต้มสะสมของ @${clean}: ${data.pts || 0} / 10 แต้ม`;
+      draw();
+    }
+  } catch (e) {}
+}
+
+// --- ระบบโค้ดส่วนลด & คัดลอกเลขบัญชี ---
+async function applyPromoCode() {
+  const code = document.getElementById("promoIn").value.trim().toUpperCase();
+  const msgEl = document.getElementById("promoMsg");
+  if (!code) {
+    currentPromo = { code: "", discount: 0, label: "" };
+    msgEl.textContent = "";
+    renderPaySummary();
+    return;
+  }
+  const subTotal = items.reduce((s, x) => s + priceOf(x), 0);
+  const btn = document.getElementById("promoBtn");
+  btn.disabled = true; btn.textContent = "...";
+  try {
+    const r = await fetch(`${API_URL}/promo?code=${encodeURIComponent(code)}&total=${subTotal}`);
+    const data = await r.json();
+    if (data.ok) {
+      currentPromo = { code: data.code, discount: data.discount, label: data.label };
+      msgEl.style.color = "#15803D";
+      msgEl.textContent = `✅ ใช้โค้ด ${data.code} สำเร็จ! (${data.label})`;
+    } else {
+      currentPromo = { code: "", discount: 0, label: "" };
+      msgEl.style.color = "#DC2626";
+      msgEl.textContent = `❌ ${data.error}`;
+    }
+    renderPaySummary();
+  } catch (e) {
+    msgEl.style.color = "#DC2626";
+    msgEl.textContent = "❌ ไม่สามารถตรวจสอบโค้ดได้ในขณะนี้";
+  } finally {
+    btn.disabled = false; btn.textContent = "ใช้โค้ด";
+  }
+}
+
+function copyAccountNo(accText, btnEl) {
+  const clean = accText.replace(/\D/g, "") || accText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(clean).then(() => {
+      btnEl.textContent = "✅ คัดลอกแล้ว!";
+      setTimeout(() => { btnEl.textContent = "📋 คัดลอกเลข"; }, 2000);
+    });
+  } else {
+    prompt("คัดลอกเลขบัญชีด้านล่างนี้:", clean);
+  }
 }
 
 // --- ระบบรีวิวลูกค้า ---
@@ -760,6 +871,10 @@ async function refreshAllOrders(showToast) {
             if (data.proofImg) ord.proofImg = data.proofImg;
             ord.dismissed = false;
             changed = true;
+            if (data.status === "approved") {
+              const lid = document.getElementById("lineId").value.trim();
+              if (lid) syncPointsFromServer(lid);
+            }
           }
         }
       } catch (e) {}
@@ -813,12 +928,12 @@ async function loadShopConfig() {
     if (r.ok) {
       const data = await r.json();
       if (data.pp) shopCfg.pp = data.pp;
+      if (data.accNo) shopCfg.accNo = data.accNo;
+      if (data.accName) shopCfg.accName = data.accName;
+      if (data.bank) shopCfg.bank = data.bank;
     }
   } catch (e) {}
 }
-
-function getPts() { return parseInt(localStorage.getItem("ks_pts") || "0", 10); }
-function setPts(n) { localStorage.setItem("ks_pts", String(Math.max(0, n))); }
 
 function priceOf(it) {
   if (it.free) return 0;
@@ -867,6 +982,8 @@ function renderLoyalty(orderPrice) {
 }
 
 function redeemFreeSet() {
+  const lid = document.getElementById("lineId").value.trim().replace(/^@/, "");
+  if (!lid) return alert("กรุณากรอก LINE ID ในขั้นตอนที่ 2 ก่อนกดแลกแต้มฟรีครับ");
   const pts = getPts();
   if (pts < 10 || items.some(x => x.free)) return;
   setPts(pts - 10);
@@ -1064,6 +1181,48 @@ function draw() {
   renderLoyalty(tp);
 }
 
+function renderPaySummary() {
+  const lid = document.getElementById("lineId").value.trim();
+  const receiverLabel = lid || "ดูจากรูป QR Code ที่แนบ";
+  const subTotal = items.reduce((s, x) => s + priceOf(x), 0);
+  const tc = items.reduce((s, x) => s + x.c, 0);
+  const hasManual = items.some(x => !x.lock);
+  const disc = subTotal > 0 ? Math.min(subTotal, currentPromo.discount || 0) : 0;
+  const tp = Math.max(0, subTotal - disc);
+
+  document.getElementById("sumBox").innerHTML = `<b>ผู้รับ:</b> ${receiverLabel}<br>` +
+    items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} — <b>${x.c} เหรียญ (${x.free ? "แลก 10 แต้มฟรี" : priceOf(x) + "฿"})</b> ${x.lock ? "🔒" : "⚠️"}`).join("<br>") +
+    (hasManual ? `<div style="margin-top:6px;color:#92400E;font-weight:700;">📌 หมายเหตุ: รายการที่เลือกเหรียญเอง ทางร้านจะทำการตรวจสอบความถูกต้องกับภาพอีกครั้งครับ</div>` : "") +
+    `<hr style="border:none;border-top:1px dashed #B7D4C5;margin:6px 0;">` +
+    (disc > 0 ? `ยอดรวมสินค้า: ${subTotal} บาท<br><span style="color:#15803D;font-weight:700;">🎟 ส่วนลดโค้ด ${currentPromo.code}: -${disc} บาท</span><br>` : "") +
+    `<b>ยอดโอนสุทธิ: ${tp} บาท (${tc} เหรียญ)</b>`;
+
+  const qb = document.getElementById("qrBox");
+  const slipLbl = document.getElementById("slipLabel");
+  const accDisplay = shopCfg.accNo || shopCfg.pp;
+  const copyBarHtml = accDisplay
+    ? `<div class="copy-acc-bar">
+        <div style="min-width:0;">
+          <div style="font-size:11.5px;color:#526158;">${shopCfg.bank} (${shopCfg.accName})</div>
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:14.5px;color:#1B4332;">${accDisplay}</div>
+        </div>
+        <button type="button" class="btn-copy-acc" onclick="copyAccountNo('${accDisplay}', this)">📋 คัดลอกเลข</button>
+      </div>`
+    : "";
+
+  if (tp === 0) {
+    qb.innerHTML = `<div style="font-weight:700;color:#15803D;font-size:14.5px;">🎁 ยอดชำระ 0 บาท</div><div style="font-size:13px;color:#526158;margin-top:4px;">ไม่ต้องโอนเงิน กดปุ่มยืนยันส่งออเดอร์ด้านล่างได้เลยครับ</div>`;
+    slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (ไม่ต้องแนบสำหรับยอด 0 บาท)";
+  } else {
+    slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (จำเป็น)";
+    if (shopCfg.pp) {
+      qb.innerHTML = `<b>สแกน QR พร้อมเพย์ (${tp} บาท)</b><br><img src="https://promptpay.io/${shopCfg.pp.replace(/\D/g, "")}/${tp}.png" style="max-width:200px;margin-top:6px;border-radius:8px;">${copyBarHtml}`;
+    } else {
+      qb.innerHTML = `<b>สแกน QR โอนเงิน (${tp} บาท)</b><br><img src="${RAW_QR_PRIMARY}" onerror="this.onerror=null;this.src='${RAW_QR_FALLBACK}';" style="max-width:230px;width:100%;margin-top:8px;border-radius:10px;border:1px solid #E2DDD0;">${copyBarHtml}`;
+    }
+  }
+}
+
 function openPay() {
   if (!items.length) return alert("กรุณาอัปโหลดรูปหรือเพิ่มรายการก่อนครับ");
   const lid = document.getElementById("lineId").value.trim();
@@ -1071,30 +1230,7 @@ function openPay() {
   if (!lid && !hasQr) return alert("กรุณากรอก LINE ID หรือแนบรูป QR Code ผู้รับของขวัญก่อนครับ");
   if (items.some(x => x.st === "load")) return alert("กรุณารอ AI สแกนเหรียญสักครู่ครับ");
 
-  const receiverLabel = lid || "ดูจากรูป QR Code ที่แนบ";
-  const tp = items.reduce((s, x) => s + priceOf(x), 0);
-  const tc = items.reduce((s, x) => s + x.c, 0);
-  const hasManual = items.some(x => !x.lock);
-
-  document.getElementById("sumBox").innerHTML = `<b>ผู้รับ:</b> ${receiverLabel}<br>` +
-    items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} — <b>${x.c} เหรียญ (${x.free ? "แลก 10 แต้มฟรี" : priceOf(x) + "฿"})</b> ${x.lock ? "🔒" : "⚠️"}`).join("<br>") +
-    (hasManual ? `<div style="margin-top:6px;color:#92400E;font-weight:700;">📌 หมายเหตุ: รายการที่เลือกเหรียญเอง ทางร้านจะทำการตรวจสอบความถูกต้องกับภาพอีกครั้งครับ</div>` : "") +
-    `<hr style="border:none;border-top:1px dashed #B7D4C5;margin:6px 0;"><b>ยอดโอนสุทธิ: ${tp} บาท (${tc} เหรียญ)</b>`;
-
-  const qb = document.getElementById("qrBox");
-  const slipLbl = document.getElementById("slipLabel");
-
-  if (tp === 0) {
-    qb.innerHTML = `<div style="font-weight:700;color:#15803D;font-size:14.5px;">🎁 ออเดอร์ใช้ 10 แต้มแลกฟรี (ยอดชำระ 0 บาท)</div><div style="font-size:13px;color:#526158;margin-top:4px;">ไม่ต้องโอนเงิน กดปุ่มยืนยันส่งออเดอร์ด้านล่างได้เลยครับ</div>`;
-    slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (ไม่ต้องแนบสำหรับแลกฟรี)";
-  } else {
-    slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (จำเป็น)";
-    if (shopCfg.pp) {
-      qb.innerHTML = `<b>สแกน QR พร้อมเพย์ (${tp} บาท)</b><br><img src="https://promptpay.io/${shopCfg.pp.replace(/\D/g, "")}/${tp}.png" style="max-width:200px;margin-top:6px;border-radius:8px;"><div style="font-size:13px;color:#526158;margin-top:4px;">พร้อมเพย์: ${shopCfg.pp}</div>`;
-    } else {
-      qb.innerHTML = `<b>สแกน QR โอนเงิน (${tp} บาท)</b><br><img src="${RAW_QR_PRIMARY}" onerror="this.onerror=null;this.src='${RAW_QR_FALLBACK}';" style="max-width:230px;width:100%;margin-top:8px;border-radius:10px;border:1px solid #E2DDD0;">`;
-    }
-  }
+  renderPaySummary();
   document.getElementById("payModal").classList.add("open");
 }
 
@@ -1108,7 +1244,9 @@ function toBlob(dUrl) {
 }
 
 async function sendOrder() {
-  const tp = items.reduce((s, x) => s + priceOf(x), 0);
+  const subTotal = items.reduce((s, x) => s + priceOf(x), 0);
+  const disc = subTotal > 0 ? Math.min(subTotal, currentPromo.discount || 0) : 0;
+  const tp = Math.max(0, subTotal - disc);
   const tc = items.reduce((s, x) => s + x.c, 0);
   const slip = document.getElementById("slipIn").files[0];
   if (tp > 0 && !slip) return alert("กรุณาแนบสลิปโอนเงินก่อนครับ");
@@ -1120,6 +1258,7 @@ async function sendOrder() {
     const summaryText = items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} (${x.c} เหรียญ)`).join("\n");
     const fd = new FormData();
     fd.append("lineId", lid);
+    if (currentPromo.code && disc > 0) fd.append("promoCode", currentPromo.code);
     fd.append("items", JSON.stringify(items.map(x => ({ name: x.name, c: x.c, cat: x.cat, lock: x.lock, free: x.free }))));
     if (slip) fd.append("slip", slip);
     const rq = document.getElementById("recQr").files[0];
@@ -1133,8 +1272,7 @@ async function sendOrder() {
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || "ส่งออเดอร์ไม่สำเร็จ");
 
-    const finalTotal = data.verifiedTotal || tp;
-    setPts(getPts() + Math.floor(finalTotal / 50));
+    const finalTotal = data.verifiedTotal !== undefined ? data.verifiedTotal : tp;
 
     const list = getOrders();
     list.unshift({
@@ -1149,7 +1287,14 @@ async function sendOrder() {
     });
     saveOrders(list);
 
-    items = []; document.getElementById("slipIn").value = ""; clearRecQr(); closeM("payModal"); draw();
+    items = [];
+    currentPromo = { code: "", discount: 0, label: "" };
+    document.getElementById("promoIn").value = "";
+    document.getElementById("promoMsg").textContent = "";
+    document.getElementById("slipIn").value = "";
+    clearRecQr();
+    closeM("payModal");
+    draw();
     renderTracker();
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (e) {
@@ -1162,6 +1307,11 @@ async function sendOrder() {
 initRates();
 loadShopConfig();
 loadReviews();
+const savedLid = localStorage.getItem("ks_saved_lineid") || "";
+if (savedLid) {
+  document.getElementById("lineId").value = savedLid;
+  syncPointsFromServer(savedLid);
+}
 draw();
 renderTracker();
 fetchChatMessages(false);
