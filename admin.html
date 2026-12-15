@@ -370,66 +370,9 @@
       padding: 14px;
     }
     .modal.open { display: flex; }
-    .lock-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: linear-gradient(135deg, #103625 0%, #14452F 55%, #5C1416 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .lock-card {
-      width: 100%;
-      max-width: 380px;
-      background: #FFF;
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-      text-align: center;
-    }
-    .btn-unlock {
-      width: 100%;
-      margin-top: 10px;
-      background: linear-gradient(135deg, #14452F 0%, #1E5C40 100%);
-      color: #FFF;
-      border: none;
-      border-radius: 12px;
-      padding: 11px;
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      font-size: 14.5px;
-      cursor: pointer;
-    }
-    .lock-err {
-      color: #B91C1C;
-      background: #FEE2E2;
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-top: 8px;
-      display: none;
-    }
   </style>
 </head>
 <body>
-  <div id="lockScreen" class="lock-overlay">
-    <div class="lock-card">
-      <div style="font-size:38px;margin-bottom:6px;">🔐</div>
-      <div style="font-family:'Prompt',sans-serif;font-weight:800;font-size:18px;color:var(--green);">ยืนยันตัวตนแอดมิน</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;margin-bottom:12px;">กรอกรหัสผ่านแอดมินเพื่อเข้าดูออเดอร์และแชทลูกค้า</div>
-      <input id="adminPassInput" type="password" placeholder="กรอกรหัสผ่านแอดมิน..." onkeydown="if(event.key==='Enter')unlockAdmin()" />
-      <div id="lockErrBox" class="lock-err"></div>
-      <button type="button" id="unlockBtn" class="btn-unlock" onclick="unlockAdmin()">ปลดล็อกหน้าแอดมิน</button>
-      <div style="margin-top:12px;">
-        <a href="https://kingstickerline.github.io/Shpo/" style="font-size:12.5px;color:var(--muted);text-decoration:none;">← กลับไปหน้าร้าน</a>
-      </div>
-    </div>
-  </div>
-
   <div id="toastBanner" class="toast-banner"></div>
 
   <header class="topbar">
@@ -441,7 +384,6 @@
       <div class="top-btns">
         <button type="button" id="soundBtn" class="btn-top" onclick="toggleSound()">🔔 เสียงแจ้งเตือน: ปิด</button>
         <button type="button" class="btn-top" onclick="refreshAll(true)">🔄 รีเฟรช</button>
-        <button type="button" class="btn-top" onclick="lockAdmin()">🔒 ล็อก</button>
         <a href="https://kingstickerline.github.io/Shpo/" class="btn-top">🏪 หน้าร้าน</a>
       </div>
     </div>
@@ -514,8 +456,11 @@
   </div>
 
   <script>
-    const API_URL = "https://kingstickerline-api.rarkzaza12346.workers.dev";
-    let adminKey = sessionStorage.getItem("ks_admin_key") || "";
+    const API_CANDIDATES = [
+      "https://kingstickerline-api.rarkzaza12346.workers.dev",
+      "https://kingsticker-api.rarkzaza12346.workers.dev"
+    ];
+    let API_URL = API_CANDIDATES[0];
     let ordersData = [];
     let roomsData = [];
     let activeRoom = "";
@@ -525,65 +470,21 @@
     let lastChatSnapshot = "";
     let busyOrderId = "";
 
-    function adminHeaders(extra = {}) {
-      return { "X-Admin-Key": adminKey, ...extra };
-    }
-
-    function showLockScreen(errMsg = "") {
-      document.getElementById("lockScreen").style.display = "flex";
-      const errEl = document.getElementById("lockErrBox");
-      if (errMsg) {
-        errEl.textContent = errMsg;
-        errEl.style.display = "block";
-      } else {
-        errEl.style.display = "none";
-      }
-    }
-
-    function hideLockScreen() {
-      document.getElementById("lockScreen").style.display = "none";
-      document.getElementById("lockErrBox").style.display = "none";
-    }
-
-    function lockAdmin() {
-      adminKey = "";
-      sessionStorage.removeItem("ks_admin_key");
-      document.getElementById("adminPassInput").value = "";
-      showLockScreen();
-    }
-
-    async function unlockAdmin() {
-      const inp = document.getElementById("adminPassInput");
-      const btn = document.getElementById("unlockBtn");
-      const candidate = (inp.value || "").trim();
-      if (!candidate) {
-        showLockScreen("⚠️ กรุณากรอกรหัสผ่านก่อนครับ");
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = "กำลังตรวจสอบ...";
-      try {
-        const res = await fetch(`${API_URL}/admin/auth`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Admin-Key": candidate },
-          body: JSON.stringify({ adminKey: candidate })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data && data.ok) {
-          adminKey = candidate;
-          sessionStorage.setItem("ks_admin_key", adminKey);
-          inp.value = "";
-          hideLockScreen();
-          refreshAll(false);
-        } else {
-          showLockScreen("❌ " + (data.error || "รหัสผ่านไม่ถูกต้อง"));
+    async function fetchAdminApi(path, options = {}) {
+      let lastErr = null;
+      for (const base of API_CANDIDATES) {
+        try {
+          const res = await fetch(`${base}${path}`, options);
+          if (res.status !== 404) {
+            API_URL = base;
+            return res;
+          }
+          lastErr = new Error(`404 at ${base}`);
+        } catch (err) {
+          lastErr = err;
         }
-      } catch (_) {
-        showLockScreen("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "ปลดล็อกหน้าแอดมิน";
       }
+      throw lastErr || new Error("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้");
     }
 
     function showToast(msg) {
@@ -661,17 +562,11 @@
     }
 
     async function loadOrders() {
-      if (!adminKey) return;
       try {
-        const res = await fetch(`${API_URL}/admin/orders`, { headers: adminHeaders() });
-        if (res.status === 401) {
-          lockAdmin();
-          showLockScreen("⚠️ เซสชันหมดอายุ กรุณากรอกรหัสผ่านแอดมินใหม่");
-          return;
-        }
+        const res = await fetchAdminApi("/admin/orders");
         const data = await res.json();
         if (!data || !data.ok) {
-          document.getElementById("ordersListBox").innerHTML = `<div style="text-align:center;color:#B91C1C;padding:24px;">⚠️ ไม่สามารถโหลดรายการออเดอร์ได้ (ตรวจสอบว่าอัปเดต worker.js แล้วหรือยัง)</div>`;
+          document.getElementById("ordersListBox").innerHTML = `<div style="text-align:center;color:#B91C1C;padding:24px;">⚠️ ไม่สามารถโหลดรายการออเดอร์ได้ (ตรวจสอบว่าอัปเดตและ Deploy worker.js แล้วหรือยัง)</div>`;
           return;
         }
         const list = data.orders || [];
@@ -776,14 +671,13 @@
     }
 
     async function updateOrderStatus(orderId, newStatus) {
-      if (!adminKey) return;
       busyOrderId = orderId;
       renderOrders();
       try {
         const res = await fetch(`${API_URL}/admin/order-status`, {
           method: "POST",
-          headers: adminHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify({ orderId, status: newStatus, adminKey })
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId, status: newStatus })
         });
         const data = await res.json();
         if (data && data.ok) {
@@ -810,13 +704,8 @@
     }
 
     async function loadRooms() {
-      if (!adminKey) return;
       try {
-        const res = await fetch(`${API_URL}/admin/chat-rooms`, { headers: adminHeaders() });
-        if (res.status === 401) {
-          lockAdmin();
-          return;
-        }
+        const res = await fetch(`${API_URL}/admin/chat-rooms`);
         const data = await res.json();
         if (!data || !data.ok) return;
         roomsData = data.rooms || [];
@@ -854,9 +743,9 @@
     }
 
     async function loadMessagesForRoom(room) {
-      if (!room || !adminKey) return;
+      if (!room) return;
       try {
-        const res = await fetch(`${API_URL}/chat?room=${encodeURIComponent(room)}&admin=1`, { headers: adminHeaders() });
+        const res = await fetch(`${API_URL}/chat?room=${encodeURIComponent(room)}&admin=1`);
         const data = await res.json();
         const msgs = (data && data.messages) || [];
         const box = document.getElementById("adminChatMsgs");
@@ -887,18 +776,13 @@
       fd.append("room", activeRoom);
       fd.append("sender", "admin");
       fd.append("text", text);
-      fd.append("adminKey", adminKey);
       try {
-        await fetch(`${API_URL}/chat`, { method: "POST", headers: adminHeaders(), body: fd });
+        await fetch(`${API_URL}/chat`, { method: "POST", body: fd });
         await loadRooms();
       } catch (_) {}
     }
 
     function refreshAll(notify) {
-      if (!adminKey) {
-        showLockScreen();
-        return;
-      }
       loadOrders();
       loadRooms();
       if (activeRoom) loadMessagesForRoom(activeRoom);
@@ -906,14 +790,9 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      if (adminKey) {
-        hideLockScreen();
-        refreshAll(false);
-      } else {
-        showLockScreen();
-      }
+      refreshAll(false);
       setInterval(() => {
-        if (adminKey) refreshAll(false);
+        refreshAll(false);
       }, 5000);
     });
   </script>
