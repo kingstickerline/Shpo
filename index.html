@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Kingstickerline_sofast — ส่งสติกเกอร์ไลน์ ธีม เพลงเมโลดี้ ราคาถูก ส่งไว" />
   <meta property="og:description" content="50 เหรียญเพียง 20 บาท! อัปโหลดรูปสินค้าคำนวณราคาอัตโนมัติ ไม่ต้องแอดเพื่อน ส่งไวทันใจ" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/IMG_6825.jpeg" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/logo.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,62 +24,104 @@
       font-family: "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.55;
-      background: #F8F5EE;
+      background: linear-gradient(180deg, #FBF8F3 0%, #F4EFE6 100%);
       color: #1F2923;
       padding-bottom: 120px;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* เกล็ดหิมะคริสต์มาสโปรยเบาๆ */
+    .snow-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: rgba(212, 175, 55, 0.45);
+      font-size: 14px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.15; }
+    }
+
     h1, h2, h3, .title, .sec-head, .btn-main, .btn-redeem, .hist-btn, .chat-fab, .badge, .st-badge {
       font-family: "Prompt", sans-serif;
     }
     select, input, textarea, button {
       font-family: "Sarabun", sans-serif;
     }
-    .wrap { max-width: 500px; margin: 0 auto; padding: 12px; }
-    .card { background: #FFF; border: 1px solid #E2DDD0; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
-    .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 10px; user-select: none; min-width: 0; }
-    .logo { width: 44px; height: 44px; border-radius: 50%; background: #1B4332; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
-    .title { font-weight: 700; font-size: 16px; color: #1B4332; letter-spacing: -0.2px; }
-    .sub { font-size: 12.5px; color: #526158; }
-    .hist-btn { background: #EEF6F1; color: #1B4332; border: 1px solid #B7D4C5; font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 99px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-weight: 600; color: #1B4332; font-size: 15.5px; }
-    .badge { background: #F1ECE1; color: #1B4332; font-size: 11.5px; padding: 3px 10px; border-radius: 99px; font-weight: 600; }
-
-    /* แถบโชว์ยอดสั่งซื้อทั้งหมดของร้าน */
-    .shop-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-pill {
+    .wrap { max-width: 500px; margin: 0 auto; padding: 12px; position: relative; z-index: 2; }
+    .card {
       background: #FFF;
-      border: 1px solid #E2DDD0;
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
+      border: 1px solid #E5DEC9;
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(22, 91, 51, 0.04);
     }
-    .stat-num {
-      font-family: "Prompt", sans-serif;
-      font-weight: 700;
-      font-size: 16.5px;
-      color: #1B4332;
-      line-height: 1.25;
+
+    /* ส่วนหัวธีมคริสต์มาส + โลโก้ร้าน King */
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(135deg, #165B33 0%, #0F4224 100%);
+      border: 1.5px solid #D4AF37;
+      color: #FFF;
     }
-    .stat-lbl {
-      font-size: 11.5px;
-      color: #526158;
-      margin-top: 2px;
+    .brand { display: flex; align-items: center; gap: 11px; user-select: none; min-width: 0; }
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #000000;
+      border: 2px solid #D4AF37;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.22);
+    }
+    .title { font-weight: 700; font-size: 15.5px; color: #FFF; letter-spacing: -0.2px; }
+    .sub { font-size: 12px; color: #FDE68A; }
+    .hist-btn {
+      background: #BB2528;
+      color: #FFF;
+      border: 1px solid #FDE68A;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-weight: 600; color: #165B33; font-size: 15.5px; }
+    .badge { background: #FEF2F2; color: #BB2528; border: 1px solid #FECACA; font-size: 11.5px; padding: 3px 10px; border-radius: 99px; font-weight: 600; }
 
     .tracker-card { border-radius: 16px; padding: 15px; margin-bottom: 12px; border: 1.5px solid #FCD34D; background: #FFFBEB; }
     .tracker-card.approved { border-color: #86EFAC; background: #F0FDF4; }
     .tracker-card.rejected { border-color: #FCA5A5; background: #FEF2F2; }
-    .pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #F59E0B; margin-right: 6px; animation: pulse 1.3s infinite; }
+    .pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #BB2528; margin-right: 6px; animation: pulse 1.3s infinite; }
     @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
 
-    /* กล่องบอกวิธีรับในกล่องของขวัญทันทีหลังส่งเสร็จ */
     .delivery-help-box {
       margin-top: 10px;
       background: #FFFBEB;
@@ -98,14 +140,43 @@
       margin-bottom: 4px;
     }
 
-    .steps { display: flex; flex-direction: column; gap: 9px; }
-    .step-row { display: flex; align-items: flex-start; gap: 10px; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 12px; padding: 10px 11px; font-size: 14px; line-height: 1.55; }
-    .step-num { width: 24px; height: 24px; border-radius: 50%; background: #1B4332; color: #FFF; font-family: "Prompt", sans-serif; font-weight: 600; font-size: 12.5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    /* ฟอนต์วิธีสั่งซื้อสม่ำเสมอทั้ง 3 ขั้นตอน */
+    .steps { display: flex; flex-direction: column; gap: 8px; }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FBF9F5;
+      border: 1px solid #E5DEC9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: "Sarabun", sans-serif;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #1F2923;
+    }
+    .step-row b { font-weight: 700; color: #165B33; }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #BB2528;
+      color: #FFF;
+      font-family: "Prompt", sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
 
     .gift-banner {
       margin-top: 10px;
-      background: #FFFBEB;
-      border: 1.5px dashed #F59E0B;
+      background: #FEF2F2;
+      border: 1.5px dashed #BB2528;
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -114,25 +185,61 @@
       gap: 8px;
       cursor: pointer;
     }
-    .gift-banner:active { background: #FEF3C7; }
-    .gift-guide-box { background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
-    .gift-guide-box h4 { margin: 0 0 6px; font-family: "Prompt", sans-serif; font-size: 14.5px; color: #1B4332; }
+    .gift-banner:active { background: #FEE2E2; }
+    .gift-guide-box { background: #FBF9F5; border: 1px solid #E5DEC9; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .gift-guide-box h4 { margin: 0 0 6px; font-family: "Prompt", sans-serif; font-size: 14.5px; color: #165B33; }
     .gift-guide-box ol { margin: 0; padding-left: 20px; }
     .gift-guide-box li { margin-bottom: 4px; }
 
-    .loyalty-card { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); color: #FFF; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
-    .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 11px 0; }
-    .stamp { height: 42px; border-radius: 10px; border: 1.5px dashed rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-family: "Prompt", sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.08); }
-    .stamp.active { background: #FAEDCD; color: #1B4332; border: 2px solid #D4A373; font-size: 18px; }
-    .btn-redeem { width: 100%; background: #D4A373; color: #1F2923; border: none; border-radius: 11px; padding: 10px; font-weight: 600; font-size: 13.5px; cursor: pointer; margin-top: 6px; }
-    .btn-redeem:disabled { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.7); cursor: not-allowed; }
+    /* ตารางเรทเหรียญขนาดกะทัดรัด 2 คอลัมน์ */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .rate-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FBF9F5;
+      border: 1px solid #E5DEC9;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .rate-chip.hl {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+    .rate-chip-left { display: flex; flex-direction: column; line-height: 1.25; }
+    .rate-chip-coin { font-weight: 700; color: #165B33; font-size: 13px; }
+    .rate-chip-sub { font-size: 10.5px; color: #64746B; }
+    .rate-chip-price {
+      font-family: "Prompt", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #BB2528;
+    }
 
-    .rate-row { display: flex; justify-content: space-between; align-items: center; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 11px; padding: 8px 11px; margin-bottom: 6px; font-size: 14px; }
-    .rate-row.hl { background: #EEF6F1; border-color: #B7D4C5; }
-    .upload { border: 2px dashed #8FB39E; background: #F4F9F6; border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; }
+    /* บัตรสะสมแต้มคริสต์มาส */
+    .loyalty-card {
+      background: linear-gradient(135deg, #165B33 0%, #1E7141 65%, #BB2528 140%);
+      border: 1.5px solid #D4AF37;
+      color: #FFF;
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 11px 0; }
+    .stamp { height: 42px; border-radius: 10px; border: 1.5px dashed rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-family: "Prompt", sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+    .stamp.active { background: #FEF3C7; color: #165B33; border: 2px solid #D4AF37; font-size: 18px; }
+    .btn-redeem { width: 100%; background: #D4AF37; color: #1F2923; border: none; border-radius: 11px; padding: 10px; font-weight: 600; font-size: 13.5px; cursor: pointer; margin-top: 6px; }
+    .btn-redeem:disabled { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.75); cursor: not-allowed; }
+
+    .upload { border: 2px dashed #165B33; background: #F2F9F4; border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .btn-soft { background: #F1ECE1; border: 1px solid #E2DDD0; color: #1F2923; font-weight: 600; font-size: 13.5px; padding: 9px; border-radius: 10px; cursor: pointer; }
-    .item { border: 1px solid #E2DDD0; background: #FCFBF8; border-radius: 12px; padding: 11px; display: flex; gap: 10px; margin-top: 10px; }
+    .btn-soft { background: #F5F1E8; border: 1px solid #E5DEC9; color: #1F2923; font-weight: 600; font-size: 13.5px; padding: 9px; border-radius: 10px; cursor: pointer; }
+    .item { border: 1px solid #E5DEC9; background: #FCFBF8; border-radius: 12px; padding: 11px; display: flex; gap: 10px; margin-top: 10px; }
     .thumb { width: 58px; height: 76px; border-radius: 8px; object-fit: cover; background: #EAE5D9; flex-shrink: 0; }
     .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin-bottom: 6px; }
     .t-load { background: #E0F2FE; color: #0369A1; }
@@ -141,17 +248,44 @@
     .t-man { background: #F1ECE1; color: #526158; }
     .t-free { background: #FAEDCD; color: #92400E; }
     .warn-note { background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E; font-size: 12.5px; font-weight: 600; padding: 6px 9px; border-radius: 8px; margin-bottom: 6px; line-height: 1.45; }
-    select, input[type="text"], textarea { width: 100%; font-size: 14px; padding: 8px 10px; border: 1px solid #D6D0C2; border-radius: 9px; background: #FFF; color: #1F2923; }
-    select:disabled { background: #EEF4F0; color: #1B4332; font-weight: 700; opacity: 1; }
+    select, input[type="text"], input[type="tel"], textarea { width: 100%; font-size: 14px; padding: 8px 10px; border: 1px solid #D6D0C2; border-radius: 9px; background: #FFF; color: #1F2923; }
+    select:disabled { background: #EEF4F0; color: #165B33; font-weight: 700; opacity: 1; }
     select.need-pick { border: 2px solid #F59E0B; background: #FFFBEB; font-weight: 700; color: #92400E; }
-    .lbl { display: block; font-size: 13.5px; font-weight: 700; color: #1B4332; margin-bottom: 5px; }
+    .lbl { display: block; font-size: 13.5px; font-weight: 700; color: #165B33; margin-bottom: 5px; }
     .help-tip { background: #F4F9F6; border: 1px solid #B7D4C5; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #1F2923; margin-top: 8px; display: none; line-height: 1.55; }
     .help-tip.show { display: block; }
 
-    .rec-field { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    /* สลับช่องกรอก LINE ID / เบอร์โทรศัพท์ */
+    .rec-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #EFECE4;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+    }
+    .rec-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-family: "Prompt", sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #526158;
+      cursor: pointer;
+    }
+    .rec-tab.active {
+      background: #165B33;
+      color: #FFF;
+      box-shadow: 0 2px 6px rgba(22, 91, 51, 0.2);
+    }
+
+    .rec-field { background: #FCFBF8; border: 1px solid #E5DEC9; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .rec-input-wrap { display: flex; align-items: center; background: #FFF; border: 1.5px solid #D6D0C2; border-radius: 10px; padding: 2px 10px; transition: border-color 0.2s, box-shadow 0.2s; }
-    .rec-input-wrap:focus-within { border-color: #1B4332; box-shadow: 0 0 0 3px rgba(27,67,50,0.1); }
-    .rec-prefix { color: #1B4332; font-weight: 700; font-size: 15px; margin-right: 6px; user-select: none; }
+    .rec-input-wrap:focus-within { border-color: #165B33; box-shadow: 0 0 0 3px rgba(22,91,51,0.1); }
+    .rec-prefix { color: #165B33; font-weight: 700; font-size: 15px; margin-right: 6px; user-select: none; }
     .rec-input-wrap input { border: none; padding: 8px 0; font-size: 14.5px; background: transparent; outline: none; color: #1F2923; }
     .help-pill { background: #EEF6F1; color: #15803D; border: 1px solid #B7D4C5; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; cursor: pointer; }
     .qr-drop { border: 1.5px dashed #8FB39E; background: #F4F9F6; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 11px; cursor: pointer; }
@@ -159,96 +293,103 @@
     .qr-prev-card { display: none; align-items: center; justify-content: space-between; background: #EEF6F1; border: 1.5px solid #8FB39E; border-radius: 12px; padding: 9px 11px; }
     .qr-prev-card.show { display: flex; }
 
-    .promo-box { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 11px; padding: 10px; margin-bottom: 10px; }
+    .promo-box { background: #FCFBF8; border: 1px solid #E5DEC9; border-radius: 11px; padding: 10px; margin-bottom: 10px; }
     .promo-row { display: flex; gap: 6px; }
     .promo-row input { text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
-    .btn-promo { background: #1B4332; color: #FFF; border: none; border-radius: 9px; padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .btn-promo { background: #165B33; color: #FFF; border: none; border-radius: 9px; padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
     .copy-acc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFF; border: 1.5px solid #B7D4C5; border-radius: 10px; padding: 8px 11px; margin-top: 9px; text-align: left; }
     .btn-copy-acc { background: #EEF6F1; color: #15803D; border: 1px solid #86EFAC; border-radius: 8px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
     .rev-summary { display: flex; align-items: center; justify-content: space-between; background: #F4F9F6; border: 1px solid #B7D4C5; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
-    .rev-card { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .rev-card { background: #FCFBF8; border: 1px solid #E5DEC9; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
     .rev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .star-pick { display: flex; gap: 6px; margin: 6px 0 10px; }
     .star-btn { flex: 1; padding: 7px 4px; border-radius: 9px; border: 1.5px solid #D6D0C2; background: #FFF; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
     .star-btn.active { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
 
-    .hist-item { border: 1px solid #E2DDD0; background: #FCFBF8; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
+    /* การ์ดยอดสั่งซื้อทั้งหมดของร้านที่ย้ายมาไว้ส่วนล่าง */
+    .footer-trust-card {
+      background: linear-gradient(135deg, #FEF2F2 0%, #FFFBEB 100%);
+      border: 1.5px solid #D4AF37;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hist-item { border: 1px solid #E5DEC9; background: #FCFBF8; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
     .st-badge { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; }
     .st-pend { background: #FEF3C7; color: #92400E; }
     .st-ok { background: #DCFCE7; color: #15803D; }
     .st-no { background: #FEE2E2; color: #B91C1C; }
 
-    .chat-fab { position: fixed; right: 14px; bottom: 80px; background: #1B4332; color: #FFF; border: 2px solid #D4A373; border-radius: 99px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 18px rgba(27,67,50,0.28); cursor: pointer; z-index: 45; display: flex; align-items: center; gap: 6px; }
-    .chat-dot { display: none; width: 10px; height: 10px; border-radius: 50%; background: #EF4444; border: 2px solid #FFF; }
+    .chat-fab { position: fixed; right: 14px; bottom: 80px; background: #165B33; color: #FFF; border: 2px solid #D4AF37; border-radius: 99px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 18px rgba(22,91,51,0.3); cursor: pointer; z-index: 45; display: flex; align-items: center; gap: 6px; }
+    .chat-dot { display: none; width: 10px; height: 10px; border-radius: 50%; background: #BB2528; border: 2px solid #FFF; }
     .chat-dot.show { display: inline-block; }
 
-    .chat-feed { background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 14px; padding: 10px; height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .chat-feed { background: #F8F5EE; border: 1px solid #E5DEC9; border-radius: 14px; padding: 10px; height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .msg-row { display: flex; flex-direction: column; max-width: 82%; }
     .msg-row.user { align-self: flex-end; align-items: flex-end; }
     .msg-row.admin { align-self: flex-start; align-items: flex-start; }
     .msg-bubble { padding: 9px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; word-break: break-word; }
-    .msg-row.user .msg-bubble { background: #1B4332; color: #FFF; border-bottom-right-radius: 4px; }
+    .msg-row.user .msg-bubble { background: #165B33; color: #FFF; border-bottom-right-radius: 4px; }
     .msg-row.admin .msg-bubble { background: #FFF; color: #1F2923; border: 1px solid #D6D0C2; border-bottom-left-radius: 4px; }
     .msg-time { font-size: 11px; color: #64746B; margin-top: 2px; padding: 0 4px; }
     .chat-bar { display: flex; gap: 6px; align-items: center; }
     .chat-bar input[type="text"] { flex: 1; padding: 10px 13px; border-radius: 99px; border: 1.5px solid #B7D4C5; font-size: 14px; }
     .chat-icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #D6D0C2; background: #F1ECE1; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .chat-send-btn { background: #1B4332; color: #FFF; border: none; border-radius: 99px; padding: 10px 16px; font-family: "Prompt", sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+    .chat-send-btn { background: #165B33; color: #FFF; border: none; border-radius: 99px; padding: 10px 16px; font-family: "Prompt", sans-serif; font-size: 13.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
 
-    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 1px solid #E2DDD0; padding: 10px 14px; z-index: 40; }
+    .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 2px solid #D4AF37; padding: 10px 14px; z-index: 40; }
     .bar-in { max-width: 500px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .btn-main { background: #1B4332; color: #FFF; border: none; border-radius: 12px; padding: 12px 17px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .btn-main { background: #BB2528; color: #FFF; border: none; border-radius: 12px; padding: 12px 17px; font-size: 14.5px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 10px rgba(187, 37, 40, 0.25); }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
     .modal.open { display: flex; }
     .sheet { background: #FFF; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px 16px 26px; }
   </style>
 </head>
 <body>
+<div class="snow-wrap" aria-hidden="true">
+  <span class="flake" style="left:8%;animation-duration:11s;animation-delay:0s;">❄</span>
+  <span class="flake" style="left:25%;animation-duration:14s;animation-delay:3s;">✨</span>
+  <span class="flake" style="left:48%;animation-duration:10s;animation-delay:1s;">❄</span>
+  <span class="flake" style="left:70%;animation-duration:13s;animation-delay:4s;">❄</span>
+  <span class="flake" style="left:89%;animation-duration:12s;animation-delay:2s;">✨</span>
+</div>
+
 <div class="wrap">
   <div class="card head">
     <div class="brand">
-      <div class="logo">👑</div>
+      <div class="logo">
+        <img src="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/logo.jpg" alt="Kingstickerline_sofast Logo" />
+      </div>
       <div>
         <div class="title">Kingstickerline_sofast</div>
-        <div class="sub">ส่งไวทันใจ • ไม่ต้องแอดเพื่อน</div>
+        <div class="sub">🎄 Merry Christmas • ส่งไวไม่ต้องแอดเพื่อน</div>
       </div>
     </div>
     <button type="button" class="hist-btn" onclick="openHistory()">📜 ประวัติ (<span id="histCnt">0</span>)</button>
   </div>
 
-  <!-- แถบโชว์ยอดสั่งซื้อสำเร็จทั้งหมดของร้าน -->
-  <div class="shop-stats-bar">
-    <div class="stat-pill">
-      <div class="stat-num">📦 <span id="shopTotalOrders">128</span>+</div>
-      <div class="stat-lbl">ยอดจัดส่งสำเร็จ</div>
-    </div>
-    <div class="stat-pill">
-      <div class="stat-num">⚡ ~2 นาที</div>
-      <div class="stat-lbl">ความไวจัดส่งเฉลี่ย</div>
-    </div>
-    <div class="stat-pill">
-      <div class="stat-num">⭐ <span id="topAvgScore">5.0</span>/5</div>
-      <div class="stat-lbl">คะแนนความพึงพอใจ</div>
-    </div>
-  </div>
-
   <div id="orderTrackerBox" style="display:none;"></div>
 
   <div class="card">
-    <div class="sec-head"><span>📌 วิธีสั่งซื้อง่ายๆ ใน 3 ขั้นตอน</span><span class="badge">อ่านก่อนสั่ง</span></div>
+    <div class="sec-head"><span>🎅 วิธีสั่งซื้อง่ายๆ ใน 3 ขั้นตอน</span><span class="badge">อ่านก่อนสั่ง</span></div>
     <div class="steps">
       <div class="step-row">
         <div class="step-num">1</div>
-        <div><b>แคปหน้าจอสินค้าใน LINE</b> (ให้เห็นแถบจำนวนเหรียญชัดเจน เช่น 50 / 70 / 85 เหรียญ) แล้วกด <b>อัปโหลดรูปด้านล่าง</b> (สั่งหลายชุดเลือกทีเดียวหลายรูปได้เลย)</div>
+        <div><b>แคปหน้าจอสินค้าใน LINE</b> ให้เห็นแถบจำนวนเหรียญชัดเจน (เช่น 50 / 70 / 85 เหรียญ) แล้วกดปุ่มอัปโหลดรูปด้านล่าง สามารถเลือกหลายรูปพร้อมกันได้</div>
       </div>
       <div class="step-row">
         <div class="step-num">2</div>
-        <div><b>ระบบคำนวณราคาให้อัตโนมัติ</b> ตามตารางเรทของร้าน <i>(หากรูปไหนอ่านไม่ชัด สามารถเลือกเหรียญให้ตรงกับในรูป ทางร้านจะช่วยตรวจสอบอีกทีครับ)</i></div>
+        <div><b>ระบบคำนวณราคาให้อัตโนมัติ</b> ตามตารางเรทของร้าน หากรูปไหนอ่านไม่ชัด สามารถเลือกจำนวนเหรียญให้ตรงกับในรูป ทางร้านจะช่วยตรวจสอบอีกทีครับ</div>
       </div>
       <div class="step-row">
         <div class="step-num">3</div>
-        <div><b>ใส่ LINE ID หรือแนบ QR ผู้รับ</b> > กดปุ่ม <b>ชำระเงิน</b> > สแกนโอนและแนบสลิป รอรับของขวัญและดูหลักฐานการจัดส่งในประวัติได้เลย</div>
+        <div><b>กรอก LINE ID เบอร์โทรศัพท์ หรือแนบ QR ผู้รับ</b> จากนั้นกดปุ่มชำระเงิน สแกนโอนและแนบสลิป รอรับของขวัญและดูหลักฐานการจัดส่งในประวัติได้เลย</div>
       </div>
     </div>
 
@@ -256,17 +397,17 @@
       <div style="display:flex;align-items:center;gap:9px;">
         <span style="font-size:22px;">🎁</span>
         <div>
-          <div style="font-weight:700;color:#92400E;font-size:13.5px;">แชต LINE ไม่เด้ง? กดดูวิธีรับในกล่องของขวัญ</div>
+          <div style="font-weight:700;color:#BB2528;font-size:13.5px;">แชต LINE ไม่เด้ง? กดดูวิธีรับในกล่องของขวัญ</div>
           <div style="font-size:12px;color:#78350F;">สำหรับสติกเกอร์ / ธีม / อิโมจิ / เพลงเมโลดี้</div>
         </div>
       </div>
-      <span style="background:#F59E0B;color:#FFF;font-family:'Prompt',sans-serif;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;">ดูวิธีรับ →</span>
+      <span style="background:#BB2528;color:#FFF;font-family:'Prompt',sans-serif;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;">ดูวิธีรับ →</span>
     </div>
   </div>
 
-  <div class="card">
-    <div class="sec-head"><span>🪙 ตารางเรทราคาเหรียญ</span><span class="badge">AI สแกนคู่ 2 ตัวเลข</span></div>
-    <div id="rateBox"></div>
+  <div class="card" style="padding:12px 14px;">
+    <div class="sec-head" style="margin-bottom:8px;"><span>🪙 ตารางเรทเหรียญ</span><span class="badge">AI สแกนคู่ 2 ตัวเลข</span></div>
+    <div class="rate-grid" id="rateBox"></div>
   </div>
 
   <div class="card">
@@ -274,7 +415,7 @@
     <input type="file" id="imgIn" accept="image/*" multiple hidden />
     <div class="upload" onclick="document.getElementById('imgIn').click()">
       <div style="font-size:28px;">📸</div>
-      <div style="font-weight:700;color:#1B4332;font-size:15px;">แตะที่นี่เพื่อเลือกรูปแคปหน้าจอสินค้า</div>
+      <div style="font-weight:700;color:#165B33;font-size:15px;">แตะที่นี่เพื่อเลือกรูปแคปหน้าจอสินค้า</div>
       <div style="font-size:13px;color:#526158;margin-top:2px;">เลือกได้หลายรูปพร้อมกัน • ระบบสแกนเหรียญให้อัตโนมัติ</div>
     </div>
     <div class="grid2">
@@ -289,18 +430,23 @@
 
     <div class="rec-field">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
-        <label class="lbl" style="margin:0;">LINE ID หรือ ชื่อไลน์ผู้รับ <span style="color:#DC2626;">*</span></label>
-        <button type="button" class="help-pill" onclick="document.getElementById('idHelp').classList.toggle('show')">❓ วิธีดู LINE ID / QR</button>
+        <label class="lbl" style="margin:0;">เลือกช่องทางจัดส่งของขวัญ <span style="color:#BB2528;">*</span></label>
+        <button type="button" class="help-pill" onclick="document.getElementById('idHelp').classList.toggle('show')">❓ วิธีดู ID / เปิดรับเบอร์โทร</button>
       </div>
+
+      <div class="rec-mode-tabs">
+        <button type="button" class="rec-tab active" id="tabIdBtn" onclick="setReceiverMode('id')">🆔 ส่งด้วย LINE ID</button>
+        <button type="button" class="rec-tab" id="tabPhoneBtn" onclick="setReceiverMode('phone')">📱 ส่งด้วยเบอร์โทรศัพท์</button>
+      </div>
+
       <div class="rec-input-wrap">
-        <span class="rec-prefix">@</span>
+        <span class="rec-prefix" id="recPrefix">@</span>
         <input type="text" id="lineId" placeholder="พิมพ์ LINE ID (ระบบดึงแต้มสะสมให้อัตโนมัติ)" oninput="onLineIdTyping(this.value)" />
       </div>
       <div id="ptsSyncStatus" style="font-size:12px;color:#15803D;font-weight:700;margin-top:5px;display:none;"></div>
       <div class="help-tip" id="idHelp">
-        <b>วิธีดู LINE ID หรือ QR Code ของตัวเอง:</b><br>
-        1. เปิดแอป LINE > แตะรูปโปรไฟล์ตัวเอง > เลือก <b>โปรไฟล์</b> > ดูช่อง <b>ID</b><br>
-        2. หรือแตะไอคอน <b>QR Code</b> มุมขวาบนของหน้าหลัก > กด <b>QR Code ของฉัน</b> > บันทึกรูปมาแนบช่องด้านล่างนี้ได้เลยครับ
+        <b>1. วิธีดู LINE ID หรือ QR Code:</b> เปิดแอป LINE > แตะโปรไฟล์ > ดูช่อง <b>ID</b> หรือกดไอคอน <b>QR Code ของฉัน</b><br>
+        <b>2. กรณีส่งด้วยเบอร์โทรศัพท์:</b> ผู้รับต้องเปิดอนุญาตให้เพิ่มเพื่อนด้วยเบอร์โทรไว้ใน LINE (<b>ตั้งค่า > เพื่อน > เปิด "อนุญาตให้เพิ่มเพื่อน"</b>) จึงจะค้นหาเจอครับ
       </div>
     </div>
 
@@ -314,10 +460,10 @@
       <div class="qr-drop" id="qrDropZone" onclick="document.getElementById('recQr').click()">
         <div class="qr-drop-icon">📷</div>
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:700;font-size:14px;color:#1B4332;">แตะเพื่อเลือกรูป QR Code ผู้รับ</div>
+          <div style="font-weight:700;font-size:14px;color:#165B33;">แตะเพื่อเลือกรูป QR Code ผู้รับ</div>
           <div style="font-size:12.5px;color:#526158;margin-top:2px;">รองรับรูปแคปหน้าจอ QR Code ของคุณหรือเพื่อน</div>
         </div>
-        <div style="background:#1B4332;color:#FFF;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;">เลือกรูป</div>
+        <div style="background:#165B33;color:#FFF;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;">เลือกรูป</div>
       </div>
 
       <div class="qr-prev-card" id="qrPrevCard">
@@ -336,10 +482,10 @@
   <div class="loyalty-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-family:'Prompt',sans-serif;font-weight:600;font-size:15.5px;">🎁 บัตรสะสมแต้ม Kingstickerline</div>
-        <div style="font-size:12.5px;opacity:0.9;">ครบทุก 50฿ รับ 1 แต้ม (รับแต้มเมื่อจัดส่งสำเร็จ) • ครบ 10 แต้ม แลกฟรี!</div>
+        <div style="font-family:'Prompt',sans-serif;font-weight:600;font-size:15.5px;">🎄 บัตรสะสมแต้ม Kingstickerline</div>
+        <div style="font-size:12.5px;opacity:0.92;">ครบทุก 50฿ รับ 1 แต้ม (รับแต้มเมื่อจัดส่งสำเร็จ) • ครบ 10 แต้ม แลกฟรี!</div>
       </div>
-      <div style="background:#FAEDCD;color:#1B4332;font-family:'Prompt',sans-serif;font-weight:600;font-size:13px;padding:4px 11px;border-radius:99px;white-space:nowrap;">
+      <div style="background:#FEF3C7;color:#165B33;font-family:'Prompt',sans-serif;font-weight:600;font-size:13px;padding:4px 11px;border-radius:99px;white-space:nowrap;">
         <span id="ptsVal">0</span> / 10 แต้ม
       </div>
     </div>
@@ -356,21 +502,37 @@
     </button>
   </div>
 
+  <!-- รีวิวลูกค้าจริง 100% -->
   <div class="card">
     <div class="sec-head">
       <span>⭐ รีวิวจากลูกค้าจริง</span>
-      <button type="button" onclick="openReviewModal()" style="background:#1B4332;color:#FFF;border:none;border-radius:99px;padding:5px 12px;font-family:'Prompt',sans-serif;font-size:12px;font-weight:600;cursor:pointer;">✍️ เขียนรีวิวร้าน</button>
+      <button type="button" onclick="openReviewModal()" style="background:#165B33;color:#FFF;border:none;border-radius:99px;padding:5px 12px;font-family:'Prompt',sans-serif;font-size:12px;font-weight:600;cursor:pointer;">✍️ เขียนรีวิวร้าน</button>
     </div>
 
-    <div class="rev-summary">
+    <div class="rev-summary" id="revSummaryBox" style="display:none;">
       <div>
-        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:17px;color:#1B4332;">⭐⭐⭐⭐⭐ <span id="revAvgScore">5.0</span> / 5.0</div>
-        <div style="font-size:12.5px;color:#526158;">ความพึงพอใจจากลูกค้าที่สั่งซื้อจริง (<span id="revTotalCnt">3</span> รีวิว)</div>
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:17px;color:#165B33;">⭐⭐⭐⭐⭐ <span id="revAvgScore">5.0</span> / 5.0</div>
+        <div style="font-size:12.5px;color:#526158;">รีวิวจากผู้สั่งซื้อจริง (<span id="revTotalCnt">0</span> รีวิว)</div>
       </div>
       <span style="background:#DCFCE7;color:#15803D;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;">ส่งจริง 100%</span>
     </div>
 
     <div id="reviewsListBox"></div>
+  </div>
+
+  <!-- ยอดสั่งซื้อทั้งหมดย้ายมาแสดงตรงส่วนเครดิตร้านด้านล่าง -->
+  <div class="footer-trust-card">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:26px;">🎄</span>
+      <div>
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:14px;color:#165B33;">การันตีความไว Kingstickerline_sofast</div>
+        <div style="font-size:12.5px;color:#526158;">จัดส่งไวเฉลี่ย ~2 นาที • มีหลักฐานส่งจริงทุกออเดอร์</div>
+      </div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;">
+      <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:17px;color:#BB2528;">📦 <span id="shopTotalOrders">128</span>+</div>
+      <div style="font-size:11px;color:#526158;font-weight:600;">จัดส่งสำเร็จแล้ว</div>
+    </div>
   </div>
 </div>
 
@@ -382,7 +544,7 @@
   <div class="bar-in">
     <div>
       <div style="font-size:12.5px;color:#526158;">รวมทั้งหมด (<span id="totCoins">0</span> เหรียญ)</div>
-      <div style="font-family:'Prompt',sans-serif;font-size:21px;font-weight:700;color:#1B4332;"><span id="totPrice">0</span> ฿</div>
+      <div style="font-family:'Prompt',sans-serif;font-size:21px;font-weight:700;color:#165B33;"><span id="totPrice">0</span> ฿</div>
     </div>
     <button type="button" class="btn-main" onclick="openPay()">ขั้นตอนที่ 3: ชำระเงิน →</button>
   </div>
@@ -470,7 +632,7 @@
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <span style="font-size:12.5px;color:#526158;">กดปุ่มรีเฟรชเพื่ออัปเดตสถานะล่าสุดจากร้าน</span>
-      <button type="button" onclick="refreshAllOrders(true)" style="background:#1B4332;color:#FFF;border:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;">🔄 อัปเดตสถานะ</button>
+      <button type="button" onclick="refreshAllOrders(true)" style="background:#165B33;color:#FFF;border:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;">🔄 อัปเดตสถานะ</button>
     </div>
     <div id="histListBox"></div>
   </div>
@@ -508,13 +670,13 @@ const RAW_QR_PRIMARY = "https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/
 const RAW_QR_FALLBACK = "https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/IMG_6825.JPEG";
 
 const RATES = [
-  { c: 50, p: 20, d: "สติกเกอร์ / ธีม / อิโมจิ / เพลงเมโลดี้ 50 เหรียญ" },
-  { c: 70, p: 35, d: "สติกเกอร์ / ธีม / อิโมจิ 70 เหรียญ" },
-  { c: 85, p: 38, d: "เพลง / LINE Melody 85 เหรียญ", hl: true },
-  { c: 100, p: 44, d: "สติกเกอร์ / ธีม / อิโมจิ 100 เหรียญ" },
-  { c: 120, p: 50, d: "สติกเกอร์ / ธีม / อิโมจิ 120 เหรียญ" },
-  { c: 130, p: 55, d: "สติกเกอร์ / ธีม / อิโมจิ 130 เหรียญ" },
-  { c: 150, p: 60, d: "ธีม / สติกเกอร์ 150 เหรียญ" }
+  { c: 50, p: 20, d: "สติกเกอร์/ธีม/เมโลดี้" },
+  { c: 70, p: 35, d: "สติกเกอร์/ธีม/อิโมจิ" },
+  { c: 85, p: 38, d: "เพลง LINE Melody", hl: true },
+  { c: 100, p: 44, d: "สติกเกอร์/ธีม/อิโมจิ" },
+  { c: 120, p: 50, d: "สติกเกอร์/ธีม/อิโมจิ" },
+  { c: 130, p: 55, d: "สติกเกอร์/ธีม/อิโมจิ" },
+  { c: 150, p: 60, d: "ธีม/สติกเกอร์ 150" }
 ];
 
 const PAIR_MAP = [
@@ -527,21 +689,44 @@ const PAIR_MAP = [
   { coin: 150, thbMin: 97, thbMax: 115 }
 ];
 
-const DEFAULT_REVIEWS = [
-  { name: "คุณพลอย", stars: 5, comment: "ส่งไวมากค่ะ โอนปุ๊บไม่ถึง 2 นาทีสติกเกอร์เด้งเข้าแชทเลย แอดมินตอบน่ารักมาก", timeLabel: "ลูกค้าประจำ" },
-  { name: "คุณบีม", stars: 5, comment: "ระบบอัปโหลดรูปคำนวณเหรียญสะดวกดีครับ ไม่ต้องทักถามราคาให้เสียเวลา ถูกกว่าเติมเองเยอะ", timeLabel: "สั่งซื้อสำเร็จ" },
-  { name: "คุณมิ้นท์", stars: 5, comment: "สั่งเพลงเมโลดี้ 85 เหรียญ ได้ราคา 38 บาท คุ้มมากค่ะ มีรูปหลักฐานส่งให้ดูในเว็บด้วย", timeLabel: "สั่งซื้อสำเร็จ" }
-];
-
 let items = [], worker = null, shopCfg = { pp: "", accNo: "", accName: "Kingstickerline_sofast", bank: "พร้อมเพย์", qr: RAW_QR_PRIMARY, totalOrders: 128 }, selectedStars = 5;
 let currentPromo = { code: "", discount: 0, label: "" };
 let ptsTimer = null;
+let receiverMode = "id";
+
+function setReceiverMode(mode) {
+  receiverMode = mode;
+  localStorage.setItem("ks_rec_mode", mode);
+  const inp = document.getElementById("lineId");
+  const pref = document.getElementById("recPrefix");
+  document.getElementById("tabIdBtn").classList.toggle("active", mode === "id");
+  document.getElementById("tabPhoneBtn").classList.toggle("active", mode === "phone");
+
+  if (mode === "phone") {
+    pref.textContent = "📞";
+    inp.type = "tel";
+    inp.placeholder = "พิมพ์เบอร์โทรศัพท์ที่ผูกกับ LINE (เช่น 0812345678)";
+  } else {
+    pref.textContent = "@";
+    inp.type = "text";
+    inp.placeholder = "พิมพ์ LINE ID (ระบบดึงแต้มสะสมให้อัตโนมัติ)";
+  }
+  onLineIdTyping(inp.value);
+}
+
+function getFormattedReceiver() {
+  const raw = document.getElementById("lineId").value.trim();
+  if (!raw) return "";
+  if (receiverMode === "phone") {
+    return `เบอร์โทร: ${raw}`;
+  }
+  return raw.startsWith("@") ? raw : `@${raw}`;
+}
 
 function openGiftModal() {
   document.getElementById("giftModal").classList.add("open");
 }
 
-// กล่องคำแนะนำวิธีรับในกล่องของขวัญที่แสดงคู่กับหลักฐานการจัดส่งทันที
 function buildDeliveryHelpHtml(summaryText) {
   const txt = summaryText || "";
   const hasMelody = txt.includes("เมโลดี้") || txt.includes("Melody");
@@ -586,7 +771,8 @@ async function syncPointsFromServer(lid) {
       setPts(data.pts || 0);
       const st = document.getElementById("ptsSyncStatus");
       st.style.display = "block";
-      st.textContent = `👑 ยอดแต้มสะสมของ @${clean}: ${data.pts || 0} / 10 แต้ม`;
+      const label = receiverMode === "phone" ? clean : `@${clean}`;
+      st.textContent = `👑 ยอดแต้มสะสมของ ${label}: ${data.pts || 0} / 10 แต้ม`;
       draw();
     }
   } catch (e) {}
@@ -613,12 +799,12 @@ async function applyPromoCode() {
       msgEl.textContent = `✅ ใช้โค้ด ${data.code} สำเร็จ! (${data.label})`;
     } else {
       currentPromo = { code: "", discount: 0, label: "" };
-      msgEl.style.color = "#DC2626";
+      msgEl.style.color = "#BB2528";
       msgEl.textContent = `❌ ${data.error}`;
     }
     renderPaySummary();
   } catch (e) {
-    msgEl.style.color = "#DC2626";
+    msgEl.style.color = "#BB2528";
     msgEl.textContent = "❌ ไม่สามารถตรวจสอบโค้ดได้ในขณะนี้";
   } finally {
     btn.disabled = false; btn.textContent = "ใช้โค้ด";
@@ -652,23 +838,30 @@ function openReviewModal() {
 }
 
 function renderReviews(serverReviews) {
-  const list = (serverReviews && serverReviews.length)
-    ? [...serverReviews, ...DEFAULT_REVIEWS].slice(0, 10)
-    : DEFAULT_REVIEWS;
+  const list = serverReviews || [];
+  const sumBox = document.getElementById("revSummaryBox");
+  const listBox = document.getElementById("reviewsListBox");
 
-  const totalCnt = (serverReviews ? serverReviews.length : 0) + DEFAULT_REVIEWS.length;
+  if (!list.length) {
+    sumBox.style.display = "none";
+    listBox.innerHTML = `<div style="text-align:center;padding:18px 10px;background:#FBF9F5;border:1px dashed #D6D0C2;border-radius:12px;color:#526158;font-size:13.5px;">
+      ยังไม่มีรีวิวในระบบ • สั่งซื้อแล้วสามารถกดปุ่ม <b>"✍️ เขียนรีวิวร้าน"</b> ด้านบนเพื่อรีวิวเป็นคนแรกได้เลยครับ
+    </div>`;
+    return;
+  }
+
+  sumBox.style.display = "flex";
   const sumStars = list.reduce((s, r) => s + (r.stars || 5), 0);
   const avg = (sumStars / list.length).toFixed(1);
 
   document.getElementById("revAvgScore").textContent = avg;
-  document.getElementById("topAvgScore").textContent = avg;
-  document.getElementById("revTotalCnt").textContent = totalCnt;
+  document.getElementById("revTotalCnt").textContent = list.length;
 
-  document.getElementById("reviewsListBox").innerHTML = list.slice(0, 6).map(r => {
-    const t = r.ts ? new Date(r.ts).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : (r.timeLabel || "สั่งซื้อจริง");
+  listBox.innerHTML = list.slice(0, 10).map(r => {
+    const t = r.ts ? new Date(r.ts).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" }) : "สั่งซื้อจริง";
     return `<div class="rev-card">
       <div class="rev-top">
-        <b style="color:#1B4332;font-size:14px;">👤 ${r.name.replace(/</g, "&lt;")}</b>
+        <b style="color:#165B33;font-size:14px;">👤 ${r.name.replace(/</g, "&lt;")}</b>
         <span style="font-size:12px;">${"⭐".repeat(r.stars || 5)} <span style="color:#64746B;">• ${t}</span></span>
       </div>
       <div style="font-size:13.5px;color:#1F2923;line-height:1.5;">"${r.comment.replace(/</g, "&lt;")}"</div>
@@ -728,7 +921,7 @@ let cachedChatMsgs = [];
 function renderChatMessages(msgs) {
   const box = document.getElementById("chatFeedBox");
   const welcome = `<div class="msg-row admin">
-    <div class="msg-bubble">สวัสดีครับ 👑 มีข้อสงสัยเกี่ยวกับเรทราคา วิธีส่งของขวัญ หรือแจ้งปัญหา สามารถพิมพ์สอบถามในแชทนี้ได้เลยครับ</div>
+    <div class="msg-bubble">สวัสดีครับ 🎄 มีข้อสงสัยเกี่ยวกับเรทราคา วิธีส่งของขวัญ หรือแจ้งปัญหา สามารถพิมพ์สอบถามในแชทนี้ได้เลยครับ</div>
     <div class="msg-time">Kingstickerline_sofast</div>
   </div>`;
 
@@ -906,7 +1099,7 @@ function renderTracker() {
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;">
         <button type="button" onclick="openHistory()" style="background:#FFF;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;">📜 ประวัติการสั่งซื้อ</button>
-        <button type="button" onclick="refreshAllOrders(true)" style="background:#F59E0B;color:#FFF;border:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;">🔄 เช็กสถานะล่าสุด</button>
+        <button type="button" onclick="refreshAllOrders(true)" style="background:#BB2528;color:#FFF;border:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;">🔄 เช็กสถานะล่าสุด</button>
       </div>
     </div>`;
   }
@@ -968,13 +1161,13 @@ function renderHistoryList() {
 
     return `<div class="hist-item">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-        <b style="color:#1B4332;font-size:14.5px;">#${o.id} • ${o.total} บาท (${o.coins} เหรียญ)</b>
+        <b style="color:#165B33;font-size:14.5px;">#${o.id} • ${o.total} บาท (${o.coins} เหรียญ)</b>
         ${stHtml}
       </div>
       <div style="font-size:13px;color:#526158;margin-bottom:4px;">ผู้รับ: <b>${o.lineId}</b> • ${o.timeText || ""}</div>
-      <div style="font-size:13px;color:#1F2923;white-space:pre-line;background:#FFF;padding:8px 10px;border-radius:8px;border:1px solid #E2DDD0;">${o.summary || ""}</div>
+      <div style="font-size:13px;color:#1F2923;white-space:pre-line;background:#FFF;padding:8px 10px;border-radius:8px;border:1px solid #E5DEC9;">${o.summary || ""}</div>
       ${o.adminNote ? `<div style="margin-top:6px;font-size:13px;color:#15803D;font-weight:700;">💬 ร้านแจ้ง: ${o.adminNote}</div>` : ""}
-      ${o.proofImg ? `<div style="margin-top:8px;"><div style="font-size:12.5px;font-weight:700;color:#1B4332;margin-bottom:4px;">📸 หลักฐานการส่งของขวัญจากร้าน:</div><img src="${o.proofImg}" style="width:100%;max-height:260px;object-fit:contain;border-radius:9px;border:1px solid #B7D4C5;background:#FFF;"></div>` : ""}
+      ${o.proofImg ? `<div style="margin-top:8px;"><div style="font-size:12.5px;font-weight:700;color:#165B33;margin-bottom:4px;">📸 หลักฐานการส่งของขวัญจากร้าน:</div><img src="${o.proofImg}" style="width:100%;max-height:260px;object-fit:contain;border-radius:9px;border:1px solid #B7D4C5;background:#FFF;"></div>` : ""}
       ${o.status === "approved" ? buildDeliveryHelpHtml(o.summary) : ""}
     </div>`;
   }).join("");
@@ -1011,7 +1204,13 @@ function priceOf(it) {
 
 function initRates() {
   document.getElementById("rateBox").innerHTML = RATES.map(r =>
-    `<div class="rate-row ${r.hl ? 'hl' : ''}"><b>🪙 ${r.c} เหรียญ</b><span style="color:#526158;font-size:12.5px;text-align:center;padding:0 4px;">${r.d}</span><b style="font-family:'Prompt',sans-serif;">${r.p} ฿</b></div>`
+    `<div class="rate-chip ${r.hl ? 'hl' : ''}">
+      <div class="rate-chip-left">
+        <span class="rate-chip-coin">🪙 ${r.c} เหรียญ</span>
+        <span class="rate-chip-sub">${r.d}</span>
+      </div>
+      <span class="rate-chip-price">${r.p} ฿</span>
+    </div>`
   ).join("");
 }
 
@@ -1022,7 +1221,7 @@ function renderLoyalty(orderPrice) {
   let stampsHtml = "";
   for (let i = 1; i <= 10; i++) {
     stampsHtml += i <= pts
-      ? `<div class="stamp active">${i === 10 ? "🎁" : "👑"}</div>`
+      ? `<div class="stamp active">${i === 10 ? "🎁" : "🎄"}</div>`
       : `<div class="stamp">${i === 10 ? "ฟรี!" : i}</div>`;
   }
   document.getElementById("stampsGrid").innerHTML = stampsHtml;
@@ -1051,7 +1250,7 @@ function renderLoyalty(orderPrice) {
 
 function redeemFreeSet() {
   const lid = document.getElementById("lineId").value.trim().replace(/^@/, "");
-  if (!lid) return alert("กรุณากรอก LINE ID ในขั้นตอนที่ 2 ก่อนกดแลกแต้มฟรีครับ");
+  if (!lid) return alert("กรุณากรอก LINE ID หรือเบอร์โทรศัพท์ในขั้นตอนที่ 2 ก่อนกดแลกแต้มฟรีครับ");
   const pts = getPts();
   if (pts < 10 || items.some(x => x.free)) return;
   setPts(pts - 10);
@@ -1238,7 +1437,7 @@ function draw() {
         </div>
         <input type="text" value="${it.name}" onchange="upd('${it.id}','name',this.value)" />
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-          <b style="color:#1B4332;font-size:14px;">ราคา: ${p} บาท</b>
+          <b style="color:#165B33;font-size:14px;">ราคา: ${p} บาท</b>
           <button type="button" onclick="del('${it.id}')" style="background:#FEE2E2;color:#C1121F;border:none;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:700;">ลบออก</button>
         </div>
       </div>
@@ -1250,8 +1449,8 @@ function draw() {
 }
 
 function renderPaySummary() {
-  const lid = document.getElementById("lineId").value.trim();
-  const receiverLabel = lid || "ดูจากรูป QR Code ที่แนบ";
+  const formattedRec = getFormattedReceiver();
+  const receiverLabel = formattedRec || "ดูจากรูป QR Code ที่แนบ";
   const subTotal = items.reduce((s, x) => s + priceOf(x), 0);
   const tc = items.reduce((s, x) => s + x.c, 0);
   const hasManual = items.some(x => !x.lock);
@@ -1272,7 +1471,7 @@ function renderPaySummary() {
     ? `<div class="copy-acc-bar">
         <div style="min-width:0;">
           <div style="font-size:11.5px;color:#526158;">${shopCfg.bank} (${shopCfg.accName})</div>
-          <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:14.5px;color:#1B4332;">${accDisplay}</div>
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:14.5px;color:#165B33;">${accDisplay}</div>
         </div>
         <button type="button" class="btn-copy-acc" onclick="copyAccountNo('${accDisplay}', this)">📋 คัดลอกเลข</button>
       </div>`
@@ -1295,7 +1494,7 @@ function openPay() {
   if (!items.length) return alert("กรุณาอัปโหลดรูปหรือเพิ่มรายการก่อนครับ");
   const lid = document.getElementById("lineId").value.trim();
   const hasQr = document.getElementById("recQr").files.length > 0;
-  if (!lid && !hasQr) return alert("กรุณากรอก LINE ID หรือแนบรูป QR Code ผู้รับของขวัญก่อนครับ");
+  if (!lid && !hasQr) return alert("กรุณากรอก LINE ID เบอร์โทรศัพท์ หรือแนบรูป QR Code ผู้รับของขวัญก่อนครับ");
   if (items.some(x => x.st === "load")) return alert("กรุณารอ AI สแกนเหรียญสักครู่ครับ");
 
   renderPaySummary();
@@ -1322,7 +1521,7 @@ async function sendOrder() {
   const btn = document.getElementById("sendBtn");
   btn.disabled = true; btn.textContent = "⏳ กำลังส่งสลิปให้ร้านตรวจสอบ...";
   try {
-    const lid = document.getElementById("lineId").value.trim() || "ดูจากรูป QR Code";
+    const lid = getFormattedReceiver() || "ดูจากรูป QR Code";
     const summaryText = items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} (${x.c} เหรียญ)`).join("\n");
     const fd = new FormData();
     fd.append("lineId", lid);
@@ -1375,6 +1574,8 @@ async function sendOrder() {
 initRates();
 loadShopConfig();
 loadReviews();
+const savedMode = localStorage.getItem("ks_rec_mode") || "id";
+setReceiverMode(savedMode);
 const savedLid = localStorage.getItem("ks_saved_lineid") || "";
 if (savedLid) {
   document.getElementById("lineId").value = savedLid;
