@@ -8,13 +8,10 @@
   <meta name="keywords" content="รับส่งสติกเกอร์ไลน์, สติกเกอร์ไลน์ราคาถูก, ซื้อเหรียญไลน์, ส่งของขวัญไลน์, ธีมไลน์, เพลงเมโลดี้ไลน์, LINE Melody, Kingstickerline" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph สำหรับแชร์ลิงก์สวยๆ ใน LINE / Facebook / X -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Kingstickerline_sofast — ส่งสติกเกอร์ไลน์ ธีม เพลงเมโลดี้ ราคาถูก ส่งไว" />
   <meta property="og:description" content="50 เหรียญเพียง 20 บาท! อัปโหลดรูปสินค้าคำนวณราคาอัตโนมัติ ไม่ต้องแอดเพื่อน ส่งไวทันใจ" />
   <meta property="og:image" content="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/IMG_6825.jpeg" />
-
-  <!-- หากยื่น Google Search Console สามารถนำแท็ก google-site-verification มาวางบรรทัดด้านล่างนี้ได้เลย -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,11 +46,57 @@
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-weight: 600; color: #1B4332; font-size: 15.5px; }
     .badge { background: #F1ECE1; color: #1B4332; font-size: 11.5px; padding: 3px 10px; border-radius: 99px; font-weight: 600; }
 
+    /* แถบโชว์ยอดสั่งซื้อทั้งหมดของร้าน */
+    .shop-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-pill {
+      background: #FFF;
+      border: 1px solid #E2DDD0;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: "Prompt", sans-serif;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #1B4332;
+      line-height: 1.25;
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      color: #526158;
+      margin-top: 2px;
+    }
+
     .tracker-card { border-radius: 16px; padding: 15px; margin-bottom: 12px; border: 1.5px solid #FCD34D; background: #FFFBEB; }
     .tracker-card.approved { border-color: #86EFAC; background: #F0FDF4; }
     .tracker-card.rejected { border-color: #FCA5A5; background: #FEF2F2; }
     .pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #F59E0B; margin-right: 6px; animation: pulse 1.3s infinite; }
     @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+
+    /* กล่องบอกวิธีรับในกล่องของขวัญทันทีหลังส่งเสร็จ */
+    .delivery-help-box {
+      margin-top: 10px;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #1F2923;
+    }
+    .delivery-help-title {
+      font-family: "Prompt", sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #92400E;
+      margin-bottom: 4px;
+    }
 
     .steps { display: flex; flex-direction: column; gap: 9px; }
     .step-row { display: flex; align-items: flex-start; gap: 10px; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 12px; padding: 10px 11px; font-size: 14px; line-height: 1.55; }
@@ -116,7 +159,6 @@
     .qr-prev-card { display: none; align-items: center; justify-content: space-between; background: #EEF6F1; border: 1.5px solid #8FB39E; border-radius: 12px; padding: 9px 11px; }
     .qr-prev-card.show { display: flex; }
 
-    /* กล่องโค้ดส่วนลด & ปุ่มคัดลอกเลขบัญชี */
     .promo-box { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 11px; padding: 10px; margin-bottom: 10px; }
     .promo-row { display: flex; gap: 6px; }
     .promo-row input { text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
@@ -124,7 +166,6 @@
     .copy-acc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFF; border: 1.5px solid #B7D4C5; border-radius: 10px; padding: 8px 11px; margin-top: 9px; text-align: left; }
     .btn-copy-acc { background: #EEF6F1; color: #15803D; border: 1px solid #86EFAC; border-radius: 8px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
-    /* กล่องรีวิวลูกค้า */
     .rev-summary { display: flex; align-items: center; justify-content: space-between; background: #F4F9F6; border: 1px solid #B7D4C5; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
     .rev-card { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
     .rev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -138,7 +179,6 @@
     .st-ok { background: #DCFCE7; color: #15803D; }
     .st-no { background: #FEE2E2; color: #B91C1C; }
 
-    /* ปุ่มแชทลอยมุมขวาล่าง */
     .chat-fab { position: fixed; right: 14px; bottom: 80px; background: #1B4332; color: #FFF; border: 2px solid #D4A373; border-radius: 99px; padding: 10px 16px; font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 18px rgba(27,67,50,0.28); cursor: pointer; z-index: 45; display: flex; align-items: center; gap: 6px; }
     .chat-dot { display: none; width: 10px; height: 10px; border-radius: 50%; background: #EF4444; border: 2px solid #FFF; }
     .chat-dot.show { display: inline-block; }
@@ -175,6 +215,22 @@
       </div>
     </div>
     <button type="button" class="hist-btn" onclick="openHistory()">📜 ประวัติ (<span id="histCnt">0</span>)</button>
+  </div>
+
+  <!-- แถบโชว์ยอดสั่งซื้อสำเร็จทั้งหมดของร้าน -->
+  <div class="shop-stats-bar">
+    <div class="stat-pill">
+      <div class="stat-num">📦 <span id="shopTotalOrders">128</span>+</div>
+      <div class="stat-lbl">ยอดจัดส่งสำเร็จ</div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-num">⚡ ~2 นาที</div>
+      <div class="stat-lbl">ความไวจัดส่งเฉลี่ย</div>
+    </div>
+    <div class="stat-pill">
+      <div class="stat-num">⭐ <span id="topAvgScore">5.0</span>/5</div>
+      <div class="stat-lbl">คะแนนความพึงพอใจ</div>
+    </div>
   </div>
 
   <div id="orderTrackerBox" style="display:none;"></div>
@@ -300,7 +356,6 @@
     </button>
   </div>
 
-  <!-- กล่องรีวิวจากลูกค้าจริง -->
   <div class="card">
     <div class="sec-head">
       <span>⭐ รีวิวจากลูกค้าจริง</span>
@@ -319,7 +374,6 @@
   </div>
 </div>
 
-<!-- ปุ่มแชทลอยมุมขวาล่าง -->
 <button type="button" class="chat-fab" onclick="openChat()">
   💬 แชทกับร้าน <span class="chat-dot" id="chatUnreadDot"></span>
 </button>
@@ -334,7 +388,6 @@
   </div>
 </div>
 
-<!-- หน้าต่างวิธีรับสินค้าในกล่องของขวัญ -->
 <div class="modal" id="giftModal">
   <div class="sheet">
     <div class="sec-head">
@@ -368,7 +421,6 @@
   </div>
 </div>
 
-<!-- หน้าต่างเขียนรีวิว -->
 <div class="modal" id="revModal">
   <div class="sheet">
     <div class="sec-head">
@@ -389,12 +441,10 @@
   </div>
 </div>
 
-<!-- หน้าต่างชำระเงิน -->
 <div class="modal" id="payModal">
   <div class="sheet">
     <div class="sec-head"><span>💳 ชำระเงิน & แจ้งโอน</span><button type="button" onclick="closeM('payModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:32px;height:32px;">✕</button></div>
 
-    <!-- ช่องกรอกโค้ดส่วนลด -->
     <div class="promo-box" id="promoBoxArea">
       <label class="lbl" style="font-size:12.5px;margin-bottom:5px;">🎟 มีโค้ดส่วนลดไหม? (ถ้ามีกรอกได้เลย)</label>
       <div class="promo-row">
@@ -412,7 +462,6 @@
   </div>
 </div>
 
-<!-- หน้าต่างประวัติการสั่งซื้อ -->
 <div class="modal" id="histModal">
   <div class="sheet">
     <div class="sec-head">
@@ -427,7 +476,6 @@
   </div>
 </div>
 
-<!-- หน้าต่างแชทสดกับร้าน -->
 <div class="modal" id="chatModal">
   <div class="sheet">
     <div class="sec-head">
@@ -485,7 +533,7 @@ const DEFAULT_REVIEWS = [
   { name: "คุณมิ้นท์", stars: 5, comment: "สั่งเพลงเมโลดี้ 85 เหรียญ ได้ราคา 38 บาท คุ้มมากค่ะ มีรูปหลักฐานส่งให้ดูในเว็บด้วย", timeLabel: "สั่งซื้อสำเร็จ" }
 ];
 
-let items = [], worker = null, shopCfg = { pp: "", accNo: "", accName: "Kingstickerline_sofast", bank: "พร้อมเพย์", qr: RAW_QR_PRIMARY }, selectedStars = 5;
+let items = [], worker = null, shopCfg = { pp: "", accNo: "", accName: "Kingstickerline_sofast", bank: "พร้อมเพย์", qr: RAW_QR_PRIMARY, totalOrders: 128 }, selectedStars = 5;
 let currentPromo = { code: "", discount: 0, label: "" };
 let ptsTimer = null;
 
@@ -493,7 +541,26 @@ function openGiftModal() {
   document.getElementById("giftModal").classList.add("open");
 }
 
-// --- ซิงก์แต้มสะสมกับ LINE ID บน KV ---
+// กล่องคำแนะนำวิธีรับในกล่องของขวัญที่แสดงคู่กับหลักฐานการจัดส่งทันที
+function buildDeliveryHelpHtml(summaryText) {
+  const txt = summaryText || "";
+  const hasMelody = txt.includes("เมโลดี้") || txt.includes("Melody");
+  const hasStickerOrTheme = txt.includes("สติกเกอร์") || txt.includes("ธีม") || txt.includes("อิโมจิ") || !hasMelody;
+
+  let lines = "";
+  if (hasStickerOrTheme) {
+    lines += `<div>• <b>สติกเกอร์ / ธีม / อิโมจิ:</b> เข้าแอป LINE > <b>หน้าหลัก (Home)</b> > แตะ <b>ตั้งค่า (ฟันเฟืองมุมขวาบน)</b> > เลือก <b>สติกเกอร์</b> หรือ <b>ธีม</b> > แตะ <b>กล่องของขวัญ (Gift Box)</b> แล้วกดดาวน์โหลดได้เลย</div>`;
+  }
+  if (hasMelody) {
+    lines += `<div style="margin-top:3px;">• <b>เพลงเมโลดี้:</b> เข้าแอป LINE > <b>หน้าหลัก (Home)</b> > แตะ <b>ตั้งค่า (ฟันเฟือง)</b> > เลือก <b>LINE Melody</b> > แตะ <b>กล่องของขวัญ (Gift Box)</b> แล้วกดรับเพลงได้เลย</div>`;
+  }
+
+  return `<div class="delivery-help-box">
+    <div class="delivery-help-title">🎁 แชต LINE ไม่เด้ง? กดรับในกล่องของขวัญตามนี้ได้เลย:</div>
+    ${lines}
+  </div>`;
+}
+
 function getPts() { return parseInt(localStorage.getItem("ks_pts") || "0", 10); }
 function setPts(n) { localStorage.setItem("ks_pts", String(Math.max(0, n))); }
 
@@ -525,7 +592,6 @@ async function syncPointsFromServer(lid) {
   } catch (e) {}
 }
 
-// --- ระบบโค้ดส่วนลด & คัดลอกเลขบัญชี ---
 async function applyPromoCode() {
   const code = document.getElementById("promoIn").value.trim().toUpperCase();
   const msgEl = document.getElementById("promoMsg");
@@ -571,7 +637,6 @@ function copyAccountNo(accText, btnEl) {
   }
 }
 
-// --- ระบบรีวิวลูกค้า ---
 function pickStar(n) {
   selectedStars = n;
   const btns = document.querySelectorAll("#starPickBox .star-btn");
@@ -596,6 +661,7 @@ function renderReviews(serverReviews) {
   const avg = (sumStars / list.length).toFixed(1);
 
   document.getElementById("revAvgScore").textContent = avg;
+  document.getElementById("topAvgScore").textContent = avg;
   document.getElementById("revTotalCnt").textContent = totalCnt;
 
   document.getElementById("reviewsListBox").innerHTML = list.slice(0, 6).map(r => {
@@ -648,7 +714,6 @@ async function submitReview() {
   }
 }
 
-// --- ระบบแชทสดในเว็บ ---
 function getChatId() {
   let cid = localStorage.getItem("ks_chat_id");
   if (!cid) {
@@ -760,7 +825,6 @@ async function sendChatMsg() {
   }
 }
 
-// --- ระบบออเดอร์ & ประวัติ ---
 function getOrders() {
   try { return JSON.parse(localStorage.getItem("ks_orders") || "[]"); } catch (e) { return []; }
 }
@@ -811,12 +875,10 @@ function renderTracker() {
         ข้อความจากร้าน: <b>${latest.adminNote || "จัดส่งเข้าแชท LINE เรียบร้อยแล้ว"}</b>
       </div>
       ${latest.proofImg ? `<div style="margin-top:8px;text-align:center;"><div style="font-size:12px;color:#15803D;font-weight:700;margin-bottom:4px;">📸 หลักฐานการจัดส่งจากร้าน:</div><img src="${latest.proofImg}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid #86EFAC;"></div>` : ""}
-      <div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
-        <button type="button" onclick="openGiftModal()" style="background:#FFFBEB;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">🎁 วิธีรับในกล่องของขวัญ</button>
-        <div style="display:flex;gap:6px;">
-          <button type="button" onclick="openReviewModal()" style="background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">⭐ รีวิวร้าน</button>
-          <button type="button" onclick="dismissLatest()" style="background:#15803D;color:#FFF;border:none;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;">ปิด</button>
-        </div>
+      ${buildDeliveryHelpHtml(latest.summary)}
+      <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:6px;">
+        <button type="button" onclick="openReviewModal()" style="background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;">⭐ รีวิวร้าน</button>
+        <button type="button" onclick="dismissLatest()" style="background:#15803D;color:#FFF;border:none;border-radius:8px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;">รับทราบ • ปิด</button>
       </div>
     </div>`;
   } else if (latest.status === "rejected") {
@@ -872,6 +934,7 @@ async function refreshAllOrders(showToast) {
             ord.dismissed = false;
             changed = true;
             if (data.status === "approved") {
+              loadShopConfig();
               const lid = document.getElementById("lineId").value.trim();
               if (lid) syncPointsFromServer(lid);
             }
@@ -912,6 +975,7 @@ function renderHistoryList() {
       <div style="font-size:13px;color:#1F2923;white-space:pre-line;background:#FFF;padding:8px 10px;border-radius:8px;border:1px solid #E2DDD0;">${o.summary || ""}</div>
       ${o.adminNote ? `<div style="margin-top:6px;font-size:13px;color:#15803D;font-weight:700;">💬 ร้านแจ้ง: ${o.adminNote}</div>` : ""}
       ${o.proofImg ? `<div style="margin-top:8px;"><div style="font-size:12.5px;font-weight:700;color:#1B4332;margin-bottom:4px;">📸 หลักฐานการส่งของขวัญจากร้าน:</div><img src="${o.proofImg}" style="width:100%;max-height:260px;object-fit:contain;border-radius:9px;border:1px solid #B7D4C5;background:#FFF;"></div>` : ""}
+      ${o.status === "approved" ? buildDeliveryHelpHtml(o.summary) : ""}
     </div>`;
   }).join("");
 }
@@ -931,6 +995,10 @@ async function loadShopConfig() {
       if (data.accNo) shopCfg.accNo = data.accNo;
       if (data.accName) shopCfg.accName = data.accName;
       if (data.bank) shopCfg.bank = data.bank;
+      if (data.totalOrders !== undefined) {
+        shopCfg.totalOrders = data.totalOrders;
+        document.getElementById("shopTotalOrders").textContent = Number(data.totalOrders).toLocaleString();
+      }
     }
   } catch (e) {}
 }
