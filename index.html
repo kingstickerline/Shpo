@@ -7,7 +7,7 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F8F5EE; color: #1F2923; padding-bottom: 105px; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F8F5EE; color: #1F2923; padding-bottom: 115px; }
     .wrap { max-width: 500px; margin: 0 auto; padding: 12px; }
     .card { background: #FFF; border: 1px solid #E2DDD0; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -74,6 +74,26 @@
     .st-pend { background: #FEF3C7; color: #92400E; }
     .st-ok { background: #DCFCE7; color: #15803D; }
     .st-no { background: #FEE2E2; color: #B91C1C; }
+
+    /* ปุ่มแชทลอยมุมขวาล่าง */
+    .chat-fab { position: fixed; right: 14px; bottom: 78px; background: #1B4332; color: #FFF; border: 2px solid #D4A373; border-radius: 99px; padding: 10px 15px; font-size: 13px; font-weight: 700; box-shadow: 0 6px 18px rgba(27,67,50,0.28); cursor: pointer; z-index: 45; display: flex; align-items: center; gap: 6px; }
+    .chat-fab:active { transform: scale(0.96); }
+    .chat-dot { display: none; width: 10px; height: 10px; border-radius: 50%; background: #EF4444; border: 2px solid #FFF; }
+    .chat-dot.show { display: inline-block; }
+
+    /* กล่องข้อความในหน้าต่างแชท */
+    .chat-feed { background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 14px; padding: 10px; height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; }
+    .msg-row.user { align-self: flex-end; align-items: flex-end; }
+    .msg-row.admin { align-self: flex-start; align-items: flex-start; }
+    .msg-bubble { padding: 8px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; word-break: break-word; }
+    .msg-row.user .msg-bubble { background: #1B4332; color: #FFF; border-bottom-right-radius: 4px; }
+    .msg-row.admin .msg-bubble { background: #FFF; color: #1F2923; border: 1px solid #D6D0C2; border-bottom-left-radius: 4px; }
+    .msg-time { font-size: 10px; color: #64746B; margin-top: 2px; padding: 0 4px; }
+    .chat-bar { display: flex; gap: 6px; align-items: center; }
+    .chat-bar input[type="text"] { flex: 1; padding: 10px 12px; border-radius: 99px; border: 1.5px solid #B7D4C5; font-size: 13.5px; }
+    .chat-icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #D6D0C2; background: #F1ECE1; font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .chat-send-btn { background: #1B4332; color: #FFF; border: none; border-radius: 99px; padding: 10px 15px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
     .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 1px solid #E2DDD0; padding: 10px 14px; z-index: 40; }
     .bar-in { max-width: 500px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
@@ -208,6 +228,11 @@
   </div>
 </div>
 
+<!-- ปุ่มแชทลอยมุมขวาล่าง -->
+<button type="button" class="chat-fab" onclick="openChat()">
+  💬 แชทกับร้าน <span class="chat-dot" id="chatUnreadDot"></span>
+</button>
+
 <div class="bar">
   <div class="bar-in">
     <div>
@@ -218,6 +243,7 @@
   </div>
 </div>
 
+<!-- หน้าต่างชำระเงิน -->
 <div class="modal" id="payModal">
   <div class="sheet">
     <div class="sec-head"><span>💳 ชำระเงิน & แจ้งโอน</span><button type="button" onclick="closeM('payModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:30px;height:30px;">✕</button></div>
@@ -229,6 +255,7 @@
   </div>
 </div>
 
+<!-- หน้าต่างประวัติการสั่งซื้อ -->
 <div class="modal" id="histModal">
   <div class="sheet">
     <div class="sec-head">
@@ -240,6 +267,33 @@
       <button type="button" onclick="refreshAllOrders(true)" style="background:#1B4332;color:#FFF;border:none;border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔄 อัปเดตสถานะ</button>
     </div>
     <div id="histListBox"></div>
+  </div>
+</div>
+
+<!-- หน้าต่างแชทสดกับร้าน -->
+<div class="modal" id="chatModal">
+  <div class="sheet">
+    <div class="sec-head">
+      <div>
+        <span>💬 แชทสอบถามร้าน Kingstickerline</span>
+        <div style="font-size:11px;font-weight:400;color:#64746B;">รหัสห้องของคุณ: <b id="chatRoomTag"></b> • ตอบกลับไวในแชทนี้</div>
+      </div>
+      <button type="button" onclick="closeM('chatModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:30px;height:30px;">✕</button>
+    </div>
+
+    <div class="chat-feed" id="chatFeedBox"></div>
+
+    <div id="chatImgPreview" style="display:none;align-items:center;justify-content:space-between;background:#EEF6F1;border:1px solid #B7D4C5;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:12px;">
+      <span id="chatImgName" style="color:#15803D;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px;"></span>
+      <button type="button" onclick="clearChatImg()" style="background:#FEE2E2;color:#C1121F;border:none;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;">ลบ</button>
+    </div>
+
+    <div class="chat-bar">
+      <input type="file" id="chatImgIn" accept="image/*" hidden onchange="onChatImgSelect(this)" />
+      <button type="button" class="chat-icon-btn" onclick="document.getElementById('chatImgIn').click()" title="แนบรูปภาพ">🖼</button>
+      <input type="text" id="chatInput" placeholder="พิมพ์ข้อความสอบถามร้าน..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
+      <button type="button" class="chat-send-btn" id="chatSendBtn" onclick="sendChatMsg()">ส่ง</button>
+    </div>
   </div>
 </div>
 
@@ -270,6 +324,119 @@ const PAIR_MAP = [
 
 let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY };
 
+// --- ระบบแชทสดในเว็บ ---
+function getChatId() {
+  let cid = localStorage.getItem("ks_chat_id");
+  if (!cid) {
+    cid = "CHAT" + Math.floor(1000 + Math.random() * 9000);
+    localStorage.setItem("ks_chat_id", cid);
+  }
+  return cid;
+}
+
+let cachedChatMsgs = [];
+
+function renderChatMessages(msgs) {
+  const box = document.getElementById("chatFeedBox");
+  const welcome = `<div class="msg-row admin">
+    <div class="msg-bubble">สวัสดีครับ 👑 มีข้อสงสัยเกี่ยวกับเรทราคา วิธีส่งของขวัญ หรือแจ้งปัญหา สามารถพิมพ์สอบถามในแชทนี้ได้เลยครับ</div>
+    <div class="msg-time">Kingstickerline_sofast</div>
+  </div>`;
+
+  if (!msgs || !msgs.length) {
+    box.innerHTML = welcome;
+    return;
+  }
+
+  box.innerHTML = welcome + msgs.map(m => {
+    const isUser = m.from === "user";
+    const t = m.ts ? new Date(m.ts).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) : "";
+    return `<div class="msg-row ${isUser ? "user" : "admin"}">
+      <div class="msg-bubble">
+        ${m.img ? `<img src="${m.img}" style="max-width:200px;max-height:200px;border-radius:8px;display:block;margin-bottom:${m.text ? "5px" : "0"};">` : ""}
+        ${m.text ? m.text.replace(/</g, "&lt;") : ""}
+      </div>
+      <div class="msg-time">${isUser ? "คุณ" : "ร้าน"} • ${t}</div>
+    </div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function fetchChatMessages(isOpening) {
+  const cid = getChatId();
+  try {
+    const r = await fetch(`${API_URL}/chat?id=${encodeURIComponent(cid)}`);
+    if (!r.ok) return;
+    const data = await r.json();
+    const msgs = data.messages || [];
+    const seenCount = parseInt(localStorage.getItem("ks_chat_seen") || "0", 10);
+    const modalOpen = document.getElementById("chatModal").classList.contains("open");
+
+    if (modalOpen || isOpening) {
+      localStorage.setItem("ks_chat_seen", String(msgs.length));
+      document.getElementById("chatUnreadDot").classList.remove("show");
+    } else if (msgs.length > seenCount && msgs[msgs.length - 1]?.from === "admin") {
+      document.getElementById("chatUnreadDot").classList.add("show");
+    }
+
+    if (msgs.length !== cachedChatMsgs.length || isOpening) {
+      cachedChatMsgs = msgs;
+      renderChatMessages(msgs);
+    }
+  } catch (e) {}
+}
+
+function openChat() {
+  document.getElementById("chatRoomTag").textContent = "#" + getChatId();
+  document.getElementById("chatModal").classList.add("open");
+  renderChatMessages(cachedChatMsgs);
+  fetchChatMessages(true);
+}
+
+function onChatImgSelect(input) {
+  const f = input.files && input.files[0];
+  if (!f) return clearChatImg();
+  document.getElementById("chatImgName").textContent = "📎 " + f.name;
+  document.getElementById("chatImgPreview").style.display = "flex";
+}
+
+function clearChatImg() {
+  document.getElementById("chatImgIn").value = "";
+  document.getElementById("chatImgPreview").style.display = "none";
+}
+
+async function sendChatMsg() {
+  const inp = document.getElementById("chatInput");
+  const imgInp = document.getElementById("chatImgIn");
+  const text = inp.value.trim();
+  const file = imgInp.files && imgInp.files[0];
+  if (!text && !file) return;
+
+  const btn = document.getElementById("chatSendBtn");
+  btn.disabled = true; btn.textContent = "...";
+  try {
+    const fd = new FormData();
+    fd.append("chatId", getChatId());
+    fd.append("text", text);
+    if (file) fd.append("img", file);
+
+    const res = await fetch(`${API_URL}/chat`, { method: "POST", body: fd });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "ส่งข้อความไม่สำเร็จ");
+
+    inp.value = "";
+    clearChatImg();
+    cachedChatMsgs.push(data.msg);
+    localStorage.setItem("ks_chat_seen", String(cachedChatMsgs.length));
+    renderChatMessages(cachedChatMsgs);
+  } catch (e) {
+    alert("❌ " + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "ส่ง";
+  }
+}
+
+// --- ระบบออเดอร์ & ประวัติ ---
 function getOrders() {
   try { return JSON.parse(localStorage.getItem("ks_orders") || "[]"); } catch (e) { return []; }
 }
@@ -780,7 +947,11 @@ initRates();
 loadShopConfig();
 draw();
 renderTracker();
-setInterval(() => refreshAllOrders(false), 6000);
+fetchChatMessages(false);
+setInterval(() => {
+  refreshAllOrders(false);
+  fetchChatMessages(false);
+}, 4000);
 </script>
 </body>
 </html>
