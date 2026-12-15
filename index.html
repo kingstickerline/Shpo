@@ -18,6 +18,12 @@
     .pill { background: #DCFCE7; color: #15803D; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: #1B4332; font-size: 14.5px; }
     .badge { background: #F1ECE1; color: #1B4332; font-size: 11px; padding: 3px 9px; border-radius: 99px; }
+
+    /* Step Guide */
+    .steps { display: flex; flex-direction: column; gap: 8px; }
+    .step-row { display: flex; align-items: flex-start; gap: 9px; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 11px; padding: 9px 10px; font-size: 12.5px; line-height: 1.45; }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: #1B4332; color: #FFF; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
     .rate-row { display: flex; justify-content: space-between; align-items: center; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 10px; padding: 7px 10px; margin-bottom: 6px; font-size: 12.5px; }
     .rate-row.hl { background: #EEF6F1; border-color: #B7D4C5; }
     .upload { border: 2px dashed #8FB39E; background: #F4F9F6; border-radius: 14px; padding: 18px 12px; text-align: center; cursor: pointer; }
@@ -30,9 +36,13 @@
     .t-lock { background: #DCFCE7; color: #15803D; }
     .t-warn { background: #FEF3C7; color: #B45309; }
     .t-man { background: #F1ECE1; color: #64746B; }
+    .warn-note { background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E; font-size: 11.5px; font-weight: 600; padding: 6px 8px; border-radius: 8px; margin-bottom: 6px; line-height: 1.4; }
     select, input[type="text"] { width: 100%; font-size: 12.5px; padding: 7px 8px; border: 1px solid #D6D0C2; border-radius: 8px; background: #FFF; }
     select:disabled { background: #EEF4F0; color: #1B4332; font-weight: 700; opacity: 1; }
+    select.need-pick { border: 2px solid #F59E0B; background: #FFFBEB; font-weight: 700; color: #92400E; }
     .lbl { display: block; font-size: 12.5px; font-weight: 700; color: #1B4332; margin-bottom: 5px; }
+    .help-tip { background: #F4F9F6; border: 1px solid #B7D4C5; border-radius: 9px; padding: 8px 10px; font-size: 11.5px; color: #1F2923; margin-top: 6px; display: none; line-height: 1.45; }
+    .help-tip.show { display: block; }
     .pts { background: #FAEDCD; border: 1px solid #E6CCB2; border-radius: 10px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 10px; }
     .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 1px solid #E2DDD0; padding: 10px 14px; z-index: 40; }
     .bar-in { max-width: 500px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
@@ -55,18 +65,37 @@
     <div class="pill">● พร้อมส่ง</div>
   </div>
 
+  <!-- กล่องวิธีสั่งซื้อ 3 ขั้นตอนเข้าใจง่าย -->
   <div class="card">
-    <div class="sec-head"><span>🪙 ตารางเรทราคาเหรียญ</span><span class="badge">AI ล็อคราคาอัตโนมัติ</span></div>
+    <div class="sec-head"><span>📌 วิธีสั่งซื้อง่ายๆ ใน 3 ขั้นตอน</span><span class="badge">อ่านก่อนสั่ง</span></div>
+    <div class="steps">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div><b>แคปหน้าจอสินค้าใน LINE</b> (ให้เห็นแถบจำนวนเหรียญชัดเจน เช่น 50 / 70 / 85 เหรียญ) แล้วกด <b>อัปโหลดรูปด้านล่าง</b> (สั่งหลายชุดกดเลือกทีเดียวหลายรูปได้เลย)</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div><b>ระบบคำนวณราคาให้อัตโนมัติ</b> ตามตารางเรทของร้าน <i>(หากรูปไหนขึ้นเตือนอ่านไม่ชัด ให้กดเลือกเหรียญให้ตรงกับในรูป ทางร้านจะช่วยตรวจสอบอีกทีครับ)</i></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div><b>ใส่ LINE ID หรือแนบ QR ผู้รับ</b> > กดปุ่ม <b>ไปหน้าชำระเงิน</b> > สแกนโอนและแนบสลิป รอรับของขวัญส่งตรงเข้าแชทได้เลย</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><span>🪙 ตารางเรทราคาเหรียญ</span><span class="badge">AI สแกนคู่ 2 ตัวเลข</span></div>
     <div id="rateBox"></div>
   </div>
 
   <div class="card">
-    <div class="sec-head"><span>🛒 รายการสั่งซื้อของคุณ</span><span class="badge" id="cntBadge">0 รายการ</span></div>
+    <div class="sec-head"><span>🛒 ขั้นตอนที่ 1: อัปโหลดรูปสินค้า</span><span class="badge" id="cntBadge">0 รายการ</span></div>
     <input type="file" id="imgIn" accept="image/*" multiple hidden />
     <div class="upload" onclick="document.getElementById('imgIn').click()">
       <div style="font-size:28px;">📸</div>
-      <div style="font-weight:700;color:#1B4332;font-size:14px;">แตะเพื่ออัปโหลดรูปแคปหน้าจอสินค้า</div>
-      <div style="font-size:11.5px;color:#64746B;margin-top:2px;">สแกนเหรียญหน้าวงเล็บ 70(ราว 49 บาท) & ล็อคราคาอัตโนมัติ</div>
+      <div style="font-weight:700;color:#1B4332;font-size:14px;">แตะที่นี่เพื่อเลือกรูปแคปหน้าจอสินค้า</div>
+      <div style="font-size:11.5px;color:#64746B;margin-top:2px;">เลือกได้หลายรูปพร้อมกัน • ระบบสแกนเหรียญให้อัตโนมัติ</div>
     </div>
     <div class="grid2">
       <button type="button" class="btn-soft" onclick="addManual()">➕ เพิ่มรายการเอง</button>
@@ -76,12 +105,25 @@
   </div>
 
   <div class="card">
-    <label class="lbl">👤 LINE ID หรือ ชื่อไลน์ผู้รับของขวัญ (จำเป็น)</label>
-    <input type="text" id="lineId" placeholder="เช่น @lineid หรือ ส่งให้ตัวเอง" style="margin-bottom:10px;" />
-    <label class="lbl">📲 รูป QR Code LINE ผู้รับ (ถ้ามี)</label>
-    <input type="file" id="recQr" accept="image/*" style="font-size:12px;" />
+    <div class="sec-head"><span>👤 ขั้นตอนที่ 2: ข้อมูลผู้รับของขวัญ</span><span class="badge">ไม่ต้องแอดเพื่อน</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+      <label class="lbl" style="margin:0;">LINE ID หรือ ชื่อไลน์ผู้รับ (จำเป็น)</label>
+      <span onclick="document.getElementById('idHelp').classList.toggle('show')" style="font-size:11.5px;color:#15803D;font-weight:700;cursor:pointer;text-decoration:underline;">ดูวิธีหา LINE ID / QR?</span>
+    </div>
+    <input type="text" id="lineId" placeholder="เช่น @lineid หรือ พิมพ์ว่า ส่งให้ตัวเอง (แนบ QR ด้านล่าง)" />
+    <div class="help-tip" id="idHelp">
+      <b>วิธีดู LINE ID หรือ QR Code ของตัวเอง:</b><br>
+      1. เปิดแอป LINE > แตะรูปโปรไฟล์ตัวเอง > เลือก <b>โปรไฟล์</b> > ดูช่อง <b>ID</b><br>
+      2. หรือแตะไอคอน <b>QR Code</b> มุมขวาบนของหน้าหลัก > กด <b>QR Code ของฉัน</b> > บันทึกรูปมาแนบช่องด้านล่างนี้ได้เลยครับ
+    </div>
+
+    <div style="margin-top:10px;">
+      <label class="lbl">📲 แนบรูป QR Code LINE ผู้รับ (แนะนำ — ส่งไวและไม่ผิดคน)</label>
+      <input type="file" id="recQr" accept="image/*" style="font-size:12px;" />
+    </div>
+
     <div class="pts">
-      <div><b>🎁 แต้มสะสม: <span id="ptsVal">0</span> แต้ม</b><br><span style="font-size:11px;color:#64746B;">ครบทุก 50 บาท รับ 1 แต้ม</span></div>
+      <div><b>🎁 แต้มสะสม: <span id="ptsVal">0</span> แต้ม</b><br><span style="font-size:11px;color:#64746B;">ยอดสั่งซื้อครบทุก 50 บาท รับ 1 แต้ม</span></div>
       <span class="badge" id="ptsEarn">+0 แต้ม</span>
     </div>
   </div>
@@ -93,7 +135,7 @@
       <div style="font-size:11px;color:#64746B;">รวมทั้งหมด (<span id="totCoins">0</span> เหรียญ)</div>
       <div style="font-size:20px;font-weight:700;color:#1B4332;"><span id="totPrice">0</span> ฿</div>
     </div>
-    <button type="button" class="btn-main" onclick="openPay()">ไปหน้าชำระเงิน →</button>
+    <button type="button" class="btn-main" onclick="openPay()">ขั้นตอนที่ 3: ชำระเงิน →</button>
   </div>
 </div>
 
@@ -143,6 +185,16 @@ const RATES = [
   { c: 150, p: 60, d: "ธีม / สติกเกอร์ 150 เหรียญ" }
 ];
 
+const PAIR_MAP = [
+  { coin: 50,  thbMin: 28, thbMax: 39 },
+  { coin: 70,  thbMin: 45, thbMax: 54 },
+  { coin: 85,  thbMin: 55, thbMax: 63 },
+  { coin: 100, thbMin: 64, thbMax: 74 },
+  { coin: 120, thbMin: 75, thbMax: 86 },
+  { coin: 130, thbMin: 87, thbMax: 96 },
+  { coin: 150, thbMin: 97, thbMax: 115 }
+];
+
 let items = [], worker = null;
 
 function cfg() {
@@ -161,45 +213,135 @@ function initRates() {
   ).join("");
 }
 
-function parseOCR(raw) {
-  const txt = raw.replace(/\s+/g, " ").trim();
-  const low = txt.toLowerCase();
+function prepImg(dUrl, zone) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const cv = document.createElement("canvas");
+      const ctx = cv.getContext("2d");
+      let sy = 0, sh = im.height;
+      if (zone === "mid") {
+        sy = Math.floor(im.height * 0.12);
+        sh = Math.floor(im.height * 0.56);
+      }
+      const sc = im.width < 1100 ? 2.5 : 1.7;
+      cv.width = Math.floor(im.width * sc);
+      cv.height = Math.floor(sh * sc);
+      ctx.drawImage(im, 0, sy, im.width, sh, 0, 0, cv.width, cv.height);
+
+      const id = ctx.getImageData(0, 0, cv.width, cv.height);
+      const d = id.data;
+      let darkPx = 0;
+      for (let i = 0; i < d.length; i += 40) {
+        if ((d[i] + d[i + 1] + d[i + 2]) / 3 < 90) darkPx++;
+      }
+      const isDark = darkPx > (d.length / 40) * 0.55;
+
+      for (let i = 0; i < d.length; i += 4) {
+        let g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        if (isDark) g = 255 - g;
+        g = Math.min(255, Math.max(0, (g - 128) * 1.7 + 128));
+        d[i] = d[i + 1] = d[i + 2] = g;
+      }
+      ctx.putImageData(id, 0, 0);
+      res(cv.toDataURL("image/png"));
+    };
+    im.src = dUrl;
+  });
+}
+
+function parseDualNumbers(raw) {
+  const fixed = raw
+    .replace(/[5S][O0o]/g, "50")
+    .replace(/[7T][O0o]/g, "70")
+    .replace(/[8B][5S]/g, "85")
+    .replace(/[lI1][O0o]{2}/g, "100")
+    .replace(/[lI1]2[O0o]/g, "120")
+    .replace(/[lI1]3[O0o]/g, "130")
+    .replace(/[lI1]5[O0o]/g, "150")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const low = fixed.toLowerCase();
   let cat = "สติกเกอร์";
-  if (low.includes("melody") || low.includes("song")) cat = "เพลงเมโลดี้";
-  else if (low.includes("theme")) cat = "ธีม";
-  else if (low.includes("emoji")) cat = "อิโมจิ";
+  if (low.includes("melody") || low.includes("song") || low.includes("music") || fixed.includes("เมโลดี้")) cat = "เพลงเมโลดี้";
+  else if (low.includes("theme") || fixed.includes("ธีม")) cat = "ธีม";
+  else if (low.includes("emoji") || fixed.includes("อิโมจิ")) cat = "อิโมจิ";
 
-  let coins = null;
-  const valid = RATES.map(r => r.c);
+  const validCoins = RATES.map(r => r.c);
+  let detectedCoin = null;
 
-  // จับเลขหน้าวงเล็บเปิด เช่น "70(ราว 49 บาท)"
-  const mParen = txt.match(/(\d{2,3})\s*\(/g) || [];
-  for (const m of mParen) {
-    const n = parseInt(m, 10);
-    if (valid.includes(n)) { coins = n; break; }
-  }
+  const dualRegex = /([A-Za-z0-9]{1,5})\s*\(([^)]{2,25})\)/g;
+  let match;
+  while ((match = dualRegex.exec(fixed)) !== null) {
+    const leftRaw = match[1].replace(/^[LlIi]/, "");
+    const leftNum = parseInt(leftRaw.replace(/\D/g, ""), 10);
+    const rightMatch = match[2].match(/(\d{2,3})/);
+    const rightNum = rightMatch ? parseInt(rightMatch[1], 10) : null;
 
-  // ตัดข้อความในวงเล็บทิ้งทั้งหมดก่อนหาเลขอื่น
-  const noParen = txt.replace(/\([^)]*\)/g, " ");
-  if (!coins) {
-    const nums = noParen.match(/\b\d{2,3}\b/g) || [];
-    for (const ns of nums) {
-      const n = parseInt(ns, 10);
-      if (valid.includes(n)) { coins = n; break; }
+    if (rightNum) {
+      const pairByThb = PAIR_MAP.find(p => rightNum >= p.thbMin && rightNum <= p.thbMax);
+      if (pairByThb) {
+        detectedCoin = pairByThb.coin;
+        break;
+      }
+    }
+    if (!detectedCoin && validCoins.includes(leftNum)) {
+      detectedCoin = leftNum;
+      break;
     }
   }
-  if (coins === 85) cat = "เพลงเมโลดี้";
-  return { coins, cat };
+
+  if (!detectedCoin) {
+    const leftOnly = fixed.match(/([LlIi]?\d{2,3})\s*\(/g) || [];
+    for (const item of leftOnly) {
+      const cleaned = item.replace(/^[LlIi]/, "").replace(/\D/g, "");
+      const n = parseInt(cleaned, 10);
+      if (validCoins.includes(n)) {
+        detectedCoin = n;
+        break;
+      }
+    }
+  }
+
+  if (!detectedCoin) {
+    const thbMatch = fixed.match(/(?:ราว|ประมาณ|\()\s*(\d{2,3})\s*(?:บาท|\))/);
+    if (thbMatch) {
+      const thb = parseInt(thbMatch[1], 10);
+      const pair = PAIR_MAP.find(p => thb >= p.thbMin && thb <= p.thbMax);
+      if (pair) detectedCoin = pair.coin;
+    }
+  }
+
+  if (!detectedCoin) {
+    const noParen = fixed.replace(/\([^)]*\)/g, " ");
+    const enMatch = noParen.match(/\b(50|70|85|100|120|130|150)\s*(?:coins?|c)\b/i);
+    if (enMatch) detectedCoin = parseInt(enMatch[1], 10);
+  }
+
+  if (detectedCoin === 85) cat = "เพลงเมโลดี้";
+  return { coins: detectedCoin, cat };
 }
 
 async function runOCR(id) {
   const it = items.find(x => x.id === id);
   if (!it || !it.img) return;
   try {
-    if (!worker && window.Tesseract) worker = await Tesseract.createWorker("eng");
+    if (!worker && window.Tesseract) {
+      worker = await Tesseract.createWorker(["eng", "tha"]);
+    }
     if (!worker) throw new Error("no ocr");
-    const res = await worker.recognize(it.img);
-    const p = parseOCR(res.data.text || "");
+
+    const img1 = await prepImg(it.img, "mid");
+    let res = await worker.recognize(img1);
+    let p = parseDualNumbers(res.data.text || "");
+
+    if (!p.coins) {
+      const img2 = await prepImg(it.img, "full");
+      res = await worker.recognize(img2);
+      p = parseDualNumbers(res.data.text || "");
+    }
+
     if (p.coins) {
       it.c = p.coins; it.cat = p.cat; it.lock = true; it.st = "lock";
     } else {
@@ -234,11 +376,11 @@ function addSample() {
   cv.width = 360; cv.height = 420;
   const ctx = cv.getContext("2d");
   ctx.fillStyle = "#FFF"; ctx.fillRect(0, 0, 360, 420);
-  ctx.fillStyle = "#000"; ctx.font = "bold 22px sans-serif";
-  ctx.fillText("Spoiled Rabbit Emoji2", 50, 120);
-  ctx.fillText("70(ราว 49 บาท)", 95, 165);
+  ctx.fillStyle = "#000"; ctx.font = "bold 20px sans-serif";
+  ctx.fillText("มิลิน : ขายของในหมู่บ้าน", 65, 110);
+  ctx.fillText("L 50(ราว 35 บาท)", 95, 155);
   const id = "s" + Date.now();
-  items.push({ id, name: "Spoiled Rabbit Emoji2", c: 50, cat: "อิโมจิ", img: cv.toDataURL(), lock: true, st: "load" });
+  items.push({ id, name: "มิลิน : ขายของในหมู่บ้าน", c: 50, cat: "สติกเกอร์", img: cv.toDataURL(), lock: true, st: "load" });
   draw(); runOCR(id);
 }
 
@@ -260,16 +402,22 @@ function draw() {
     const p = priceOf(it.c); tc += it.c; tp += p;
     const tag = it.st === "load" ? `<span class="tag t-load">🔍 AI กำลังสแกนเหรียญ...</span>` :
                 it.st === "lock" ? `<span class="tag t-lock">🔒 ล็อคตามรูป: ${it.c} เหรียญ (${p}฿)</span>` :
-                it.st === "warn" ? `<span class="tag t-warn">⚠️ อ่านไม่ชัด (เลือกเหรียญตามรูป)</span>` :
+                it.st === "warn" ? `<span class="tag t-warn">⚠️ สแกนไม่ขึ้น (กรุณาเลือกเหรียญเอง)</span>` :
                                    `<span class="tag t-man">✍️ เพิ่มรายการเอง</span>`;
+
+    const warnBox = (it.st === "warn" || it.st === "man")
+      ? `<div class="warn-note">📌 กรุณาใส่เหรียญให้ตรงกับสติกเกอร์ในภาพ ทางร้านจะทำการตรวจสอบอีกที</div>`
+      : "";
+
     const opts = RATES.map(r => `<option value="${r.c}" ${r.c === it.c ? "selected" : ""}>${r.c} เหรียญ (${r.p}฿)</option>`).join("");
     const cats = ["สติกเกอร์", "ธีม", "อิโมจิ", "เพลงเมโลดี้"].map(c => `<option value="${c}" ${c === it.cat ? "selected" : ""}>${c}</option>`).join("");
     return `<div class="item">
       ${it.img ? `<img src="${it.img}" class="thumb">` : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px;">🎁</div>`}
       <div style="flex:1;min-width:0;">
         ${tag}
+        ${warnBox}
         <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5px;margin-bottom:5px;">
-          <select ${it.lock ? "disabled" : ""} onchange="upd('${it.id}','c',this.value)">${opts}</select>
+          <select class="${!it.lock ? 'need-pick' : ''}" ${it.lock ? "disabled" : ""} onchange="upd('${it.id}','c',this.value)">${opts}</select>
           <select onchange="upd('${it.id}','cat',this.value)">${cats}</select>
         </div>
         <input type="text" value="${it.name}" onchange="upd('${it.id}','name',this.value)" />
@@ -289,13 +437,18 @@ function draw() {
 function openPay() {
   if (!items.length) return alert("กรุณาอัปโหลดรูปหรือเพิ่มรายการก่อนครับ");
   const lid = document.getElementById("lineId").value.trim();
-  if (!lid) return alert("กรุณากรอก LINE ID ผู้รับของขวัญก่อนครับ");
+  const hasQr = document.getElementById("recQr").files.length > 0;
+  if (!lid && !hasQr) return alert("กรุณากรอก LINE ID หรือแนบรูป QR Code ผู้รับของขวัญก่อนครับ");
   if (items.some(x => x.st === "load")) return alert("กรุณารอ AI สแกนเหรียญสักครู่ครับ");
 
+  const receiverLabel = lid || "ดูจากรูป QR Code ที่แนบ";
   const tp = items.reduce((s, x) => s + priceOf(x.c), 0);
   const tc = items.reduce((s, x) => s + x.c, 0);
-  document.getElementById("sumBox").innerHTML = `<b>ผู้รับ:</b> ${lid}<br>` +
-    items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} — <b>${x.c} เหรียญ (${priceOf(x.c)}฿)</b>`).join("<br>") +
+  const hasManual = items.some(x => !x.lock);
+
+  document.getElementById("sumBox").innerHTML = `<b>ผู้รับ:</b> ${receiverLabel}<br>` +
+    items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} — <b>${x.c} เหรียญ (${priceOf(x.c)}฿)</b> ${x.lock ? "🔒" : "⚠️"}`).join("<br>") +
+    (hasManual ? `<div style="margin-top:6px;color:#92400E;font-weight:700;">📌 หมายเหตุ: รายการที่เลือกเหรียญเอง ทางร้านจะทำการตรวจสอบความถูกต้องกับภาพอีกครั้งครับ</div>` : "") +
     `<hr style="border:none;border-top:1px dashed #B7D4C5;margin:6px 0;"><b>ยอดโอนสุทธิ: ${tp} บาท (${tc} เหรียญ)</b>`;
 
   const c = cfg();
@@ -332,11 +485,11 @@ async function sendOrder() {
   btn.disabled = true; btn.textContent = "⏳ กำลังส่งออเดอร์...";
   try {
     const c = cfg();
-    const lid = document.getElementById("lineId").value.trim();
+    const lid = document.getElementById("lineId").value.trim() || "ดูจากรูป QR ผู้รับที่แนบ";
     const tp = items.reduce((s, x) => s + priceOf(x.c), 0);
     const tc = items.reduce((s, x) => s + x.c, 0);
     const msg = `👑 ออเดอร์ใหม่! Kingstickerline_sofast\n👤 ผู้รับ: ${lid}\n💰 ยอดโอน: ${tp} บาท (${tc} เหรียญ)\n----------\n` +
-      items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} -> ${x.c} เหรียญ (${priceOf(x.c)}฿)`).join("\n");
+      items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} -> ${x.c} เหรียญ (${priceOf(x.c)}฿) ${x.lock ? "[AI ล็อค]" : "[ลูกค้าเลือกเอง-รอตรวจสอบ]"}`).join("\n");
 
     const r = await fetch(`https://api.telegram.org/bot${c.tok}/sendMessage`, {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -347,7 +500,10 @@ async function sendOrder() {
     const rq = document.getElementById("recQr").files[0];
     if (rq) await tgPhoto(c.tok, c.chat, rq, `📲 QR ผู้รับ: ${lid}`);
     for (let i = 0; i < items.length; i++) {
-      if (items[i].img) await tgPhoto(c.tok, c.chat, toBlob(items[i].img), `📦 รายการ ${i + 1}: [${items[i].cat}] ${items[i].c} เหรียญ`);
+      if (items[i].img) {
+        const note = items[i].lock ? "[AI ล็อค]" : "[ลูกค้าเลือกเอง-ตรวจเหรียญด้วย]";
+        await tgPhoto(c.tok, c.chat, toBlob(items[i].img), `📦 รายการ ${i + 1}: [${items[i].cat}] ${items[i].c} เหรียญ ${note}`);
+      }
     }
     localStorage.setItem("ks_pts", String(parseInt(localStorage.getItem("ks_pts") || "0", 10) + Math.floor(tp / 50)));
     alert("✅ ส่งออเดอร์สำเร็จ! แอดมินได้รับแจ้งเตือนแล้วครับ");
