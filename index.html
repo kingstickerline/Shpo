@@ -10,17 +10,19 @@
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F8F5EE; color: #1F2923; padding-bottom: 105px; }
     .wrap { max-width: 500px; margin: 0 auto; padding: 12px; }
     .card { background: #FFF; border: 1px solid #E2DDD0; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .head { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; user-select: none; }
-    .logo { width: 42px; height: 42px; border-radius: 50%; background: #1B4332; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-    .title { font-weight: 700; font-size: 16px; color: #1B4332; }
-    .sub { font-size: 11.5px; color: #64746B; }
-    .pill { background: #DCFCE7; color: #15803D; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; user-select: none; min-width: 0; }
+    .logo { width: 42px; height: 42px; border-radius: 50%; background: #1B4332; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .title { font-weight: 700; font-size: 15.5px; color: #1B4332; }
+    .sub { font-size: 11px; color: #64746B; }
+    .hist-btn { background: #EEF6F1; color: #1B4332; border: 1px solid #B7D4C5; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 99px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: #1B4332; font-size: 14.5px; }
     .badge { background: #F1ECE1; color: #1B4332; font-size: 11px; padding: 3px 9px; border-radius: 99px; font-weight: 700; }
 
-    /* การ์ดใบเสร็จรอตรวจสอบ */
-    .wait-card { border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1.5px solid #FCD34D; background: #FFFBEB; }
+    /* กล่องสถานะออเดอร์ล่าสุด */
+    .tracker-card { border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1.5px solid #FCD34D; background: #FFFBEB; }
+    .tracker-card.approved { border-color: #86EFAC; background: #F0FDF4; }
+    .tracker-card.rejected { border-color: #FCA5A5; background: #FEF2F2; }
     .pulse-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #F59E0B; margin-right: 6px; animation: pulse 1.3s infinite; }
     @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
 
@@ -69,6 +71,13 @@
     .qr-prev-card { display: none; align-items: center; justify-content: space-between; background: #EEF6F1; border: 1.5px solid #8FB39E; border-radius: 12px; padding: 9px 11px; }
     .qr-prev-card.show { display: flex; }
 
+    /* การ์ดประวัติการสั่งซื้อ */
+    .hist-item { border: 1px solid #E2DDD0; background: #FCFBF8; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
+    .st-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+    .st-pend { background: #FEF3C7; color: #92400E; }
+    .st-ok { background: #DCFCE7; color: #15803D; }
+    .st-no { background: #FEE2E2; color: #B91C1C; }
+
     .bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 1px solid #E2DDD0; padding: 10px 14px; z-index: 40; }
     .bar-in { max-width: 500px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .btn-main { background: #1B4332; color: #FFF; border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -87,11 +96,11 @@
         <div class="sub">ส่งไวทันใจ • ไม่ต้องแอดเพื่อน</div>
       </div>
     </div>
-    <div class="pill">🔒 ปลอดภัย</div>
+    <button type="button" class="hist-btn" onclick="openHistory()">📜 ประวัติสั่งซื้อ (<span id="histCnt">0</span>)</button>
   </div>
 
-  <!-- กล่องแจ้งเตือนสถานะรอตรวจสอบหลังลูกค้ากดส่งสลิป -->
-  <div id="receiptBox" style="display:none;"></div>
+  <!-- กล่องติดตามสถานะออเดอร์ล่าสุด -->
+  <div id="orderTrackerBox" style="display:none;"></div>
 
   <div class="card">
     <div class="sec-head"><span>📌 วิธีสั่งซื้อง่ายๆ ใน 3 ขั้นตอน</span><span class="badge">อ่านก่อนสั่ง</span></div>
@@ -106,7 +115,7 @@
       </div>
       <div class="step-row">
         <div class="step-num">3</div>
-        <div><b>ใส่ LINE ID หรือแนบ QR ผู้รับ</b> > กดปุ่ม <b>ชำระเงิน</b> > สแกนโอนและแนบสลิป รอแอดมินตรวจสอบและจัดส่งของขวัญเข้าแชทได้เลย</div>
+        <div><b>ใส่ LINE ID หรือแนบ QR ผู้รับ</b> > กดปุ่ม <b>ชำระเงิน</b> > สแกนโอนและแนบสลิป รอรับของขวัญและดูหลักฐานการจัดส่งในประวัติได้เลย</div>
       </div>
     </div>
   </div>
@@ -213,6 +222,7 @@
   </div>
 </div>
 
+<!-- Modal ชำระเงิน -->
 <div class="modal" id="payModal">
   <div class="sheet">
     <div class="sec-head"><span>💳 ชำระเงิน & แจ้งโอน</span><button type="button" onclick="closeM('payModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:30px;height:30px;">✕</button></div>
@@ -221,6 +231,21 @@
     <label class="lbl" id="slipLabel">🧾 แนบสลิปโอนเงิน (จำเป็น)</label>
     <input type="file" id="slipIn" accept="image/*" style="font-size:12px;margin-bottom:12px;" />
     <button type="button" class="btn-main" id="sendBtn" style="width:100%;" onclick="sendOrder()">✅ ยืนยัน & ส่งออเดอร์ให้ร้าน</button>
+  </div>
+</div>
+
+<!-- Modal ประวัติการสั่งซื้อ & ดูรูปหลักฐาน -->
+<div class="modal" id="histModal">
+  <div class="sheet">
+    <div class="sec-head">
+      <span>📜 ประวัติการสั่งซื้อ & หลักฐานจัดส่ง</span>
+      <button type="button" onclick="closeM('histModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:30px;height:30px;">✕</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span style="font-size:11.5px;color:#64746B;">กดปุ่มรีเฟรชเพื่ออัปเดตสถานะล่าสุดจากร้าน</span>
+      <button type="button" onclick="refreshAllOrders(true)" style="background:#1B4332;color:#FFF;border:none;border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔄 อัปเดตสถานะ</button>
+    </div>
+    <div id="histListBox"></div>
   </div>
 </div>
 
@@ -249,7 +274,15 @@ const PAIR_MAP = [
   { coin: 150, thbMin: 97, thbMax: 115 }
 ];
 
-let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY };
+let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY }, pollTimer = null;
+
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem("ks_orders") || "[]"); } catch (e) { return []; }
+}
+function saveOrders(list) {
+  localStorage.setItem("ks_orders", JSON.stringify(list.slice(0, 20)));
+  document.getElementById("histCnt").textContent = list.length;
+}
 
 function onRecQrChange(input) {
   const f = input.files && input.files[0];
@@ -271,22 +304,130 @@ function clearRecQr() {
   document.getElementById("qrDropZone").style.display = "flex";
 }
 
-function showPendingReceipt(orderInfo) {
-  const box = document.getElementById("receiptBox");
+function renderTracker() {
+  const list = getOrders();
+  document.getElementById("histCnt").textContent = list.length;
+  const box = document.getElementById("orderTrackerBox");
+  const latest = list[0];
+  if (!latest || latest.dismissed) {
+    box.style.display = "none";
+    return;
+  }
   box.style.display = "block";
-  box.innerHTML = `<div class="wait-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <b style="color:#92400E;font-size:14px;"><span class="pulse-dot"></span>รอตรวจสอบสลิปสักครู่...</b>
-      <span style="background:#FEF3C7;color:#92400E;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">#${orderInfo.id}</span>
-    </div>
-    <div style="font-size:12.5px;color:#1F2923;line-height:1.5;">
-      ได้รับสลิปยอด <b>${orderInfo.total} บาท</b> (${orderInfo.coins} เหรียญ) สำหรับผู้รับ <b>${orderInfo.lineId}</b> เรียบร้อยแล้วครับ<br>
-      <b>แอดมินกำลังตรวจสอบความถูกต้อง หากผ่านแล้วจะรีบจัดส่งของขวัญเข้าแชทให้ทันทีครับ</b> (ปกติ 5–15 นาที)
-    </div>
-    <div style="margin-top:8px;text-align:right;">
-      <button type="button" onclick="document.getElementById('receiptBox').style.display='none'" style="background:#D97706;color:#FFF;border:none;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">รับทราบ</button>
-    </div>
-  </div>`;
+
+  if (latest.status === "approved") {
+    box.innerHTML = `<div class="tracker-card approved">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b style="color:#15803D;font-size:14px;">✅ จัดส่งของขวัญเรียบร้อยแล้ว!</b>
+        <span style="background:#DCFCE7;color:#15803D;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">#${latest.id}</span>
+      </div>
+      <div style="font-size:12.5px;color:#1F2923;line-height:1.5;">
+        ผู้รับ: <b>${latest.lineId}</b> • ยอดชำระ <b>${latest.total} บาท</b><br>
+        ข้อความจากร้าน: <b>${latest.adminNote || "จัดส่งเข้าแชท LINE เรียบร้อยแล้ว"}</b>
+      </div>
+      ${latest.proofImg ? `<div style="margin-top:8px;text-align:center;"><div style="font-size:11px;color:#15803D;font-weight:700;margin-bottom:4px;">📸 หลักฐานการจัดส่งจากร้าน:</div><img src="${latest.proofImg}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid #86EFAC;"></div>` : ""}
+      <div style="margin-top:8px;display:flex;justify-content:space-between;">
+        <button type="button" onclick="openHistory()" style="background:#EEF6F1;color:#15803D;border:1px solid #86EFAC;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">📜 ดูประวัติทั้งหมด</button>
+        <button type="button" onclick="dismissLatest()" style="background:#15803D;color:#FFF;border:none;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">ปิดแจ้งเตือน</button>
+      </div>
+    </div>`;
+  } else if (latest.status === "rejected") {
+    box.innerHTML = `<div class="tracker-card rejected">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b style="color:#B91C1C;font-size:14px;">❌ สลิปไม่ถูกต้อง / รอตรวจสอบเพิ่ม</b>
+        <span style="background:#FEE2E2;color:#B91C1C;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">#${latest.id}</span>
+      </div>
+      <div style="font-size:12.5px;color:#1F2923;line-height:1.5;">
+        หมายเหตุจากร้าน: <b>${latest.adminNote || "กรุณาตรวจสอบสลิปอีกครั้ง"}</b>
+      </div>
+      <div style="margin-top:8px;text-align:right;">
+        <button type="button" onclick="dismissLatest()" style="background:#B91C1C;color:#FFF;border:none;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">ปิดแจ้งเตือน</button>
+      </div>
+    </div>`;
+  } else {
+    box.innerHTML = `<div class="tracker-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <b style="color:#92400E;font-size:14px;"><span class="pulse-dot"></span>รอร้านตรวจสอบสลิป & จัดส่ง...</b>
+        <span style="background:#FEF3C7;color:#92400E;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">#${latest.id}</span>
+      </div>
+      <div style="font-size:12.5px;color:#1F2923;line-height:1.5;">
+        ได้รับสลิปยอด <b>${latest.total} บาท</b> (ผู้รับ: <b>${latest.lineId}</b>) แล้ว<br>
+        แอดมินกำลังตรวจสอบและจัดส่งให้ เมื่อส่งเสร็จจะแจ้งเตือนพร้อมรูปหลักฐานตรงนี้ทันทีครับ
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <button type="button" onclick="openHistory()" style="background:#FFF;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">📜 ประวัติการสั่งซื้อ</button>
+        <button type="button" onclick="refreshAllOrders(true)" style="background:#F59E0B;color:#FFF;border:none;border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">🔄 เช็กสถานะล่าสุด</button>
+      </div>
+    </div>`;
+  }
+}
+
+function dismissLatest() {
+  const list = getOrders();
+  if (list[0]) { list[0].dismissed = true; saveOrders(list); }
+  renderTracker();
+}
+
+async function refreshAllOrders(showToast) {
+  const list = getOrders();
+  let changed = false;
+  for (const ord of list) {
+    if (ord.status === "pending") {
+      try {
+        const r = await fetch(`${API_URL}/status?id=${encodeURIComponent(ord.id)}`);
+        if (r.ok) {
+          const data = await r.json();
+          if (data.status === "approved" || data.status === "rejected") {
+            ord.status = data.status;
+            ord.adminNote = data.adminNote || "";
+            if (data.proofImg) ord.proofImg = data.proofImg;
+            ord.dismissed = false;
+            changed = true;
+          }
+        }
+      } catch (e) {}
+    }
+  }
+  if (changed) {
+    saveOrders(list);
+    renderTracker();
+    renderHistoryList();
+  } else if (showToast) {
+    alert("⏳ ออเดอร์ยังอยู่ระหว่างรอแอดมินตรวจสอบและจัดส่งครับ");
+  }
+}
+
+function renderHistoryList() {
+  const list = getOrders();
+  const box = document.getElementById("histListBox");
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px 10px;color:#64746B;font-size:13px;">ยังไม่มีประวัติการสั่งซื้อในเครื่องนี้ครับ</div>`;
+    return;
+  }
+  box.innerHTML = list.map(o => {
+    const stHtml = o.status === "approved"
+      ? `<span class="st-badge st-ok">✅ จัดส่งแล้ว</span>`
+      : o.status === "rejected"
+      ? `<span class="st-badge st-no">❌ สลิปไม่ถูกต้อง</span>`
+      : `<span class="st-badge st-pend">⏳ รอตรวจสอบ & จัดส่ง</span>`;
+
+    return `<div class="hist-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <b style="color:#1B4332;font-size:13.5px;">#${o.id} • ${o.total} บาท (${o.coins} เหรียญ)</b>
+        ${stHtml}
+      </div>
+      <div style="font-size:12px;color:#64746B;margin-bottom:4px;">ผู้รับ: <b>${o.lineId}</b> • ${o.timeText || ""}</div>
+      <div style="font-size:12px;color:#1F2923;white-space:pre-line;background:#FFF;padding:7px 9px;border-radius:8px;border:1px solid #E2DDD0;">${o.summary || ""}</div>
+      ${o.adminNote ? `<div style="margin-top:6px;font-size:12px;color:#15803D;font-weight:700;">💬 ร้านแจ้ง: ${o.adminNote}</div>` : ""}
+      ${o.proofImg ? `<div style="margin-top:8px;"><div style="font-size:11.5px;font-weight:700;color:#1B4332;margin-bottom:4px;">📸 หลักฐานการส่งของขวัญจากร้าน:</div><img src="${o.proofImg}" style="width:100%;max-height:260px;object-fit:contain;border-radius:9px;border:1px solid #B7D4C5;background:#FFF;"></div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function openHistory() {
+  renderHistoryList();
+  document.getElementById("histModal").classList.add("open");
+  refreshAllOrders(false);
 }
 
 async function loadShopConfig() {
@@ -599,6 +740,7 @@ async function sendOrder() {
   btn.disabled = true; btn.textContent = "⏳ กำลังส่งสลิปให้ร้านตรวจสอบ...";
   try {
     const lid = document.getElementById("lineId").value.trim() || "ดูจากรูป QR Code";
+    const summaryText = items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} (${x.c} เหรียญ)`).join("\n");
     const fd = new FormData();
     fd.append("lineId", lid);
     fd.append("items", JSON.stringify(items.map(x => ({ name: x.name, c: x.c, cat: x.cat, lock: x.lock, free: x.free }))));
@@ -617,14 +759,21 @@ async function sendOrder() {
     const finalTotal = data.verifiedTotal || tp;
     setPts(getPts() + Math.floor(finalTotal / 50));
 
-    showPendingReceipt({
-      id: "KS" + Date.now().toString().slice(-6),
+    const list = getOrders();
+    list.unshift({
+      id: data.orderId || ("KS" + Date.now().toString().slice(-6)),
+      status: "pending",
       lineId: lid,
       total: finalTotal,
-      coins: tc
+      coins: tc,
+      summary: summaryText,
+      timeText: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.",
+      dismissed: false
     });
+    saveOrders(list);
 
     items = []; document.getElementById("slipIn").value = ""; clearRecQr(); closeM("payModal"); draw();
+    renderTracker();
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (e) {
     alert("❌ ผิดพลาด: " + e.message);
@@ -636,6 +785,8 @@ async function sendOrder() {
 initRates();
 loadShopConfig();
 draw();
+renderTracker();
+setInterval(() => refreshAllOrders(false), 6000);
 </script>
 </body>
 </html>
