@@ -47,6 +47,25 @@
     .step-row { display: flex; align-items: flex-start; gap: 10px; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 12px; padding: 10px 11px; font-size: 14px; line-height: 1.55; }
     .step-num { width: 24px; height: 24px; border-radius: 50%; background: #1B4332; color: #FFF; font-family: "Prompt", sans-serif; font-weight: 600; font-size: 12.5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
 
+    /* แถบเปิดคู่มือรับในกล่องของขวัญ */
+    .gift-banner {
+      margin-top: 10px;
+      background: #FFFBEB;
+      border: 1.5px dashed #F59E0B;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .gift-banner:active { background: #FEF3C7; }
+    .gift-guide-box { background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+    .gift-guide-box h4 { margin: 0 0 6px; font-family: "Prompt", sans-serif; font-size: 14.5px; color: #1B4332; }
+    .gift-guide-box ol { margin: 0; padding-left: 20px; }
+    .gift-guide-box li { margin-bottom: 4px; }
+
     .loyalty-card { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); color: #FFF; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
     .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 11px 0; }
     .stamp { height: 42px; border-radius: 10px; border: 1.5px dashed rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-family: "Prompt", sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.08); }
@@ -156,6 +175,17 @@
         <div class="step-num">3</div>
         <div><b>ใส่ LINE ID หรือแนบ QR ผู้รับ</b> > กดปุ่ม <b>ชำระเงิน</b> > สแกนโอนและแนบสลิป รอรับของขวัญและดูหลักฐานการจัดส่งในประวัติได้เลย</div>
       </div>
+    </div>
+
+    <div class="gift-banner" onclick="openGiftModal()">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <span style="font-size:22px;">🎁</span>
+        <div>
+          <div style="font-weight:700;color:#92400E;font-size:13.5px;">แชต LINE ไม่เด้ง? กดดูวิธีรับในกล่องของขวัญ</div>
+          <div style="font-size:12px;color:#78350F;">สำหรับสติกเกอร์ / ธีม / อิโมจิ / เพลงเมโลดี้</div>
+        </div>
+      </div>
+      <span style="background:#F59E0B;color:#FFF;font-family:'Prompt',sans-serif;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap;">ดูวิธีรับ →</span>
     </div>
   </div>
 
@@ -284,6 +314,40 @@
   </div>
 </div>
 
+<!-- หน้าต่างวิธีรับสินค้าในกล่องของขวัญ -->
+<div class="modal" id="giftModal">
+  <div class="sheet">
+    <div class="sec-head">
+      <span>🎁 วิธีรับของขวัญ (กรณีแชตไม่เด้ง)</span>
+      <button type="button" onclick="closeM('giftModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:32px;height:32px;">✕</button>
+    </div>
+    <div style="font-size:13.5px;color:#526158;margin-bottom:10px;">
+      หากร้านแจ้งว่าจัดส่งแล้วแต่ไม่มีข้อความเด้งในแชต LINE (เพราะไม่ได้แอดเพื่อนไว้) สินค้าจะเข้าไปรออยู่ใน <b>กล่องของขวัญ</b> กดรับได้ตามขั้นตอนนี้เลยครับ:
+    </div>
+
+    <div class="gift-guide-box">
+      <h4>1. สำหรับ สติกเกอร์ / ธีม / อิโมจิ</h4>
+      <ol>
+        <li>เปิดแอป <b>LINE</b> > แตะแท็บ <b>หน้าหลัก (Home)</b> มุมซ้ายล่าง</li>
+        <li>แตะไอคอน <b>ฟันเฟือง (ตั้งค่า / Settings)</b> มุมขวาบน</li>
+        <li>เลือกเมนู <b>สติกเกอร์ (Stickers)</b> หรือ <b>ธีม (Themes)</b> <i>(ตามประเภทที่สั่ง)</i></li>
+        <li>แตะคำว่า <b>กล่องของขวัญ (Gift Box)</b> > กดเข้าชุดที่ได้รับ แล้วกด <b>ดาวน์โหลด</b> ได้เลยครับ</li>
+      </ol>
+    </div>
+
+    <div class="gift-guide-box">
+      <h4>2. สำหรับ เพลง / LINE Melody</h4>
+      <ol>
+        <li>เปิดแอป <b>LINE</b> > แตะแท็บ <b>หน้าหลัก (Home)</b> > แตะไอคอน <b>ฟันเฟือง (ตั้งค่า)</b> มุมขวาบน</li>
+        <li>เลือกเมนู <b>LINE Melody</b> > แตะ <b>กล่องของขวัญ (Gift Box)</b> (หรือ <b>เมโลดี้ของฉัน</b>)</li>
+        <li>กดรับและดาวน์โหลดเพลงเพื่อตั้งเป็นเสียงเรียกเข้า/เสียงรอสายได้ทันทีครับ</li>
+      </ol>
+    </div>
+
+    <button type="button" class="btn-main" style="width:100%;" onclick="closeM('giftModal')">เข้าใจแล้ว • ปิดหน้าต่าง</button>
+  </div>
+</div>
+
 <!-- หน้าต่างเขียนรีวิว -->
 <div class="modal" id="revModal">
   <div class="sheet">
@@ -391,6 +455,10 @@ const DEFAULT_REVIEWS = [
 ];
 
 let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY }, selectedStars = 5;
+
+function openGiftModal() {
+  document.getElementById("giftModal").classList.add("open");
+}
 
 // --- ระบบรีวิวลูกค้า ---
 function pickStar(n) {
@@ -632,9 +700,12 @@ function renderTracker() {
         ข้อความจากร้าน: <b>${latest.adminNote || "จัดส่งเข้าแชท LINE เรียบร้อยแล้ว"}</b>
       </div>
       ${latest.proofImg ? `<div style="margin-top:8px;text-align:center;"><div style="font-size:12px;color:#15803D;font-weight:700;margin-bottom:4px;">📸 หลักฐานการจัดส่งจากร้าน:</div><img src="${latest.proofImg}" style="max-width:100%;max-height:240px;border-radius:10px;border:1px solid #86EFAC;"></div>` : ""}
-      <div style="margin-top:10px;display:flex;justify-content:space-between;gap:6px;">
-        <button type="button" onclick="openReviewModal()" style="background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;">⭐ รีวิวให้ร้าน</button>
-        <button type="button" onclick="dismissLatest()" style="background:#15803D;color:#FFF;border:none;border-radius:8px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;">ปิดแจ้งเตือน</button>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+        <button type="button" onclick="openGiftModal()" style="background:#FFFBEB;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">🎁 วิธีรับในกล่องของขวัญ</button>
+        <div style="display:flex;gap:6px;">
+          <button type="button" onclick="openReviewModal()" style="background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">⭐ รีวิวร้าน</button>
+          <button type="button" onclick="dismissLatest()" style="background:#15803D;color:#FFF;border:none;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;">ปิด</button>
+        </div>
       </div>
     </div>`;
   } else if (latest.status === "rejected") {
