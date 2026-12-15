@@ -352,6 +352,10 @@
     .msg-time { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
     .star-btn { background: #FAF7F2; border: 1px solid #D6CEC0; border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 12px; }
     .star-btn.active { background: #FEF3C7; border-color: #F59E0B; font-weight: 700; }
+    .admin-gate-box {
+      background: #FAF7F2; border: 1.5px solid #D4AF37; border-radius: 16px;
+      padding: 14px; text-align: left;
+    }
   </style>
 </head>
 <body>
@@ -359,13 +363,13 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
+    <div class="brand" onclick="handleStealthBrandTap()" title="แตะ 5 ครั้งเพื่อเปิดโหมดแอดมิน">
       <img class="brand-logo" src="https://raw.githubusercontent.com/kingstickerline/Shpo/main/logo.jpg"
            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Crect width=%2780%27 height=%2780%27 rx=%2718%27 fill=%27%2314452F%27/%3E%3Ctext x=%2740%27 y=%2752%27 text-anchor=%27middle%27 font-size=%2738%27%3E👑%3C/text%3E%3C/svg%3E'"
-           alt="Kingstickerline_sofast" />
-      <div style="min-width:0;">
+           alt="โลโก้ร้าน" />
+      <div>
         <div class="brand-name">Kingstickerline_sofast</div>
-        <div class="brand-sub">ส่งสติกเกอร์ • ธีม • เพลง LINE ราคาถูก</div>
+        <div class="brand-sub">ส่งสติกเกอร์ • ธีม • เพลง • ราคาถูกส่งไว</div>
       </div>
     </div>
     <div class="top-actions">
@@ -679,6 +683,21 @@
   <img id="zoomModalImg" src="" style="max-width:94vw;max-height:88vh;border-radius:16px;" />
 </div>
 
+<div class="modal" id="stealthAdminModal" onclick="if(event.target===this)closeM('stealthAdminModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>🛡️ ยืนยันตัวตนแอดมิน</span>
+      <button type="button" class="close-x" onclick="closeM('stealthAdminModal')">✕</button>
+    </div>
+    <div class="admin-gate-box">
+      <div style="font-size:13px;color:#526158;margin-bottom:8px;">กรอกรหัสผ่านแอดมินเพื่อเปิดหน้าจัดการออเดอร์และแชทลูกค้า</div>
+      <input id="stealthPasskeyIn" type="password" placeholder="กรอกรหัสผ่านแอดมิน..." style="margin-bottom:8px;" onkeydown="if(event.key==='Enter')unlockStealthAdmin()" />
+      <div id="stealthPasskeyErr" style="display:none;color:#B91C1C;font-size:12.5px;font-weight:700;margin-bottom:8px;"></div>
+      <button type="button" id="stealthUnlockBtn" class="btn-pay" style="width:100%;" onclick="unlockStealthAdmin()">🔓 ปลดล็อก & เปิดหน้าแอดมิน</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const API_URL = "https://kingstickerline-api.rarkzaza12346.workers.dev";
 const RATES = [
@@ -757,6 +776,58 @@ function closeM(id) {
 }
 
 function openGiftModal() { document.getElementById("giftModal").classList.add("open"); }
+
+let _brandTapCount = 0;
+let _brandTapTimer = null;
+function handleStealthBrandTap() {
+  _brandTapCount += 1;
+  clearTimeout(_brandTapTimer);
+  _brandTapTimer = setTimeout(() => { _brandTapCount = 0; }, 1600);
+  if (_brandTapCount >= 5) {
+    _brandTapCount = 0;
+    document.getElementById("stealthPasskeyErr").style.display = "none";
+    document.getElementById("stealthPasskeyIn").value = "";
+    document.getElementById("stealthAdminModal").classList.add("open");
+    setTimeout(() => document.getElementById("stealthPasskeyIn").focus(), 80);
+  }
+}
+
+async function unlockStealthAdmin() {
+  const inp = document.getElementById("stealthPasskeyIn");
+  const errEl = document.getElementById("stealthPasskeyErr");
+  const btn = document.getElementById("stealthUnlockBtn");
+  const passkey = (inp ? inp.value : "").trim();
+  if (!passkey) {
+    errEl.style.display = "block";
+    errEl.textContent = "⚠️ กรุณากรอกรหัสผ่านแอดมินก่อนครับ";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "⏳ กำลังตรวจสอบรหัสผ่าน...";
+  try {
+    const res = await fetch(`${API_URL}/admin/auth`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ passkey })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) {
+      errEl.style.display = "block";
+      errEl.textContent = "❌ รหัสผ่านแอดมินไม่ถูกต้อง";
+      return;
+    }
+    sessionStorage.setItem("ks_admin_passkey", passkey);
+    localStorage.setItem("ks_admin_passkey", passkey);
+    closeM("stealthAdminModal");
+    window.location.href = `https://kingstickerline.github.io/Shpo/admin.html?key=${encodeURIComponent(passkey)}`;
+  } catch (_) {
+    errEl.style.display = "block";
+    errEl.textContent = "⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔓 ปลดล็อก & เปิดหน้าแอดมิน";
+  }
+}
 
 function triggerInstallApp() {
   if (deferredPrompt) {
