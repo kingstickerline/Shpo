@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>แอดมิน Kingstickerline_sofast — จัดการออเดอร์ & แชทลูกค้า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3EFE6;
+      --card: #FFFFFF;
+      --green: #14452F;
+      --green-mid: #1E5C40;
+      --red: #BB2528;
+      --gold: #D4AF37;
+      --text: #1B241F;
+      --muted: #5A6960;
+      --border: #DFD8CA;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      padding-bottom: 36px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #14452F 0%, #1B5239 65%, #7F1D1D 100%);
+      color: #FFF;
+      padding: 13px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 3px 12px rgba(20, 69, 47, 0.2);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-sub { font-size: 12px; color: #FDE68A; }
+    .top-btns { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn-top.sound-on {
+      background: #DCFCE7;
+      color: #14532D;
+      border-color: #86EFAC;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 14px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--green);
+      margin-top: 2px;
+    }
+    .kpi-val.warn { color: #B45309; }
+    .kpi-val.money { color: var(--red); }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: #FFF;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 11px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .tab-btn.active {
+      background: var(--green);
+      color: #FFF;
+      border-color: var(--green);
+    }
+    .badge-cnt {
+      background: #EF4444;
+      color: #FFF;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(20, 69, 47, 0.05);
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-btn {
+      background: #FAF7F2;
+      border: 1px solid #D6CEC0;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--green-mid);
+      color: #FFF;
+      border-color: var(--green-mid);
+    }
+
+    .order-card {
+      background: #FAF7F2;
+      border: 1.5px solid #E2DBD0;
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .order-card.pending {
+      background: #FFFDF7;
+      border-color: #F59E0B;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .order-id {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--green);
+    }
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-pending { background: #FEF3C7; color: #B45309; }
+    .st-approved { background: #DCFCE7; color: #15803D; }
+    .st-rejected { background: #FEE2E2; color: #B91C1C; }
+
+    .item-line {
+      background: #FFF;
+      border: 1px solid #EAE3D5;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .media-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .media-thumb {
+      width: 78px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid #D6CEC0;
+      cursor: zoom-in;
+      background: #FFF;
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .btn-act {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-approve { background: #15803D; color: #FFF; }
+    .btn-reject { background: #FEE2E2; color: #B91C1C; }
+    .btn-chat-open { background: #E0F2FE; color: #0369A1; }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px;
+      min-height: 440px;
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .chat-layout { grid-template-columns: 1fr; }
+    }
+    .room-list {
+      background: #FAF7F2;
+      border: 1px solid #E2DBD0;
+      border-radius: 14px;
+      padding: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .room-item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: #FFF;
+      border: 1px solid #E5DEC9;
+    }
+    .room-item.active {
+      background: var(--green);
+      color: #FFF;
+      border-color: var(--green);
+    }
+    .room-item.active .room-sub { color: #FDE68A; }
+    .room-name { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 13px; }
+    .room-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      background: #FAF7F2;
+      border: 1px solid #E2DBD0;
+      border-radius: 14px;
+      padding: 10px;
+      min-height: 360px;
+    }
+    .chat-msgs {
+      flex: 1;
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .bubble-wrap { display: flex; flex-direction: column; max-width: 82%; }
+    .bubble-wrap.user { align-self: flex-start; align-items: flex-start; }
+    .bubble-wrap.admin { align-self: flex-end; align-items: flex-end; }
+    .bubble {
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      background: #FFF;
+      color: var(--text);
+      border: 1px solid #D6CEC0;
+    }
+    .bubble-wrap.admin .bubble {
+      background: var(--green);
+      color: #FFF;
+      border: none;
+    }
+    .bubble-img {
+      max-width: 180px;
+      max-height: 210px;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 5px;
+      cursor: zoom-in;
+    }
+    .bubble-time { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .chat-send-row { display: flex; gap: 6px; margin-top: 8px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      border: 1px solid #D6CEC0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14px;
+      background: #FFF;
+    }
+
+    .toast-banner {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #14452F;
+      color: #FFF;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .toast-banner.show { display: block; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 20, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #103625 0%, #14452F 55%, #5C1416 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      background: #FFF;
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .btn-unlock {
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #14452F 0%, #1E5C40 100%);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .lock-err {
+      color: #B91C1C;
+      background: #FEE2E2;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-overlay">
+    <div class="lock-card">
+      <div style="font-size:38px;margin-bottom:6px;">🔐</div>
+      <div style="font-family:'Prompt',sans-serif;font-weight:800;font-size:18px;color:var(--green);">ยืนยันตัวตนแอดมิน</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;margin-bottom:12px;">กรอกรหัสผ่านแอดมินเพื่อเข้าดูออเดอร์และแชทลูกค้า</div>
+      <input id="adminPassInput" type="password" placeholder="กรอกรหัสผ่านแอดมิน..." onkeydown="if(event.key==='Enter')unlockAdmin()" />
+      <div id="lockErrBox" class="lock-err"></div>
+      <button type="button" id="unlockBtn" class="btn-unlock" onclick="unlockAdmin()">ปลดล็อกหน้าแอดมิน</button>
+      <div style="margin-top:12px;">
+        <a href="https://kingstickerline.github.io/Shpo/" style="font-size:12.5px;color:var(--muted);text-decoration:none;">← กลับไปหน้าร้าน</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">🛡️ ศูนย์แอดมิน Kingstickerline_sofast</div>
+        <div class="brand-sub">อัปเดตออเดอร์ & แชทลูกค้าอัตโนมัติทุก 5 วินาที</div>
+      </div>
+      <div class="top-btns">
+        <button type="button" id="soundBtn" class="btn-top" onclick="toggleSound()">🔔 เสียงแจ้งเตือน: ปิด</button>
+        <button type="button" class="btn-top" onclick="refreshAll(true)">🔄 รีเฟรช</button>
+        <button type="button" class="btn-top" onclick="lockAdmin()">🔒 ล็อก</button>
+        <a href="https://kingstickerline.github.io/Shpo/" class="btn-top">🏪 หน้าร้าน</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">⏳ ออเดอร์รอส่ง</div>
+        <div id="kpiPending" class="kpi-val warn">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">✅ จัดส่งสำเร็จแล้ว</div>
+        <div id="kpiApproved" class="kpi-val">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">💰 ยอดขายที่ยืนยันแล้ว</div>
+        <div id="kpiSales" class="kpi-val money">0 ฿</div>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" id="tabOrders" class="tab-btn active" onclick="switchTab('orders')">
+        📦 รายการออเดอร์ <span id="pendingBadge" class="badge-cnt" style="display:none;">0</span>
+      </button>
+      <button type="button" id="tabChat" class="tab-btn" onclick="switchTab('chat')">
+        💬 แชทลูกค้า <span id="chatBadge" class="badge-cnt" style="display:none;">0</span>
+      </button>
+    </div>
+
+    <section id="panelOrders" class="card">
+      <div class="filter-row">
+        <div class="chip-group">
+          <button type="button" class="chip-btn active" data-filter="all" onclick="setOrderFilter('all', this)">ทั้งหมด</button>
+          <button type="button" class="chip-btn" data-filter="pending" onclick="setOrderFilter('pending', this)">รอส่ง</button>
+          <button type="button" class="chip-btn" data-filter="approved" onclick="setOrderFilter('approved', this)">ส่งแล้ว</button>
+          <button type="button" class="chip-btn" data-filter="rejected" onclick="setOrderFilter('rejected', this)">ยกเลิก/ไม่ตรง</button>
+        </div>
+        <input id="orderSearch" type="text" placeholder="🔍 ค้นหา #KS หรือ LINE ID..." oninput="renderOrders()" style="max-width:210px;" />
+      </div>
+      <div id="ordersListBox">
+        <div style="text-align:center;color:var(--muted);padding:28px;">กำลังโหลดรายการออเดอร์...</div>
+      </div>
+    </section>
+
+    <section id="panelChat" class="card" style="display:none;">
+      <div class="chat-layout">
+        <div id="roomListBox" class="room-list">
+          <div style="font-size:12.5px;color:var(--muted);padding:8px;">กำลังโหลดห้องแชท...</div>
+        </div>
+        <div class="chat-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #E2DBD0;">
+            <b style="font-family:'Prompt',sans-serif;color:var(--green);font-size:14px;">ห้องแชท: <span id="activeRoomTitle">-</span></b>
+            <button type="button" onclick="loadMessagesForRoom(activeRoom)" style="border:1px solid #D6CEC0;background:#FFF;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;">↻ โหลดใหม่</button>
+          </div>
+          <div id="adminChatMsgs" class="chat-msgs">
+            <div style="margin:auto;color:var(--muted);font-size:13px;">เลือกห้องแชทด้านซ้ายเพื่อเริ่มตอบกลับ</div>
+          </div>
+          <div class="chat-send-row">
+            <input id="adminChatInput" type="text" placeholder="พิมพ์ข้อความตอบกลับลูกค้า..." onkeydown="if(event.key==='Enter')sendAdminReply()" />
+            <button type="button" onclick="sendAdminReply()" style="background:var(--green);color:#FFF;border:none;border-radius:10px;padding:0 16px;font-family:'Prompt',sans-serif;font-weight:700;cursor:pointer;">ส่ง</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')">
+    <img id="zoomImgEl" src="" style="max-width:94vw;max-height:88vh;border-radius:16px;" alt="ขยายรูป" />
+  </div>
+
+  <script>
+    const API_URL = "https://kingstickerline-api.rarkzaza12346.workers.dev";
+    let adminKey = sessionStorage.getItem("ks_admin_key") || "";
+    let ordersData = [];
+    let roomsData = [];
+    let activeRoom = "";
+    let orderFilter = "all";
+    let soundEnabled = false;
+    let knownOrderIds = new Set();
+    let lastChatSnapshot = "";
+    let busyOrderId = "";
+
+    function adminHeaders(extra = {}) {
+      return { "X-Admin-Key": adminKey, ...extra };
+    }
+
+    function showLockScreen(errMsg = "") {
+      document.getElementById("lockScreen").style.display = "flex";
+      const errEl = document.getElementById("lockErrBox");
+      if (errMsg) {
+        errEl.textContent = errMsg;
+        errEl.style.display = "block";
+      } else {
+        errEl.style.display = "none";
+      }
+    }
+
+    function hideLockScreen() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("lockErrBox").style.display = "none";
+    }
+
+    function lockAdmin() {
+      adminKey = "";
+      sessionStorage.removeItem("ks_admin_key");
+      document.getElementById("adminPassInput").value = "";
+      showLockScreen();
+    }
+
+    async function unlockAdmin() {
+      const inp = document.getElementById("adminPassInput");
+      const btn = document.getElementById("unlockBtn");
+      const candidate = (inp.value || "").trim();
+      if (!candidate) {
+        showLockScreen("⚠️ กรุณากรอกรหัสผ่านก่อนครับ");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "กำลังตรวจสอบ...";
+      try {
+        const res = await fetch(`${API_URL}/admin/auth`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Key": candidate },
+          body: JSON.stringify({ adminKey: candidate })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.ok) {
+          adminKey = candidate;
+          sessionStorage.setItem("ks_admin_key", adminKey);
+          inp.value = "";
+          hideLockScreen();
+          refreshAll(false);
+        } else {
+          showLockScreen("❌ " + (data.error || "รหัสผ่านไม่ถูกต้อง"));
+        }
+      } catch (_) {
+        showLockScreen("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ปลดล็อกหน้าแอดมิน";
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundBtn");
+      if (soundEnabled) {
+        btn.textContent = "🔔 เสียงแจ้งเตือน: เปิด";
+        btn.classList.add("sound-on");
+        playChime();
+        showToast("🔔 เปิดเสียงแจ้งเตือนออเดอร์และแชทใหม่แล้ว");
+      } else {
+        btn.textContent = "🔕 เสียงแจ้งเตือน: ปิด";
+        btn.classList.remove("sound-on");
+      }
+    }
+
+    function switchTab(tab) {
+      const isOrders = tab === "orders";
+      document.getElementById("tabOrders").classList.toggle("active", isOrders);
+      document.getElementById("tabChat").classList.toggle("active", !isOrders);
+      document.getElementById("panelOrders").style.display = isOrders ? "block" : "none";
+      document.getElementById("panelChat").style.display = isOrders ? "none" : "block";
+      if (!isOrders) {
+        loadRooms();
+        if (activeRoom) loadMessagesForRoom(activeRoom);
+      } else {
+        loadOrders();
+      }
+    }
+
+    function setOrderFilter(filter, btnEl) {
+      orderFilter = filter;
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderOrders();
+    }
+
+    function openZoom(src) {
+      if (!src) return;
+      document.getElementById("zoomImgEl").src = src;
+      document.getElementById("zoomModal").classList.add("open");
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "";
+      const d = new Date(Number(ts) + 7 * 3600 * 1000);
+      return d.toISOString().replace("T", " ").slice(0, 16) + " น.";
+    }
+
+    async function loadOrders() {
+      if (!adminKey) return;
+      try {
+        const res = await fetch(`${API_URL}/admin/orders`, { headers: adminHeaders() });
+        if (res.status === 401) {
+          lockAdmin();
+          showLockScreen("⚠️ เซสชันหมดอายุ กรุณากรอกรหัสผ่านแอดมินใหม่");
+          return;
+        }
+        const data = await res.json();
+        if (!data || !data.ok) {
+          document.getElementById("ordersListBox").innerHTML = `<div style="text-align:center;color:#B91C1C;padding:24px;">⚠️ ไม่สามารถโหลดรายการออเดอร์ได้ (ตรวจสอบว่าอัปเดต worker.js แล้วหรือยัง)</div>`;
+          return;
+        }
+        const list = data.orders || [];
+        let hasNew = false;
+        if (knownOrderIds.size > 0) {
+          for (const o of list) {
+            if (!knownOrderIds.has(o.id) && o.status === "pending") {
+              hasNew = true;
+              showToast(`🛍️ มีออเดอร์ใหม่ #${o.id} (${o.verifiedTotal || 0}฿)`);
+            }
+          }
+        }
+        knownOrderIds = new Set(list.map(o => o.id));
+        if (hasNew) playChime();
+        ordersData = list;
+        updateKpis();
+        renderOrders();
+      } catch (_) {
+        document.getElementById("ordersListBox").innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;">กำลังเชื่อมต่อเซิร์ฟเวอร์...</div>`;
+      }
+    }
+
+    function updateKpis() {
+      const pendingList = ordersData.filter(o => o.status === "pending");
+      const approvedList = ordersData.filter(o => o.status === "approved");
+      const totalSales = approvedList.reduce((sum, o) => sum + Number(o.verifiedTotal || 0), 0);
+
+      document.getElementById("kpiPending").textContent = pendingList.length;
+      document.getElementById("kpiApproved").textContent = approvedList.length;
+      document.getElementById("kpiSales").textContent = `${totalSales.toLocaleString()} ฿`;
+
+      const badge = document.getElementById("pendingBadge");
+      if (pendingList.length > 0) {
+        badge.style.display = "inline-block";
+        badge.textContent = pendingList.length;
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function renderOrders() {
+      const box = document.getElementById("ordersListBox");
+      const q = (document.getElementById("orderSearch").value || "").trim().toLowerCase();
+
+      const filtered = ordersData.filter(o => {
+        if (orderFilter !== "all" && o.status !== orderFilter) return false;
+        if (!q) return true;
+        const hay = `${o.id || ""} ${o.lineId || ""} ${o.receiverKey || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:28px;">ยังไม่มีออเดอร์ในหมวดนี้ครับ</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(o => {
+        const st = o.status || "pending";
+        const pillCls = st === "approved" ? "st-approved" : (st === "rejected" ? "st-rejected" : "st-pending");
+        const pillTxt = st === "approved" ? "✅ จัดส่งแล้ว" : (st === "rejected" ? "❌ ยกเลิก/ไม่ตรง" : "⏳ รอจัดส่ง");
+        const itemsHtml = (o.items || []).map((it, idx) => `
+          <div class="item-line">
+            <span>${idx + 1}. <b>${(it.name || "สินค้า LINE").replace(/</g, "&lt;")}</b> (${it.cat || "สติกเกอร์"})</span>
+            <b>${Number(it.c || 0)} เหรียญ${it.free ? " • แลกฟรี" : ""}</b>
+          </div>
+        `).join("");
+
+        const mediaHtml = (o.slipUrl || o.recQrUrl) ? `
+          <div class="media-row">
+            ${o.slipUrl ? `<div><div style="font-size:11px;color:var(--muted);margin-bottom:2px;">สลิปโอนเงิน</div><img class="media-thumb" src="${o.slipUrl}" onclick="openZoom(this.src)" alt="สลิป" /></div>` : ""}
+            ${o.recQrUrl ? `<div><div style="font-size:11px;color:var(--muted);margin-bottom:2px;">QR ผู้รับ</div><img class="media-thumb" src="${o.recQrUrl}" onclick="openZoom(this.src)" alt="QR ผู้รับ" /></div>` : ""}
+          </div>
+        ` : "";
+
+        const isBusy = busyOrderId === o.id;
+        return `
+          <div class="order-card ${st === "pending" ? "pending" : ""}">
+            <div class="order-top">
+              <div>
+                <div class="order-id">#${o.id} • ยอดโอน <span style="color:var(--red);">${Number(o.verifiedTotal || 0)} บาท</span></div>
+                <div style="font-size:13px;margin-top:2px;">ผู้รับ: <b>${(o.lineId || "-").replace(/</g, "&lt;")}</b> • ${formatTime(o.createdAt)}</div>
+                ${o.promoCode ? `<div style="font-size:12px;color:#15803D;font-weight:700;">🎟️ ใช้โค้ด: ${o.promoCode}</div>` : ""}
+              </div>
+              <span class="status-pill ${pillCls}">${pillTxt}</span>
+            </div>
+            <div>${itemsHtml}</div>
+            ${mediaHtml}
+            <div class="action-row">
+              <button type="button" class="btn-act btn-approve" ${isBusy || st === "approved" ? "disabled" : ""} onclick="updateOrderStatus('${o.id}', 'approved')">
+                ${isBusy ? "กำลังบันทึก..." : "✅ ส่งของแล้ว"}
+              </button>
+              <button type="button" class="btn-act btn-reject" ${isBusy || st === "rejected" ? "disabled" : ""} onclick="updateOrderStatus('${o.id}', 'rejected')">
+                ❌ ยกเลิก
+              </button>
+              <button type="button" class="btn-act btn-chat-open" onclick="jumpToChat('${o.room || ""}')">
+                💬 แชทลูกค้า
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      if (!adminKey) return;
+      busyOrderId = orderId;
+      renderOrders();
+      try {
+        const res = await fetch(`${API_URL}/admin/order-status`, {
+          method: "POST",
+          headers: adminHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ orderId, status: newStatus, adminKey })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast(newStatus === "approved" ? `✅ ยืนยันส่งของ #${orderId} และบวกแต้มให้ลูกค้าแล้ว` : `❌ อัปเดตสถานะ #${orderId} เรียบร้อย`);
+          await loadOrders();
+        } else {
+          showToast("⚠️ อัปเดตสถานะไม่สำเร็จ");
+        }
+      } catch (_) {
+        showToast("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้");
+      } finally {
+        busyOrderId = "";
+        renderOrders();
+      }
+    }
+
+    function jumpToChat(roomId) {
+      switchTab("chat");
+      if (roomId) {
+        activeRoom = roomId;
+        document.getElementById("activeRoomTitle").textContent = roomId;
+        loadMessagesForRoom(roomId);
+      }
+    }
+
+    async function loadRooms() {
+      if (!adminKey) return;
+      try {
+        const res = await fetch(`${API_URL}/admin/chat-rooms`, { headers: adminHeaders() });
+        if (res.status === 401) {
+          lockAdmin();
+          return;
+        }
+        const data = await res.json();
+        if (!data || !data.ok) return;
+        roomsData = data.rooms || [];
+        const snapshot = JSON.stringify(roomsData.map(r => [r.room, r.lastText, r.lastTs]));
+        if (lastChatSnapshot && snapshot !== lastChatSnapshot) {
+          playChime();
+          showToast("💬 มีข้อความแชทใหม่จากลูกค้า");
+        }
+        lastChatSnapshot = snapshot;
+
+        const box = document.getElementById("roomListBox");
+        if (!roomsData.length) {
+          box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);padding:10px;">ยังไม่มีห้องแชทลูกค้า</div>`;
+          return;
+        }
+        if (!activeRoom) {
+          activeRoom = roomsData[0].room;
+          document.getElementById("activeRoomTitle").textContent = activeRoom;
+          loadMessagesForRoom(activeRoom);
+        }
+        box.innerHTML = roomsData.map(r => `
+          <div class="room-item ${r.room === activeRoom ? "active" : ""}" onclick="selectRoom('${r.room}')">
+            <div class="room-name">💬 ${r.room}</div>
+            <div class="room-sub">${(r.lastText || "").replace(/</g, "&lt;")}</div>
+          </div>
+        `).join("");
+      } catch (_) {}
+    }
+
+    function selectRoom(room) {
+      activeRoom = room;
+      document.getElementById("activeRoomTitle").textContent = room;
+      loadRooms();
+      loadMessagesForRoom(room);
+    }
+
+    async function loadMessagesForRoom(room) {
+      if (!room || !adminKey) return;
+      try {
+        const res = await fetch(`${API_URL}/chat?room=${encodeURIComponent(room)}&admin=1`, { headers: adminHeaders() });
+        const data = await res.json();
+        const msgs = (data && data.messages) || [];
+        const box = document.getElementById("adminChatMsgs");
+        if (!msgs.length) {
+          box.innerHTML = `<div style="margin:auto;color:var(--muted);font-size:13px;">ยังไม่มีข้อความในห้อง ${room}</div>`;
+          return;
+        }
+        box.innerHTML = msgs.map(m => `
+          <div class="bubble-wrap ${m.sender === "admin" ? "admin" : "user"}">
+            <div class="bubble">
+              ${m.imgUrl ? `<img class="bubble-img" src="${m.imgUrl}" onclick="openZoom(this.src)" alt="รูป" />` : ""}
+              <span>${(m.text || "").replace(/</g, "&lt;")}</span>
+            </div>
+            <div class="bubble-time">${m.sender === "admin" ? "แอดมิน" : "ลูกค้า"} • ${m.timeText || ""}</div>
+          </div>
+        `).join("");
+        box.scrollTop = box.scrollHeight;
+      } catch (_) {}
+    }
+
+    async function sendAdminReply() {
+      if (!activeRoom) return;
+      const inp = document.getElementById("adminChatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      const fd = new FormData();
+      fd.append("room", activeRoom);
+      fd.append("sender", "admin");
+      fd.append("text", text);
+      fd.append("adminKey", adminKey);
+      try {
+        await fetch(`${API_URL}/chat`, { method: "POST", headers: adminHeaders(), body: fd });
+        await loadRooms();
+      } catch (_) {}
+    }
+
+    function refreshAll(notify) {
+      if (!adminKey) {
+        showLockScreen();
+        return;
+      }
+      loadOrders();
+      loadRooms();
+      if (activeRoom) loadMessagesForRoom(activeRoom);
+      if (notify) showToast("🔄 รีเฟรชข้อมูลล่าสุดแล้ว");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (adminKey) {
+        hideLockScreen();
+        refreshAll(false);
+      } else {
+        showLockScreen();
+      }
+      setInterval(() => {
+        if (adminKey) refreshAll(false);
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
