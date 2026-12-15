@@ -11,7 +11,7 @@
     .wrap { max-width: 500px; margin: 0 auto; padding: 12px; }
     .card { background: #FFF; border: 1px solid #E2DDD0; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .head { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .brand { display: flex; align-items: center; gap: 10px; user-select: none; }
     .logo { width: 42px; height: 42px; border-radius: 50%; background: #1B4332; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .title { font-weight: 700; font-size: 16px; color: #1B4332; }
     .sub { font-size: 11.5px; color: #64746B; }
@@ -19,12 +19,10 @@
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: #1B4332; font-size: 14.5px; }
     .badge { background: #F1ECE1; color: #1B4332; font-size: 11px; padding: 3px 9px; border-radius: 99px; font-weight: 700; }
 
-    /* Step Guide */
     .steps { display: flex; flex-direction: column; gap: 8px; }
     .step-row { display: flex; align-items: flex-start; gap: 9px; background: #F8F5EE; border: 1px solid #E2DDD0; border-radius: 11px; padding: 9px 10px; font-size: 12.5px; line-height: 1.45; }
     .step-num { width: 22px; height: 22px; border-radius: 50%; background: #1B4332; color: #FFF; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
 
-    /* Loyalty Card */
     .loyalty-card { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); color: #FFF; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 0; }
     .stamp { height: 42px; border-radius: 10px; border: 1.5px dashed rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.08); }
@@ -63,17 +61,16 @@
 <body>
 <div class="wrap">
   <div class="card head">
-    <div class="brand" id="adminTrigger">
+    <div class="brand">
       <div class="logo">👑</div>
       <div>
         <div class="title">Kingstickerline_sofast</div>
         <div class="sub">ส่งไวทันใจ • ไม่ต้องแอดเพื่อน</div>
       </div>
     </div>
-    <div class="pill">● พร้อมส่ง</div>
+    <div class="pill">🔒 ปลอดภัย</div>
   </div>
 
-  <!-- 1. วิธีสั่งซื้อ 3 ขั้นตอน -->
   <div class="card">
     <div class="sec-head"><span>📌 วิธีสั่งซื้อง่ายๆ ใน 3 ขั้นตอน</span><span class="badge">อ่านก่อนสั่ง</span></div>
     <div class="steps">
@@ -92,13 +89,11 @@
     </div>
   </div>
 
-  <!-- 2. ตารางเรทราคา -->
   <div class="card">
     <div class="sec-head"><span>🪙 ตารางเรทราคาเหรียญ</span><span class="badge">AI สแกนคู่ 2 ตัวเลข</span></div>
     <div id="rateBox"></div>
   </div>
 
-  <!-- 3. อัปโหลดและรายการสั่งซื้อ -->
   <div class="card">
     <div class="sec-head"><span>🛒 ขั้นตอนที่ 1: อัปโหลดรูปสินค้า</span><span class="badge" id="cntBadge">0 รายการ</span></div>
     <input type="file" id="imgIn" accept="image/*" multiple hidden />
@@ -114,7 +109,6 @@
     <div id="listBox"></div>
   </div>
 
-  <!-- 4. ข้อมูลผู้รับ -->
   <div class="card">
     <div class="sec-head"><span>👤 ขั้นตอนที่ 2: ข้อมูลผู้รับของขวัญ</span><span class="badge">ไม่ต้องแอดเพื่อน</span></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
@@ -134,7 +128,6 @@
     </div>
   </div>
 
-  <!-- 5. บัตรสะสมแต้มลูกค้า (Loyalty Stamp Card) -->
   <div class="loyalty-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <div>
@@ -180,30 +173,8 @@
   </div>
 </div>
 
-<div class="modal" id="admModal">
-  <div class="sheet">
-    <div class="sec-head"><span>⚙️ ตั้งค่าร้าน (Admin)</span><button type="button" onclick="closeM('admModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:30px;height:30px;">✕</button></div>
-    <label class="lbl">🏦 เลขพร้อมเพย์ (เบอร์โทร / บัตรประชาชน)</label>
-    <input type="text" id="admPP" placeholder="0812345678" style="margin-bottom:8px;" />
-    <label class="lbl">🖼️ หรืออัปโหลดรูป QR ร้าน</label>
-    <input type="file" id="admQr" accept="image/*" style="font-size:12px;margin-bottom:8px;" />
-    <label class="lbl">🤖 Telegram Bot Token</label>
-    <input type="text" id="admTok" style="margin-bottom:8px;" />
-    <label class="lbl">💬 Telegram Chat ID</label>
-    <input type="text" id="admChat" style="margin-bottom:12px;" />
-    <div class="grid2">
-      <button type="button" class="btn-soft" onclick="testTG()">📲 เทสแจ้งเตือน</button>
-      <button type="button" class="btn-main" onclick="saveAdm()">💾 บันทึก</button>
-    </div>
-  </div>
-</div>
-
 <script>
-const CFG_DEF = {
-  tok: "9288828313:AAEzaTfq477Ta-Uc4S_4w1pJvNUagH_Ex6A",
-  chat: "8695266779",
-  pp: ""
-};
+const API_URL = "https://kingsticker-api.rarkzaza12346.workers.dev";
 
 const RATES = [
   { c: 50, p: 20, d: "สติกเกอร์ / ธีม / อิโมจิ / เพลงเมโลดี้ 50 เหรียญ" },
@@ -225,20 +196,21 @@ const PAIR_MAP = [
   { coin: 150, thbMin: 97, thbMax: 115 }
 ];
 
-let items = [], worker = null;
+let items = [], worker = null, shopCfg = { pp: "", qr: "" };
 
-function cfg() {
-  const s = JSON.parse(localStorage.getItem("ks_cfg") || "{}");
-  return { tok: s.tok || CFG_DEF.tok, chat: s.chat || CFG_DEF.chat, pp: s.pp || CFG_DEF.pp, qr: s.qr || "" };
+async function loadShopConfig() {
+  try {
+    const r = await fetch(`${API_URL}/config`);
+    if (r.ok) {
+      const data = await r.json();
+      shopCfg.pp = data.pp || "";
+      shopCfg.qr = data.qr || "";
+    }
+  } catch (e) {}
 }
 
-function getPts() {
-  return parseInt(localStorage.getItem("ks_pts") || "0", 10);
-}
-
-function setPts(n) {
-  localStorage.setItem("ks_pts", String(Math.max(0, n)));
-}
+function getPts() { return parseInt(localStorage.getItem("ks_pts") || "0", 10); }
+function setPts(n) { localStorage.setItem("ks_pts", String(Math.max(0, n))); }
 
 function priceOf(it) {
   if (it.free) return 0;
@@ -258,19 +230,16 @@ function renderLoyalty(orderPrice) {
 
   let stampsHtml = "";
   for (let i = 1; i <= 10; i++) {
-    if (i <= pts) {
-      stampsHtml += `<div class="stamp active">${i === 10 ? "🎁" : "👑"}</div>`;
-    } else {
-      stampsHtml += `<div class="stamp">${i === 10 ? "ฟรี!" : i}</div>`;
-    }
+    stampsHtml += i <= pts
+      ? `<div class="stamp active">${i === 10 ? "🎁" : "👑"}</div>`
+      : `<div class="stamp">${i === 10 ? "ฟรี!" : i}</div>`;
   }
   document.getElementById("stampsGrid").innerHTML = stampsHtml;
 
   const earn = Math.floor(orderPrice / 50);
   document.getElementById("ptsOrderHint").textContent = `ออเดอร์นี้รับเพิ่ม +${earn} แต้ม`;
   if (orderPrice > 0 && orderPrice % 50 !== 0) {
-    const need = 50 - (orderPrice % 50);
-    document.getElementById("ptsNextHint").textContent = `เพิ่มอีก ${need}฿ ได้ +${earn + 1} แต้ม`;
+    document.getElementById("ptsNextHint").textContent = `เพิ่มอีก ${50 - (orderPrice % 50)}฿ ได้ +${earn + 1} แต้ม`;
   } else {
     document.getElementById("ptsNextHint").textContent = pts >= 10 ? "🎉 พร้อมแลกฟรีแล้ว!" : `ขาดอีก ${Math.max(0, 10 - pts)} แต้ม แลกฟรี!`;
   }
@@ -291,21 +260,15 @@ function renderLoyalty(orderPrice) {
 
 function redeemFreeSet() {
   const pts = getPts();
-  if (pts < 10) return;
-  if (items.some(x => x.free)) return alert("คุณใช้สิทธิ์แลกฟรีในออเดอร์นี้ไปแล้วครับ");
+  if (pts < 10 || items.some(x => x.free)) return;
   setPts(pts - 10);
   items.push({
     id: "free_" + Date.now(),
     name: "🎁 ของรางวัลแลก 10 แต้ม (50 เหรียญ)",
-    c: 50,
-    cat: "สติกเกอร์",
-    img: "",
-    lock: true,
-    st: "free",
-    free: true
+    c: 50, cat: "สติกเกอร์", img: "", lock: true, st: "free", free: true
   });
   draw();
-  alert("🎉 เพิ่มสิทธิ์แลกฟรี 50 เหรียญ (0 บาท) ลงในรายการแล้ว! อย่าลืมแนบรูปสติกเกอร์ 50 เหรียญที่ต้องการหรือพิมพ์ชื่อชุดในช่องหมายเหตุนะครับ");
+  alert("🎉 เพิ่มสิทธิ์แลกฟรี 50 เหรียญ (0 บาท) ลงในรายการแล้ว!");
 }
 
 function prepImg(dUrl, zone) {
@@ -315,10 +278,7 @@ function prepImg(dUrl, zone) {
       const cv = document.createElement("canvas");
       const ctx = cv.getContext("2d");
       let sy = 0, sh = im.height;
-      if (zone === "mid") {
-        sy = Math.floor(im.height * 0.12);
-        sh = Math.floor(im.height * 0.56);
-      }
+      if (zone === "mid") { sy = Math.floor(im.height * 0.12); sh = Math.floor(im.height * 0.56); }
       const sc = im.width < 1100 ? 2.5 : 1.7;
       cv.width = Math.floor(im.width * sc);
       cv.height = Math.floor(sh * sc);
@@ -327,9 +287,7 @@ function prepImg(dUrl, zone) {
       const id = ctx.getImageData(0, 0, cv.width, cv.height);
       const d = id.data;
       let darkPx = 0;
-      for (let i = 0; i < d.length; i += 40) {
-        if ((d[i] + d[i + 1] + d[i + 2]) / 3 < 90) darkPx++;
-      }
+      for (let i = 0; i < d.length; i += 40) if ((d[i] + d[i + 1] + d[i + 2]) / 3 < 90) darkPx++;
       const isDark = darkPx > (d.length / 40) * 0.55;
 
       for (let i = 0; i < d.length; i += 4) {
@@ -347,15 +305,9 @@ function prepImg(dUrl, zone) {
 
 function parseDualNumbers(raw) {
   const fixed = raw
-    .replace(/[5S][O0o]/g, "50")
-    .replace(/[7T][O0o]/g, "70")
-    .replace(/[8B][5S]/g, "85")
-    .replace(/[lI1][O0o]{2}/g, "100")
-    .replace(/[lI1]2[O0o]/g, "120")
-    .replace(/[lI1]3[O0o]/g, "130")
-    .replace(/[lI1]5[O0o]/g, "150")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/[5S][O0o]/g, "50").replace(/[7T][O0o]/g, "70").replace(/[8B][5S]/g, "85")
+    .replace(/[lI1][O0o]{2}/g, "100").replace(/[lI1]2[O0o]/g, "120").replace(/[lI1]3[O0o]/g, "130").replace(/[lI1]5[O0o]/g, "150")
+    .replace(/\s+/g, " ").trim();
 
   const low = fixed.toLowerCase();
   let cat = "สติกเกอร์";
@@ -369,33 +321,21 @@ function parseDualNumbers(raw) {
   const dualRegex = /([A-Za-z0-9]{1,5})\s*\(([^)]{2,25})\)/g;
   let match;
   while ((match = dualRegex.exec(fixed)) !== null) {
-    const leftRaw = match[1].replace(/^[LlIi]/, "");
-    const leftNum = parseInt(leftRaw.replace(/\D/g, ""), 10);
+    const leftNum = parseInt(match[1].replace(/^[LlIi]/, "").replace(/\D/g, ""), 10);
     const rightMatch = match[2].match(/(\d{2,3})/);
     const rightNum = rightMatch ? parseInt(rightMatch[1], 10) : null;
-
     if (rightNum) {
       const pairByThb = PAIR_MAP.find(p => rightNum >= p.thbMin && rightNum <= p.thbMax);
-      if (pairByThb) {
-        detectedCoin = pairByThb.coin;
-        break;
-      }
+      if (pairByThb) { detectedCoin = pairByThb.coin; break; }
     }
-    if (!detectedCoin && validCoins.includes(leftNum)) {
-      detectedCoin = leftNum;
-      break;
-    }
+    if (!detectedCoin && validCoins.includes(leftNum)) { detectedCoin = leftNum; break; }
   }
 
   if (!detectedCoin) {
     const leftOnly = fixed.match(/([LlIi]?\d{2,3})\s*\(/g) || [];
     for (const item of leftOnly) {
-      const cleaned = item.replace(/^[LlIi]/, "").replace(/\D/g, "");
-      const n = parseInt(cleaned, 10);
-      if (validCoins.includes(n)) {
-        detectedCoin = n;
-        break;
-      }
+      const n = parseInt(item.replace(/^[LlIi]/, "").replace(/\D/g, ""), 10);
+      if (validCoins.includes(n)) { detectedCoin = n; break; }
     }
   }
 
@@ -408,12 +348,6 @@ function parseDualNumbers(raw) {
     }
   }
 
-  if (!detectedCoin) {
-    const noParen = fixed.replace(/\([^)]*\)/g, " ");
-    const enMatch = noParen.match(/\b(50|70|85|100|120|130|150)\s*(?:coins?|c)\b/i);
-    if (enMatch) detectedCoin = parseInt(enMatch[1], 10);
-  }
-
   if (detectedCoin === 85) cat = "เพลงเมโลดี้";
   return { coins: detectedCoin, cat };
 }
@@ -422,26 +356,16 @@ async function runOCR(id) {
   const it = items.find(x => x.id === id);
   if (!it || !it.img) return;
   try {
-    if (!worker && window.Tesseract) {
-      worker = await Tesseract.createWorker(["eng", "tha"]);
-    }
+    if (!worker && window.Tesseract) worker = await Tesseract.createWorker(["eng", "tha"]);
     if (!worker) throw new Error("no ocr");
-
-    const img1 = await prepImg(it.img, "mid");
-    let res = await worker.recognize(img1);
+    let res = await worker.recognize(await prepImg(it.img, "mid"));
     let p = parseDualNumbers(res.data.text || "");
-
     if (!p.coins) {
-      const img2 = await prepImg(it.img, "full");
-      res = await worker.recognize(img2);
+      res = await worker.recognize(await prepImg(it.img, "full"));
       p = parseDualNumbers(res.data.text || "");
     }
-
-    if (p.coins) {
-      it.c = p.coins; it.cat = p.cat; it.lock = true; it.st = "lock";
-    } else {
-      it.lock = false; it.st = "warn";
-    }
+    if (p.coins) { it.c = p.coins; it.cat = p.cat; it.lock = true; it.st = "lock"; }
+    else { it.lock = false; it.st = "warn"; }
   } catch (e) {
     it.lock = false; it.st = "warn";
   }
@@ -490,9 +414,7 @@ function upd(id, k, v) {
 
 function del(id) {
   const target = items.find(x => x.id === id);
-  if (target && target.free) {
-    setPts(getPts() + 10); // คืน 10 แต้มให้ลูกค้าถ้าลบรายการแลกฟรีออก
-  }
+  if (target && target.free) setPts(getPts() + 10);
   items = items.filter(x => x.id !== id);
   draw();
 }
@@ -509,16 +431,14 @@ function draw() {
                                    `<span class="tag t-man">✍️ เพิ่มรายการเอง</span>`;
 
     const warnBox = (it.st === "warn" || it.st === "man")
-      ? `<div class="warn-note">📌 กรุณาใส่เหรียญให้ตรงกับสติกเกอร์ในภาพ ทางร้านจะทำการตรวจสอบอีกที</div>`
-      : "";
+      ? `<div class="warn-note">📌 กรุณาใส่เหรียญให้ตรงกับสติกเกอร์ในภาพ ทางร้านจะทำการตรวจสอบอีกที</div>` : "";
 
     const opts = RATES.map(r => `<option value="${r.c}" ${r.c === it.c ? "selected" : ""}>${r.c} เหรียญ (${it.free ? "ฟรี" : r.p + "฿"})</option>`).join("");
     const cats = ["สติกเกอร์", "ธีม", "อิโมจิ", "เพลงเมโลดี้"].map(c => `<option value="${c}" ${c === it.cat ? "selected" : ""}>${c}</option>`).join("");
     return `<div class="item">
       ${it.img ? `<img src="${it.img}" class="thumb">` : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px;">🎁</div>`}
       <div style="flex:1;min-width:0;">
-        ${tag}
-        ${warnBox}
+        ${tag}${warnBox}
         <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5px;margin-bottom:5px;">
           <select class="${!it.lock ? 'need-pick' : ''}" ${it.lock ? "disabled" : ""} onchange="upd('${it.id}','c',this.value)">${opts}</select>
           <select onchange="upd('${it.id}','cat',this.value)">${cats}</select>
@@ -553,7 +473,6 @@ function openPay() {
     (hasManual ? `<div style="margin-top:6px;color:#92400E;font-weight:700;">📌 หมายเหตุ: รายการที่เลือกเหรียญเอง ทางร้านจะทำการตรวจสอบความถูกต้องกับภาพอีกครั้งครับ</div>` : "") +
     `<hr style="border:none;border-top:1px dashed #B7D4C5;margin:6px 0;"><b>ยอดโอนสุทธิ: ${tp} บาท (${tc} เหรียญ)</b>`;
 
-  const c = cfg();
   const qb = document.getElementById("qrBox");
   const slipLbl = document.getElementById("slipLabel");
 
@@ -562,12 +481,12 @@ function openPay() {
     slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (ไม่ต้องแนบสำหรับแลกฟรี)";
   } else {
     slipLbl.textContent = "🧾 แนบสลิปโอนเงิน (จำเป็น)";
-    if (c.pp) {
-      qb.innerHTML = `<b>สแกน QR พร้อมเพย์ (${tp} บาท)</b><br><img src="https://promptpay.io/${c.pp.replace(/\D/g, "")}/${tp}.png" style="max-width:200px;margin-top:6px;border-radius:8px;"><div style="font-size:12px;color:#64746B;margin-top:4px;">พร้อมเพย์: ${c.pp}</div>`;
-    } else if (c.qr) {
-      qb.innerHTML = `<b>สแกน QR โอนเงิน (${tp} บาท)</b><br><img src="${c.qr}" style="max-width:200px;margin-top:6px;border-radius:8px;">`;
+    if (shopCfg.pp) {
+      qb.innerHTML = `<b>สแกน QR พร้อมเพย์ (${tp} บาท)</b><br><img src="https://promptpay.io/${shopCfg.pp.replace(/\D/g, "")}/${tp}.png" style="max-width:200px;margin-top:6px;border-radius:8px;"><div style="font-size:12px;color:#64746B;margin-top:4px;">พร้อมเพย์: ${shopCfg.pp}</div>`;
+    } else if (shopCfg.qr) {
+      qb.innerHTML = `<b>สแกน QR โอนเงิน (${tp} บาท)</b><br><img src="${shopCfg.qr}" style="max-width:200px;margin-top:6px;border-radius:8px;">`;
     } else {
-      qb.innerHTML = `<span style="color:#B45309;font-size:12.5px;font-weight:700;">⚠️ แอดมินยังไม่ได้ใส่เลขพร้อมเพย์ (แตะโลโก้มงกุฎ 5 ครั้ง > PIN 9999)</span>`;
+      qb.innerHTML = `<span style="color:#B45309;font-size:12.5px;font-weight:700;">⚠️ กำลังโหลดข้อมูลบัญชีร้าน กรุณาตั้งค่า SHOP_QR_URL บน Cloudflare</span>`;
     }
   }
   document.getElementById("payModal").classList.add("open");
@@ -582,44 +501,30 @@ function toBlob(dUrl) {
   return new Blob([u], { type: m });
 }
 
-async function tgPhoto(tok, chat, blob, cap) {
-  const fd = new FormData();
-  fd.append("chat_id", chat); fd.append("photo", blob, "pic.png"); fd.append("caption", cap);
-  return fetch(`https://api.telegram.org/bot${tok}/sendPhoto`, { method: "POST", body: fd });
-}
-
 async function sendOrder() {
   const tp = items.reduce((s, x) => s + priceOf(x), 0);
   const slip = document.getElementById("slipIn").files[0];
   if (tp > 0 && !slip) return alert("กรุณาแนบสลิปโอนเงินก่อนครับ");
 
   const btn = document.getElementById("sendBtn");
-  btn.disabled = true; btn.textContent = "⏳ กำลังส่งออเดอร์...";
+  btn.disabled = true; btn.textContent = "⏳ กำลังส่งออเดอร์อย่างปลอดภัย...";
   try {
-    const c = cfg();
-    const lid = document.getElementById("lineId").value.trim() || "ดูจากรูป QR ผู้รับที่แนบ";
-    const tc = items.reduce((s, x) => s + x.c, 0);
-    const earnPts = Math.floor(tp / 50);
-
-    const msg = `👑 ออเดอร์ใหม่! Kingstickerline_sofast\n👤 ผู้รับ: ${lid}\n💰 ยอดโอน: ${tp} บาท (${tc} เหรียญ)\n🎁 แต้มรอบนี้: +${earnPts} แต้ม (คงเหลือ ${getPts() + earnPts} แต้ม)\n----------\n` +
-      items.map((x, i) => `${i + 1}. [${x.cat}] ${x.name} -> ${x.c} เหรียญ (${x.free ? "แลก 10 แต้มฟรี" : priceOf(x) + "฿"}) ${x.free ? "[แลกแต้มฟรี]" : x.lock ? "[AI ล็อค]" : "[ลูกค้าเลือกเอง-รอตรวจสอบ]"}`).join("\n");
-
-    const r = await fetch(`https://api.telegram.org/bot${c.tok}/sendMessage`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: c.chat, text: msg })
-    });
-    if (!r.ok) throw new Error("ส่งแจ้งเตือนไม่สำเร็จ");
-
-    if (slip) await tgPhoto(c.tok, c.chat, slip, `🧾 สลิป ${tp}฿ (${lid})`);
+    const fd = new FormData();
+    fd.append("lineId", document.getElementById("lineId").value.trim());
+    fd.append("items", JSON.stringify(items.map(x => ({ name: x.name, c: x.c, cat: x.cat, lock: x.lock, free: x.free }))));
+    if (slip) fd.append("slip", slip);
     const rq = document.getElementById("recQr").files[0];
-    if (rq) await tgPhoto(c.tok, c.chat, rq, `📲 QR ผู้รับ: ${lid}`);
-    for (let i = 0; i < items.length; i++) {
-      if (items[i].img) {
-        const note = items[i].lock ? "[AI ล็อค]" : "[ลูกค้าเลือกเอง-ตรวจเหรียญด้วย]";
-        await tgPhoto(c.tok, c.chat, toBlob(items[i].img), `📦 รายการ ${i + 1}: [${items[i].cat}] ${items[i].c} เหรียญ ${note}`);
-      }
-    }
-    setPts(getPts() + earnPts);
+    if (rq) fd.append("recQr", rq);
+
+    items.forEach((x, i) => {
+      if (x.img) fd.append(`itemImg_${i}`, toBlob(x.img), `item_${i}.png`);
+    });
+
+    const res = await fetch(`${API_URL}/order`, { method: "POST", body: fd });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "ส่งออเดอร์ไม่สำเร็จ");
+
+    setPts(getPts() + Math.floor((data.verifiedTotal || tp) / 50));
     alert("✅ ส่งออเดอร์สำเร็จ! แอดมินได้รับแจ้งเตือนแล้วครับ");
     items = []; document.getElementById("slipIn").value = ""; closeM("payModal"); draw();
   } catch (e) {
@@ -629,46 +534,9 @@ async function sendOrder() {
   }
 }
 
-let taps = 0, tmr = null;
-document.getElementById("adminTrigger").addEventListener("click", () => {
-  taps++; clearTimeout(tmr); tmr = setTimeout(() => taps = 0, 1500);
-  if (taps >= 5) {
-    taps = 0;
-    if (prompt("PIN แอดมิน:") === "9999") {
-      const c = cfg();
-      document.getElementById("admPP").value = c.pp;
-      document.getElementById("admTok").value = c.tok;
-      document.getElementById("admChat").value = c.chat;
-      document.getElementById("admModal").classList.add("open");
-    }
-  }
-});
-
-function saveAdm() {
-  const prev = cfg(), f = document.getElementById("admQr").files[0];
-  const done = qr => {
-    localStorage.setItem("ks_cfg", JSON.stringify({
-      pp: document.getElementById("admPP").value.trim(),
-      tok: document.getElementById("admTok").value.trim(),
-      chat: document.getElementById("admChat").value.trim(),
-      qr
-    }));
-    alert("✅ บันทึกเรียบร้อย"); closeM("admModal");
-  };
-  if (f) { const r = new FileReader(); r.onload = e => done(e.target.result); r.readAsDataURL(f); }
-  else done(prev.qr);
-}
-
-async function testTG() {
-  const tok = document.getElementById("admTok").value.trim(), chat = document.getElementById("admChat").value.trim();
-  const r = await fetch(`https://api.telegram.org/bot${tok}/sendMessage`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chat, text: "✅ เทสแจ้งเตือน Kingstickerline_sofast สำเร็จ!" })
-  });
-  alert(r.ok ? "✅ ส่งเข้า Telegram สำเร็จ!" : "❌ Token หรือ Chat ID ผิด");
-}
-
-initRates(); draw();
+initRates();
+loadShopConfig();
+draw();
 </script>
 </body>
 </html>
