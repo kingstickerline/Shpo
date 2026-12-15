@@ -19,7 +19,6 @@
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: #1B4332; font-size: 14.5px; }
     .badge { background: #F1ECE1; color: #1B4332; font-size: 11px; padding: 3px 9px; border-radius: 99px; font-weight: 700; }
 
-    /* กล่องสถานะออเดอร์ล่าสุด */
     .tracker-card { border-radius: 16px; padding: 14px; margin-bottom: 12px; border: 1.5px solid #FCD34D; background: #FFFBEB; }
     .tracker-card.approved { border-color: #86EFAC; background: #F0FDF4; }
     .tracker-card.rejected { border-color: #FCA5A5; background: #FEF2F2; }
@@ -58,7 +57,6 @@
     .help-tip { background: #F4F9F6; border: 1px solid #B7D4C5; border-radius: 10px; padding: 10px 11px; font-size: 11.5px; color: #1F2923; margin-top: 8px; display: none; line-height: 1.5; }
     .help-tip.show { display: block; }
 
-    /* ดีไซน์ขั้นตอนที่ 2 */
     .rec-field { background: #FCFBF8; border: 1px solid #E2DDD0; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
     .rec-input-wrap { display: flex; align-items: center; background: #FFF; border: 1.5px solid #D6D0C2; border-radius: 10px; padding: 2px 10px; transition: border-color 0.2s, box-shadow 0.2s; }
     .rec-input-wrap:focus-within { border-color: #1B4332; box-shadow: 0 0 0 3px rgba(27,67,50,0.1); }
@@ -71,7 +69,6 @@
     .qr-prev-card { display: none; align-items: center; justify-content: space-between; background: #EEF6F1; border: 1.5px solid #8FB39E; border-radius: 12px; padding: 9px 11px; }
     .qr-prev-card.show { display: flex; }
 
-    /* การ์ดประวัติการสั่งซื้อ */
     .hist-item { border: 1px solid #E2DDD0; background: #FCFBF8; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
     .st-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
     .st-pend { background: #FEF3C7; color: #92400E; }
@@ -99,7 +96,6 @@
     <button type="button" class="hist-btn" onclick="openHistory()">📜 ประวัติสั่งซื้อ (<span id="histCnt">0</span>)</button>
   </div>
 
-  <!-- กล่องติดตามสถานะออเดอร์ล่าสุด -->
   <div id="orderTrackerBox" style="display:none;"></div>
 
   <div class="card">
@@ -222,7 +218,6 @@
   </div>
 </div>
 
-<!-- Modal ชำระเงิน -->
 <div class="modal" id="payModal">
   <div class="sheet">
     <div class="sec-head"><span>💳 ชำระเงิน & แจ้งโอน</span><button type="button" onclick="closeM('payModal')" style="border:none;background:#F1ECE1;border-radius:50%;width:30px;height:30px;">✕</button></div>
@@ -234,7 +229,6 @@
   </div>
 </div>
 
-<!-- Modal ประวัติการสั่งซื้อ & ดูรูปหลักฐาน -->
 <div class="modal" id="histModal">
   <div class="sheet">
     <div class="sec-head">
@@ -274,7 +268,7 @@ const PAIR_MAP = [
   { coin: 150, thbMin: 97, thbMax: 115 }
 ];
 
-let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY }, pollTimer = null;
+let items = [], worker = null, shopCfg = { pp: "", qr: RAW_QR_PRIMARY };
 
 function getOrders() {
   try { return JSON.parse(localStorage.getItem("ks_orders") || "[]"); } catch (e) { return []; }
