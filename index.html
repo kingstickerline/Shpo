@@ -228,19 +228,6 @@
       background: linear-gradient(180deg, #F8FBF9 0%, #FFFFFF 100%);
       border: 1.5px solid #CFE3D7; border-radius: 16px; padding: 12px; margin-bottom: 12px;
     }
-    .gift-for-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #EEF4F0; padding: 4px; border-radius: 12px; margin-bottom: 10px;
-    }
-    .gift-for-btn {
-      border: none; background: transparent; color: #526158;
-      border-radius: 9px; padding: 7px 8px; font-family: 'Prompt', sans-serif;
-      font-weight: 600; font-size: 12.5px; cursor: pointer; transition: all 0.18s;
-    }
-    .gift-for-btn.active {
-      background: #FFFFFF; color: var(--green);
-      box-shadow: 0 2px 6px rgba(20,69,47,0.12); font-weight: 700;
-    }
     .rec-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .rec-tab {
       border: 1.5px solid #D6CEC0; background: #FAF7F2; color: var(--muted);
@@ -410,14 +397,6 @@
       width: 44px; height: 52px; border-radius: 8px; object-fit: cover;
       border: 1px solid #DCD4C6; background: #FAF7F2; flex-shrink: 0;
     }
-    .copy-acc-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #FAF7F2; border: 1px solid #D6CEC0; border-radius: 11px; padding: 8px 12px;
-    }
-    .btn-copy-acc {
-      background: var(--green); color: #FFF; border: none; border-radius: 8px;
-      padding: 6px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
     .tracker-card {
       background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 16px;
       padding: 12px; margin-bottom: 12px;
@@ -481,7 +460,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <img class="brand-logo" src="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/logo.jpg"
+      <img class="brand-logo" src="https://raw.githubusercontent.com/kingstickerline/Shpo/main/logo.jpg"
            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Crect width=%2780%27 height=%2780%27 rx=%2718%27 fill=%27%2314452F%27/%3E%3Ctext x=%2740%27 y=%2752%27 text-anchor=%27middle%27 font-size=%2738%27%3E👑%3C/text%3E%3C/svg%3E'"
            alt="Kingstickerline_sofast" />
       <div style="min-width:0;">
@@ -582,21 +561,6 @@
     </div>
 
     <div class="rec-card-wrap">
-      <div class="gift-for-row">
-        <button type="button" id="forSelfBtn" class="gift-for-btn active" onclick="setGiftRecipientType('self')">🙋‍♂️ ซื้อให้ตัวเอง</button>
-        <button type="button" id="forFriendBtn" class="gift-for-btn" onclick="setGiftRecipientType('friend')">🎀 ส่งเป็นของขวัญให้เพื่อน</button>
-      </div>
-
-      <div id="friendCardBox" style="display:none;background:#FEF2F2;border:1px dashed #FCA5A5;border-radius:11px;padding:9px;margin-bottom:10px;">
-        <label style="display:block;font-size:12px;font-weight:700;color:#991B1B;margin-bottom:4px;">💌 เลือกการ์ดอวยพรของขวัญ LINE (ฟรี!)</label>
-        <select id="giftCardTheme" style="font-size:13px;">
-          <option value="การ์ดบราวน์คริสต์มาส 🎄">🎄 การ์ดบราวน์สุขสันต์วันคริสต์มาส</option>
-          <option value="การ์ดโคนี่อวยพรปีใหม่ 🎉">🎉 การ์ดโคนี่สวัสดีปีใหม่</option>
-          <option value="การ์ดสุขสันต์วันเกิด 🎂">🎂 การ์ดอวยพรวันเกิดสุดพิเศษ</option>
-          <option value="การ์ดบอกรัก/ขอบคุณ 💖">💖 การ์ดน่ารักแทนคำขอบคุณ</option>
-        </select>
-      </div>
-
       <div class="rec-tabs">
         <button type="button" id="tabIdBtn" class="rec-tab active" onclick="setReceiverMode('id')">🆔 ส่งด้วย LINE ID</button>
         <button type="button" id="tabPhoneBtn" class="rec-tab" onclick="setReceiverMode('phone')">📱 ส่งด้วยเบอร์โทรศัพท์</button>
@@ -702,7 +666,7 @@
       <span>🎁 วิธีรับของขวัญ (กรณีแชตไม่เด้ง)</span>
       <button type="button" class="close-x" onclick="closeM('giftModal')">✕</button>
     </div>
-    <img id="giftGuideImg" src="https://raw.githubusercontent.com/rarkzaza12346-ai/Shpo/main/guide-gift.jpg"
+    <img id="giftGuideImg" src="https://raw.githubusercontent.com/kingstickerline/Shpo/main/guide-gift.jpg"
          onerror="this.onerror=null;this.src=buildGuideCanvas();"
          onclick="zoomImg(this.src)"
          style="width:100%;border-radius:14px;border:1px solid #E2DBD0;cursor:zoom-in;" alt="วิธีรับของขวัญ" />
@@ -869,7 +833,6 @@ const PAIR_MAP = [
 
 let items = [];
 let receiverMode = "id";
-let giftRecipientType = "self";
 let recQrFile = null;
 let appliedPromo = null;
 let shopCfg = { pp: "", bank: "กสิกรไทย", accNo: "", accName: "Kingstickerline", totalOrders: 0 };
@@ -1150,7 +1113,6 @@ async function prepareOcrCanvas(dataUrl) {
     img.onload = () => {
       const w = img.naturalWidth || img.width;
       const h = img.naturalHeight || img.height;
-      // ตัดแถบสถานะแบตเตอรี่ด้านบนสุด 6% ออก และโฟกัสเฉพาะโซนข้อมูลราคาด้านบน (6% ถึง 54% ของภาพ)
       const sy = Math.floor(h * 0.06);
       const sh = Math.max(120, Math.floor(h * 0.48));
       const scale = w < 900 ? 2 : 1.4;
@@ -1165,7 +1127,6 @@ async function prepareOcrCanvas(dataUrl) {
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(img, 0, sy, w, sh, 0, 0, cw, ch);
 
-      // ปรับขาวดำเพิ่มความคมชัด (High Contrast) ให้ตัวเลขเหรียญอ่านชัดขึ้น
       const imgData = ctx.getImageData(0, 0, cw, ch);
       const d = imgData.data;
       for (let i = 0; i < d.length; i += 4) {
@@ -1185,19 +1146,16 @@ function detectCoinAndCategory(rawText) {
   const txt = String(rawText || "").replace(/\s+/g, " ").trim();
   const validCoins = [50, 70, 85, 100, 120, 130, 150];
 
-  // ตรวจจับหมวดหมู่จากข้อความในภาพ
   let cat = "สติกเกอร์";
   if (/LINE\s*Melody|เมโลดี้|เสียงเรียกเข้า|เสียงรอสาย/i.test(txt)) cat = "เพลง";
   else if (/ธีม|Theme/i.test(txt)) cat = "ธีม";
   else if (/อิโมจิ|Emoji/i.test(txt)) cat = "อิโมจิ";
 
-  // 1. จับคู่ตัวเลขที่อยู่ติดกับคำว่า "เหรียญ" หรือ "Coins" โดยตรง (แม่นยำสูงสุด)
   const unitMatch = txt.match(/\b(50|70|85|100|120|130|150)\s*(?:เหรียญ|Coins?|C\b)/i);
   if (unitMatch) {
     return { coin: Number(unitMatch[1]), cat };
   }
 
-  // 2. จับคู่จากคู่ราคาเว็บ LINE Store (เช่น 50 + 35, 85 + 59)
   for (const pair of PAIR_MAP) {
     const hasCoin = new RegExp(`\\b${pair.coin}\\b`).test(txt);
     const hasThb = new RegExp(`(?:฿|THB)?\\s*${pair.thb}\\b`).test(txt);
@@ -1206,7 +1164,6 @@ function detectCoinAndCategory(rawText) {
     }
   }
 
-  // 3. หาตัวเลขเรทมาตรฐานที่ปรากฏในโซนข้อมูลสินค้า (ไม่เอาเลขที่มี % ต่อท้าย)
   const cleanNoPct = txt.replace(/\d+\s*%/g, "");
   const fallbackMatch = cleanNoPct.match(/\b(150|130|120|100|85|70|50)\b/);
   if (fallbackMatch && validCoins.includes(Number(fallbackMatch[1]))) {
@@ -1276,7 +1233,6 @@ function bindImageUploadInput() {
   });
 }
 
-/* กล่องสุ่มของขวัญคริสต์มาส (ผูกสิทธิ์กับ LINE ID / เบอร์โทร และรับโค้ดทันที) */
 function syncLuckyBanner() {
   const saved = JSON.parse(localStorage.getItem("ks_lucky_today") || "null");
   const today = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
@@ -1437,7 +1393,6 @@ async function applyPromoCode() {
   }
 }
 
-/* จัดการข้อมูลผู้รับ & สะสมแต้ม */
 function setGiftRecipientType(type) {
   giftRecipientType = type;
   document.getElementById("forSelfBtn").classList.toggle("active", type === "self");
@@ -1460,10 +1415,7 @@ function getReceiverInfo() {
     ? document.getElementById("lineId").value.trim()
     : document.getElementById("linePhone").value.trim();
   const key = raw.replace(/^@+/, "").toLowerCase();
-  const giftCard = giftRecipientType === "friend"
-    ? (document.getElementById("giftCardTheme")?.value || "การ์ดอวยพร LINE")
-    : "";
-  return { mode: receiverMode, raw, key, giftRecipientType, giftCard };
+  return { mode: receiverMode, raw, key };
 }
 
 let ptsTimer = null;
@@ -1577,48 +1529,6 @@ function openPay() {
   document.getElementById("payModal").classList.add("open");
 }
 
-function buildFallbackQrSvg(amount) {
-  const accOwner = (shopCfg.accName && shopCfg.accName !== "Kingstickerline") ? shopCfg.accName : "น.ส. เสาวนีย์ แก้วแก่นจันทร์";
-  const accPhone = shopCfg.accNo || shopCfg.pp || "XXX-XXX-4209";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" width="240" height="330">
-    <rect width="320" height="440" rx="20" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="2"/>
-    <circle cx="160" cy="48" r="24" fill="#685A44"/>
-    <path d="M145 55 L153 38 L160 50 L167 38 L175 55" fill="none" stroke="#F6C82A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="160" y="96" text-anchor="middle" fill="#1F2923" font-family="sans-serif" font-weight="bold" font-size="18">สแกน QR เพื่อโอนเข้าบัญชี</text>
-    <text x="160" y="118" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="11.5">QR นี้ใช้สำหรับโอนเงินไปยังหมายเลขพร้อมเพย์ผู้รับเงิน</text>
-    <text x="160" y="135" text-anchor="middle" fill="#BB2528" font-family="sans-serif" font-weight="bold" font-size="13">ยอดชำระ ${amount} บาท</text>
-    <rect x="64" y="148" width="192" height="192" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
-    <rect x="76" y="160" width="44" height="44" rx="5" fill="none" stroke="#111827" stroke-width="7"/>
-    <rect x="87" y="171" width="22" height="22" rx="2" fill="#111827"/>
-    <rect x="200" y="160" width="44" height="44" rx="5" fill="none" stroke="#111827" stroke-width="7"/>
-    <rect x="211" y="171" width="22" height="22" rx="2" fill="#111827"/>
-    <rect x="76" y="284" width="44" height="44" rx="5" fill="none" stroke="#111827" stroke-width="7"/>
-    <rect x="87" y="295" width="22" height="22" rx="2" fill="#111827"/>
-    <rect x="132" y="164" width="12" height="12" fill="#111827"/>
-    <rect x="152" y="178" width="12" height="24" fill="#111827"/>
-    <rect x="174" y="164" width="14" height="14" fill="#111827"/>
-    <rect x="134" y="206" width="18" height="12" fill="#111827"/>
-    <rect x="176" y="202" width="12" height="18" fill="#111827"/>
-    <rect x="80" y="224" width="14" height="14" fill="#111827"/>
-    <rect x="104" y="236" width="18" height="12" fill="#111827"/>
-    <rect x="212" y="222" width="14" height="18" fill="#111827"/>
-    <rect x="228" y="246" width="14" height="14" fill="#111827"/>
-    <rect x="136" y="286" width="14" height="16" fill="#111827"/>
-    <rect x="162" y="296" width="20" height="14" fill="#111827"/>
-    <rect x="192" y="284" width="16" height="16" fill="#111827"/>
-    <rect x="216" y="304" width="22" height="16" fill="#111827"/>
-    <rect x="136" y="220" width="48" height="48" rx="10" fill="#FFFFFF"/>
-    <path d="M144 232 H168 V240 H152 V248 H164 V255 H144 Z" fill="#1E3A8A"/>
-    <path d="M158 242 H174 V258 L158 242 Z" fill="#0D9488"/>
-    <text x="160" y="362" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="12">โอนไปยังพร้อมเพย์หมายเลข</text>
-    <text x="160" y="382" text-anchor="middle" fill="#111827" font-family="sans-serif" font-weight="bold" font-size="14">${accPhone}</text>
-    <text x="160" y="402" text-anchor="middle" fill="#111827" font-family="sans-serif" font-weight="bold" font-size="13.5">${accOwner}</text>
-    <rect x="122" y="410" width="76" height="22" rx="4" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
-    <text x="160" y="425" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-weight="bold" font-size="11">PromptPay</text>
-  </svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
 function renderPaySummary() {
   const subPrice = items.reduce((s, it) => s + priceOf(it), 0);
   const disc = appliedPromo ? Math.min(subPrice, Number(appliedPromo.discount || 0)) : 0;
@@ -1630,77 +1540,87 @@ function renderPaySummary() {
     const p = priceOf(it);
     return `
       <div class="pay-item-row">
-        <img class="pay-item-thumb" src="${it.img || fallbackThumb}" alt="สินค้า" />
+        <img class="pay-item-thumb" src="${it.img || fallbackThumb}" onerror="this.onerror=null;this.src='${fallbackThumb}';" alt="รายการ" />
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:700;font-size:13.5px;color:#1F2923;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${idx + 1}. ${it.name || "สินค้า LINE"}</div>
-          <div style="font-size:12px;color:#526158;">${it.cat || "สติกเกอร์"} • ${it.c} เหรียญ</div>
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:13.5px;color:#1F2923;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${idx + 1}. ${(it.name || "ของขวัญ LINE").replace(/</g, "&lt;")}</div>
+          <div style="font-size:12px;color:#526158;">${it.cat || "สติกเกอร์"} • ${Number(it.c || 0)} เหรียญ${it.free ? " (แลกแต้มฟรี)" : ""}</div>
         </div>
-        <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#BB2528;font-size:14.5px;flex-shrink:0;">
-          ${it.free ? "ฟรี!" : p + "฿"}
-        </div>
+        <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:14px;color:#BB2528;">${p}฿</div>
       </div>
     `;
   }).join("");
 
-  const promoInp = document.getElementById("promoCodeIn");
-  const promoSt = document.getElementById("promoStatus");
-  if (promoInp && appliedPromo) {
-    promoInp.value = appliedPromo.code;
-    if (promoSt) {
-      promoSt.style.color = "#15803D";
-      promoSt.textContent = `✅ ใช้โค้ด ${appliedPromo.code} (${appliedPromo.label})`;
-    }
-  }
-
   document.getElementById("sumBox").innerHTML = `
-    <div><b>ผู้รับของขวัญ:</b> ${rec.raw || "แนบรูป QR Code แล้ว"} ${rec.giftCard ? `<span style="color:#BB2528;font-weight:700;">(${rec.giftCard})</span>` : ""}</div>
+    <div><b>ผู้รับของขวัญ:</b> ${rec.raw || "แนบรูป QR Code แล้ว"}</div>
     <div><b>รวมทั้งหมด:</b> ${items.length} ชุด (${items.reduce((s, it) => s + Number(it.c), 0)} เหรียญ)</div>
     ${disc > 0 ? `<div style="color:#15803D;"><b>ส่วนลดโค้ด ${appliedPromo.code}:</b> -${disc} บาท</div>` : ""}
     <div style="font-size:16.5px;color:#BB2528;margin-top:4px;"><b>ยอดโอนสุทธิ: ${finalPrice} บาท</b></div>
   `;
 
-  const cleanPp = String(shopCfg.pp || "").replace(/\D/g, "");
-  const fallbackSvg = buildFallbackQrSvg(finalPrice);
-  const primaryQrUrl = cleanPp.length >= 10
-    ? `https://promptpay.io/${cleanPp}/${finalPrice}.png`
-    : fallbackSvg;
-  const displayAccName = (shopCfg.accName && shopCfg.accName !== "Kingstickerline")
-    ? shopCfg.accName
-    : "น.ส. เสาวนีย์ แก้วแก่นจันทร์";
-  const displayAccNo = shopCfg.accNo || shopCfg.pp || "XXX-XXX-4209";
+  // ข้อมูลผู้รับเงิน QR (อัปโหลดไฟล์รูป QR ของร้านลง GitHub Repo kingstickerline/Shpo ชื่อ qr.jpg)
+  const recipientName = "น.ส. เสาวนีย์ แก้วแก่นจันทร์";
+  const recipientPhone = "XXX-XXX-4209";
+  const shopQrUrl = "https://raw.githubusercontent.com/kingstickerline/Shpo/main/IMG_6825.jpeg";
+  const qrCardSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500">
+      <rect width="360" height="500" rx="22" fill="#14452F"/>
+      <rect x="14" y="14" width="332" height="472" rx="16" fill="#FAF6EE" stroke="#C8A96E" stroke-width="3"/>
+      <path d="M22 44 Q22 22 44 22 M338 44 Q338 22 316 22 M22 456 Q22 478 44 478 M338 456 Q338 478 316 478" fill="none" stroke="#C8A96E" stroke-width="2"/>
+      <circle cx="180" cy="66" r="25" fill="#5A524A"/>
+      <path d="M164 73 C164 58 172 52 176 52 C174 60 175 68 180 73 C185 68 186 60 184 52 C188 52 196 58 196 73 Z" fill="#FBBF24"/>
+      <text x="180" y="118" text-anchor="middle" fill="#1B3627" font-family="sans-serif" font-weight="bold" font-size="22">สแกน QR เพื่อโอนเข้าบัญชี</text>
+      <text x="180" y="142" text-anchor="middle" fill="#4B5563" font-family="sans-serif" font-size="13">QR นี้ใช้สำหรับโอนเงินไปยังหมายเลขพร้อมเพย์ผู้รับเงิน</text>
+      <rect x="76" y="158" width="208" height="208" rx="18" fill="#FFFFFF" stroke="#C8A96E" stroke-width="2.5"/>
+      <rect x="94" y="176" width="42" height="42" rx="6" fill="none" stroke="#111827" stroke-width="7"/>
+      <rect x="109" y="191" width="12" height="12" fill="#111827"/>
+      <rect x="224" y="176" width="42" height="42" rx="6" fill="none" stroke="#111827" stroke-width="7"/>
+      <rect x="239" y="191" width="12" height="12" fill="#111827"/>
+      <rect x="94" y="306" width="42" height="42" rx="6" fill="none" stroke="#111827" stroke-width="7"/>
+      <rect x="109" y="321" width="12" height="12" fill="#111827"/>
+      <rect x="150" y="182" width="10" height="22" fill="#111827"/>
+      <rect x="172" y="178" width="12" height="12" fill="#111827"/>
+      <rect x="194" y="188" width="12" height="24" fill="#111827"/>
+      <rect x="152" y="218" width="14" height="12" fill="#111827"/>
+      <rect x="198" y="224" width="12" height="14" fill="#111827"/>
+      <rect x="100" y="238" width="12" height="16" fill="#111827"/>
+      <rect x="128" y="248" width="18" height="10" fill="#111827"/>
+      <rect x="218" y="240" width="12" height="18" fill="#111827"/>
+      <rect x="244" y="254" width="14" height="12" fill="#111827"/>
+      <rect x="154" y="282" width="12" height="16" fill="#111827"/>
+      <rect x="176" y="292" width="14" height="12" fill="#111827"/>
+      <rect x="198" y="284" width="16" height="14" fill="#111827"/>
+      <rect x="152" y="312" width="10" height="24" fill="#111827"/>
+      <rect x="174" y="320" width="18" height="12" fill="#111827"/>
+      <rect x="214" y="310" width="12" height="16" fill="#111827"/>
+      <rect x="238" y="324" width="18" height="12" fill="#111827"/>
+      <rect x="164" y="246" width="32" height="32" rx="6" fill="#FFFFFF"/>
+      <path d="M168 250 H182 V256 H174 V268 H168 Z" fill="#1E3A8A"/>
+      <path d="M192 250 H184 V256 H192 V268 H198 V250 Z" fill="#1E3A8A"/>
+      <path d="M180 262 L196 274 H180 Z" fill="#10B981"/>
+      <text x="180" y="394" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="13.5">โอนไปยังพร้อมเพย์หมายเลข</text>
+      <text x="180" y="418" text-anchor="middle" fill="#1F2937" font-family="sans-serif" font-weight="bold" font-size="17">${recipientPhone}</text>
+      <text x="180" y="442" text-anchor="middle" fill="#1F2937" font-family="sans-serif" font-weight="bold" font-size="16">${recipientName}</text>
+      <rect x="136" y="452" width="88" height="22" rx="3" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+      <text x="180" y="459" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-size="7.5">พร้อมเพย์</text>
+      <text x="180" y="470" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-weight="bold" font-size="12.5">PromptPay</text>
+    </svg>
+  `);
 
   document.getElementById("qrBox").innerHTML = `
     <div style="background:linear-gradient(180deg,#F8FBF9 0%,#FFFFFF 100%);border:1.5px solid #CFE3D7;border-radius:16px;padding:12px;box-shadow:0 3px 10px rgba(20,69,47,0.06);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
         <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#14452F;font-size:14px;">📲 สแกน QR พร้อมเพย์เพื่อโอนเงิน</div>
-        <span style="background:#DCFCE7;color:#15803D;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;">ยอด ${finalPrice}฿</span>
+        <span style="background:#DCFCE7;color:#15803D;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;">ยอด ${finalPrice}฿</span>
       </div>
-      <div style="background:#FFF;border:1.5px solid #E5DEC9;border-radius:14px;padding:10px;text-align:center;margin-bottom:10px;">
-        <img src="${primaryQrUrl}"
-             onerror="this.onerror=null;this.src='${fallbackSvg}';"
+      <div style="background:#FAF6EE;border:1.5px solid #D4AF37;border-radius:14px;padding:10px;text-align:center;">
+        <img src="${shopQrUrl}"
+             onerror="this.onerror=null;this.src='${qrCardSvg}';"
              onclick="zoomImg(this.src)"
-             style="max-width:225px;width:100%;max-height:310px;object-fit:contain;border-radius:12px;margin:0 auto;display:block;cursor:zoom-in;" alt="QR ชำระเงิน" />
+             style="max-width:255px;width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:0 auto;display:block;cursor:zoom-in;" alt="QR ชำระเงิน" />
         <div style="font-size:11.5px;color:#526158;margin-top:6px;">แตะที่รูป QR เพื่อขยายใหญ่หรือบันทึกรูป</div>
-      </div>
-      <div class="copy-acc-bar">
-        <div style="min-width:0;">
-          <div style="font-size:12px;color:#526158;font-weight:600;">${displayAccName}</div>
-          <div id="shopAccText" style="font-family:'Prompt',sans-serif;font-weight:700;font-size:14.5px;color:#14452F;">${displayAccNo}</div>
-        </div>
-        <button type="button" class="btn-copy-acc" onclick="copyShopAcc()">คัดลอกเลข</button>
       </div>
     </div>
   `;
-}
-
-function copyShopAcc() {
-  const txt = document.getElementById("shopAccText").textContent.trim();
-  const ta = document.createElement("textarea");
-  ta.value = txt;
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); } catch (_) {}
-  document.body.removeChild(ta);
 }
 
 async function sendOrder() {
@@ -1765,7 +1685,6 @@ async function sendOrder() {
   }
 }
 
-/* ติดตามสถานะ & ประวัติ */
 function renderTracker() {
   const box = document.getElementById("orderTrackerBox");
   const orders = JSON.parse(localStorage.getItem("ks_orders") || "[]");
@@ -1843,7 +1762,6 @@ function renderHistList() {
   }).join("");
 }
 
-/* โหลดการตั้งค่าร้าน & รีวิว */
 async function loadShopConfig() {
   try {
     const res = await fetch(`${API_URL}/config`);
@@ -1923,7 +1841,6 @@ async function submitReview() {
   btn.textContent = "✅ ส่งรีวิวขึ้นหน้าเว็บ";
 }
 
-/* แชทกับร้าน */
 function getChatRoomId() {
   let id = localStorage.getItem("ks_chat_room");
   if (!id) {
