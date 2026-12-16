@@ -57,8 +57,10 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
-      border: 2px solid var(--gold); background: #FFF; flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 14px; object-fit: cover;
+      border: 2px solid #60A5FA; background: #020617; flex-shrink: 0;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.65);
+      cursor: zoom-in;
     }
     .brand-name {
       font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 16px;
@@ -443,8 +445,9 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <img class="brand-logo" src="https://raw.githubusercontent.com/kingstickerline/Shpo/main/logo.jpg"
-           onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Crect width=%2780%27 height=%2780%27 rx=%2718%27 fill=%27%2314452F%27/%3E%3Ctext x=%2740%27 y=%2752%27 text-anchor=%27middle%27 font-size=%2738%27%3E👑%3C/text%3E%3C/svg%3E'"
+      <img id="shopBrandLogo" class="brand-logo" src="https://raw.githubusercontent.com/kingstickerline/Shpo/main/king-logo.jpg"
+           onerror="this.onerror=null;this.src=buildKingLogoSvg();"
+           onclick="zoomImg(this.src)"
            alt="Kingstickerline_sofast" />
       <div style="min-width:0;">
         <div class="brand-name">Kingstickerline_sofast</div>
@@ -841,6 +844,90 @@ let selectedStar = 5;
 let chatImgFile = null;
 let deferredPrompt = null;
 let giftRecipientType = "self";
+
+function buildKingLogoSvg() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+    <defs>
+      <radialGradient id="obsidianGlow" cx="50%" cy="46%" r="54%">
+        <stop offset="0%" stop-color="#0F294A"/>
+        <stop offset="55%" stop-color="#050B14"/>
+        <stop offset="100%" stop-color="#000000"/>
+      </radialGradient>
+      <linearGradient id="royalChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F0F9FF"/>
+        <stop offset="28%" stop-color="#7DD3FC"/>
+        <stop offset="55%" stop-color="#0284C7"/>
+        <stop offset="82%" stop-color="#1E3A8A"/>
+        <stop offset="100%" stop-color="#BAE6FD"/>
+      </linearGradient>
+      <linearGradient id="sapphireVelvet" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1D4ED8"/>
+        <stop offset="100%" stop-color="#091534"/>
+      </linearGradient>
+      <filter id="royalGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background -->
+    <rect width="300" height="300" rx="48" fill="url(#obsidianGlow)"/>
+
+    <!-- Filigree Flourishes -->
+    <g stroke="url(#royalChrome)" fill="none" stroke-width="2" opacity="0.78" filter="url(#royalGlow)">
+      <path d="M92,118 C72,112 66,94 82,86 C92,81 98,93 90,99"/>
+      <path d="M208,118 C228,112 234,94 218,86 C208,81 202,93 210,99"/>
+      <path d="M74,216 C115,232 185,232 226,216"/>
+      <path d="M114,225 C138,236 162,236 186,225"/>
+    </g>
+
+    <!-- Ornate Royal Crown -->
+    <g transform="translate(150, 92)" filter="url(#royalGlow)">
+      <!-- Velvet Cap -->
+      <path d="M-44,14 C-46,-16 -22,-28 0,-28 C22,-28 46,-16 44,14 Z" fill="url(#sapphireVelvet)"/>
+      <!-- Crown Arches & Spires -->
+      <path d="M-48,16 L-56,-14 L-32,2 L-18,-24 L0,-6 L18,-24 L32,2 L56,-14 L48,16 Z" fill="url(#royalChrome)" stroke="#E0F2FE" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Center Fleur-de-lis Spire -->
+      <path d="M0,-44 L8,-26 L0,-16 L-8,-26 Z" fill="url(#royalChrome)" stroke="#FFFFFF" stroke-width="1.3"/>
+      <!-- Crown Base Band -->
+      <rect x="-47" y="15" width="94" height="13" rx="5" fill="url(#royalChrome)" stroke="#E0F2FE" stroke-width="1.5"/>
+      <!-- Sapphire & Diamond Jewels -->
+      <polygon points="0,17 5,21.5 0,26 -5,21.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1"/>
+      <circle cx="-24" cy="21.5" r="3" fill="#E0F2FE"/>
+      <circle cx="24" cy="21.5" r="3" fill="#E0F2FE"/>
+      <circle cx="-56" cy="-16" r="3.2" fill="#FFFFFF"/>
+      <circle cx="56" cy="-16" r="3.2" fill="#FFFFFF"/>
+      <circle cx="0" cy="-46" r="3.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- 3D Chrome Cursive "King" -->
+    <g filter="url(#royalGlow)">
+      <text x="150" y="198" text-anchor="middle"
+            font-family="Georgia, 'Brush Script MT', 'Times New Roman', serif"
+            font-style="italic" font-weight="bold" font-size="88"
+            fill="url(#royalChrome)" stroke="#E0F2FE" stroke-width="1.8"
+            letter-spacing="-1">King</text>
+    </g>
+
+    <!-- Subtitle: STICKER LINE -->
+    <text x="150" y="258" text-anchor="middle"
+          font-family="'Prompt', sans-serif" font-weight="600" font-size="16"
+          fill="#93C5FD" letter-spacing="5.5" opacity="0.92">STICKER LINE</text>
+
+    <!-- Lens Flares / Sparkles -->
+    <g fill="#FFFFFF">
+      <path d="M150,36 L152,44 L160,46 L152,48 L150,56 L148,48 L140,46 L148,44 Z"/>
+      <path d="M74,154 L75.6,160.4 L82,162 L75.6,163.6 L74,170 L72.4,163.6 L66,162 L72.4,160.4 Z" opacity="0.9"/>
+      <path d="M225,186 L226.5,191.5 L232,193 L226.5,194.5 L225,200 L223.5,194.5 L218,193 L223.5,191.5 Z" opacity="0.9"/>
+      <circle cx="118" cy="145" r="2.2" opacity="0.85"/>
+      <circle cx="188" cy="142" r="2.2" opacity="0.85"/>
+    </g>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
 
 function buildGuideCanvas() {
   const cv = document.createElement("canvas");
@@ -1666,17 +1753,12 @@ function renderTracker() {
   const box = document.getElementById("orderTrackerBox");
   const orders = JSON.parse(localStorage.getItem("ks_orders") || "[]");
   document.getElementById("histCnt").textContent = orders.length;
-  if (!orders.length) {
-    box.style.display = "none";
-    return;
-  }
   const latest = orders[0];
-  if (latest.dismissed) {
+  if (!latest || latest.dismissed) {
     box.style.display = "none";
     return;
   }
-
-  if (latest.status === "approved" && latest.approvedAt && (Date.now() - latest.approvedAt > 15000)) {
+  if (latest.status === "approved" && latest.approvedAt && !latest.proofUrl && (Date.now() - latest.approvedAt > 60000)) {
     box.style.display = "none";
     return;
   }
@@ -1689,29 +1771,49 @@ function renderTracker() {
       latest.approvedAt = Date.now();
       localStorage.setItem("ks_orders", JSON.stringify(orders));
     }
+    const thanksNote = (latest.deliveryNote || "จัดส่งเรียบร้อยแล้ว ขอบคุณที่อุดหนุนครับ 🙏💖").replace(/</g, "&lt;");
+    const proofHtml = latest.proofUrl ? `
+      <div style="margin-top:8px;background:#FFF;border:1.5px solid #86EFAC;border-radius:12px;padding:8px;text-align:center;">
+        <div style="font-size:12px;font-weight:700;color:#15803D;margin-bottom:5px;">📸 หลักฐานการจัดส่งของขวัญจากร้าน</div>
+        <img src="${latest.proofUrl}" onclick="zoomImg(this.src)" style="max-width:190px;max-height:240px;border-radius:10px;border:1px solid #D1FAE5;cursor:zoom-in;display:block;margin:0 auto;" alt="หลักฐานการจัดส่ง" />
+        <div style="font-size:11px;color:#526158;margin-top:4px;">แตะที่รูปเพื่อขยายใหญ่</div>
+      </div>
+    ` : "";
+
     box.innerHTML = `
       <div class="tracker-card approved">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#15803D;font-size:15px;">✅ จัดส่งของขวัญสำเร็จแล้ว! (#${latest.id})</div>
           ${closeBtnHtml}
         </div>
-        <div style="font-size:13px;color:#1F2923;margin-top:3px;">ส่งเข้าไอดี <b>${latest.lineId}</b> เรียบร้อย กดดูหลักฐานในประวัติได้เลยครับ</div>
+        <div style="font-size:13.5px;font-weight:700;color:#14452F;margin-top:4px;">🎉 ${thanksNote}</div>
+        <div style="font-size:12.5px;color:#1F2923;margin-top:2px;">ส่งเข้าไอดี <b>${latest.lineId}</b> เรียบร้อยแล้วครับ</div>
+        ${proofHtml}
         <div class="delivery-help-box">
           <div class="delivery-help-title">🎁 แชต LINE ไม่เด้ง? กดรับในกล่องของขวัญได้เลย</div>
           <div>ไปที่ <b>ตั้งค่า (ฟันเฟือง) > สติกเกอร์ / ธีม > กล่องของขวัญ</b> <a href="javascript:void(0)" onclick="openGiftModal()" style="color:#BB2528;font-weight:700;">ดูภาพขั้นตอน →</a></div>
         </div>
       </div>
     `;
-    setTimeout(() => {
-      const el = document.getElementById("orderTrackerBox");
-      if (el) el.style.display = "none";
-    }, 15000);
+  } else if (latest.status === "rejected") {
+    box.innerHTML = `
+      <div class="tracker-card" style="background:#FEF2F2;border-color:#EF4444;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#B91C1C;font-size:14.5px;">❌ ออเดอร์ถูกยกเลิก / ยอดไม่ถูกต้อง (#${latest.id})</div>
+          ${closeBtnHtml}
+        </div>
+        <div style="font-size:13px;color:#7F1D1D;margin-top:3px;">หากโอนเงินแล้วกรุณาทักแชทแจ้งแอดมินพร้อมสลิปได้เลยครับ</div>
+      </div>
+    `;
   } else {
     box.innerHTML = `
       <div class="tracker-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#92400E;font-size:14.5px;"><span class="pulse-dot"></span>กำลังตรวจสอบยอด & จัดส่ง (#${latest.id})</div>
-          ${closeBtnHtml}
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button type="button" onclick="refreshAllOrders(this)" style="border:1px solid #F59E0B;background:#FFF;color:#92400E;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer;">🔄 เช็กสถานะ</button>
+            ${closeBtnHtml}
+          </div>
         </div>
         <div style="font-size:13px;color:#526158;margin-top:3px;">ผู้รับ: <b>${latest.lineId}</b> • ยอดโอน <b>${latest.total}฿</b> (ปกติใช้เวลา 1-3 นาที)</div>
       </div>
@@ -1728,15 +1830,17 @@ function dismissTracker(orderId) {
   if (box) box.style.display = "none";
 }
 
-async function refreshAllOrders() {
+async function refreshAllOrders(btnEl) {
+  if (btnEl) btnEl.textContent = "⏳...";
   const orders = JSON.parse(localStorage.getItem("ks_orders") || "[]");
   for (const ord of orders.slice(0, 5)) {
     try {
-      const res = await fetch(`${API_URL}/order-status?id=${encodeURIComponent(ord.id)}`);
+      const res = await apiFetch(`/order-status?id=${encodeURIComponent(ord.id)}&_t=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
       if (data && data.ok) {
         ord.status = data.status;
         if (data.proofUrl) ord.proofUrl = data.proofUrl;
+        if (data.deliveryNote) ord.deliveryNote = data.deliveryNote;
       }
     } catch (_) {}
   }
@@ -1946,6 +2050,13 @@ window.addEventListener("DOMContentLoaded", () => {
   renderTracker();
   loadShopConfig();
   loadReviews();
+  refreshAllOrders();
+  setInterval(() => {
+    const orders = JSON.parse(localStorage.getItem("ks_orders") || "[]");
+    if (orders.some(o => o.status === "pending" || (o.status === "approved" && !o.proofUrl))) {
+      refreshAllOrders();
+    }
+  }, 5000);
 });
 </script>
 </body>
