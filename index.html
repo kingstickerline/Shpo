@@ -798,7 +798,26 @@
 </div>
 
 <script>
-const API_URL = "https://kingstickerline-api.rarkzaza12346.workers.dev";
+const API_ENDPOINTS = [
+  "https://kingsticker-api.rarkzaza12346.workers.dev",
+  "https://kingstickerline-api.rarkzaza12346.workers.dev"
+];
+let API_URL = API_ENDPOINTS[0];
+
+async function apiFetch(path, options) {
+  let lastErr = null;
+  for (const base of [API_URL, ...API_ENDPOINTS.filter(u => u !== API_URL)]) {
+    try {
+      const res = await fetch(`${base}${path}`, options);
+      API_URL = base;
+      return res;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Network error");
+}
+
 const RATES = [
   { c: 50, p: 20, note: "สติกเกอร์/ธีม/เพลง" },
   { c: 70, p: 35, note: "สติกเกอร์/ธีม/อิโมจิ" },
@@ -1608,7 +1627,7 @@ async function sendOrder() {
     if (slipFile) fd.append("slip", slipFile);
     if (recQrFile) fd.append("recQr", recQrFile);
 
-    const res = await fetch(`${API_URL}/order`, { method: "POST", body: fd });
+    const res = await apiFetch("/order", { method: "POST", body: fd });
     const data = await res.json();
 
     if (data && data.ok) {
@@ -1633,8 +1652,8 @@ async function sendOrder() {
     } else {
       btn.textContent = "❌ " + ((data && data.error) || "ส่งไม่สำเร็จ ลองใหม่");
     }
-  } catch (_) {
-    btn.textContent = "⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่";
+  } catch (err) {
+    btn.textContent = "⚠️ เชื่อมต่อ Worker ไม่ได้ (เช็กว่ากด Deploy แล้ว)";
   } finally {
     setTimeout(() => {
       btn.disabled = false;
