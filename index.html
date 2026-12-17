@@ -192,36 +192,51 @@
     }
     .maint-banner.active { display: block; }
 
-    /* Christmas Hero Banner */
-    .xmas-hero {
-      background: linear-gradient(135deg, #0D3523 0%, #175237 56%, #881317 100%);
-      color: #FFF; border: 1.5px solid var(--gold); border-radius: 18px;
-      padding: 14px; margin-bottom: 11px;
-      box-shadow: 0 8px 20px rgba(13, 53, 35, 0.2);
+    /* Compact Trust Bar & Live Order Ticker (คลีน กระชับ ไม่ชนแบนเนอร์สไลด์ด้านบน) */
+    .trust-strip-card {
+      background: #FFFFFF;
+      border: 1px solid #D5E2DA;
+      border-radius: 14px;
+      padding: 8px 9px;
+      margin-bottom: 11px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .xmas-ribbon {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(254, 240, 138, 0.16); border: 1px solid rgba(254, 240, 138, 0.48);
-      color: #FEF08A; font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600;
-      padding: 3px 11px; border-radius: 999px; margin-bottom: 7px;
+    .trust-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
-    .xmas-title {
-      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 16.5px;
-      line-height: 1.36; margin-bottom: 4px;
-    }
-    .xmas-sub { font-size: 12.5px; color: #E2F5EC; margin-bottom: 10px; }
-    .trust-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .trust-box {
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 10px; padding: 7px 4px; text-align: center;
-      font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 600;
-      display: flex; align-items: center; justify-content: center; gap: 4px;
+      background: #F8FBF9;
+      border: 1px solid #E2EDE6;
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      font-family: 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
     }
     .live-ticker {
-      margin-top: 9px; background: rgba(0, 0, 0, 0.24); border-radius: 999px;
-      padding: 5px 11px; font-size: 11.5px; color: #DCFCE7;
-      display: flex; align-items: center; gap: 7px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 7px;
+      background: #F0FDF4;
+      border: 1px solid #DCFCE7;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.3px;
+      font-weight: 500;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Lucky Christmas Box Banner */
@@ -281,6 +296,210 @@
     .badge-green {
       background: #DCFCE7; color: #15803D; font-family: 'Prompt', sans-serif;
       font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap;
+    }
+
+    /* =========================================================
+       LINE STORE STYLE HERO BANNER CAROUSEL (สไลด์แบนเนอร์ด้านบนแบบ LINE STORE)
+       ========================================================= */
+    .ls-hero-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 11px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      border: 1.5px solid rgba(212, 175, 55, 0.72);
+      background: #7C3AED;
+    }
+    .ls-hero-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ls-hero-track::-webkit-scrollbar { display: none; }
+    .ls-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-height: 184px;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 14px 30px 18px;
+      gap: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      color: #FFFFFF;
+    }
+    /* โทนสีพื้นหลังแบนเนอร์แบบ LINE STORE (เลือกได้จากหลังบ้าน) */
+    .ls-bg-purple  { background: linear-gradient(125deg, #7E22CE 0%, #9333EA 52%, #A855F7 100%); }
+    .ls-bg-xmas    { background: linear-gradient(125deg, #991B1B 0%, #B91C1C 48%, #14532D 100%); }
+    .ls-bg-ocean   { background: linear-gradient(125deg, #1D4ED8 0%, #2563EB 52%, #06B6D4 100%); }
+    .ls-bg-pink    { background: linear-gradient(125deg, #BE185D 0%, #EC4899 54%, #F472B6 100%); }
+    .ls-bg-sunset  { background: linear-gradient(125deg, #C2410C 0%, #EA580C 52%, #F59E0B 100%); }
+    .ls-bg-emerald { background: linear-gradient(125deg, #064E3B 0%, #047857 52%, #10B981 100%); }
+
+    /* ลวดลายประกายและวงกลมฟุ้งด้านหลังแบนเนอร์ */
+    .ls-slide::before {
+      content: "";
+      position: absolute;
+      width: 185px; height: 185px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 70%);
+      right: -12px; top: -24px;
+      pointer-events: none;
+    }
+    .ls-slide::after {
+      content: "";
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.22) 0%, rgba(254, 240, 138, 0) 72%);
+      left: -24px; bottom: -30px;
+      pointer-events: none;
+    }
+    .ls-confetti-dot {
+      position: absolute; border-radius: 3px; opacity: 0.78; pointer-events: none; z-index: 1;
+    }
+    .ls-slide-left {
+      flex: 1; min-width: 0; position: relative; z-index: 3;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .ls-cat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 2px 11px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .ls-slide-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1.18;
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      margin-bottom: 4px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ls-slide-sub {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 8px;
+      display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ls-slide-meta {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-family: 'Prompt', sans-serif;
+      font-size: 11px; font-weight: 700;
+      color: #FEF08A;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ls-slide-meta s { color: rgba(255, 255, 255, 0.65); font-weight: 500; }
+    .ls-slide-right {
+      width: 138px; height: 138px; flex-shrink: 0;
+      position: relative; z-index: 3;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ls-slide-art {
+      max-width: 132px; max-height: 132px;
+      width: auto; height: auto;
+      object-fit: contain; display: block;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+      transition: transform 0.2s ease;
+    }
+    .ls-slide:active .ls-slide-art { transform: scale(0.95); }
+    .ls-slide-theme-phone {
+      width: 78px; height: 130px; border-radius: 13px; padding: 3px;
+      background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+      border: 1.8px solid rgba(254, 240, 138, 0.85);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36);
+      overflow: hidden;
+      transform: rotate(3deg);
+    }
+    .ls-slide-theme-phone img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 9px; display: block;
+    }
+    .ls-hero-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.34); color: #FFFFFF;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+    .ls-hero-arrow.prev { left: 6px; }
+    .ls-hero-arrow.next { right: 6px; }
+    .ls-hero-arrow:active { background: rgba(15, 23, 42, 0.62); }
+    .ls-hero-dots {
+      position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); z-index: 8;
+      display: flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.22);
+    }
+    .ls-dot {
+      width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0;
+      background: rgba(255, 255, 255, 0.45); cursor: pointer;
+      transition: transform 0.2s, background 0.2s, width 0.2s;
+    }
+    .ls-dot.active {
+      background: #FFFFFF; width: 16px; border-radius: 999px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Admin Banner Manager Helpers */
+    .adm-preset-row {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px;
+    }
+    .adm-preset-chip {
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
+      border-radius: 999px; padding: 3px 8px; font-family: 'Prompt', sans-serif;
+      font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .adm-preset-chip:active { background: #ECFDF5; border-color: #14452F; color: #14452F; }
+    .adm-color-row {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 7px;
+    }
+    .adm-color-dot {
+      height: 28px; border-radius: 8px; border: 2px solid transparent; cursor: pointer;
+      position: relative;
+    }
+    .adm-color-dot.active {
+      border-color: #0F172A; box-shadow: 0 0 0 2px #FEF08A inset;
+    }
+    .adm-edit-btn {
+      border: 1px solid #0284C7; background: #E0F2FE; color: #0369A1;
+      border-radius: 7px; padding: 4px 7px; font-family: 'Prompt', sans-serif;
+      font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .adm-pin-btn {
+      border: 1px solid #D4AF37; background: #FEF9E7; color: #92400E;
+      border-radius: 7px; padding: 4px 7px; font-family: 'Prompt', sans-serif;
+      font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .adm-pin-btn.pinned {
+      background: #14452F; color: #FEF08A; border-color: #14452F;
+    }
+    .adm-ord-btn {
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
+      border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
     /* How to Order 3 Steps */
@@ -1054,7 +1273,7 @@
     }
     .star-btn.active { background: #FEF3C7; border-color: #F59E0B; font-weight: 700; }
 
-    .admin-tab-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .admin-tab-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
     .admin-tab-btn {
       background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px; padding: 7px 6px;
       font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 700; color: #475569; cursor: pointer;
@@ -1134,7 +1353,7 @@
     <div class="status-strip">
       <div id="shopStatusPill" class="status-pill">
         <span class="led-dot"></span>
-        <span id="shopStatusText">🎄 เปิดร้านพร้อมส่งไว • เทศกาลคริสต์มาส ส่งไว 1-3 นาที</span>
+        <span id="shopStatusText">เปิดร้านพร้อมส่งไว • ถูกกว่าซื้อเองสูงสุด 45%</span>
       </div>
       <button type="button" onclick="shareShopLink()" style="background:#F8FAFC;border:1px solid #CBD5E1;color:var(--green);border-radius:8px;padding:4px 9px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;">แชร์ร้าน</button>
     </div>
@@ -1145,30 +1364,32 @@
       <div id="maintNoticeText" style="font-size:13px;color:#FEE2E2;">ขออภัยในความไม่สะดวก กรุณากลับมาสั่งซื้อใหม่ภายหลังครับ</div>
     </div>
 
-    <!-- Christmas Hero Banner -->
-    <section class="xmas-hero">
-      <div class="xmas-ribbon">
-        <span class="anim-float">🎄</span>
-        <span>Merry Christmas • เปิดร้านพร้อมส่งไว</span>
-      </div>
-      <div class="xmas-title">ส่งสติกเกอร์ • อิโมจิ • ธีม • เพลงไลน์<br/>ถูกกว่าซื้อเองสูงสุด 45% ส่งไวใน 1-3 นาที</div>
-      <div class="xmas-sub">เหรียญแท้จาก LINE Store 100% ใช้งานได้ถาวร ไม่ดึงคืน • สั่งง่ายไม่ต้องแอดเพื่อน</div>
+    <!-- LINE STORE Style Hero Banner Carousel (สไลด์แบนเนอร์สินค้ามาใหม่ด้านบน • แตะเพื่อเปิดหน้าสินค้า & สั่งซื้อ) -->
+    <section class="ls-hero-wrap" id="lsHeroSection" style="display:none;">
+      <div id="lsHeroTrack" class="ls-hero-track"></div>
+      <button type="button" id="lsPrevBtn" class="ls-hero-arrow prev" onclick="stepLsHero(-1)" aria-label="สไลด์ก่อนหน้า">‹</button>
+      <button type="button" id="lsNextBtn" class="ls-hero-arrow next" onclick="stepLsHero(1)" aria-label="สไลด์ถัดไป">›</button>
+      <div id="lsHeroDots" class="ls-hero-dots"></div>
+    </section>
+
+    <!-- Compact Trust Bar & Live Order Ticker -->
+    <section class="trust-strip-card">
       <div class="trust-3grid">
         <div class="trust-box">
-          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>เหรียญแท้ 100%</span>
         </div>
         <div class="trust-box">
-          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <span>ส่งไว 1-3 นาที</span>
         </div>
         <div class="trust-box">
-          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2.3"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg>
           <span>สะสม 10 ฟรี 1</span>
         </div>
       </div>
       <div class="live-ticker">
-        <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;flex-shrink:0;"></span>
+        <span style="width:7px;height:7px;border-radius:50%;background:#22C55E;flex-shrink:0;"></span>
         <span id="liveTickerText">ล่าสุด: คุณ m*** สั่งสติกเกอร์ 50 เหรียญ (20฿) • จัดส่งสำเร็จแล้ว</span>
       </div>
     </section>
@@ -1705,9 +1926,10 @@
       </div>
 
       <div class="admin-tab-bar">
-        <button type="button" class="admin-tab-btn active" onclick="switchAdmTab('catalog', this)">1. เพิ่มสินค้า</button>
-        <button type="button" class="admin-tab-btn" onclick="switchAdmTab('alert', this)">2. แจ้งเตือนออเดอร์</button>
-        <button type="button" class="admin-tab-btn" onclick="switchAdmTab('status', this)">3. เปิด/ปิดร้าน</button>
+        <button type="button" id="admTabBtn_catalog" class="admin-tab-btn active" onclick="switchAdmTab('catalog', this)">1. เพิ่ม/แก้ไขสินค้า</button>
+        <button type="button" id="admTabBtn_topnew" class="admin-tab-btn" onclick="switchAdmTab('topnew', this)">2. 🎞️ สไลด์แบนเนอร์บน</button>
+        <button type="button" id="admTabBtn_alert" class="admin-tab-btn" onclick="switchAdmTab('alert', this)">3. แจ้งเตือนออเดอร์</button>
+        <button type="button" id="admTabBtn_status" class="admin-tab-btn" onclick="switchAdmTab('status', this)">4. เปิด/ปิดร้าน</button>
       </div>
 
       <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง (สติกเกอร์ / อิโมจิ / ธีม) -->
@@ -1752,8 +1974,16 @@
             </select>
           </div>
           <input id="admImgIn" type="text" placeholder="URL รูปปก (ระบบดึงให้อัตโนมัติเมื่อสแกนลิงก์)" style="margin-bottom:6px;" />
-          <input id="admDescIn" type="text" placeholder="คำอธิบายสั้นๆ (เช่น ดุ๊กดิ๊กมีเสียงครบ 24 ตัว)" style="margin-bottom:7px;" />
-          <button type="button" id="admSaveItemBtn" class="btn-pay" style="width:100%;padding:9px;" onclick="saveNewCatalogItem()">💾 บันทึกขึ้นหน้าร้านทันที</button>
+          <input id="admDescIn" type="text" placeholder="คำอธิบายสั้นๆ (เช่น ดุ๊กดิ๊กมีเสียงครบ 24 ตัว)" style="margin-bottom:6px;" />
+          <input id="admEditIdx" type="hidden" value="-1" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#14452F;margin-bottom:7px;cursor:pointer;">
+            <input id="admShowOnTopChk" type="checkbox" checked style="width:16px;height:16px;accent-color:#14452F;" />
+            <span>ขึ้นสไลด์แบนเนอร์ด้านบนแบบ LINE STORE ด้วย</span>
+          </label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="admSaveItemBtn" class="btn-pay" style="flex:1;padding:9px;" onclick="saveNewCatalogItem()">💾 บันทึกขึ้นหน้าร้านทันที</button>
+            <button type="button" id="admCancelEditBtn" class="btn-outline" style="display:none;padding:9px 12px;" onclick="cancelCatalogEdit()">ยกเลิก</button>
+          </div>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
@@ -1766,6 +1996,83 @@
           <input id="admSearchIn" type="text" placeholder="🔍 ค้นหาชื่อสินค้าในร้าน..." oninput="onAdmSearchInput(this.value)" style="padding:6px 9px;font-size:12.5px;" />
         </div>
         <div id="admCatList" style="max-height:280px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- Tab 2: จัดการสไลด์แบนเนอร์แบบ LINE STORE ด้านบนสุด -->
+      <div id="admTabTopNew" style="display:none;">
+        <div style="background:#FAF5FF;border:1.5px solid #C084FC;border-radius:13px;padding:10px;margin-bottom:10px;">
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#581C87;margin-bottom:6px;">🎞️ เพิ่ม / แก้ไขแบนเนอร์สไลด์แบบ LINE STORE</div>
+          <input id="admTopEditIdx" type="hidden" value="-1" />
+          <input id="admTopProductId" type="hidden" />
+          <input id="admTopAnimUrl" type="hidden" />
+          <input id="admTopSoundUrl" type="hidden" />
+          <input id="admTopHasAnim" type="hidden" value="0" />
+          <input id="admTopHasSound" type="hidden" value="0" />
+          <input id="admTopBgIn" type="hidden" value="purple" />
+
+          <div style="display:flex;gap:6px;margin-bottom:7px;">
+            <input id="admTopLineUrl" type="text" placeholder="วางลิงก์ LINE (สติกเกอร์ / อิโมจิ / ธีม) แล้วแบนเนอร์ขึ้นทันที" oninput="debouncedScanTopLink(this.value)" />
+            <button type="button" class="btn-pay" style="padding:0 12px;font-size:12px;white-space:nowrap;" onclick="scanTopLinkNow()">🔍 สแกน</button>
+          </div>
+
+          <!-- ตัวอย่างแบนเนอร์แบบ LINE STORE จริงๆ แบบเรียลไทม์ก่อนบันทึก -->
+          <div id="admTopPreviewHost" style="display:none;margin-bottom:8px;">
+            <div style="font-size:11px;font-weight:700;color:#581C87;margin-bottom:4px;" id="admTopPrevStatus">ตัวอย่างแบนเนอร์จริงที่จะแสดงด้านบนเว็บ:</div>
+            <div id="admTopLiveBanner" style="border-radius:14px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,0.16);"></div>
+          </div>
+
+          <input id="admTopNameIn" type="text" placeholder="หัวข้อใหญ่บนแบนเนอร์ (ดึงชื่อชุดอัตโนมัติ)" oninput="updateAdmTopLivePreview()" style="margin-bottom:6px;" />
+          <input id="admTopSubIn" type="text" placeholder="คำโปรยรอง เช่น สวัสดีปีใหม่ • ดุ๊กดิ๊กมีเสียง" oninput="updateAdmTopLivePreview()" style="margin-bottom:6px;" />
+
+          <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px;">ป้ายแคปซูลมุมบนซ้าย:</div>
+          <input id="admTopTagIn" type="text" value="STICKER • มาใหม่" placeholder="เช่น STICKER / ✨ สินค้ามาใหม่" oninput="updateAdmTopLivePreview()" style="margin-bottom:5px;" />
+          <div class="adm-preset-row">
+            <button type="button" class="adm-preset-chip" onclick="setTopTagPreset('STICKER')">STICKER</button>
+            <button type="button" class="adm-preset-chip" onclick="setTopTagPreset('✨ สินค้ามาใหม่')">✨ สินค้ามาใหม่</button>
+            <button type="button" class="adm-preset-chip" onclick="setTopTagPreset('🔥 มาใหม่ฮิต')">🔥 มาใหม่ฮิต</button>
+            <button type="button" class="adm-preset-chip" onclick="setTopTagPreset('THEME • มาใหม่')">THEME</button>
+            <button type="button" class="adm-preset-chip" onclick="setTopTagPreset('EMOJI • มาใหม่')">EMOJI</button>
+          </div>
+
+          <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px;">เลือกสีพื้นหลังแบนเนอร์:</div>
+          <div id="admTopColorRow" class="adm-color-row">
+            <button type="button" class="adm-color-dot ls-bg-purple active" data-bg="purple" onclick="pickTopBg('purple', this)" title="ม่วง LINE Store"></button>
+            <button type="button" class="adm-color-dot ls-bg-xmas" data-bg="xmas" onclick="pickTopBg('xmas', this)" title="คริสต์มาส แดง-เขียว"></button>
+            <button type="button" class="adm-color-dot ls-bg-ocean" data-bg="ocean" onclick="pickTopBg('ocean', this)" title="น้ำเงิน-ฟ้า"></button>
+            <button type="button" class="adm-color-dot ls-bg-pink" data-bg="pink" onclick="pickTopBg('pink', this)" title="ชมพูสดใส"></button>
+            <button type="button" class="adm-color-dot ls-bg-sunset" data-bg="sunset" onclick="pickTopBg('sunset', this)" title="ส้ม-ทอง"></button>
+            <button type="button" class="adm-color-dot ls-bg-emerald" data-bg="emerald" onclick="pickTopBg('emerald', this)" title="เขียวมรกต"></button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+            <select id="admTopCatIn" onchange="updateAdmTopLivePreview()">
+              <option value="สติกเกอร์">สติกเกอร์</option>
+              <option value="อิโมจิ">อิโมจิ</option>
+              <option value="ธีม">ธีม</option>
+            </select>
+            <select id="admTopCoinIn" onchange="updateAdmTopLivePreview()">
+              <option value="50">50 เหรียญ (20฿)</option>
+              <option value="70">70 เหรียญ (35฿)</option>
+              <option value="85">85 เหรียญ (38฿)</option>
+              <option value="100" selected>100 เหรียญ (40฿)</option>
+              <option value="120">120 เหรียญ (50฿)</option>
+              <option value="130">130 เหรียญ (55฿)</option>
+              <option value="150">150 เหรียญ (60฿)</option>
+            </select>
+          </div>
+          <input id="admTopImgIn" type="text" placeholder="URL รูปสติกเกอร์/ธีม (ระบบดึงให้เองเมื่อวางลิงก์)" oninput="updateAdmTopLivePreview()" style="margin-bottom:7px;" />
+
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="admTopSaveBtn" class="btn-pay" style="flex:1;padding:9px;" onclick="saveTopNewItem()">💾 เพิ่มขึ้นสไลด์ด้านบนทันที</button>
+            <button type="button" id="admTopCancelBtn" class="btn-outline" style="display:none;padding:9px 12px;" onclick="resetTopNewForm()">ยกเลิก</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;">📌 สไลด์ที่กำลังแสดงด้านบน (<span id="admTopCount">0</span> สไลด์)</div>
+          <span style="font-size:11px;color:#64748B;">สไลด์อัตโนมัติ + ปัดมือได้</span>
+        </div>
+        <div id="admTopList" style="max-height:260px;overflow-y:auto;"></div>
       </div>
 
       <!-- Tab 2: ทักแจ้งเตือนขึ้นเว็บลูกค้าตามเลขออเดอร์ -->
@@ -2784,6 +3091,165 @@
         try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
         activeAudio = null;
       }
+    }
+
+    /* =========================================================
+       LINE STORE STYLE HERO BANNER CAROUSEL (สไลด์แบนเนอร์ด้านบน)
+       ========================================================= */
+    const LS_BG_PALETTE = ["purple", "xmas", "ocean", "pink", "sunset", "emerald"];
+    let lsHeroActiveIdx = 0;
+    let lsHeroTotalSlides = 0;
+    let lsHeroAutoTimer = null;
+    let lsHeroScrollEndTimer = null;
+
+    function getTopNewSliderEntries() {
+      const pinned = catalogItems
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => item && item.showOnTop === true);
+      if (pinned.length) {
+        return pinned.sort((a, b) => {
+          const oa = typeof a.item.topOrder === "number" ? a.item.topOrder : 9999;
+          const ob = typeof b.item.topOrder === "number" ? b.item.topOrder : 9999;
+          if (oa !== ob) return oa - ob;
+          return a.idx - b.idx;
+        });
+      }
+      // หากยังไม่ได้เลือกปักหมุดเอง ระบบจะหยิบสินค้าในร้านมาทำสไลด์ด้านบนให้อัตโนมัติ (สูงสุด 8 ชุด)
+      const autoList = catalogItems
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => item && ["สติกเกอร์", "อิโมจิ", "ธีม"].includes(normalizeItemCat(item.cat)));
+      const newFirst = [
+        ...autoList.filter(({ item }) => !isCatalogItemHot(item)),
+        ...autoList.filter(({ item }) => isCatalogItemHot(item))
+      ];
+      return newFirst.slice(0, 8);
+    }
+
+    function buildLsSlideInnerHtml(item, slideIdx, onClickExpr) {
+      const normCat = normalizeItemCat(item.cat);
+      const isTheme = normCat === "ธีม";
+      const bgKey = LS_BG_PALETTE.includes(item.topBgTheme) ? item.topBgTheme : LS_BG_PALETTE[slideIdx % LS_BG_PALETTE.length];
+      const defaultPill = normCat === "ธีม" ? "THEME • มาใหม่" : (normCat === "อิโมจิ" ? "EMOJI • มาใหม่" : "STICKER • มาใหม่");
+      const pillTxt = String(item.topTag || "").trim() || defaultPill;
+      const subTxt = String(item.topSubtitle || "").trim() || (item.desc ? String(item.desc).slice(0, 42) : "เหรียญแท้ 100% ส่งไว 1-3 นาที");
+      const shopPrice = item.p || getRatePrice(item.c);
+      const origPrice = ORIG_MAP[item.c] || (shopPrice + 15);
+      const coverSrc = item.animUrl || item.imgUrl || "";
+      const fallbackSrc = item.imgUrl || "";
+
+      const artHtml = isTheme
+        ? `<div class="ls-slide-theme-phone"><img src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}" alt="${escHtml(item.name)}" /></div>`
+        : `<img class="ls-slide-art" src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
+
+      return `
+        <div class="ls-slide ls-bg-${bgKey}" ${onClickExpr ? `onclick="${onClickExpr}"` : ""}>
+          <span class="ls-confetti-dot" style="width:9px;height:4px;background:#FDE047;top:24px;right:152px;transform:rotate(25deg);"></span>
+          <span class="ls-confetti-dot" style="width:8px;height:4px;background:#38BDF8;top:52px;right:16px;transform:rotate(-35deg);"></span>
+          <span class="ls-confetti-dot" style="width:7px;height:7px;border-radius:50%;background:#F9A8D4;bottom:34px;right:156px;"></span>
+          <span class="ls-confetti-dot" style="width:10px;height:4px;background:#FDBA74;bottom:42px;right:14px;transform:rotate(18deg);"></span>
+          <div class="ls-slide-left">
+            <span class="ls-cat-pill">${escHtml(pillTxt)}</span>
+            <div class="ls-slide-title">${escHtml(item.name)}</div>
+            <div class="ls-slide-sub">${escHtml(subTxt)}</div>
+            <div class="ls-slide-meta">
+              <span>${item.c} เหรียญ</span>
+              <span>•</span>
+              <span>${origPrice > shopPrice ? `<s>${origPrice}฿</s> ` : ""}${shopPrice}฿</span>
+              <span>• แตะดู &amp; สั่งซื้อ ›</span>
+            </div>
+          </div>
+          <div class="ls-slide-right">
+            ${artHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateLsHeroDotsUI(idx) {
+      lsHeroActiveIdx = idx;
+      document.querySelectorAll("#lsHeroDots .ls-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+    }
+
+    function goToLsHeroSlide(idx) {
+      const track = document.getElementById("lsHeroTrack");
+      if (!track || lsHeroTotalSlides <= 0) return;
+      const safe = ((idx % lsHeroTotalSlides) + lsHeroTotalSlides) % lsHeroTotalSlides;
+      track.scrollTo({ left: safe * track.clientWidth, behavior: "smooth" });
+      updateLsHeroDotsUI(safe);
+      restartLsHeroAutoSlide();
+    }
+
+    function stepLsHero(delta) {
+      goToLsHeroSlide(lsHeroActiveIdx + delta);
+    }
+
+    function restartLsHeroAutoSlide() {
+      clearInterval(lsHeroAutoTimer);
+      if (lsHeroTotalSlides <= 1) return;
+      lsHeroAutoTimer = setInterval(() => {
+        const track = document.getElementById("lsHeroTrack");
+        if (!track || document.hidden) return;
+        const anyModalOpen = document.querySelector(".modal.open");
+        if (anyModalOpen) return;
+        const next = (lsHeroActiveIdx + 1) % lsHeroTotalSlides;
+        track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+        updateLsHeroDotsUI(next);
+      }, 4200);
+    }
+
+    function bindLsHeroScrollSync() {
+      const track = document.getElementById("lsHeroTrack");
+      if (!track || track.dataset.bound === "1") return;
+      track.dataset.bound = "1";
+      track.addEventListener("scroll", () => {
+        clearTimeout(lsHeroScrollEndTimer);
+        lsHeroScrollEndTimer = setTimeout(() => {
+          const w = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / w);
+          if (idx >= 0 && idx < lsHeroTotalSlides) updateLsHeroDotsUI(idx);
+        }, 70);
+      }, { passive: true });
+      track.addEventListener("touchstart", () => clearInterval(lsHeroAutoTimer), { passive: true });
+      track.addEventListener("touchend", () => restartLsHeroAutoSlide(), { passive: true });
+    }
+
+    function renderTopNewSlider() {
+      const sec = document.getElementById("lsHeroSection");
+      const track = document.getElementById("lsHeroTrack");
+      const dotsBox = document.getElementById("lsHeroDots");
+      const prevBtn = document.getElementById("lsPrevBtn");
+      const nextBtn = document.getElementById("lsNextBtn");
+      if (!sec || !track) return;
+
+      const entries = getTopNewSliderEntries();
+      lsHeroTotalSlides = entries.length;
+      if (!entries.length) {
+        sec.style.display = "none";
+        clearInterval(lsHeroAutoTimer);
+        return;
+      }
+
+      sec.style.display = "block";
+      track.innerHTML = entries.map(({ item, idx }, sIdx) =>
+        buildLsSlideInnerHtml(item, sIdx, `openProductDetail(${idx})`)
+      ).join("");
+
+      const multi = entries.length > 1;
+      if (prevBtn) prevBtn.style.display = multi ? "flex" : "none";
+      if (nextBtn) nextBtn.style.display = multi ? "flex" : "none";
+      if (dotsBox) {
+        dotsBox.style.display = multi ? "flex" : "none";
+        dotsBox.innerHTML = entries.map((_, i) =>
+          `<button type="button" class="ls-dot ${i === 0 ? "active" : ""}" onclick="event.stopPropagation();goToLsHeroSlide(${i})" aria-label="สไลด์ที่ ${i + 1}"></button>`
+        ).join("");
+      }
+
+      lsHeroActiveIdx = 0;
+      track.scrollLeft = 0;
+      bindLsHeroScrollSync();
+      restartLsHeroAutoSlide();
     }
 
     function renderCatalogTabs() {
@@ -4455,21 +4921,30 @@
 
     function openAdminModalUI() {
       applyDuplicateState(null);
+      cancelCatalogEdit();
+      resetTopNewForm();
       admSearchQuery = "";
       const sIn = document.getElementById("admSearchIn");
       if (sIn) sIn.value = "";
       document.getElementById("admShopStatusIn").value = shopConfig.shopStatus || "online";
       document.getElementById("admShopNoticeIn").value = shopConfig.shopNotice || "";
       renderAdminCatalogList();
+      renderAdminTopNewList();
       openM("adminModal");
     }
 
     function switchAdmTab(tab, btn) {
       document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
+      else {
+        const autoBtn = document.getElementById(`admTabBtn_${tab}`);
+        if (autoBtn) autoBtn.classList.add("active");
+      }
       document.getElementById("admTabCatalog").style.display = tab === "catalog" ? "block" : "none";
+      document.getElementById("admTabTopNew").style.display = tab === "topnew" ? "block" : "none";
       document.getElementById("admTabAlert").style.display = tab === "alert" ? "block" : "none";
       document.getElementById("admTabStatus").style.display = tab === "status" ? "block" : "none";
+      if (tab === "topnew") renderAdminTopNewList();
     }
 
     // สแกนลิงก์จากแอป LINE (ลองเรียก /line-meta ก่อน และมี LINE CDN Fallback ตรงในหน้าเว็บไม่ให้สแกนไม่พบ!)
@@ -4525,24 +5000,26 @@
     }
 
     function recheckDuplicateInputs() {
+      const editIdx = Number((document.getElementById("admEditIdx") && document.getElementById("admEditIdx").value) || -1);
       const name = document.getElementById("admNameIn").value.trim();
       const cat = document.getElementById("admCatIn").value;
       const lineUrl = document.getElementById("admLineUrl").value.trim();
       const productId = document.getElementById("admProductId").value.trim() || resolveProductIdFromItem({ lineUrl, imgUrl: document.getElementById("admImgIn").value.trim() });
-      applyDuplicateState(findDuplicateCatalogItem({ productId, cat, title: name }, lineUrl));
+      applyDuplicateState(findDuplicateCatalogItem({ productId, cat, title: name }, lineUrl, editIdx));
     }
 
     function normalizeTitleKey(t) {
       return String(t || "").toLowerCase().replace(/\s+/g, " ").trim();
     }
 
-    function findDuplicateCatalogItem(meta, rawUrl) {
+    function findDuplicateCatalogItem(meta, rawUrl, ignoreIdx = -1) {
       const pid = String((meta && meta.productId) || "").trim();
       const cat = String((meta && meta.cat) || "").trim();
       const normTitle = normalizeTitleKey(meta && meta.title);
       const normUrl = String(rawUrl || "").trim().split("?")[0];
 
-      return catalogItems.find(it => {
+      return catalogItems.find((it, i) => {
+        if (ignoreIdx >= 0 && i === ignoreIdx) return false;
         const existingPid = resolveProductIdFromItem(it);
         if (pid && existingPid && pid === existingPid && (!cat || it.cat === cat)) {
           return true;
@@ -4578,9 +5055,10 @@
           dupBox.textContent = "";
         }
         if (saveBtn) {
+          const editIdx = Number((document.getElementById("admEditIdx") && document.getElementById("admEditIdx").value) || -1);
           saveBtn.disabled = false;
           saveBtn.style.opacity = "1";
-          saveBtn.textContent = "💾 บันทึกขึ้นหน้าร้านทันที";
+          saveBtn.textContent = editIdx >= 0 ? "💾 บันทึกการแก้ไขสินค้า" : "💾 บันทึกขึ้นหน้าร้านทันที";
         }
       }
     }
@@ -4625,7 +5103,8 @@
       lastScannedThemeScreens = Array.isArray(meta.themeScreens) ? meta.themeScreens : [];
       lastScannedStickers = Array.isArray(meta.stickers) ? meta.stickers : [];
 
-      const dupItem = findDuplicateCatalogItem(meta, rawUrl);
+      const editIdxNow = Number((document.getElementById("admEditIdx") && document.getElementById("admEditIdx").value) || -1);
+      const dupItem = findDuplicateCatalogItem(meta, rawUrl, editIdxNow);
       applyDuplicateState(dupItem);
       if (dupItem) {
         document.getElementById("admScanImg").src = meta.image || "";
@@ -4726,9 +5205,11 @@
       it.badgeType = nextMode;
       it.cat = normalizeItemCat(it.cat);
       const ok = await pushCatalogToServer();
+      renderTopNewSlider();
       renderCatalogTabs();
       renderCatalogGrid();
       renderAdminCatalogList();
+      renderAdminTopNewList();
       if (ok) {
         playChime(true);
         showNotice(nextMode === "hot" ? `🔥 ย้าย "${it.name}" ไปหมวดยอดฮิตแล้ว!` : `✨ ย้าย "${it.name}" ไปหมวดมาใหม่แล้ว!`);
@@ -4795,19 +5276,27 @@
       box.innerHTML = filtered.map(({ it, idx }) => {
         const hot = isCatalogItemHot(it);
         const normCat = normalizeItemCat(it.cat);
+        const pinned = Boolean(it.showOnTop);
         return `
-          <div style="display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:7px;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1px solid ${pinned ? "#9333EA" : "#CBD5E1"};border-radius:10px;padding:7px;margin-bottom:6px;">
             ${it.imgUrl ? `<img src="${it.imgUrl}" style="width:42px;height:42px;border-radius:7px;object-fit:contain;background:#FFF;flex-shrink:0;" alt="" />` : `<div style="width:42px;height:42px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🎁</div>`}
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
               <div style="font-size:11px;color:#475569;margin-top:2px;">
                 <span class="adm-badge-tag ${hot ? "hot" : "new"}">${hot ? "🔥 ยอดฮิต" : "✨ มาใหม่"}</span>
+                ${pinned ? `<span class="adm-badge-tag" style="background:#F3E8FF;color:#6B21A8;border:1px solid #C084FC;">🎞️ สไลด์บน</span>` : ""}
                 <span>${escHtml(normCat)} • ${it.c} เหรียญ (${it.p || getRatePrice(it.c)}฿)</span>
               </div>
             </div>
             <div class="adm-item-actions">
-              <button type="button" class="adm-move-btn ${hot ? "to-new" : ""}" onclick="toggleCatalogItemMode(${idx})">${hot ? "→ มาใหม่" : "→ ยอดฮิต"}</button>
-              <button type="button" onclick="deleteCatalogItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer;">ลบ</button>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="adm-edit-btn" onclick="startEditCatalogItem(${idx})">✏️ แก้ไข</button>
+                <button type="button" class="adm-pin-btn ${pinned ? "pinned" : ""}" onclick="togglePinItemToTop(${idx})" title="แสดง/ซ่อนบนสไลด์แบนเนอร์ด้านบน">${pinned ? "🎞️ บนสุด" : "+ สไลด์บน"}</button>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="adm-move-btn ${hot ? "to-new" : ""}" style="flex:1;" onclick="toggleCatalogItemMode(${idx})">${hot ? "→ มาใหม่" : "→ ยอดฮิต"}</button>
+                <button type="button" onclick="deleteCatalogItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer;">ลบ</button>
+              </div>
             </div>
           </div>
         `;
@@ -4833,7 +5322,68 @@
       }
     }
 
+    function startEditCatalogItem(idx) {
+      const it = catalogItems[idx];
+      if (!it) return;
+      document.getElementById("admEditIdx").value = String(idx);
+      document.getElementById("admLineUrl").value = it.lineUrl || "";
+      document.getElementById("admNameIn").value = it.name || "";
+      document.getElementById("admCatIn").value = normalizeItemCat(it.cat);
+      document.getElementById("admCoinIn").value = String(it.c || 100);
+      document.getElementById("admBadgeIn").value = isCatalogItemHot(it) ? "hot" : "new";
+      document.getElementById("admImgIn").value = it.imgUrl || "";
+      document.getElementById("admDescIn").value = it.desc || "";
+      document.getElementById("admProductId").value = resolveProductIdFromItem(it);
+      document.getElementById("admAnimUrl").value = it.animUrl || "";
+      document.getElementById("admSoundUrl").value = it.soundUrl || "";
+      document.getElementById("admHasAnim").value = it.hasAnimation ? "1" : "0";
+      document.getElementById("admHasSound").value = it.hasSound ? "1" : "0";
+      const chk = document.getElementById("admShowOnTopChk");
+      if (chk) chk.checked = Boolean(it.showOnTop);
+      lastScannedStickers = Array.isArray(it.stickers) ? it.stickers : [];
+      lastScannedThemeScreens = Array.isArray(it.themeScreens) ? it.themeScreens : [];
+
+      const prev = document.getElementById("admScanPreview");
+      if (prev && it.imgUrl) {
+        prev.style.display = "flex";
+        document.getElementById("admScanImg").src = it.imgUrl;
+        document.getElementById("admScanInfo").textContent = `กำลังแก้ไข: ${it.name}`;
+      }
+      applyDuplicateState(null);
+      document.getElementById("admSaveItemBtn").textContent = "💾 บันทึกการแก้ไขสินค้า";
+      document.getElementById("admCancelEditBtn").style.display = "inline-flex";
+      document.getElementById("admTabCatalog").scrollIntoView({ behavior: "smooth", block: "start" });
+      showNotice(`กำลังแก้ไข "${it.name}"`);
+    }
+
+    function cancelCatalogEdit() {
+      const idxEl = document.getElementById("admEditIdx");
+      if (idxEl) idxEl.value = "-1";
+      const cancelBtn = document.getElementById("admCancelEditBtn");
+      if (cancelBtn) cancelBtn.style.display = "none";
+      const saveBtn = document.getElementById("admSaveItemBtn");
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.style.opacity = "1";
+        saveBtn.textContent = "💾 บันทึกขึ้นหน้าร้านทันที";
+      }
+      ["admLineUrl", "admNameIn", "admImgIn", "admDescIn", "admProductId", "admAnimUrl", "admSoundUrl"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("admHasAnim").value = "0";
+      document.getElementById("admHasSound").value = "0";
+      const chk = document.getElementById("admShowOnTopChk");
+      if (chk) chk.checked = true;
+      lastScannedThemeScreens = [];
+      lastScannedStickers = [];
+      const prev = document.getElementById("admScanPreview");
+      if (prev) prev.style.display = "none";
+      applyDuplicateState(null);
+    }
+
     async function saveNewCatalogItem() {
+      const editIdx = Number((document.getElementById("admEditIdx") && document.getElementById("admEditIdx").value) || -1);
       const name = document.getElementById("admNameIn").value.trim();
       const cat = document.getElementById("admCatIn").value;
       const c = Number(document.getElementById("admCoinIn").value);
@@ -4844,12 +5394,13 @@
       const productId = document.getElementById("admProductId").value.trim() || resolveProductIdFromItem({ imgUrl, lineUrl });
       const animUrl = document.getElementById("admAnimUrl").value.trim();
       const soundUrl = document.getElementById("admSoundUrl").value.trim();
+      const showOnTop = Boolean(document.getElementById("admShowOnTopChk") && document.getElementById("admShowOnTopChk").checked);
       let hasAnimation = document.getElementById("admHasAnim").value === "1";
       let hasSound = document.getElementById("admHasSound").value === "1";
 
       if (!name) return showNotice("กรุณากรอกชื่อสินค้าก่อนครับ", true);
 
-      const dupItem = findDuplicateCatalogItem({ productId, cat, title: name }, lineUrl);
+      const dupItem = findDuplicateCatalogItem({ productId, cat, title: name }, lineUrl, editIdx);
       if (isScannedItemDuplicate || dupItem) {
         applyDuplicateState(dupItem || { name, cat });
         return showNotice(`⛔ รายการนี้มีอยู่ในร้านแล้ว (${cat}) ไม่สามารถเพิ่มซ้ำได้ครับ`, true);
@@ -4868,40 +5419,395 @@
         lastScannedThemeScreens = buildRealThemeScreens(productId, extractThemeVersion(imgUrl), imgUrl);
       }
 
-      catalogItems.unshift({
+      const prevObj = editIdx >= 0 ? (catalogItems[editIdx] || {}) : {};
+      const defaultTag = cat === "ธีม" ? "THEME • มาใหม่" : (cat === "อิโมจิ" ? "EMOJI • มาใหม่" : "STICKER • มาใหม่");
+      const itemObj = {
+        ...prevObj,
         name, c, p: getRatePrice(c), cat, badgeType, desc, productId, lineUrl,
         imgUrl, animUrl, soundUrl, hasAnimation, hasSound,
+        showOnTop,
+        topTag: prevObj.topTag || defaultTag,
+        topSubtitle: prevObj.topSubtitle || desc || `${cat}มาใหม่ ส่งไว 1-3 นาที`,
+        topBgTheme: prevObj.topBgTheme || LS_BG_PALETTE[catalogItems.length % LS_BG_PALETTE.length],
+        topOrder: showOnTop ? (typeof prevObj.topOrder === "number" ? prevObj.topOrder : 0) : 9999,
         stickers: (cat === "สติกเกอร์" || cat === "อิโมจิ") ? lastScannedStickers : [],
         themeScreens: cat === "ธีม" ? lastScannedThemeScreens.map(sc => ({ label: sc.label, url: sc.url })) : []
-      });
+      };
+
+      if (editIdx >= 0 && catalogItems[editIdx]) {
+        catalogItems[editIdx] = itemObj;
+      } else {
+        if (showOnTop) {
+          catalogItems.forEach(x => { if (x && x.showOnTop) x.topOrder = (typeof x.topOrder === "number" ? x.topOrder : 0) + 1; });
+        }
+        catalogItems.unshift(itemObj);
+      }
+
       const ok = await pushCatalogToServer();
+      renderTopNewSlider();
       renderCatalogTabs();
       renderCatalogGrid();
       renderAdminCatalogList();
+      renderAdminTopNewList();
       if (ok) {
-        document.getElementById("admLineUrl").value = "";
-        document.getElementById("admNameIn").value = "";
-        document.getElementById("admImgIn").value = "";
-        document.getElementById("admDescIn").value = "";
-        document.getElementById("admAnimUrl").value = "";
-        document.getElementById("admSoundUrl").value = "";
-        document.getElementById("admHasAnim").value = "0";
-        document.getElementById("admHasSound").value = "0";
-        lastScannedThemeScreens = [];
-        lastScannedStickers = [];
-        applyDuplicateState(null);
-        document.getElementById("admScanPreview").style.display = "none";
-        showNotice("บันทึกสินค้าขึ้นหน้าร้านเรียบร้อย!");
+        cancelCatalogEdit();
+        showNotice(editIdx >= 0 ? "✅ บันทึกการแก้ไขสินค้าเรียบร้อย!" : "✅ บันทึกสินค้าขึ้นหน้าร้านเรียบร้อย!");
       }
     }
 
     async function deleteCatalogItem(idx) {
       catalogItems.splice(idx, 1);
       await pushCatalogToServer();
+      renderTopNewSlider();
       renderCatalogTabs();
       renderCatalogGrid();
       renderAdminCatalogList();
+      renderAdminTopNewList();
       showNotice("🗑️ ลบรายการเรียบร้อย");
+    }
+
+    // =========================================================
+    // ADMIN TAB 2: จัดการสไลด์แบนเนอร์แบบ LINE STORE ด้านบนสุด
+    // =========================================================
+    let topScanTimer = null;
+    let lastTopScannedStickers = [];
+    let lastTopScannedThemeScreens = [];
+
+    function debouncedScanTopLink(val) {
+      clearTimeout(topScanTimer);
+      if (String(val || "").includes("http")) {
+        topScanTimer = setTimeout(scanTopLinkNow, 450);
+      }
+    }
+
+    function setTopTagPreset(txt) {
+      const el = document.getElementById("admTopTagIn");
+      if (el) el.value = txt;
+      updateAdmTopLivePreview();
+    }
+
+    function pickTopBg(bgKey, btn) {
+      const hidden = document.getElementById("admTopBgIn");
+      if (hidden) hidden.value = bgKey;
+      document.querySelectorAll("#admTopColorRow .adm-color-dot").forEach(b => {
+        b.classList.toggle("active", b === btn || b.dataset.bg === bgKey);
+      });
+      updateAdmTopLivePreview();
+    }
+
+    function updateAdmTopLivePreview() {
+      const host = document.getElementById("admTopPreviewHost");
+      const bannerEl = document.getElementById("admTopLiveBanner");
+      if (!host || !bannerEl) return;
+      const name = document.getElementById("admTopNameIn").value.trim();
+      const sub = document.getElementById("admTopSubIn").value.trim();
+      const tag = document.getElementById("admTopTagIn").value.trim() || "STICKER • มาใหม่";
+      const img = document.getElementById("admTopImgIn").value.trim();
+      const c = Number(document.getElementById("admTopCoinIn").value || 100);
+      const cat = document.getElementById("admTopCatIn").value;
+      const bg = document.getElementById("admTopBgIn").value || "purple";
+
+      if (!name && !img) {
+        host.style.display = "none";
+        return;
+      }
+      host.style.display = "block";
+      bannerEl.innerHTML = buildLsSlideInnerHtml({
+        name: name || "ชื่อสินค้ามาใหม่",
+        topSubtitle: sub || "เหรียญแท้ 100% ส่งไว 1-3 นาที",
+        topTag: tag,
+        topBgTheme: bg,
+        cat,
+        c,
+        p: getRatePrice(c),
+        imgUrl: img,
+        animUrl: document.getElementById("admTopAnimUrl").value.trim()
+      }, 0, "");
+    }
+
+    async function scanTopLinkNow() {
+      const rawUrl = document.getElementById("admTopLineUrl").value.trim();
+      if (!rawUrl) return showNotice("กรุณาวางลิงก์ LINE ก่อนครับ", true);
+
+      const host = document.getElementById("admTopPreviewHost");
+      const statusEl = document.getElementById("admTopPrevStatus");
+      host.style.display = "block";
+      if (statusEl) statusEl.textContent = "⏳ กำลังดึงภาพ ชื่อชุด และราคาเหรียญจาก LINE...";
+
+      let meta = null;
+      try {
+        const res = await apiFetch(`/line-meta?url=${encodeURIComponent(rawUrl)}`);
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok) meta = data;
+      } catch (_) {}
+
+      if (!meta) meta = localExtractLineFallback(rawUrl);
+      if (!meta || normalizeItemCat(meta.cat) === "เพลงไลน์") {
+        if (statusEl) statusEl.textContent = "⚠️ ไม่พบข้อมูล กรุณาวางลิงก์สติกเกอร์ อิโมจิ หรือธีมจาก LINE";
+        return showNotice("กรุณาวางลิงก์สติกเกอร์ อิโมจิ หรือธีมจากแอป LINE ครับ", true);
+      }
+
+      const normCat = normalizeItemCat(meta.cat || "สติกเกอร์");
+      document.getElementById("admTopNameIn").value = meta.title || "";
+      document.getElementById("admTopCatIn").value = normCat;
+      document.getElementById("admTopCoinIn").value = String(meta.coins || 50);
+      document.getElementById("admTopImgIn").value = meta.image || "";
+      document.getElementById("admTopProductId").value = meta.productId || "";
+      document.getElementById("admTopAnimUrl").value = meta.animUrl || "";
+      document.getElementById("admTopSoundUrl").value = meta.audioUrl || "";
+      document.getElementById("admTopHasAnim").value = meta.hasAnimation ? "1" : "0";
+      document.getElementById("admTopHasSound").value = meta.hasSound ? "1" : "0";
+      document.getElementById("admTopTagIn").value = normCat === "ธีม" ? "THEME • มาใหม่" : (normCat === "อิโมจิ" ? "EMOJI • มาใหม่" : "STICKER • มาใหม่");
+      lastTopScannedThemeScreens = Array.isArray(meta.themeScreens) ? meta.themeScreens : [];
+      lastTopScannedStickers = Array.isArray(meta.stickers) ? meta.stickers : [];
+
+      if (normCat === "สติกเกอร์" && meta.productId && !lastTopScannedStickers.length) {
+        const pack = await fetchStickerPackSmart(meta.productId);
+        if (pack && pack.stickers && pack.stickers.length) {
+          lastTopScannedStickers = pack.stickers;
+          if (pack.title && (!meta.title || meta.title.startsWith("สติกเกอร์ LINE #"))) {
+            document.getElementById("admTopNameIn").value = pack.title;
+          }
+          if (pack.hasAnimation) document.getElementById("admTopHasAnim").value = "1";
+          if (pack.hasSound) document.getElementById("admTopHasSound").value = "1";
+        }
+      } else if (normCat === "อิโมจิ" && meta.productId && !lastTopScannedStickers.length) {
+        lastTopScannedStickers = buildRealEmojiRange(meta.productId, 40, Boolean(meta.hasAnimation));
+      } else if (normCat === "ธีม" && meta.productId && lastTopScannedThemeScreens.length < 4) {
+        lastTopScannedThemeScreens = buildRealThemeScreens(meta.productId, extractThemeVersion(meta.image), meta.image || "");
+      }
+
+      if (!document.getElementById("admTopSubIn").value.trim()) {
+        const tags = [];
+        if (document.getElementById("admTopHasAnim").value === "1") tags.push("ดุ๊กดิ๊ก");
+        if (document.getElementById("admTopHasSound").value === "1") tags.push("มีเสียง");
+        document.getElementById("admTopSubIn").value = normCat === "ธีม"
+          ? "ธีม LINE แท้ 100% ครบ 5 หน้าจอ"
+          : `${normCat}มาใหม่${tags.length ? " " + tags.join("+") : ""} • ส่งไว 1-3 นาที`;
+      }
+
+      updateAdmTopLivePreview();
+      if (statusEl) statusEl.textContent = "✅ ตัวอย่างแบนเนอร์จริง (ปรับสีพื้นหลังหรือคำโปรยแล้วกดบันทึกได้เลย):";
+      playChime(true);
+      showNotice("✅ สแกนลิงก์ LINE สำเร็จ ภาพพร้อมแสดงบนแบนเนอร์แล้ว!");
+    }
+
+    function resetTopNewForm() {
+      const idxEl = document.getElementById("admTopEditIdx");
+      if (idxEl) idxEl.value = "-1";
+      ["admTopLineUrl", "admTopNameIn", "admTopSubIn", "admTopImgIn", "admTopProductId", "admTopAnimUrl", "admTopSoundUrl"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const tagEl = document.getElementById("admTopTagIn");
+      if (tagEl) tagEl.value = "STICKER • มาใหม่";
+      pickTopBg("purple", null);
+      document.getElementById("admTopHasAnim").value = "0";
+      document.getElementById("admTopHasSound").value = "0";
+      lastTopScannedStickers = [];
+      lastTopScannedThemeScreens = [];
+      const host = document.getElementById("admTopPreviewHost");
+      if (host) host.style.display = "none";
+      const saveBtn = document.getElementById("admTopSaveBtn");
+      if (saveBtn) saveBtn.textContent = "💾 เพิ่มขึ้นสไลด์ด้านบนทันที";
+      const cancelBtn = document.getElementById("admTopCancelBtn");
+      if (cancelBtn) cancelBtn.style.display = "none";
+    }
+
+    function startEditTopNewItem(idx) {
+      const it = catalogItems[idx];
+      if (!it) return;
+      document.getElementById("admTopEditIdx").value = String(idx);
+      document.getElementById("admTopLineUrl").value = it.lineUrl || "";
+      document.getElementById("admTopNameIn").value = it.name || "";
+      document.getElementById("admTopSubIn").value = it.topSubtitle || it.desc || "";
+      document.getElementById("admTopTagIn").value = it.topTag || "STICKER • มาใหม่";
+      document.getElementById("admTopCatIn").value = normalizeItemCat(it.cat);
+      document.getElementById("admTopCoinIn").value = String(it.c || 100);
+      document.getElementById("admTopImgIn").value = it.imgUrl || "";
+      document.getElementById("admTopProductId").value = resolveProductIdFromItem(it);
+      document.getElementById("admTopAnimUrl").value = it.animUrl || "";
+      document.getElementById("admTopSoundUrl").value = it.soundUrl || "";
+      document.getElementById("admTopHasAnim").value = it.hasAnimation ? "1" : "0";
+      document.getElementById("admTopHasSound").value = it.hasSound ? "1" : "0";
+      pickTopBg(it.topBgTheme || "purple", null);
+      lastTopScannedStickers = Array.isArray(it.stickers) ? it.stickers : [];
+      lastTopScannedThemeScreens = Array.isArray(it.themeScreens) ? it.themeScreens : [];
+      document.getElementById("admTopSaveBtn").textContent = "💾 บันทึกการแก้ไขสไลด์นี้";
+      document.getElementById("admTopCancelBtn").style.display = "inline-flex";
+      const statusEl = document.getElementById("admTopPrevStatus");
+      if (statusEl) statusEl.textContent = "กำลังแก้ไขสไลด์นี้ (ดูตัวอย่างสดๆ ด้านล่าง):";
+      updateAdmTopLivePreview();
+      document.getElementById("admTabTopNew").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function saveTopNewItem() {
+      const editIdx = Number((document.getElementById("admTopEditIdx") && document.getElementById("admTopEditIdx").value) || -1);
+      const name = document.getElementById("admTopNameIn").value.trim();
+      const topSubtitle = document.getElementById("admTopSubIn").value.trim();
+      const topTag = document.getElementById("admTopTagIn").value.trim() || "STICKER • มาใหม่";
+      const topBgTheme = document.getElementById("admTopBgIn").value || "purple";
+      const cat = document.getElementById("admTopCatIn").value;
+      const c = Number(document.getElementById("admTopCoinIn").value || 100);
+      const imgUrl = document.getElementById("admTopImgIn").value.trim();
+      const lineUrl = document.getElementById("admTopLineUrl").value.trim();
+      const productId = document.getElementById("admTopProductId").value.trim() || resolveProductIdFromItem({ imgUrl, lineUrl });
+      const animUrl = document.getElementById("admTopAnimUrl").value.trim();
+      const soundUrl = document.getElementById("admTopSoundUrl").value.trim();
+      let hasAnimation = document.getElementById("admTopHasAnim").value === "1";
+      let hasSound = document.getElementById("admTopHasSound").value === "1";
+
+      if (!name) return showNotice("กรุณาวางลิงก์ LINE หรือกรอกชื่อสินค้าก่อนครับ", true);
+
+      if (cat === "สติกเกอร์" && !lastTopScannedStickers.length && productId) {
+        const fetched = await fetchStickerPackSmart(productId);
+        if (fetched && fetched.stickers && fetched.stickers.length) {
+          lastTopScannedStickers = fetched.stickers;
+          if (fetched.hasAnimation) hasAnimation = true;
+          if (fetched.hasSound) hasSound = true;
+        }
+      } else if (cat === "อิโมจิ" && !lastTopScannedStickers.length && productId) {
+        lastTopScannedStickers = buildRealEmojiRange(productId, 40, hasAnimation);
+      } else if (cat === "ธีม" && lastTopScannedThemeScreens.length < 4 && productId) {
+        lastTopScannedThemeScreens = buildRealThemeScreens(productId, extractThemeVersion(imgUrl), imgUrl);
+      }
+
+      if (editIdx >= 0 && catalogItems[editIdx]) {
+        const old = catalogItems[editIdx];
+        catalogItems[editIdx] = {
+          ...old,
+          name, c, p: getRatePrice(c), cat, imgUrl, lineUrl, productId,
+          animUrl, soundUrl, hasAnimation, hasSound,
+          showOnTop: true,
+          topTag,
+          topSubtitle: topSubtitle || old.desc || `${cat}มาใหม่ ส่งไว 1-3 นาที`,
+          topBgTheme,
+          topOrder: typeof old.topOrder === "number" ? old.topOrder : 0,
+          stickers: (cat === "สติกเกอร์" || cat === "อิโมจิ") ? (lastTopScannedStickers.length ? lastTopScannedStickers : (old.stickers || [])) : [],
+          themeScreens: cat === "ธีม" ? (lastTopScannedThemeScreens.length ? lastTopScannedThemeScreens.map(sc => ({ label: sc.label, url: sc.url })) : (old.themeScreens || [])) : []
+        };
+      } else {
+        const existingIdx = catalogItems.findIndex(it => {
+          const ep = resolveProductIdFromItem(it);
+          return (productId && ep && ep === productId && normalizeItemCat(it.cat) === cat) ||
+                 (normalizeTitleKey(it.name) === normalizeTitleKey(name) && normalizeItemCat(it.cat) === cat);
+        });
+        catalogItems.forEach(x => { if (x && x.showOnTop) x.topOrder = (typeof x.topOrder === "number" ? x.topOrder : 0) + 1; });
+
+        if (existingIdx >= 0) {
+          catalogItems[existingIdx] = {
+            ...catalogItems[existingIdx],
+            name, c, p: getRatePrice(c), cat,
+            imgUrl: imgUrl || catalogItems[existingIdx].imgUrl,
+            lineUrl: lineUrl || catalogItems[existingIdx].lineUrl,
+            showOnTop: true, topTag, topSubtitle: topSubtitle || catalogItems[existingIdx].desc || "",
+            topBgTheme, topOrder: 0
+          };
+        } else {
+          catalogItems.unshift({
+            name, c, p: getRatePrice(c), cat, badgeType: "new",
+            desc: topSubtitle || `${cat}มาใหม่ เหรียญแท้ 100% ส่งไว 1-3 นาที`,
+            productId, lineUrl, imgUrl, animUrl, soundUrl, hasAnimation, hasSound,
+            showOnTop: true, topTag, topSubtitle, topBgTheme, topOrder: 0,
+            stickers: (cat === "สติกเกอร์" || cat === "อิโมจิ") ? lastTopScannedStickers : [],
+            themeScreens: cat === "ธีม" ? lastTopScannedThemeScreens.map(sc => ({ label: sc.label, url: sc.url })) : []
+          });
+        }
+      }
+
+      const ok = await pushCatalogToServer();
+      renderTopNewSlider();
+      renderCatalogTabs();
+      renderCatalogGrid();
+      renderAdminCatalogList();
+      renderAdminTopNewList();
+      if (ok) {
+        resetTopNewForm();
+        playChime(true);
+        showNotice(editIdx >= 0 ? "✅ บันทึกการแก้ไขแบนเนอร์เรียบร้อย!" : "✅ เพิ่มแบนเนอร์ขึ้นสไลด์ด้านบนเรียบร้อย!");
+      }
+    }
+
+    async function togglePinItemToTop(idx) {
+      const it = catalogItems[idx];
+      if (!it) return;
+      if (it.showOnTop) {
+        it.showOnTop = false;
+      } else {
+        catalogItems.forEach(x => { if (x && x.showOnTop) x.topOrder = (typeof x.topOrder === "number" ? x.topOrder : 0) + 1; });
+        it.showOnTop = true;
+        it.topOrder = 0;
+        const nc = normalizeItemCat(it.cat);
+        if (!it.topTag) it.topTag = nc === "ธีม" ? "THEME • มาใหม่" : (nc === "อิโมจิ" ? "EMOJI • มาใหม่" : "STICKER • มาใหม่");
+        if (!it.topBgTheme) it.topBgTheme = LS_BG_PALETTE[idx % LS_BG_PALETTE.length];
+      }
+      const ok = await pushCatalogToServer();
+      renderTopNewSlider();
+      renderAdminCatalogList();
+      renderAdminTopNewList();
+      if (ok) {
+        playChime(true);
+        showNotice(it.showOnTop ? `🎞️ นำ "${it.name}" ขึ้นสไลด์ด้านบนแล้ว!` : `เอา "${it.name}" ออกจากสไลด์ด้านบนแล้ว`);
+      }
+    }
+
+    async function moveTopNewOrder(idx, delta) {
+      const pinned = getTopNewSliderEntries().filter(e => e.item.showOnTop === true);
+      if (pinned.length < 2) return;
+      pinned.forEach((e, i) => { e.item.topOrder = i; });
+      const pos = pinned.findIndex(e => e.idx === idx);
+      const nextPos = pos + delta;
+      if (pos < 0 || nextPos < 0 || nextPos >= pinned.length) return;
+      const tmp = pinned[pos].item.topOrder;
+      pinned[pos].item.topOrder = pinned[nextPos].item.topOrder;
+      pinned[nextPos].item.topOrder = tmp;
+      await pushCatalogToServer();
+      renderTopNewSlider();
+      renderAdminTopNewList();
+    }
+
+    function renderAdminTopNewList() {
+      const box = document.getElementById("admTopList");
+      const cntEl = document.getElementById("admTopCount");
+      if (!box) return;
+      const entries = getTopNewSliderEntries();
+      const hasExplicitPin = catalogItems.some(it => it && it.showOnTop === true);
+      if (cntEl) cntEl.textContent = entries.length;
+
+      if (!entries.length) {
+        box.innerHTML = `<div style="text-align:center;color:#64748B;font-size:12px;padding:14px;">ยังไม่มีสไลด์ วางลิงก์ LINE ด้านบนเพื่อสร้างแบนเนอร์ได้เลยครับ</div>`;
+        return;
+      }
+
+      const modeNote = !hasExplicitPin
+        ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;border-radius:9px;padding:7px 9px;font-size:11.5px;margin-bottom:7px;">ℹ️ โหมดอัตโนมัติ: กำลังดึงสินค้าในร้านมาแสดงบนสไลด์ด้านบน • หากคุณเพิ่มหรือปักหมุดเอง ระบบจะโชว์เฉพาะสไลด์ที่คุณเลือกครับ</div>`
+        : "";
+
+      box.innerHTML = modeNote + entries.map(({ item, idx }, pos) => {
+        const bgKey = LS_BG_PALETTE.includes(item.topBgTheme) ? item.topBgTheme : LS_BG_PALETTE[pos % LS_BG_PALETTE.length];
+        const tag = item.topTag || "STICKER • มาใหม่";
+        return `
+          <div style="display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:7px;margin-bottom:6px;">
+            <div class="ls-bg-${bgKey}" style="width:48px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;padding:3px;">
+              ${item.imgUrl ? `<img src="${item.imgUrl}" style="max-width:100%;max-height:100%;object-fit:contain;" alt="" />` : `<span>🎁</span>`}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pos + 1}. ${escHtml(item.name)}</div>
+              <div style="font-size:10.8px;color:#475569;margin-top:2px;">
+                <span class="adm-badge-tag new">${escHtml(tag)}</span>
+                <span>${item.c}c (${item.p || getRatePrice(item.c)}฿)</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
+              <div style="display:flex;gap:3px;justify-content:flex-end;">
+                ${hasExplicitPin ? `<button type="button" class="adm-ord-btn" onclick="moveTopNewOrder(${idx}, -1)" ${pos === 0 ? "disabled" : ""}>▲</button><button type="button" class="adm-ord-btn" onclick="moveTopNewOrder(${idx}, 1)" ${pos === entries.length - 1 ? "disabled" : ""}>▼</button>` : ""}
+                <button type="button" class="adm-edit-btn" onclick="startEditTopNewItem(${idx})">✏️ แก้ไข</button>
+              </div>
+              ${hasExplicitPin ? `<button type="button" onclick="togglePinItemToTop(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:6px;padding:3px 7px;font-size:10.5px;font-weight:700;cursor:pointer;">เอาออกจากสไลด์</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     async function sendAdminOrderAlert() {
@@ -4962,7 +5868,7 @@
           pill.classList.toggle("closed", isOff);
           document.getElementById("shopStatusText").textContent = isOff
             ? (data.shopStatusText || "ปิดปรับปรุงชั่วคราว • งดรับออเดอร์")
-            : "🎄 เปิดร้านพร้อมส่งไว • เทศกาลคริสต์มาส ส่งไว 1-3 นาที";
+            : "เปิดร้านพร้อมส่งไว • ถูกกว่าซื้อเองสูงสุด 45%";
           document.getElementById("maintBanner").classList.toggle("active", isOff);
           document.getElementById("maintNoticeText").textContent = data.shopNotice || data.shopStatusText || "ขออภัย ขณะนี้ร้านปิดปรับปรุงชั่วคราวครับ";
           const payBtn = document.getElementById("mainPayBtn");
@@ -4990,6 +5896,7 @@
           }
         }
       }
+      renderTopNewSlider();
       renderCatalogTabs();
       renderCatalogGrid();
     }
@@ -5008,6 +5915,7 @@
       initSnow();
       initLiveTicker();
       renderRates();
+      renderTopNewSlider();
       renderCatalogTabs();
       renderCatalogGrid();
       syncLuckyBanner();
