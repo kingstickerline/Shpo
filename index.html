@@ -164,7 +164,6 @@
     .item-card.locked { border-color: #86EFAC; background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%); }
     .item-thumb-box { width: 66px; height: 80px; border-radius: 10px; overflow: hidden; border: 1px solid #CBD5E1; background: #F8FAFC; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; cursor: zoom-in; }
     .item-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .item-thumb-zoom { position: absolute; bottom: 4px; right: 4px; width: 20px; height: 20px; border-radius: 999px; background: rgba(15, 23, 42, 0.72); color: #FFF; display: flex; align-items: center; justify-content: center; }
     .item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
     .item-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
     .lock-pill { display: inline-flex; align-items: center; gap: 4px; font-family: 'Prompt', sans-serif; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
@@ -178,11 +177,11 @@
     .item-coin-pill { font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--green); background: #ECFDF5; border: 1px solid #A7F3D0; padding: 3px 9px; border-radius: 8px; }
     .item-price-tag { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 15.5px; color: var(--red); }
 
-    /* คลังชุดแนะนำจากร้าน: แท็บ 2x2 แยกหมวดชัดเจน + แบ่งหน้าละ 4 ชุด */
-    .cat-tabs-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 11px; }
+    /* ชุดแนะนำจากร้าน: แท็บ 6 หมวด (2 คอลัมน์อ่านง่าย) + แบ่งหน้าละ 4 ชุด */
+    .cat-tabs-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 11px; }
     .cat-tab-btn {
       background: #F8FAFC; border: 1.5px solid #CBD5E1; color: var(--muted); border-radius: 11px;
-      padding: 8px 6px; font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 7px 6px; font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 600; cursor: pointer;
       white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .cat-tab-btn.active {
@@ -219,7 +218,7 @@
     .art-badge { position: absolute; top: 6px; left: 6px; z-index: 4; background: linear-gradient(135deg, #0F3826 0%, #14452F 100%); color: #FEF08A; border: 1px solid rgba(254, 240, 138, 0.45); font-family: 'Prompt', sans-serif; font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .art-badge.hot { background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); color: #FFF; border-color: #FCA5A5; }
     .art-feature-pills { position: absolute; top: 6px; right: 6px; z-index: 4; display: flex; gap: 3px; }
-    .art-feat-dot { width: 21px; height: 21px; border-radius: 999px; background: rgba(15, 23, 42, 0.8); color: #FEF08A; border: 1px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; }
+    .art-feat-dot { width: 21px; height: 21px; border-radius: 999px; background: rgba(15, 23, 42, 0.8); color: #FEF08A; border: 1px solid rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; }
     .art-hint-pill { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); z-index: 4; background: rgba(12, 47, 32, 0.88); color: #FFF; border: 1px solid rgba(255, 255, 255, 0.25); font-family: 'Prompt', sans-serif; font-size: 9.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
     .quick-name { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 12.5px; line-height: 1.35; margin-bottom: 4px; cursor: pointer; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 34px; }
     .quick-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 6px; }
@@ -445,14 +444,14 @@
       <div id="itemsListBox"></div>
     </section>
 
-    <!-- คลังชุดแนะนำจากร้าน (แยกหมวด 4 แท็บ + โชว์หน้าละ 4 ชุด + ปุ่มถัดไป) -->
+    <!-- ชุดแนะนำจากร้าน (6 หัวข้อชัดเจน + โชว์หน้าละ 4 ชุด + ปุ่มถัดไป) -->
     <section class="card">
       <div class="sec-title" style="align-items:flex-start;">
         <span class="sec-title-left">
           <span class="sec-ico-badge">★</span>
           <div>
-            <div>คลังชุดแนะนำจากร้าน</div>
-            <div style="font-family:'IBM Plex Sans Thai',sans-serif;font-size:11.5px;font-weight:500;color:#475569;margin-top:1px;">แยกหมวดชัดเจน • แตะรูปเพื่อลองเล่นครบทุกตัว / ดูธีมครบ 5 หน้าจอ</div>
+            <div>ชุดแนะนำจากร้าน</div>
+            <div style="font-family:'IBM Plex Sans Thai',sans-serif;font-size:11.5px;font-weight:500;color:#475569;margin-top:1px;">แยกหมวดมาใหม่ &amp; ยอดฮิตชัดเจน • แตะรูปเล่นครบทุกตัว / ดูธีมครบ 5 หน้าจอ</div>
           </div>
         </span>
         <span id="catalogTotalCountBadge" class="badge-green">0 ชุด</span>
@@ -757,13 +756,13 @@
     </div>
   </div>
 
-  <!-- Secret Owner Admin Modal (ล็อคทันทีที่ปิดหน้าต่าง) -->
+  <!-- Secret Owner Admin Modal (ล็อคทันทีที่ปิดหน้าต่าง + เช็กสินค้าซ้ำอัตโนมัติ) -->
   <div class="modal" id="adminModal" onclick="if(event.target===this)closeAdminModal()">
     <div class="modal-box" style="max-width:500px;">
       <div class="modal-head"><span>🛡️ ระบบจัดการร้านค้า (เจ้าของร้าน)</span><button type="button" class="close-x" onclick="closeAdminModal()">✕</button></div>
       <div style="background:#ECFDF5;border:1.5px solid #86EFAC;border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:12px;color:#14532D;">
         <b>🔒 ล็อครหัสผ่านเจ้าของร้านถาวร (0960453601)</b><br/>
-        <span>ระบบจะล็อคอัตโนมัติทุกครั้งที่ปิดหน้าต่างนี้ และบังคับใส่รหัสใหม่เสมอ</span>
+        <span>ล็อคอัตโนมัติทุกครั้งที่ปิดหน้าต่าง • มีระบบตรวจจับสินค้าซ้ำก่อนบันทึก</span>
       </div>
       <div class="admin-tab-bar">
         <button type="button" class="admin-tab-btn active" onclick="switchAdmTab('catalog', this)">1. เพิ่มสินค้า</button>
@@ -772,22 +771,23 @@
       </div>
       <div id="admTabCatalog">
         <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:13px;padding:10px;margin-bottom:10px;">
-          <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🔗 วางลิงก์จากแอป LINE (สแกนชื่อ + ปก + เหรียญอัตโนมัติ)</div>
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🔗 วางลิงก์จากแอป LINE (สแกน + ตรวจซ้ำอัตโนมัติ)</div>
           <div style="display:flex;gap:6px;margin-bottom:6px;">
-            <input id="admLineUrl" type="text" placeholder="วางลิงก์ line.me/S/... หรือ lin.ee/..." oninput="debouncedScanLineUrl(this.value)" />
+            <input id="admLineUrl" type="text" placeholder="วางลิงก์ line.me/S/... หรือ lin.ee/..." oninput="applyDuplicateState(null);debouncedScanLineUrl(this.value)" />
             <button type="button" class="btn-pay" style="padding:0 12px;font-size:12px;white-space:nowrap;" onclick="scanLineLinkNow()">🔍 สแกน</button>
           </div>
           <div id="admScanPreview" style="display:none;align-items:center;gap:9px;background:#FFF;border:1px solid #86EFAC;border-radius:10px;padding:7px;margin-bottom:7px;">
             <img id="admScanImg" src="" style="width:46px;height:46px;border-radius:8px;object-fit:contain;" alt="" />
             <div id="admScanInfo" style="font-size:12px;color:#14452F;font-weight:700;"></div>
           </div>
+          <div id="admDupAlert" style="display:none;background:#FEF2F2;border:1.5px solid #EF4444;border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:12px;color:#991B1B;font-weight:700;"></div>
           <input id="admProductId" type="hidden" /><input id="admAnimUrl" type="hidden" /><input id="admSoundUrl" type="hidden" /><input id="admHasAnim" type="hidden" value="0" /><input id="admHasSound" type="hidden" value="0" />
           <div style="display:grid;grid-template-columns:1.5fr 0.9fr;gap:6px;margin-bottom:6px;">
-            <input id="admNameIn" type="text" placeholder="ชื่อชุดสติกเกอร์ / อิโมจิ / ธีม" />
-            <select id="admBadgeIn"><option value="new">✨ มาใหม่ล่าสุด</option><option value="hot">🔥 ชุดสุดฮิต</option></select>
+            <input id="admNameIn" type="text" placeholder="ชื่อชุดสติกเกอร์ / อิโมจิ / ธีม" oninput="recheckDuplicateInputs()" />
+            <select id="admBadgeIn"><option value="new">✨ มาใหม่ล่าสุด</option><option value="hot">🔥 ยอดฮิต / สุดฮิต</option></select>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
-            <select id="admCatIn"><option value="สติกเกอร์">สติกเกอร์</option><option value="อิโมจิ">อิโมจิ</option><option value="ธีม">ธีม</option><option value="เพลงไลน์">เพลงไลน์</option></select>
+            <select id="admCatIn" onchange="recheckDuplicateInputs()"><option value="สติกเกอร์">สติกเกอร์</option><option value="อิโมจิ">อิโมจิ</option><option value="ธีม">ธีม</option><option value="เพลงไลน์">เพลงไลน์</option></select>
             <select id="admCoinIn">
               <option value="50">50 เหรียญ (20฿)</option><option value="70">70 เหรียญ (35฿)</option><option value="85">85 เหรียญ (38฿)</option>
               <option value="100" selected>100 เหรียญ (40฿)</option><option value="120">120 เหรียญ (50฿)</option><option value="130">130 เหรียญ (55฿)</option><option value="150">150 เหรียญ (60฿)</option>
@@ -885,19 +885,42 @@
       return m ? Number(m[1]) : 1;
     }
 
+    // แก้ปัญหาช่อง 1 (หน้าหลัก) ขึ้น [?] โดยจัดลำดับสำรองที่โหลดติดเร็วที่สุดไว้ต้นลิสต์ + ปิดท้ายด้วยรูปปกเสมอ
     function buildThemePreviewCandidates(pid, num, preferredVer = 1, coverFallback = "", extraUrls = []) {
       const p0 = pid.slice(0, 2), p1 = pid.slice(2, 4), p2 = pid.slice(4, 6);
       const pad = String(num).padStart(3, "0");
-      const vers = [preferredVer, 1, 2, 3, 4, 5].filter((v, idx, arr) => v > 0 && arr.indexOf(v) === idx);
+      const vers = [preferredVer, 1, 2, 3, 4].filter((v, idx, arr) => v > 0 && arr.indexOf(v) === idx);
       const raw = [...(Array.isArray(extraUrls) ? extraUrls : [])];
-      for (const v of vers) {
-        const base = `https://shop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/${v}`;
-        raw.push(`${base}/ANDROID/th/preview_${pad}_720x1232.png`, `${base}/ANDROID/en/preview_${pad}_720x1232.png`, `${base}/ANDROID/ja/preview_${pad}_720x1232.png`);
-        raw.push(`${base}/IOS/th/preview_${pad}_640x1136.png`, `${base}/IOS/en/preview_${pad}_640x1136.png`, `${base}/IOS/ja/preview_${pad}_640x1136.png`);
+
+      if (num === 1) {
+        const bPref = `https://shop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/${preferredVer || 1}`;
+        raw.push(
+          `${bPref}/ANDROID/th/preview_001_720x1232.png`,
+          `${bPref}/IOS/th/preview_001_640x1136.png`,
+          `${bPref}/ANDROID/en/preview_001_720x1232.png`,
+          `${bPref}/ANDROID/th/main.png`,
+          `${bPref}/WEBSTORE/icon_198x278.png`,
+          `https://themeshop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/WEBSTORE/iphone/main.png`
+        );
+        if (coverFallback) raw.push(coverFallback);
+        for (const v of vers) {
+          if (v === preferredVer) continue;
+          const b = `https://shop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/${v}`;
+          raw.push(`${b}/ANDROID/th/preview_001_720x1232.png`, `${b}/WEBSTORE/icon_198x278.png`);
+        }
+      } else {
+        for (const v of vers) {
+          const b = `https://shop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/${v}`;
+          raw.push(
+            `${b}/ANDROID/th/preview_${pad}_720x1232.png`,
+            `${b}/ANDROID/en/preview_${pad}_720x1232.png`,
+            `${b}/IOS/th/preview_${pad}_640x1136.png`,
+            `${b}/IOS/en/preview_${pad}_640x1136.png`
+          );
+        }
+        raw.push(`https://themeshop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/WEBSTORE/iphone/preview_${String(num - 1).padStart(3, "0")}.png`);
       }
-      const webBase = `https://themeshop.line-scdn.net/themeshop/v1/products/${p0}/${p1}/${p2}/${pid}/WEBSTORE/iphone`;
-      raw.push(num === 1 ? `${webBase}/main.png` : `${webBase}/preview_${String(num - 1).padStart(3, "0")}.png`);
-      if (num === 1 && coverFallback) raw.push(coverFallback);
+
       const seen = new Set();
       return raw.filter(u => {
         if (!u || typeof u !== "string" || !u.startsWith("https://") || seen.has(u)) return false;
@@ -929,6 +952,8 @@
       if (screenIdx === 4 && activeThemeScreens.length === 5) {
         activeThemeScreens = activeThemeScreens.slice(0, 4);
         renderThemeShowcase(Math.min(activeThemeCurrentIdx, 3));
+      } else if (screenIdx === 0 && activeThemeScreens[1] && activeThemeScreens[1].resolvedUrl) {
+        imgEl.src = activeThemeScreens[1].resolvedUrl;
       }
     }
 
@@ -1007,6 +1032,7 @@
     let items = [], allReviews = [];
     let catFilter = "sticker_new", catalogPage = 1;
     const CATALOG_PAGE_SIZE = 4;
+    let isScannedItemDuplicate = false;
     let receiverMode = "id", giftRecipientType = "self", currentPoints = 0, ptsTimer = null;
     let recQrFile = null, recQrDataUrl = "", appliedPromo = null, chatRoomId = "", chatImgFile = null;
     let lastKnownAdminMsgCount = 0, selectedStars = 5;
@@ -1204,10 +1230,15 @@
       renderStamps();
     }
 
+    // แยก 6 หัวข้อชัดเจน (สติกเกอร์มาใหม่/สุดฮิต, อิโมจิมาใหม่/ยอดฮิต, ธีมมาใหม่/ยอดฮิต)
     function matchCatalogTab(item, tabKey) {
       if (!item) return false;
       if (tabKey === "sticker_new") return (item.cat === "สติกเกอร์" && item.badgeType !== "hot") || item.cat === "สติกเกอร์มาใหม่";
       if (tabKey === "sticker_hot") return (item.cat === "สติกเกอร์" && item.badgeType === "hot") || item.cat === "สติกเกอร์สุดฮิต";
+      if (tabKey === "emoji_new") return (item.cat === "อิโมจิ" && item.badgeType !== "hot") || item.cat === "อิโมจิมาใหม่";
+      if (tabKey === "emoji_hot") return (item.cat === "อิโมจิ" && item.badgeType === "hot") || item.cat === "อิโมจิยอดฮิต";
+      if (tabKey === "theme_new") return (item.cat === "ธีม" && item.badgeType !== "hot") || item.cat === "ธีมมาใหม่";
+      if (tabKey === "theme_hot") return (item.cat === "ธีม" && item.badgeType === "hot") || item.cat === "ธีมยอดฮิต";
       return item.cat === tabKey;
     }
 
@@ -1224,8 +1255,10 @@
       const tabs = [
         { k: "sticker_new", label: "✨ สติกเกอร์มาใหม่" },
         { k: "sticker_hot", label: "🔥 สติกเกอร์สุดฮิต" },
-        { k: "อิโมจิ", label: "😊 อิโมจิ" },
-        { k: "ธีม", label: "🎨 ธีม LINE" }
+        { k: "emoji_new", label: "✨ อิโมจิมาใหม่" },
+        { k: "emoji_hot", label: "🔥 อิโมจิยอดฮิต" },
+        { k: "theme_new", label: "✨ ธีมมาใหม่" },
+        { k: "theme_hot", label: "🔥 ธีมยอดฮิต" }
       ];
       if (hasMelody) tabs.push({ k: "เพลงไลน์", label: "🎵 เพลงไลน์" });
       document.getElementById("catTabsRow").innerHTML = tabs.map(t => {
@@ -1257,11 +1290,13 @@
         const poseCount = Array.isArray(item.stickers) && item.stickers.length ? item.stickers.length : 0;
         const hint = isTheme ? "ดูธีมครบ 5 หน้าจอ" : (item.cat === "เพลงไลน์" ? "แตะฟังเสียงเพลง" : (poseCount ? `กดเล่นครบ ${poseCount} ตัว` : "กดเล่นครบทุกตัว"));
         const coverSrc = item.animUrl || item.imgUrl;
+        const animBadge = (item.hasAnimation || item.animUrl) ? `<span class="art-feat-dot" title="ขยับได้">▶</span>` : "";
+        const soundBadge = (item.hasSound || item.soundUrl) ? `<span class="art-feat-dot" title="มีเสียง">♪</span>` : "";
         const artContent = isTheme
           ? `<div class="theme-phone-frame"><img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}" alt="${escHtml(item.name)}" /></div>`
           : `<img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
 
-        return `<div class="quick-card"><div><div class="quick-art ${isTheme ? "theme-cover" : ""}" onclick="openProductDetail(${idx})"><span class="art-badge ${item.badgeType === "hot" ? "hot" : ""}">${item.badgeType === "hot" ? "สุดฮิต" : "มาใหม่"} • ${escHtml(item.cat)}</span>${artContent}<span class="art-hint-pill">${hint}</span></div><div class="quick-name" onclick="openProductDetail(${idx})">${escHtml(item.name)}</div><div class="quick-meta-row"><span class="quick-coin-chip">${item.c} เหรียญ</span>${saved > 0 ? `<span class="quick-save-chip">ประหยัด ${saved}฿</span>` : ""}</div></div><div class="quick-foot"><div><span class="rate-old-txt">${orig}฿</span><b class="font-head" style="color:#B91C1C;font-size:15.5px;margin-left:2px;">${shopPrice}฿</b></div><button type="button" class="btn-add-sm" onclick="addCatalogItemToCart(${idx})">+ ใส่ตะกร้า</button></div></div>`;
+        return `<div class="quick-card"><div><div class="quick-art ${isTheme ? "theme-cover" : ""}" onclick="openProductDetail(${idx})"><span class="art-badge ${item.badgeType === "hot" ? "hot" : ""}">${item.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่"} • ${escHtml(item.cat)}</span><div class="art-feature-pills">${animBadge}${soundBadge}</div>${artContent}<span class="art-hint-pill">${hint}</span></div><div class="quick-name" onclick="openProductDetail(${idx})">${escHtml(item.name)}</div><div class="quick-meta-row"><span class="quick-coin-chip">${item.c} เหรียญ</span>${saved > 0 ? `<span class="quick-save-chip">ประหยัด ${saved}฿</span>` : ""}</div></div><div class="quick-foot"><div><span class="rate-old-txt">${orig}฿</span><b class="font-head" style="color:#B91C1C;font-size:15.5px;margin-left:2px;">${shopPrice}฿</b></div><button type="button" class="btn-add-sm" onclick="addCatalogItemToCart(${idx})">+ ใส่ตะกร้า</button></div></div>`;
       }).join("");
     }
 
@@ -1742,7 +1777,7 @@
       } catch (_) { showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true); }
     }
 
-    /* SECRET OWNER ADMIN (บังคับถามรหัส 0960453601 ทุกครั้ง + ล็อคทันทีเมื่อปิด) */
+    /* SECRET OWNER ADMIN (ถามรหัส 0960453601 ทุกครั้ง + ดักสินค้าซ้ำอัตโนมัติ) */
     let secretTapCount = 0;
     function handleSecretBrandTap() {
       secretTapCount++; clearTimeout(window._ksSecTap);
@@ -1767,6 +1802,7 @@
     }
     function closeAdminModal() { activeAdminKey = ""; try { sessionStorage.removeItem("ks_admin_key"); } catch (_) {} closeM("adminModal"); }
     function openAdminModalUI() {
+      applyDuplicateState(null);
       document.getElementById("admShopStatusIn").value = shopConfig.shopStatus || "online";
       document.getElementById("admShopNoticeIn").value = shopConfig.shopNotice || "";
       renderAdminCatalogList(); openM("adminModal");
@@ -1777,6 +1813,47 @@
       document.getElementById("admTabCatalog").style.display = tab === "catalog" ? "block" : "none";
       document.getElementById("admTabAlert").style.display = tab === "alert" ? "block" : "none";
       document.getElementById("admTabStatus").style.display = tab === "status" ? "block" : "none";
+    }
+
+    function normalizeTitleKey(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+    function findDuplicateCatalogItem(meta, rawUrl) {
+      const pid = String((meta && meta.productId) || "").trim();
+      const cat = String((meta && meta.cat) || "").trim();
+      const normTitle = normalizeTitleKey(meta && meta.title);
+      const normUrl = String(rawUrl || "").trim().split("?")[0];
+      return catalogItems.find(it => {
+        const existingPid = resolveProductIdFromItem(it);
+        if (pid && existingPid && pid === existingPid && (!cat || it.cat === cat)) return true;
+        if (normUrl && (String(it.lineUrl || "").split("?")[0] === normUrl || String(it.url || "").split("?")[0] === normUrl)) return true;
+        if (normTitle && normTitle.length >= 4 && normalizeTitleKey(it.name) === normTitle && (!cat || it.cat === cat)) return true;
+        return false;
+      }) || null;
+    }
+
+    function applyDuplicateState(dupItem) {
+      const dupBox = document.getElementById("admDupAlert"), saveBtn = document.getElementById("admSaveItemBtn");
+      if (dupItem) {
+        isScannedItemDuplicate = true;
+        const badgeLbl = dupItem.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่";
+        if (dupBox) {
+          dupBox.style.display = "block";
+          dupBox.innerHTML = `⛔ รายการนี้มีอยู่ในร้านแล้ว: "${escHtml(dupItem.name)}" (${escHtml(dupItem.cat)} • ${badgeLbl}) — ไม่สามารถลงซ้ำได้ครับ`;
+        }
+        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "⛔ สินค้าซ้ำในร้าน (ลงซ้ำไม่ได้)"; }
+      } else {
+        isScannedItemDuplicate = false;
+        if (dupBox) { dupBox.style.display = "none"; dupBox.textContent = ""; }
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "💾 บันทึกขึ้นหน้าร้านทันที"; }
+      }
+    }
+
+    function recheckDuplicateInputs() {
+      const name = document.getElementById("admNameIn").value.trim();
+      const cat = document.getElementById("admCatIn").value;
+      const lineUrl = document.getElementById("admLineUrl").value.trim();
+      const productId = document.getElementById("admProductId").value.trim() || resolveProductIdFromItem({ lineUrl, imgUrl: document.getElementById("admImgIn").value.trim() });
+      applyDuplicateState(findDuplicateCatalogItem({ productId, cat, title: name }, lineUrl));
     }
 
     let scanUrlTimer = null;
@@ -1795,8 +1872,9 @@
     async function scanLineLinkNow() {
       const rawUrl = document.getElementById("admLineUrl").value.trim();
       if (!rawUrl) return showNotice("กรุณาวางลิงก์จากแอป LINE ก่อนครับ", true);
+      applyDuplicateState(null);
       const prev = document.getElementById("admScanPreview"); prev.style.display = "flex";
-      document.getElementById("admScanInfo").textContent = "กำลังสแกนข้อมูลจาก LINE...";
+      document.getElementById("admScanInfo").textContent = "กำลังสแกนและตรวจสินค้าซ้ำจาก LINE...";
       let meta = null;
       try { const res = await apiFetch(`/line-meta?url=${encodeURIComponent(rawUrl)}`); const data = await res.json().catch(() => null); if (res.ok && data && data.ok) meta = data; } catch (_) {}
       if (!meta) meta = localExtractLineFallback(rawUrl);
@@ -1814,6 +1892,15 @@
       lastScannedThemeScreens = Array.isArray(meta.themeScreens) ? meta.themeScreens : [];
       lastScannedStickers = Array.isArray(meta.stickers) ? meta.stickers : [];
 
+      const dupItem = findDuplicateCatalogItem(meta, rawUrl);
+      applyDuplicateState(dupItem);
+      if (dupItem) {
+        document.getElementById("admScanImg").src = meta.image || "";
+        document.getElementById("admScanInfo").textContent = `⛔ ซ้ำในร้าน: ${dupItem.name}`;
+        playChime(false);
+        return showNotice(`⛔ ชุดนี้มีอยู่ในร้านแล้ว (${dupItem.cat}) ไม่สามารถลงซ้ำได้ครับ`, true);
+      }
+
       if (meta.cat === "สติกเกอร์" && meta.productId && !lastScannedStickers.length) {
         const fp = await fetchStickerPackSmart(meta.productId);
         if (fp && fp.stickers && fp.stickers.length) { lastScannedStickers = fp.stickers; if (fp.title) document.getElementById("admNameIn").value = fp.title; }
@@ -1824,14 +1911,14 @@
       }
       document.getElementById("admScanImg").src = meta.image || "";
       document.getElementById("admScanInfo").textContent = `${meta.title} • ${meta.coins} เหรียญ (${getRatePrice(meta.coins)}฿)`;
-      showNotice("สแกนข้อมูลลิงก์จาก LINE สำเร็จ!");
+      showNotice("✅ สแกนสำเร็จ ไม่มีซ้ำในร้าน พร้อมบันทึกครับ!");
     }
 
     function renderAdminCatalogList() {
       document.getElementById("admCatCount").textContent = catalogItems.length;
       const box = document.getElementById("admCatList"); if (!box) return;
       box.innerHTML = !catalogItems.length ? `<div style="text-align:center;color:#64748B;font-size:12.5px;padding:12px;">ยังไม่มีสินค้าหน้าร้าน</div>`
-        : catalogItems.map((it, idx) => `<div style="display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:7px;margin-bottom:6px;">${it.imgUrl ? `<img src="${it.imgUrl}" style="width:40px;height:40px;border-radius:7px;object-fit:contain;background:#FFF;" alt="" />` : `🎁`}<div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div><div style="font-size:11.5px;color:#475569;">${escHtml(it.cat)} • ${it.c} เหรียญ (${it.p || getRatePrice(it.c)}฿)</div></div><button type="button" onclick="deleteCatalogItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">ลบ</button></div>`).join("");
+        : catalogItems.map((it, idx) => `<div style="display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:7px;margin-bottom:6px;">${it.imgUrl ? `<img src="${it.imgUrl}" style="width:40px;height:40px;border-radius:7px;object-fit:contain;background:#FFF;" alt="" />` : `🎁`}<div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div><div style="font-size:11.5px;color:#475569;">${escHtml(it.cat)} (${it.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่"}) • ${it.c} เหรียญ (${it.p || getRatePrice(it.c)}฿)</div></div><button type="button" onclick="deleteCatalogItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">ลบ</button></div>`).join("");
     }
 
     async function pushCatalogToServer() {
@@ -1844,26 +1931,40 @@
     }
 
     async function saveNewCatalogItem() {
-      const name = document.getElementById("admNameIn").value.trim(), cat = document.getElementById("admCatIn").value, c = Number(document.getElementById("admCoinIn").value), badgeType = document.getElementById("admBadgeIn").value, imgUrl = document.getElementById("admImgIn").value.trim(), desc = document.getElementById("admDescIn").value.trim();
-      const productId = document.getElementById("admProductId").value.trim() || resolveProductIdFromItem({ imgUrl });
+      const name = document.getElementById("admNameIn").value.trim(), cat = document.getElementById("admCatIn").value, c = Number(document.getElementById("admCoinIn").value), badgeType = document.getElementById("admBadgeIn").value, imgUrl = document.getElementById("admImgIn").value.trim(), desc = document.getElementById("admDescIn").value.trim(), lineUrl = document.getElementById("admLineUrl").value.trim();
+      const productId = document.getElementById("admProductId").value.trim() || resolveProductIdFromItem({ imgUrl, lineUrl });
       const animUrl = document.getElementById("admAnimUrl").value.trim(), soundUrl = document.getElementById("admSoundUrl").value.trim();
       let hasAnimation = document.getElementById("admHasAnim").value === "1", hasSound = document.getElementById("admHasSound").value === "1";
       if (!name) return showNotice("กรุณากรอกชื่อสินค้าก่อนครับ", true);
+
+      const dupItem = findDuplicateCatalogItem({ productId, cat, title: name }, lineUrl);
+      if (isScannedItemDuplicate || dupItem) {
+        applyDuplicateState(dupItem || { name, cat, badgeType });
+        playChime(false);
+        return showNotice(`⛔ รายการนี้มีอยู่ในร้านแล้ว (${cat}) ไม่สามารถลงซ้ำได้ครับ`, true);
+      }
+
       if (cat === "สติกเกอร์" && !lastScannedStickers.length && productId) { const fp = await fetchStickerPackSmart(productId); if (fp && fp.stickers) lastScannedStickers = fp.stickers; }
       else if (cat === "อิโมจิ" && !lastScannedStickers.length && productId) lastScannedStickers = buildRealEmojiRange(productId, 40, hasAnimation);
       else if (cat === "ธีม" && lastScannedThemeScreens.length < 4 && productId) lastScannedThemeScreens = buildRealThemeScreens(productId, extractThemeVersion(imgUrl), imgUrl);
 
-      catalogItems.unshift({ name, c, p: getRatePrice(c), cat, badgeType, desc, productId, imgUrl, animUrl, soundUrl, hasAnimation, hasSound, stickers: (cat === "สติกเกอร์" || cat === "อิโมจิ") ? lastScannedStickers : [], themeScreens: cat === "ธีม" ? lastScannedThemeScreens.map(sc => ({ label: sc.label, url: sc.url })) : [] });
+      catalogItems.unshift({ name, c, p: getRatePrice(c), cat, badgeType, desc, productId, lineUrl, imgUrl, animUrl, soundUrl, hasAnimation, hasSound, stickers: (cat === "สติกเกอร์" || cat === "อิโมจิ") ? lastScannedStickers : [], themeScreens: cat === "ธีม" ? lastScannedThemeScreens.map(sc => ({ label: sc.label, url: sc.url })) : [] });
       const ok = await pushCatalogToServer();
       renderCatalogTabs(); renderCatalogGrid(); renderAdminCatalogList();
       if (ok) {
-        ["admLineUrl","admNameIn","admImgIn","admDescIn","admAnimUrl","admSoundUrl"].forEach(id => document.getElementById(id).value = "");
-        lastScannedThemeScreens = []; lastScannedStickers = []; document.getElementById("admScanPreview").style.display = "none";
+        ["admLineUrl","admNameIn","admImgIn","admDescIn","admAnimUrl","admSoundUrl","admProductId"].forEach(id => document.getElementById(id).value = "");
+        lastScannedThemeScreens = []; lastScannedStickers = []; applyDuplicateState(null);
+        document.getElementById("admScanPreview").style.display = "none";
         showNotice("บันทึกสินค้าขึ้นหน้าร้านเรียบร้อย!");
       }
     }
 
-    async function deleteCatalogItem(idx) { catalogItems.splice(idx, 1); await pushCatalogToServer(); renderCatalogTabs(); renderCatalogGrid(); renderAdminCatalogList(); showNotice("🗑️ ลบรายการเรียบร้อย"); }
+    async function deleteCatalogItem(idx) {
+      catalogItems.splice(idx, 1); await pushCatalogToServer();
+      renderCatalogTabs(); renderCatalogGrid(); renderAdminCatalogList(); recheckDuplicateInputs();
+      showNotice("🗑️ ลบรายการเรียบร้อย");
+    }
+
     async function sendAdminOrderAlert() {
       const orderId = document.getElementById("admAlertOrderIn").value.trim().replace(/^#/, "").toUpperCase(), message = document.getElementById("admAlertMsgIn").value.trim();
       if (!orderId || !message) return showNotice("⚠️ กรุณากรอกเลขออเดอร์และข้อความให้ครบครับ", true);
@@ -1874,6 +1975,7 @@
         else showNotice(`❌ ${data.error || "ส่งแจ้งเตือนไม่สำเร็จ"}`, true);
       } catch (_) { showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true); }
     }
+
     async function saveAdminShopStatus() {
       const shopStatus = document.getElementById("admShopStatusIn").value, shopNotice = document.getElementById("admShopNoticeIn").value.trim();
       try {
@@ -1905,9 +2007,8 @@
         const res = await apiFetch("/catalog"), data = await res.json().catch(() => null);
         if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) catalogItems = data.items;
       } catch (_) {}
-      // หากแท็บแรกไม่มีรายการ ให้สลับไปแท็บแรกที่มีสินค้าอัตโนมัติ
       if (!catalogItems.some(it => matchCatalogTab(it, catFilter))) {
-        const order = ["sticker_new", "sticker_hot", "อิโมจิ", "ธีม", "เพลงไลน์"];
+        const order = ["sticker_new", "sticker_hot", "emoji_new", "emoji_hot", "theme_new", "theme_hot", "เพลงไลน์"];
         const firstNonEmpty = order.find(k => catalogItems.some(it => matchCatalogTab(it, k)));
         if (firstNonEmpty) catFilter = firstNonEmpty;
       }
