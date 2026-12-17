@@ -436,12 +436,12 @@
       padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
     .cat-main-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     }
     .cat-main-btn {
       background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF; border-radius: 10px; padding: 7px 3px;
-      font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700;
+      color: #FFFFFF; border-radius: 10px; padding: 8px 5px;
+      font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 700;
       cursor: pointer; text-align: center; white-space: nowrap;
       transition: transform 0.14s, background 0.15s;
     }
@@ -479,55 +479,6 @@
     }
     .cat-tab-btn.active { background: var(--green); color: #FEF08A; border-color: var(--green); }
 
-    /* Melody Card Cover & Play Button */
-    .quick-art.melody-cover {
-      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 48%, #7F1D1D 100%);
-      border-color: #D4AF37;
-    }
-    .quick-art.melody-cover::before {
-      width: 120px; height: 120px;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.3) 0%, rgba(254, 240, 138, 0) 70%);
-    }
-    .quick-art.melody-cover::after { display: none; }
-    .melody-disc-wrap {
-      width: 84px; height: 84px; border-radius: 16px; position: relative; z-index: 2;
-      border: 2.5px solid #FFFFFF; overflow: hidden;
-      background: linear-gradient(135deg, #F59E0B 0%, #EC4899 100%);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .melody-disc-wrap img {
-      width: 100%; height: 100%; object-fit: cover; filter: none; display: block;
-    }
-    .melody-play-fab {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 36px; height: 36px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.84); color: #FEF08A;
-      border: 2px solid #FEF08A; font-size: 13px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 5; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    }
-    .melody-play-fab.playing {
-      background: #DC2626; color: #FFFFFF; border-color: #FEF08A;
-    }
-    .melody-artist-sub {
-      font-size: 11px; color: #64748B; margin-top: -2px; margin-bottom: 5px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .pd-melody-box {
-      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 52%, #7F1D1D 100%);
-      border: 1.5px solid #D4AF37; border-radius: 16px; padding: 14px 12px;
-      text-align: center; color: #FFF; margin-bottom: 12px;
-    }
-    .pd-melody-art {
-      width: 126px; height: 126px; border-radius: 18px; margin: 0 auto 10px;
-      border: 2.5px solid #FEF08A; overflow: hidden;
-      background: linear-gradient(135deg, #312E81 0%, #991B1B 100%);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pd-melody-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pd-melody-audio { width: 100%; height: 38px; margin-top: 9px; border-radius: 999px; }
     .catalog-pager {
       margin-top: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #F1F5F3; border: 1px solid #D5E2DA; border-radius: 12px; padding: 7px 9px;
@@ -1132,13 +1083,13 @@
       <div id="itemsListBox"></div>
     </section>
 
-    <!-- ชุดแนะนำจากร้าน — แบบที่ 2: หัวแบนเนอร์คริสต์มาสพรีเมียม + เมโลดี้มีเสียง -->
+    <!-- ชุดแนะนำจากร้าน — หัวแบนเนอร์คริสต์มาสพรีเมียม (3 หมวด: สติกเกอร์ / อิโมจิ / ธีม) -->
     <section class="catalog-card-v2">
       <div class="catalog-banner-v2">
         <div class="catalog-banner-top">
           <div>
             <div class="catalog-banner-title">★ ชุดแนะนำจากร้าน • Kingsticker</div>
-            <div class="catalog-banner-sub">สติกเกอร์ • อิโมจิ • ธีม 5 หน้าจอ • เพลงไลน์มีเสียง</div>
+            <div class="catalog-banner-sub">สติกเกอร์ • อิโมจิ • ธีมครบ 5 หน้าจอ • แตะลองเล่นครบทุกตัว</div>
           </div>
           <span id="catalogTotalCountBadge" class="catalog-banner-count">0 ชุด</span>
         </div>
@@ -1340,13 +1291,6 @@
           <div class="line-read-time">อ่านแล้ว<br/>20:30</div>
           <div id="pdMainCover" class="line-sticker-box"></div>
         </div>
-      </div>
-
-      <!-- เวทีเพลง LINE Melody (ปกเพลงจริง + เครื่องเล่นเสียงจริง) -->
-      <div id="pdMelodyWrap" class="pd-melody-box" style="display:none;">
-        <div id="pdMelodyArt" class="pd-melody-art"></div>
-        <div id="pdMelodyArtist" style="font-size:12.5px;color:#FEF08A;font-weight:700;">LINE Melody • เสียงตัวอย่างจริง</div>
-        <div id="pdMelodyAudioWrap"></div>
       </div>
 
       <!-- ตารางสติกเกอร์ / อิโมจิ ครบทุกตัวในชุด กดเล่นได้ทุกตัวเหมือน LINE -->
@@ -1556,57 +1500,48 @@
         <button type="button" class="admin-tab-btn" onclick="switchAdmTab('status', this)">3. เปิด/ปิดร้าน</button>
       </div>
 
-      <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง (รองรับสติกเกอร์ / อิโมจิ / ธีม / เพลงไลน์เมโลดี้) -->
+      <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง (สติกเกอร์ / อิโมจิ / ธีม) -->
       <div id="admTabCatalog">
         <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:13px;padding:10px;margin-bottom:10px;">
-          <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🔗 วางลิงก์ LINE (สติกเกอร์ / อิโมจิ / ธีม / เพลงไลน์เมโลดี้)</div>
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🔗 วางลิงก์ LINE (สติกเกอร์ / อิโมจิ / ธีม)</div>
           <div style="display:flex;gap:6px;margin-bottom:6px;">
-            <input id="admLineUrl" type="text" placeholder="วางลิงก์ line.me/S/... , melody.line.me/... , lin.ee/..." oninput="applyDuplicateState(null);debouncedScanLineUrl(this.value)" />
+            <input id="admLineUrl" type="text" placeholder="วางลิงก์ line.me/S/... หรือ lin.ee/..." oninput="applyDuplicateState(null);debouncedScanLineUrl(this.value)" />
             <button type="button" class="btn-pay" style="padding:0 12px;font-size:12px;white-space:nowrap;" onclick="scanLineLinkNow()">🔍 สแกน</button>
           </div>
-          <div id="admScanPreview" style="display:none;flex-direction:column;gap:7px;background:#FFF;border:1px solid #86EFAC;border-radius:10px;padding:8px;margin-bottom:7px;">
-            <div style="display:flex;align-items:center;gap:9px;">
-              <img id="admScanImg" src="" style="width:48px;height:48px;border-radius:9px;object-fit:cover;background:#F1F5F9;" alt="" />
-              <div id="admScanInfo" style="font-size:12px;color:#14452F;font-weight:700;flex:1;min-width:0;"></div>
-            </div>
-            <audio id="admScanAudio" controls style="display:none;width:100%;height:34px;"></audio>
+          <div id="admScanPreview" style="display:none;align-items:center;gap:9px;background:#FFF;border:1px solid #86EFAC;border-radius:10px;padding:7px;margin-bottom:7px;">
+            <img id="admScanImg" src="" style="width:46px;height:46px;border-radius:8px;object-fit:contain;" alt="" />
+            <div id="admScanInfo" style="font-size:12px;color:#14452F;font-weight:700;flex:1;min-width:0;"></div>
           </div>
           <div id="admDupAlert" style="display:none;background:#FEF2F2;border:1.5px solid #EF4444;border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:12px;color:#991B1B;font-weight:700;"></div>
           <input id="admProductId" type="hidden" />
           <input id="admAnimUrl" type="hidden" />
+          <input id="admSoundUrl" type="hidden" />
           <input id="admHasAnim" type="hidden" value="0" />
           <input id="admHasSound" type="hidden" value="0" />
           <div style="display:grid;grid-template-columns:1.5fr 0.9fr;gap:6px;margin-bottom:6px;">
-            <input id="admNameIn" type="text" placeholder="ชื่อชุด / ชื่อเพลงไลน์" oninput="recheckDuplicateInputs()" />
+            <input id="admNameIn" type="text" placeholder="ชื่อชุดสติกเกอร์ / อิโมจิ / ธีม" oninput="recheckDuplicateInputs()" />
             <select id="admBadgeIn">
               <option value="new">✨ มาใหม่ล่าสุด</option>
               <option value="hot">🔥 ยอดฮิต / สุดฮิต</option>
             </select>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
-            <select id="admCatIn" onchange="onAdminCatChange()">
+            <select id="admCatIn" onchange="recheckDuplicateInputs()">
               <option value="สติกเกอร์">สติกเกอร์</option>
               <option value="อิโมจิ">อิโมจิ</option>
               <option value="ธีม">ธีม</option>
-              <option value="เพลงไลน์">🎵 เพลงไลน์ (เมโลดี้)</option>
             </select>
             <select id="admCoinIn">
               <option value="50">50 เหรียญ (20฿)</option>
               <option value="70">70 เหรียญ (35฿)</option>
-              <option value="85">85 เหรียญ (38฿)</option>
               <option value="100" selected>100 เหรียญ (40฿)</option>
               <option value="120">120 เหรียญ (50฿)</option>
               <option value="130">130 เหรียญ (55฿)</option>
               <option value="150">150 เหรียญ (60฿)</option>
             </select>
           </div>
-          <input id="admArtistIn" type="text" placeholder="ชื่อศิลปิน (สำหรับเพลงไลน์ เช่น PUN, Jeff Satur)" style="display:none;margin-bottom:6px;" />
-          <div id="admSoundRow" style="display:none;gap:6px;margin-bottom:6px;">
-            <input id="admSoundUrl" type="text" placeholder="URL ไฟล์เสียงตัวอย่าง (.m4a/.mp3 ดึงให้อัตโนมัติ)" oninput="syncAdminAudioPreview()" />
-            <button type="button" class="btn-outline" style="padding:0 10px;font-size:11.5px;white-space:nowrap;" onclick="searchMelodyAudioFromTitle()">🎵 ดึงเสียง+ปก</button>
-          </div>
           <input id="admImgIn" type="text" placeholder="URL รูปปก (ระบบดึงให้อัตโนมัติเมื่อสแกนลิงก์)" style="margin-bottom:6px;" />
-          <input id="admDescIn" type="text" placeholder="คำอธิบายสั้นๆ (เช่น เพลงไลน์เสียงจริง 85 เหรียญ)" style="margin-bottom:7px;" />
+          <input id="admDescIn" type="text" placeholder="คำอธิบายสั้นๆ (เช่น ดุ๊กดิ๊กมีเสียงครบ 24 ตัว)" style="margin-bottom:7px;" />
           <button type="button" id="admSaveItemBtn" class="btn-pay" style="width:100%;padding:9px;" onclick="saveNewCatalogItem()">💾 บันทึกขึ้นหน้าร้านทันที</button>
         </div>
 
@@ -1954,7 +1889,6 @@
     let catalogPage = 1;
     const CATALOG_PAGE_SIZE = 4;
     let isScannedItemDuplicate = false;
-    let playingMelodyIdx = -1;
     let receiverMode = "id";
     let giftRecipientType = "self";
     let currentPoints = 0;
@@ -2411,7 +2345,6 @@
     function switchCatalogMain(mainCat) {
       catMain = mainCat;
       catalogPage = 1;
-      // หากโหมดมาใหม่ไม่มีรายการแต่ยอดฮิตมี ให้สลับไปยอดฮิตอัตโนมัติ (หรือกลับกัน)
       if (!catalogItems.some(it => matchCatalogItem(it, catMain, catSub))) {
         const alt = catSub === "new" ? "hot" : "new";
         if (catalogItems.some(it => matchCatalogItem(it, catMain, alt))) catSub = alt;
@@ -2439,54 +2372,13 @@
         try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
         activeAudio = null;
       }
-      const pdAud = document.getElementById("pdMelodyAudio");
-      if (pdAud) { try { pdAud.pause(); } catch (_) {} }
-      const admAud = document.getElementById("admScanAudio");
-      if (admAud) { try { admAud.pause(); } catch (_) {} }
-      if (playingMelodyIdx !== -1) {
-        playingMelodyIdx = -1;
-        renderCatalogGrid();
-      }
-    }
-
-    function toggleCardMelody(idx, ev) {
-      if (ev) ev.stopPropagation();
-      const it = catalogItems[idx];
-      if (!it) return;
-      if (playingMelodyIdx === idx && activeAudio && !activeAudio.paused) {
-        stopAllAudio();
-        return;
-      }
-      if (activeAudio) { try { activeAudio.pause(); } catch (_) {} activeAudio = null; }
-      const url = String(it.soundUrl || it.audioUrl || "").trim();
-      if (!url || !url.startsWith("https://")) {
-        showNotice("กำลังเปิดหน้าต่างรายละเอียดเพลงครับ...");
-        openProductDetail(idx);
-        return;
-      }
-      try {
-        activeAudio = new Audio(url);
-        playingMelodyIdx = idx;
-        renderCatalogGrid();
-        activeAudio.onended = () => { playingMelodyIdx = -1; renderCatalogGrid(); };
-        activeAudio.onerror = () => { playingMelodyIdx = -1; renderCatalogGrid(); showNotice("ไม่สามารถเล่นไฟล์เสียงเพลงนี้ได้", true); };
-        activeAudio.play().catch(() => {
-          playingMelodyIdx = -1;
-          renderCatalogGrid();
-          showNotice("แตะอีกครั้งเพื่อเล่นเสียงเพลงครับ", true);
-        });
-      } catch (_) {
-        playingMelodyIdx = -1;
-        renderCatalogGrid();
-      }
     }
 
     function renderCatalogTabs() {
       const mainTabs = [
         { k: "สติกเกอร์", label: "สติกเกอร์" },
         { k: "อิโมจิ", label: "อิโมจิ" },
-        { k: "ธีม", label: "ธีม" },
-        { k: "เพลงไลน์", label: "🎵 เมโลดี้" }
+        { k: "ธีม", label: "ธีม LINE" }
       ];
       document.getElementById("catTabsRow").innerHTML = mainTabs.map(t => {
         const cnt = catalogItems.filter(it => normalizeItemCat(it.cat) === t.k).length;
@@ -2500,8 +2392,9 @@
         <button type="button" class="cat-sub-btn ${catSub === "hot" ? "active-hot" : ""}" onclick="switchCatalogSub('hot')">★ ยอดฮิตขายดี (${hotCnt})</button>
       `;
 
+      const visibleTotal = catalogItems.filter(it => ["สติกเกอร์", "อิโมจิ", "ธีม"].includes(normalizeItemCat(it.cat))).length;
       const totalBadge = document.getElementById("catalogTotalCountBadge");
-      if (totalBadge) totalBadge.textContent = `รวม ${catalogItems.length} ชุด`;
+      if (totalBadge) totalBadge.textContent = `รวม ${visibleTotal} ชุด`;
     }
 
     function renderCatalogGrid() {
@@ -2521,10 +2414,7 @@
       if (nextBtn) nextBtn.disabled = catalogPage >= totalPages;
 
       if (!list.length) {
-        const emptyHint = catMain === "เพลงไลน์"
-          ? "ยังไม่มีเพลงไลน์ในหมวดนี้ • แอดมินสามารถวางลิงก์ LINE Melody เพิ่มได้เลยครับ 🎵"
-          : "ยังไม่มีสินค้าในหมวดนี้ครับ";
-        grid.innerHTML = `<div style="grid-column:span 2;text-align:center;color:#475569;font-size:13px;padding:18px;">${emptyHint}</div>`;
+        grid.innerHTML = `<div style="grid-column:span 2;text-align:center;color:#475569;font-size:13px;padding:18px;">ยังไม่มีสินค้าในหมวดนี้ครับ</div>`;
         return;
       }
 
@@ -2534,8 +2424,6 @@
       grid.innerHTML = pageSlice.map(({ item, idx }) => {
         const normCat = normalizeItemCat(item.cat);
         const isTheme = normCat === "ธีม";
-        const isMelody = normCat === "เพลงไลน์";
-        const isPlaying = isMelody && playingMelodyIdx === idx;
         const shopPrice = item.p || getRatePrice(item.c);
         const orig = ORIG_MAP[item.c] || (shopPrice + 15);
         const saved = Math.max(0, orig - shopPrice);
@@ -2544,45 +2432,30 @@
 
         const hint = isTheme
           ? `ดูธีมครบ ${screenCount} หน้าจอ`
-          : (isMelody
-              ? (isPlaying ? "♪ กำลังเล่นตัวอย่างเพลง..." : "♪ แตะฟังตัวอย่างเพลง")
-              : (poseCount ? `กดเล่นครบ ${poseCount} ตัว` : "กดเล่นครบทุกตัว"));
+          : (poseCount ? `กดเล่นครบ ${poseCount} ตัว` : "กดเล่นครบทุกตัว");
 
         const coverSrc = item.animUrl || item.imgUrl;
-        const soundBadge = (item.hasSound || item.soundUrl || item.audioUrl || isMelody)
+        const soundBadge = (item.hasSound || item.soundUrl)
           ? `<span class="art-feat-dot" title="มีเสียง"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>`
           : "";
-        const animBadge = (!isMelody && (item.hasAnimation || item.animUrl))
+        const animBadge = (item.hasAnimation || item.animUrl)
           ? `<span class="art-feat-dot" title="ขยับได้"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`
           : "";
 
-        let artContent = "";
-        if (isTheme) {
-          artContent = `<div class="theme-phone-frame"><img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}" alt="${escHtml(item.name)}" /></div>`;
-        } else if (isMelody) {
-          artContent = `
-            <div class="melody-disc-wrap">
-              ${item.imgUrl ? `<img src="${item.imgUrl}" onerror="this.style.display='none'" alt="${escHtml(item.name)}" />` : `<span style="font-size:30px;">🎵</span>`}
-              <button type="button" class="melody-play-fab ${isPlaying ? "playing" : ""}" onclick="toggleCardMelody(${idx}, event)" aria-label="เล่นเพลง">${isPlaying ? "❚❚" : "▶"}</button>
-            </div>`;
-        } else {
-          artContent = `<img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
-        }
-
-        const artExtraClass = isTheme ? "theme-cover" : (isMelody ? "melody-cover" : "");
-        const artistLine = isMelody ? `<div class="melody-artist-sub">${escHtml(item.artist || "LINE Melody • เสียงจริง")}</div>` : "";
+        const artContent = isTheme
+          ? `<div class="theme-phone-frame"><img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}" alt="${escHtml(item.name)}" /></div>`
+          : `<img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
 
         return `
           <div class="quick-card">
             <div>
-              <div class="quick-art ${artExtraClass}" onclick="openProductDetail(${idx})">
+              <div class="quick-art ${isTheme ? "theme-cover" : ""}" onclick="openProductDetail(${idx})">
                 <span class="art-badge ${item.badgeType === "hot" ? "hot" : ""}">${item.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่"} • ${escHtml(normCat)}</span>
                 <div class="art-feature-pills">${animBadge}${soundBadge}</div>
                 ${artContent}
                 <span class="art-hint-pill">${hint}</span>
               </div>
               <div class="quick-name" onclick="openProductDetail(${idx})">${escHtml(item.name)}</div>
-              ${artistLine}
               <div class="quick-meta-row">
                 <span class="quick-coin-chip">${item.c} เหรียญ</span>
                 ${saved > 0 ? `<span class="quick-save-chip">ประหยัด ${saved}฿</span>` : ""}
@@ -2707,7 +2580,6 @@
 
       stopAllAudio();
       const mediaStage = document.getElementById("pdMediaStage");
-      const melodyWrap = document.getElementById("pdMelodyWrap");
       const packWrap = document.getElementById("pdPackWrap");
       const themeWrap = document.getElementById("pdThemeWrap");
       const packGrid = document.getElementById("pdPackGrid");
@@ -2720,32 +2592,6 @@
 
       openM("productDetailModal");
 
-      // โหมดเพลงไลน์ / LINE Melody: แสดงรูปปกเพลงจริง + เครื่องเล่นเสียงจริง
-      if (normalizeItemCat(it.cat) === "เพลงไลน์") {
-        mediaStage.style.display = "none";
-        packWrap.style.display = "none";
-        themeWrap.style.display = "none";
-        melodyWrap.style.display = "block";
-
-        const artEl = document.getElementById("pdMelodyArt");
-        artEl.innerHTML = it.imgUrl
-          ? `<img src="${it.imgUrl}" onclick="zoomImg(this.src)" style="cursor:zoom-in;" alt="${escHtml(it.name)}" />`
-          : `<span style="font-size:44px;">🎵</span>`;
-        document.getElementById("pdMelodyArtist").textContent = it.artist
-          ? `🎤 ${it.artist} • LINE Melody`
-          : "🎵 LINE Melody • กดปุ่ม Play เพื่อฟังตัวอย่างเพลง";
-
-        const sndUrl = String(it.soundUrl || it.audioUrl || "").trim();
-        const audioWrap = document.getElementById("pdMelodyAudioWrap");
-        if (sndUrl && sndUrl.startsWith("https://")) {
-          audioWrap.innerHTML = `<audio id="pdMelodyAudio" class="pd-melody-audio" controls autoplay src="${escHtml(sndUrl)}"></audio>`;
-        } else {
-          audioWrap.innerHTML = `<div style="margin-top:8px;font-size:12px;color:#FDE68A;">ยังไม่มีไฟล์เสียงตัวอย่างสำหรับเพลงนี้</div>`;
-        }
-        return;
-      }
-
-      melodyWrap.style.display = "none";
       // โหมดธีม: แสดงภาพตัวอย่างธีมจริงครบ 5 หน้าจอจาก LINE CDN (ไม่ใช้ภาพปลอม SVG!)
       if (normalizeItemCat(it.cat) === "ธีม") {
         mediaStage.style.display = "none";
@@ -3711,8 +3557,6 @@
     function closeAdminModal() {
       activeAdminKey = "";
       try { sessionStorage.removeItem("ks_admin_key"); } catch (_) {}
-      const admAud = document.getElementById("admScanAudio");
-      if (admAud) { try { admAud.pause(); } catch (_) {} }
       closeM("adminModal");
     }
 
@@ -3781,91 +3625,7 @@
           audioUrl: ""
         };
       }
-      const mMatch = u.match(/(?:melody\.line\.me\/(?:th\/)?melody\/|line\.me\/S\/melody\/|melody\?id=)([a-zA-Z0-9_-]+)/i);
-      if (mMatch) {
-        const pid = mMatch[1];
-        return {
-          title: `เพลงไลน์ LINE Melody #${pid.slice(0, 8)}`,
-          cat: "เพลงไลน์",
-          coins: 85,
-          productId: pid,
-          image: "",
-          audioUrl: "",
-          hasSound: true
-        };
-      }
       return null;
-    }
-
-    function onAdminCatChange() {
-      const cat = document.getElementById("admCatIn").value;
-      const isMel = cat === "เพลงไลน์";
-      document.getElementById("admArtistIn").style.display = isMel ? "block" : "none";
-      document.getElementById("admSoundRow").style.display = isMel ? "flex" : "none";
-      if (isMel) {
-        document.getElementById("admCoinIn").value = "85";
-        document.getElementById("admHasSound").value = "1";
-      }
-      recheckDuplicateInputs();
-    }
-
-    function syncAdminAudioPreview() {
-      const aud = document.getElementById("admScanAudio");
-      const url = (document.getElementById("admSoundUrl").value || "").trim();
-      if (!aud) return;
-      if (url && url.startsWith("https://")) {
-        aud.src = url;
-        aud.style.display = "block";
-        document.getElementById("admHasSound").value = "1";
-      } else {
-        aud.pause();
-        aud.removeAttribute("src");
-        aud.style.display = "none";
-      }
-    }
-
-    // ค้นหาปกเพลงจริงความชัดสูง + ไฟล์เสียงตัวอย่างจริง (.m4a) จาก iTunes Thailand อัตโนมัติ
-    async function fetchItunesMelodyFallback(songTitle, artistName = "") {
-      const cleanTitle = String(songTitle || "")
-        .replace(/\(.*?\)|\[.*?\]|LINE\s*MELODY|เพลงไลน์|เสียงรอสาย|เสียงเรียกเข้า|[-–|].*LINE.*/gi, "")
-        .trim();
-      const q = `${cleanTitle} ${artistName || ""}`.trim();
-      if (q.length < 2) return null;
-      try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&country=th&media=music&entity=song&limit=3`);
-        const data = await res.json().catch(() => null);
-        const track = data && Array.isArray(data.results) && data.results.find(r => r && r.previewUrl);
-        if (!track) return null;
-        return {
-          title: track.trackName || cleanTitle,
-          artist: track.artistName || artistName || "",
-          image: track.artworkUrl100 ? track.artworkUrl100.replace("100x100bb", "600x600bb") : "",
-          audioUrl: track.previewUrl || ""
-        };
-      } catch (_) {
-        return null;
-      }
-    }
-
-    async function searchMelodyAudioFromTitle() {
-      const title = document.getElementById("admNameIn").value.trim();
-      const artist = document.getElementById("admArtistIn").value.trim();
-      if (!title) return showNotice("กรุณากรอกชื่อเพลงก่อนกดดึงเสียง+ปกครับ", true);
-      showNotice("🎵 กำลังค้นหาปกเพลงและไฟล์เสียงตัวอย่างจริง...");
-      const found = await fetchItunesMelodyFallback(title, artist);
-      if (!found) return showNotice("ไม่พบไฟล์เสียงสำหรับชื่อเพลงนี้ ลองพิมพ์ชื่อเพลง+ศิลปินให้ชัดขึ้นครับ", true);
-      if (!document.getElementById("admArtistIn").value.trim() && found.artist) document.getElementById("admArtistIn").value = found.artist;
-      if (!document.getElementById("admImgIn").value.trim() && found.image) {
-        document.getElementById("admImgIn").value = found.image;
-        document.getElementById("admScanImg").src = found.image;
-      }
-      if (found.audioUrl) {
-        document.getElementById("admSoundUrl").value = found.audioUrl;
-        syncAdminAudioPreview();
-      }
-      document.getElementById("admScanPreview").style.display = "flex";
-      document.getElementById("admScanInfo").textContent = `${title}${found.artist ? " - " + found.artist : ""} • 85 เหรียญ (38฿) • พร้อมเสียงจริง!`;
-      showNotice("✅ ดึงปกเพลงและไฟล์เสียงจริงสำเร็จ กดปุ่ม Play ลองฟังได้เลย!");
     }
 
     function recheckDuplicateInputs() {
@@ -3934,8 +3694,14 @@
       if (!rawUrl) return showNotice("กรุณาวางลิงก์จากแอป LINE ก่อนครับ", true);
 
       applyDuplicateState(null);
+      document.getElementById("admNameIn").value = "";
+      document.getElementById("admImgIn").value = "";
+      document.getElementById("admSoundUrl").value = "";
+      document.getElementById("admDescIn").value = "";
+
       const prev = document.getElementById("admScanPreview");
       prev.style.display = "flex";
+      document.getElementById("admScanImg").src = "";
       document.getElementById("admScanInfo").textContent = "กำลังสแกนข้อมูล ชื่อชุด เหรียญ เสียง และภาพตัวอย่างจาก LINE...";
 
       let meta = null;
@@ -3946,23 +3712,20 @@
       } catch (_) {}
 
       if (!meta) meta = localExtractLineFallback(rawUrl);
-      if (!meta) {
+      if (!meta || normalizeItemCat(meta.cat) === "เพลงไลน์") {
         prev.style.display = "none";
-        return showNotice("สแกนลิงก์ไม่พบ กรุณาคัดลอกลิงก์เต็มจากปุ่มแชร์ในแอป LINE ครับ", true);
+        return showNotice("กรุณาวางลิงก์สติกเกอร์ อิโมจิ หรือธีมจากแอป LINE ครับ", true);
       }
 
       document.getElementById("admNameIn").value = meta.title || "";
       document.getElementById("admCatIn").value = normalizeItemCat(meta.cat || "สติกเกอร์");
-      onAdminCatChange();
-      document.getElementById("admCoinIn").value = String(meta.coins || (normalizeItemCat(meta.cat) === "เพลงไลน์" ? 85 : 50));
+      document.getElementById("admCoinIn").value = String(meta.coins || 50);
       document.getElementById("admImgIn").value = meta.image || "";
-      document.getElementById("admArtistIn").value = meta.artist || "";
       document.getElementById("admProductId").value = meta.productId || "";
       document.getElementById("admAnimUrl").value = meta.animUrl || "";
       document.getElementById("admSoundUrl").value = meta.audioUrl || "";
       document.getElementById("admHasAnim").value = meta.hasAnimation ? "1" : "0";
-      document.getElementById("admHasSound").value = (meta.hasSound || meta.audioUrl || normalizeItemCat(meta.cat) === "เพลงไลน์") ? "1" : "0";
-      syncAdminAudioPreview();
+      document.getElementById("admHasSound").value = meta.hasSound ? "1" : "0";
       lastScannedThemeScreens = Array.isArray(meta.themeScreens) ? meta.themeScreens : [];
       lastScannedStickers = Array.isArray(meta.stickers) ? meta.stickers : [];
 
@@ -4017,27 +3780,6 @@
         if (!lastScannedStickers.length) {
           lastScannedStickers = buildRealEmojiRange(meta.productId, 40, Boolean(meta.hasAnimation));
         }
-      } else if (normalizeItemCat(meta.cat) === "เพลงไลน์") {
-        // หากลิงก์ LINE Melody ยังไม่มีไฟล์เสียงหรือปกเพลง ให้ช่วยดึงปกชัด + เสียงตัวอย่างจริงจาก iTunes Thailand อัตโนมัติ
-        if ((!meta.audioUrl || !meta.image) && meta.title && !meta.title.startsWith("เพลงไลน์ LINE Melody #")) {
-          const itunes = await fetchItunesMelodyFallback(meta.title, meta.artist || "");
-          if (itunes) {
-            if (!meta.audioUrl && itunes.audioUrl) {
-              meta.audioUrl = itunes.audioUrl;
-              document.getElementById("admSoundUrl").value = itunes.audioUrl;
-            }
-            if (!meta.image && itunes.image) {
-              meta.image = itunes.image;
-              document.getElementById("admImgIn").value = itunes.image;
-            }
-            if (!meta.artist && itunes.artist) {
-              meta.artist = itunes.artist;
-              document.getElementById("admArtistIn").value = itunes.artist;
-            }
-          }
-        }
-        syncAdminAudioPreview();
-        extraDesc = `เพลงไลน์ LINE Melody แท้ 100%${meta.artist ? " ศิลปิน " + meta.artist : ""} กดฟังตัวอย่างเสียงได้ทันที`;
       }
 
       if (meta.cat === "ธีม" && lastScannedThemeScreens.length) {
@@ -4104,7 +3846,6 @@
       const badgeType = document.getElementById("admBadgeIn").value;
       const imgUrl = document.getElementById("admImgIn").value.trim();
       const desc = document.getElementById("admDescIn").value.trim();
-      const artist = document.getElementById("admArtistIn").value.trim();
       const lineUrl = document.getElementById("admLineUrl").value.trim();
       const productId = document.getElementById("admProductId").value.trim() || resolveProductIdFromItem({ imgUrl, lineUrl });
       const animUrl = document.getElementById("admAnimUrl").value.trim();
@@ -4133,9 +3874,8 @@
         lastScannedThemeScreens = buildRealThemeScreens(productId, extractThemeVersion(imgUrl), imgUrl);
       }
 
-      if (cat === "เพลงไลน์" && soundUrl) hasSound = true;
       catalogItems.unshift({
-        name, artist, c, p: getRatePrice(c), cat, badgeType, desc, productId, lineUrl,
+        name, c, p: getRatePrice(c), cat, badgeType, desc, productId, lineUrl,
         imgUrl, animUrl, soundUrl, hasAnimation, hasSound,
         stickers: (cat === "สติกเกอร์" || cat === "อิโมจิ") ? lastScannedStickers : [],
         themeScreens: cat === "ธีม" ? lastScannedThemeScreens.map(sc => ({ label: sc.label, url: sc.url })) : []
@@ -4151,8 +3891,6 @@
         document.getElementById("admDescIn").value = "";
         document.getElementById("admAnimUrl").value = "";
         document.getElementById("admSoundUrl").value = "";
-        document.getElementById("admArtistIn").value = "";
-        syncAdminAudioPreview();
         document.getElementById("admHasAnim").value = "0";
         document.getElementById("admHasSound").value = "0";
         lastScannedThemeScreens = [];
@@ -4249,7 +3987,7 @@
         }
       } catch (_) {}
       if (!catalogItems.some(it => matchCatalogItem(it, catMain, catSub))) {
-        const mainOrder = ["สติกเกอร์", "อิโมจิ", "ธีม", "เพลงไลน์"];
+        const mainOrder = ["สติกเกอร์", "อิโมจิ", "ธีม"];
         outer: for (const m of mainOrder) {
           for (const s of ["new", "hot"]) {
             if (catalogItems.some(it => matchCatalogItem(it, m, s))) {
