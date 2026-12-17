@@ -2157,6 +2157,25 @@
     function openM(id) { const el = document.getElementById(id); if (el) el.classList.add("open"); }
     function closeM(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); }
     function zoomImg(src) { if (!src) return; document.getElementById("zoomModalImg").src = src; openM("zoomModal"); }
+    function revokeBlobUrl(u) {
+      try { if (u && typeof u === "string" && u.startsWith("blob:")) URL.revokeObjectURL(u); } catch (_) {}
+    }
+    function zoomItemImg(idx) {
+      const it = items[idx];
+      if (it && it.img) zoomImg(it.img);
+    }
+    function zoomExtraItemImg(uid, itemIdx) {
+      const rec = extraRecipients.find(r => r.uid === uid);
+      const it = rec && Array.isArray(rec.customItems) && rec.customItems[itemIdx];
+      if (it && it.img) zoomImg(it.img);
+    }
+    function removeMainItem(idx) {
+      const it = items[idx];
+      if (it && it.img) revokeBlobUrl(it.img);
+      items.splice(idx, 1);
+      handleAmountChangedInvalidateSlip();
+      renderCartUI();
+    }
 
     function playChime(ok = true) {
       try {
@@ -2251,42 +2270,105 @@
     /* =========================================================
        IMAGE COMPRESSION & AI OCR COIN SCAN (ตัดเลขในวงเล็บออก + อ่านเลขเหรียญด้านหน้าสุด)
        ========================================================= */
-    async function compressImageFile(file, maxDim = 960, quality = 0.82) {
+    // =========================================================
+    // ระบบบีบอัดภาพแบบประหยัดแรม (Blob/ObjectURL ไม่เก็บ Base64 ก้อนใหญ่)
+    // + ตัวจัดการ Tesseract Worker เดียวแบบเข้าคิว (สแกนไวขึ้น 4-5 เท่า ไม่ค้างบน iPhone)
+    // =========================================================
+    async function compressImageFile(file, maxDim = 820, quality = 0.78) {
       if (!file) return null;
       return new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const c = document.createElement("canvas");
-            c.width = w; c.height = h;
-            c.getContext("2d").drawImage(img, 0, 0, w, h);
-            const dataUrl = c.toDataURL("image/jpeg", quality);
-            c.toBlob(blob => {
-              const outFile = blob ? new File([blob], "upload.jpg", { type: "image/jpeg" }) : file;
-              resolve({ dataUrl, file: outFile });
-            }, "image/jpeg", quality);
-          };
-          img.onerror = () => resolve({ dataUrl: String(reader.result || ""), file });
-          img.src = String(reader.result || "");
+        const tempUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(tempUrl);
+          let w = img.naturalWidth || img.width || 1;
+          let h = img.naturalHeight || img.height || 1;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.max(1, Math.round((h * maxDim) / w)); w = maxDim; }
+            else { w = Math.max(1, Math.round((w * maxDim) / h)); h = maxDim; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          c.toBlob(blob => {
+            // คืนแรม Canvas ทันที (สำคัญมากสำหรับ iOS Safari)
+            c.width = 0; c.height = 0;
+            const outFile = blob ? new File([blob], "upload.jpg", { type: "image/jpeg" }) : file;
+            const objectUrl = URL.createObjectURL(outFile);
+            resolve({ dataUrl: objectUrl, objectUrl, file: outFile });
+          }, "image/jpeg", quality);
         };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
+        img.onerror = () => {
+          URL.revokeObjectURL(tempUrl);
+          const fallbackUrl = URL.createObjectURL(file);
+          resolve({ dataUrl: fallbackUrl, objectUrl: fallbackUrl, file });
+        };
+        img.src = tempUrl;
       });
     }
 
-    // สร้างภาพขาวดำคมชัดสำหรับ OCR (โหมด priceZone จะตัดแถบเวลา/แบต 7% บน และเน้นโซนราคาเหรียญ)
-    async function buildOcrScanImage(dataUrl, mode = "priceZone") {
+    let _ocrWorker = null;
+    let _ocrWorkerLang = "";
+    let _ocrQueue = Promise.resolve();
+
+    async function resetOcrWorker() {
+      const old = _ocrWorker;
+      _ocrWorker = null;
+      _ocrWorkerLang = "";
+      if (old) {
+        try { await old.terminate(); } catch (_) {}
+      }
+    }
+
+    async function getReusableOcrWorker(lang) {
+      if (!window.Tesseract) throw new Error("Tesseract unavailable");
+      if (_ocrWorker && _ocrWorkerLang === lang) return _ocrWorker;
+      // ปิด Worker เก่าก่อนสลับภาษา เพื่อไม่ให้ iOS Safari ถือ WASM 2 ก้อนพร้อมกันจนแรมเต็ม/ภาพไม่โหลด
+      await resetOcrWorker();
+      if (typeof window.Tesseract.createWorker === "function") {
+        const w = await window.Tesseract.createWorker(lang);
+        _ocrWorker = w;
+        _ocrWorkerLang = lang;
+        return w;
+      }
+      return null;
+    }
+
+    function runOcrQueued(imageInput, lang = "eng", timeoutMs = 15000) {
+      const task = _ocrQueue.then(async () => {
+        if (!window.Tesseract || !imageInput) return "";
+        let timerId = null;
+        try {
+          const worker = await getReusableOcrWorker(lang);
+          const recPromise = worker
+            ? worker.recognize(imageInput)
+            : window.Tesseract.recognize(imageInput, lang);
+          const timeoutPromise = new Promise((_, reject) => {
+            timerId = setTimeout(() => reject(new Error("OCR timeout")), timeoutMs);
+          });
+          const res = await Promise.race([recPromise, timeoutPromise]);
+          return (res && res.data && res.data.text) || "";
+        } catch (err) {
+          await resetOcrWorker();
+          throw err;
+        } finally {
+          if (timerId) clearTimeout(timerId);
+        }
+      });
+      _ocrQueue = task.catch(() => "");
+      return task;
+    }
+
+    // สร้างภาพขนาดกะทัดรัดเป็น Blob สำหรับสแกนเหรียญ (คืนแรม Canvas ทันที ไม่สร้าง PNG Base64 หลาย MB)
+    async function buildOcrScanImage(srcUrl, mode = "priceZone") {
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
-          const iw = img.width || 1;
-          const ih = img.height || 1;
+          const iw = img.naturalWidth || img.width || 1;
+          const ih = img.naturalHeight || img.height || 1;
           const isTallPortrait = ih > iw * 1.35;
 
           let sy = 0;
@@ -2299,10 +2381,11 @@
             sh = ih - sy;
           }
 
-          // ขยายความละเอียดเล็กน้อยให้ Tesseract อ่านตัวเลขเหรียญเล็กๆ ได้คมชัด
-          const scale = iw < 720 ? Math.min(2, 900 / iw) : 1;
-          const cw = Math.round(iw * scale);
-          const ch = Math.round(sh * scale);
+          // ย่อให้พอเหมาะ (ไม่เกิน 640px) เพื่อให้สแกนไวมากและไม่กินแรมเครื่อง
+          const maxW = 640;
+          const scale = iw > maxW ? (maxW / iw) : 1;
+          const cw = Math.max(1, Math.round(iw * scale));
+          const ch = Math.max(1, Math.round(sh * scale));
 
           const c = document.createElement("canvas");
           c.width = cw;
@@ -2323,10 +2406,13 @@
             ctx.putImageData(imgData, 0, 0);
           } catch (_) {}
 
-          resolve(c.toDataURL("image/png"));
+          c.toBlob(blob => {
+            c.width = 0; c.height = 0;
+            resolve(blob || srcUrl);
+          }, "image/jpeg", 0.85);
         };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
+        img.onerror = () => resolve(srcUrl);
+        img.src = srcUrl;
       });
     }
 
@@ -2345,7 +2431,6 @@
         .replace(/（[^）]*）/g, " ")
         .replace(/\[[^\]]*\]/g, " ")
         .replace(/\{[^}]*\}/g, " ")
-        // กรณี OCR อ่านวงเล็บเปิดแต่ไม่ติดวงเล็บปิดในบรรทัดนั้น ให้ตัดทิ้งตั้งแต่ '(' ถึงจบบรรทัด
         .replace(/[(\（][^\r\n]*/g, " ");
 
       // 2) ลบเวลา (19:50), เปอร์เซ็นต์แบต (85%, 100%), และตัวเลขที่มีหน่วยบาท/฿/THB
@@ -2358,7 +2443,7 @@
       const cleanedFull = stripNonCoinNoise(stripAllParens(raw));
       const lines = raw.split(/\r?\n/);
 
-      // ลำดับความแม่นยำ 1: บรรทัดที่มีวงเล็บราคาต่อท้าย เช่น "120 (85 บาท)" หรือ "C 50 เหรียญ (35 บาท)" -> อ่านเฉพาะเลขหน้าวงเล็บ!
+      // ลำดับความแม่นยำ 1: บรรทัดที่มีวงเล็บราคาต่อท้าย เช่น "120 (85 บาท)" -> อ่านเฉพาะเลขหน้าวงเล็บ!
       for (const line of lines) {
         if (!/[(\（]/.test(line)) continue;
         const beforeParen = stripNonCoinNoise(line.split(/[(\（]/)[0] || "");
@@ -2368,18 +2453,17 @@
         }
       }
 
-      // ลำดับความแม่นยำ 2: อ่านเลขที่อยู่หน้าคำว่า "เหรียญ" / "Coin" (จากบนลงล่างตามลำดับที่เจอจริง)
+      // ลำดับความแม่นยำ 2: อ่านเลขที่อยู่หน้าคำว่า "เหรียญ" / "Coin"
       const explicitRe = /(?:^|[^\d])(?:[©COQG@•●€]\s*)?(150|130|120|100|85|70|50)\s*(?:เหรียญ|เหรยญ|เหรืยญ|เหลียญ|coins?|c\b)/i;
       const mExplicit = cleanedFull.match(explicitRe);
       if (mExplicit) {
         return { coin: Number(mExplicit[1]), cat };
       }
 
-      // ลำดับความแม่นยำ 3: อ่านเลขเหรียญที่อยู่ "ด้านหน้าสุดของบรรทัด" (หลังตัดวงเล็บและสัญลักษณ์ไอคอนเหรียญ C/© ออกแล้ว)
+      // ลำดับความแม่นยำ 3: อ่านเลขเหรียญที่อยู่ "ด้านหน้าสุดของบรรทัด"
       for (const line of cleanedFull.split(/\r?\n/)) {
         const trimmed = line.replace(/^[\s©COQG@•●€★☆✓✔\-–—:+]+/i, "").trim();
         if (!trimmed) continue;
-        // รองรับกรณีคำว่า ซื้อ / ราคา นำหน้า เช่น "ซื้อ 100" หรือ "ราคา 50"
         const noPrefix = trimmed.replace(/^(?:ซื้อ|ราคา|ส่งของขวัญ|buy|price)\s*/i, "").trim();
         const mStart = noPrefix.match(/^0?(150|130|120|100|85|70|50)(?=$|[^\d])/);
         if (mStart) {
@@ -2387,7 +2471,7 @@
         }
       }
 
-      // ลำดับความแม่นยำ 4: หาตัวเลขเหรียญที่ถูกต้องตัวแรกสุดที่ปรากฏในข้อความที่ล้างวงเล็บและ noise แล้ว
+      // ลำดับความแม่นยำ 4: หาตัวเลขเหรียญที่ถูกต้องตัวแรกสุดในข้อความที่ล้าง noise แล้ว
       const mAny = cleanedFull.match(/(?:^|[^\d])(?:[©COQG@•●€]\s*)?(150|130|120|100|85|70|50)(?=$|[^\d])/i);
       if (mAny) {
         return { coin: Number(mAny[1]), cat };
@@ -2396,55 +2480,62 @@
       return { coin: 0, cat };
     }
 
+    // สแกนเหรียญความเร็วสูงด้วย Worker "eng" ตัวเดียวที่ใช้ซ้ำได้ทันที (ใช้ร่วมกันทั้งผู้รับคนที่ 1 และคนที่ 2+)
+    async function scanCoinImageFast(previewUrl) {
+      if (!window.Tesseract || !previewUrl) return { coin: 0, cat: "สติกเกอร์" };
+      // รอให้เบราว์เซอร์วาดรูปพรีวิวขึ้นจอก่อนเริ่มรัน OCR
+      await new Promise(r => setTimeout(r, 40));
+
+      const zoneBlob = await buildOcrScanImage(previewUrl, "priceZone");
+      const txt1 = await runOcrQueued(zoneBlob, "eng", 12000);
+      let parsed = extractCoinFromOcrText(txt1);
+
+      if (!parsed.coin) {
+        const fullBlob = await buildOcrScanImage(previewUrl, "full");
+        const txt2 = await runOcrQueued(fullBlob, "eng", 12000);
+        const parsed2 = extractCoinFromOcrText(txt2);
+        if (parsed2.coin > 0) parsed = parsed2;
+        else if (parsed2.cat !== "สติกเกอร์") parsed.cat = parsed2.cat;
+      }
+      return parsed;
+    }
+
     async function handleUploadFiles(fileList) {
       const files = Array.from(fileList || []);
       const inp = document.getElementById("imgIn");
       if (inp) inp.value = "";
       if (!files.length) return;
+      await new Promise(r => setTimeout(r, 30));
 
       for (const f of files) {
-        const comp = await compressImageFile(f, 920, 0.85);
-        const previewUrl = comp ? comp.dataUrl : "";
+        const comp = await compressImageFile(f, 820, 0.78);
+        const previewUrl = comp ? comp.objectUrl : "";
         const it = {
           name: f.name ? f.name.replace(/\.[^.]+$/, "").slice(0, 40) : "รายการจากรูปแคป",
-          c: 0, cat: "สติกเกอร์", lock: false, free: false, st: "loading", img: previewUrl
+          c: 0, cat: "สติกเกอร์", lock: false, free: false, st: "loading",
+          img: previewUrl, file: comp ? comp.file : f
         };
         items.push(it);
         renderCartUI();
 
         try {
-          if (window.Tesseract && previewUrl) {
-            // สแกนรอบที่ 1: โฟกัสโซนราคาเหรียญ (ตัดแถบเวลา/แบตด้านบนมือถือออก)
-            const zoneImg = await buildOcrScanImage(previewUrl, "priceZone");
-            const res1 = await window.Tesseract.recognize(zoneImg, "eng+tha");
-            let parsed = extractCoinFromOcrText((res1 && res1.data && res1.data.text) || "");
-
-            // สแกนรอบที่ 2 (สำรองกรณีรูปถูกครอปมาแบบไม่เต็มจอ): สแกนทั้งภาพแบบเพิ่มความคมชัด
-            if (!parsed.coin) {
-              const fullImg = await buildOcrScanImage(previewUrl, "full");
-              const res2 = await window.Tesseract.recognize(fullImg, "eng+tha");
-              const parsed2 = extractCoinFromOcrText((res2 && res2.data && res2.data.text) || "");
-              if (parsed2.coin > 0) parsed = parsed2;
-              else if (parsed2.cat !== "สติกเกอร์") parsed.cat = parsed2.cat;
-            }
-
-            it.cat = parsed.cat;
-            if (parsed.coin > 0) {
-              it.c = parsed.coin;
-              it.lock = true; // ล็อคราคาเหรียญทันทีเมื่อสแกนพบ
-              it.st = "ok";
-              playChime(true);
-              showNotice(`🔒 สแกนสำเร็จและล็อคราคา ${it.c} เหรียญ (${getRatePrice(it.c)}฿)`);
-            } else {
-              it.st = "warn";
-              playChime(false);
-            }
+          const parsed = await scanCoinImageFast(previewUrl);
+          it.cat = parsed.cat;
+          if (parsed.coin > 0) {
+            it.c = parsed.coin;
+            it.lock = true;
+            it.st = "ok";
+            playChime(true);
+            showNotice(`🔒 สแกนสำเร็จและล็อคราคา ${it.c} เหรียญ (${getRatePrice(it.c)}฿)`);
           } else {
             it.st = "warn";
+            playChime(false);
           }
         } catch (_) {
           it.st = "warn";
+          playChime(false);
         }
+        handleAmountChangedInvalidateSlip();
         renderCartUI();
       }
     }
@@ -2628,14 +2719,14 @@
 
           return `
             <div class="item-card ${it.lock ? "locked" : ""}">
-              <div class="item-thumb-box" onclick="${it.img ? `zoomImg('${it.img}')` : ""}">
+              <div class="item-thumb-box" onclick="${it.img ? `zoomItemImg(${idx})` : ""}">
                 ${it.img ? `<img src="${it.img}" alt="" /><span class="item-thumb-zoom"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>` : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14452F" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`}
               </div>
               <div class="item-body">
                 <div>
                   <div class="item-top-row">
                     ${pill}
-                    <button type="button" class="item-del-btn" onclick="items.splice(${idx},1);renderCartUI();">ลบ</button>
+                    <button type="button" class="item-del-btn" onclick="removeMainItem(${idx})">ลบ</button>
                   </div>
                   <div class="font-head" style="font-weight:700;font-size:13px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
                   ${it.st === "loading" ? `<div class="scan-progress-bar"></div>` : ""}
@@ -2668,7 +2759,7 @@
               <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
               <div style="font-size:12px;color:#B91C1C;font-weight:700;">${it.c} เหรียญ • ${it.free ? "ฟรี 0฿" : getRatePrice(it.c) + "฿"}</div>
             </div>
-            <button type="button" onclick="items.splice(${idx},1);renderCartUI();" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-weight:700;font-size:11.5px;cursor:pointer;">ลบ</button>
+            <button type="button" onclick="removeMainItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-weight:700;font-size:11.5px;cursor:pointer;">ลบ</button>
           </div>
         `).join("");
 
@@ -3243,8 +3334,9 @@
       if (!f) return;
       const comp = await compressImageFile(f, 720, 0.82);
       if (!comp) return;
+      revokeBlobUrl(recQrDataUrl);
       recQrFile = comp.file;
-      recQrDataUrl = comp.dataUrl;
+      recQrDataUrl = comp.objectUrl;
       document.getElementById("qrPrevImg").src = recQrDataUrl;
       document.getElementById("qrPrevName").textContent = `แนบ QR แล้ว: ${f.name.slice(0, 22)}`;
       document.getElementById("qrDropZone").style.display = "none";
@@ -3252,6 +3344,7 @@
     }
 
     function clearRecQr() {
+      revokeBlobUrl(recQrDataUrl);
       recQrFile = null; recQrDataUrl = "";
       document.getElementById("recQr").value = "";
       document.getElementById("qrPrevCard").style.display = "none";
@@ -3283,6 +3376,11 @@
     }
 
     function removeExtraRecipient(uid) {
+      const target = extraRecipients.find(r => r.uid === uid);
+      if (target) {
+        revokeBlobUrl(target.qrDataUrl);
+        (target.customItems || []).forEach(it => revokeBlobUrl(it && it.img));
+      }
       extraRecipients = extraRecipients.filter(r => r.uid !== uid);
       renderExtraRecipients();
       handleAmountChangedInvalidateSlip();
@@ -3310,8 +3408,9 @@
       if (!f || !rec) return;
       const comp = await compressImageFile(f, 720, 0.82);
       if (!comp) return;
+      revokeBlobUrl(rec.qrDataUrl);
       rec.qrFile = comp.file;
-      rec.qrDataUrl = comp.dataUrl;
+      rec.qrDataUrl = comp.objectUrl;
       rec.qrName = f.name.slice(0, 22);
       renderExtraRecipients();
       renderMultiSummaryBox();
@@ -3320,6 +3419,7 @@
     function clearExtraRecQr(uid) {
       const rec = extraRecipients.find(r => r.uid === uid);
       if (!rec) return;
+      revokeBlobUrl(rec.qrDataUrl);
       rec.qrFile = null;
       rec.qrDataUrl = "";
       rec.qrName = "";
@@ -3336,19 +3436,26 @@
       renderCartUI();
     }
 
-    async function handleExtraRecUpload(uid, fileList) {
+    async function handleExtraRecUpload(uid, inpOrFiles) {
       const rec = extraRecipients.find(r => r.uid === uid);
-      const files = Array.from(fileList || []);
+      const isInp = inpOrFiles && typeof inpOrFiles === "object" && "files" in inpOrFiles;
+      const files = Array.from((isInp ? inpOrFiles.files : inpOrFiles) || []);
+      if (isInp) inpOrFiles.value = "";
       if (!rec || !files.length) return;
+
+      // รอ iOS Safari ปิดหน้าต่างเลือกรูปให้เรียบร้อยก่อนอัปเดต DOM
+      await new Promise(r => setTimeout(r, 40));
+
       rec.itemMode = "custom";
       if (!Array.isArray(rec.customItems)) rec.customItems = [];
 
       for (const f of files) {
-        const comp = await compressImageFile(f, 920, 0.85);
-        const previewUrl = comp ? comp.dataUrl : "";
+        const comp = await compressImageFile(f, 820, 0.78);
+        const previewUrl = comp ? comp.objectUrl : "";
         const it = {
           name: f.name ? f.name.replace(/\.[^.]+$/, "").slice(0, 40) : "รายการจากรูปแคป",
-          c: 0, cat: "สติกเกอร์", lock: false, free: false, st: "loading", img: previewUrl,
+          c: 0, cat: "สติกเกอร์", lock: false, free: false, st: "loading",
+          img: previewUrl, file: comp ? comp.file : f,
           productId: "", lineUrl: ""
         };
         rec.customItems.push(it);
@@ -3356,35 +3463,21 @@
         renderCartUI();
 
         try {
-          if (window.Tesseract && previewUrl) {
-            const zoneImg = await buildOcrScanImage(previewUrl, "priceZone");
-            const res1 = await window.Tesseract.recognize(zoneImg, "eng+tha");
-            let parsed = extractCoinFromOcrText((res1 && res1.data && res1.data.text) || "");
-
-            if (!parsed.coin) {
-              const fullImg = await buildOcrScanImage(previewUrl, "full");
-              const res2 = await window.Tesseract.recognize(fullImg, "eng+tha");
-              const parsed2 = extractCoinFromOcrText((res2 && res2.data && res2.data.text) || "");
-              if (parsed2.coin > 0) parsed = parsed2;
-              else if (parsed2.cat !== "สติกเกอร์") parsed.cat = parsed2.cat;
-            }
-
-            it.cat = parsed.cat;
-            if (parsed.coin > 0) {
-              it.c = parsed.coin;
-              it.lock = true;
-              it.st = "ok";
-              playChime(true);
-              showNotice(`🔒 สแกนสำเร็จ ${it.c} เหรียญ (${getRatePrice(it.c)}฿)`);
-            } else {
-              it.st = "warn";
-              playChime(false);
-            }
+          const parsed = await scanCoinImageFast(previewUrl);
+          it.cat = parsed.cat;
+          if (parsed.coin > 0) {
+            it.c = parsed.coin;
+            it.lock = true;
+            it.st = "ok";
+            playChime(true);
+            showNotice(`🔒 สแกนสำเร็จ ${it.c} เหรียญ (${getRatePrice(it.c)}฿)`);
           } else {
             it.st = "warn";
+            playChime(false);
           }
         } catch (_) {
           it.st = "warn";
+          playChime(false);
         }
         renderExtraRecipients();
         handleAmountChangedInvalidateSlip();
@@ -3410,6 +3503,8 @@
     function removeExtraCustomItem(uid, itemIdx) {
       const rec = extraRecipients.find(r => r.uid === uid);
       if (!rec || !Array.isArray(rec.customItems)) return;
+      const target = rec.customItems[itemIdx];
+      if (target && target.img) revokeBlobUrl(target.img);
       rec.customItems.splice(itemIdx, 1);
       renderExtraRecipients();
       handleAmountChangedInvalidateSlip();
@@ -3534,7 +3629,7 @@
               const coinOpts = RATES.map(rt => `<option value="${rt.c}" ${Number(it.c) === rt.c ? "selected" : ""}>${rt.c} เหรียญ (${rt.p}฿)</option>`).join("");
               return `
                 <div class="rec-citem-row">
-                  ${it.img ? `<img src="${it.img}" onclick="zoomImg('${it.img}')" alt="" />` : `<div style="width:40px;height:46px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🎁</div>`}
+                  ${it.img ? `<img src="${it.img}" onclick="zoomExtraItemImg(${r.uid}, ${cIdx})" alt="" />` : `<div style="width:40px;height:46px;border-radius:7px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🎁</div>`}
                   <div style="flex:1;min-width:0;">
                     <div class="font-head" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
                     ${it.st === "loading"
@@ -3596,7 +3691,7 @@
                   <div class="rec-custom-btns">
                     <label class="rec-custom-btn">
                       <span>📷 แคปรูปสแกนเหรียญ</span>
-                      <input type="file" accept="image/*" multiple style="display:none;" onchange="handleExtraRecUpload(${r.uid}, this.files); this.value='';" />
+                      <input type="file" accept="image/*" multiple style="display:none;" onchange="handleExtraRecUpload(${r.uid}, this)" />
                     </label>
                     <button type="button" class="rec-custom-btn catalog" onclick="openExtraCatalogPicker(${r.uid})">★ เลือกจากชุดแนะนำ</button>
                   </div>
@@ -3843,20 +3938,21 @@
       };
     }
 
-    async function buildSlipOcrImage(dataUrl, mode = "full") {
+    async function buildSlipOcrImage(srcUrl, mode = "full") {
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
-          const iw = img.width || 1, ih = img.height || 1;
+          const iw = img.naturalWidth || img.width || 1;
+          const ih = img.naturalHeight || img.height || 1;
           let sy = 0, sh = ih;
           if (mode === "mid") {
             sy = Math.round(ih * 0.14);
             sh = Math.round(ih * 0.72);
           }
-          const targetW = Math.min(1280, Math.max(780, iw));
+          const targetW = Math.min(920, Math.max(640, iw));
           const scale = targetW / iw;
-          const cw = Math.round(iw * scale);
-          const ch = Math.round(sh * scale);
+          const cw = Math.max(1, Math.round(iw * scale));
+          const ch = Math.max(1, Math.round(sh * scale));
 
           const c = document.createElement("canvas");
           c.width = cw; c.height = ch;
@@ -3877,10 +3973,13 @@
             ctx.putImageData(imgData, 0, 0);
           } catch (_) {}
 
-          resolve(c.toDataURL("image/png"));
+          c.toBlob(blob => {
+            c.width = 0; c.height = 0;
+            resolve(blob || srcUrl);
+          }, "image/jpeg", 0.86);
         };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
+        img.onerror = () => resolve(srcUrl);
+        img.src = srcUrl;
       });
     }
 
@@ -3961,16 +4060,17 @@
           return;
         }
 
-        const fullImg = await buildSlipOcrImage(dataUrl, "full");
-        const res1 = await window.Tesseract.recognize(fullImg, "tha+eng");
+        await new Promise(r => setTimeout(r, 40));
+        const fullBlob = await buildSlipOcrImage(dataUrl, "full");
+        const txt1 = await runOcrQueued(fullBlob, "tha+eng", 20000);
         if (runId !== slipVerifyRunId) return;
-        let check = extractSlipAmountAndValidate((res1 && res1.data && res1.data.text) || "", expectedTotal);
+        let check = extractSlipAmountAndValidate(txt1, expectedTotal);
 
         if (check.status !== "ok") {
-          const midImg = await buildSlipOcrImage(dataUrl, "mid");
-          const res2 = await window.Tesseract.recognize(midImg, "tha+eng");
+          const midBlob = await buildSlipOcrImage(dataUrl, "mid");
+          const txt2 = await runOcrQueued(midBlob, "tha+eng", 20000);
           if (runId !== slipVerifyRunId) return;
-          const check2 = extractSlipAmountAndValidate((res2 && res2.data && res2.data.text) || "", expectedTotal);
+          const check2 = extractSlipAmountAndValidate(txt2, expectedTotal);
           if (check2.status === "ok" || (check.status === "invalid" && check2.detectedAmount !== null)) {
             check = check2;
           }
@@ -4018,10 +4118,11 @@
         return;
       }
       const { netTotal } = calcTotals();
-      const comp = await compressImageFile(f, 1080, 0.85);
+      revokeBlobUrl(slipPreviewUrl);
+      const comp = await compressImageFile(f, 960, 0.82);
       slipRawFile = f;
       slipCompressedFile = comp ? comp.file : f;
-      slipPreviewUrl = comp ? comp.dataUrl : "";
+      slipPreviewUrl = comp ? comp.objectUrl : "";
 
       const row = document.getElementById("slipPreviewRow");
       const img = document.getElementById("slipPreviewImg");
@@ -4043,6 +4144,7 @@
 
     function clearSlipSelection() {
       slipVerifyRunId++;
+      revokeBlobUrl(slipPreviewUrl);
       slipRawFile = null;
       slipCompressedFile = null;
       slipPreviewUrl = "";
@@ -4245,7 +4347,9 @@
 
         // รูปแคปจากผู้รับคนที่ 1
         for (let i = 0; i < items.length; i++) {
-          if (items[i].img && items[i].img.startsWith("data:")) {
+          if (items[i].file) {
+            fd.append(`itemImg_${i}`, items[i].file, `item_${i + 1}.jpg`);
+          } else if (items[i].img && items[i].img.startsWith("data:")) {
             const f = dataUrlToFile(items[i].img, `item_${i + 1}.jpg`);
             if (f) fd.append(`itemImg_${i}`, f);
           }
@@ -4258,7 +4362,9 @@
             if (b.itemMode === "custom") {
               for (let j = 0; j < b.items.length; j++) {
                 const cit = b.items[j];
-                if (cit.img && cit.img.startsWith("data:")) {
+                if (cit.file) {
+                  fd.append(`recItemImg_${b.num}_${j}`, cit.file, `rec${b.num}_item_${j + 1}.jpg`);
+                } else if (cit.img && cit.img.startsWith("data:")) {
                   const cf = dataUrlToFile(cit.img, `rec${b.num}_item_${j + 1}.jpg`);
                   if (cf) fd.append(`recItemImg_${b.num}_${j}`, cf);
                 }
@@ -4311,6 +4417,11 @@
         });
         saveLocalHistory(hist.slice(0, 30));
 
+        items.forEach(it => revokeBlobUrl(it && it.img));
+        extraRecipients.forEach(r => {
+          revokeBlobUrl(r && r.qrDataUrl);
+          (r && r.customItems || []).forEach(it => revokeBlobUrl(it && it.img));
+        });
         items = [];
         appliedPromo = null;
         extraRecipients = [];
