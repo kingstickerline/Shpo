@@ -636,25 +636,17 @@
     }
     .rec-tab.active { background: var(--green); color: #FFF; border-color: var(--green); }
 
-    /* Instant Coin Picker Pills for Uploaded Screenshots */
-    .coin-pills-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px;
+    /* AI Coin Scan Warn & Rescan Row */
+    .item-scan-warn-box {
+      background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 9px;
+      padding: 6px 8px; font-size: 11.3px; color: #92400E; line-height: 1.42;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .coin-pill-btn {
-      border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #1E293B;
-      border-radius: 9px; padding: 6px 4px; cursor: pointer; text-align: center;
-      font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700;
-      line-height: 1.25; transition: all 0.14s;
+    .item-rescan-btn {
+      border: 1px solid #14452F; background: #ECFDF5; color: #14452F;
+      border-radius: 7px; padding: 4px 8px; font-family: 'Prompt', sans-serif;
+      font-size: 10.8px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .coin-pill-btn span { display: block; font-size: 10.5px; color: #B91C1C; font-weight: 800; }
-    .coin-pill-btn.active {
-      background: linear-gradient(135deg, #14452F 0%, #1E5C40 100%);
-      color: #FFFFFF; border-color: #14452F;
-      box-shadow: 0 2px 7px rgba(20, 69, 47, 0.24);
-    }
-    .coin-pill-btn.active span { color: #FEF08A; }
-    .coin-pill-btn.melody { grid-column: span 3; display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; }
-    .coin-pill-btn.melody span { display: inline; }
 
     .single-rec-note {
       font-size: 11.5px; color: #64748B; margin-top: 8px;
@@ -1200,8 +1192,8 @@
         </div>
         <div class="howto-step">
           <div class="howto-num">2</div>
-          <div class="howto-title">แตะเลือกจำนวนเหรียญ</div>
-          <div class="howto-desc">เลือกราคาเหรียญตามรูป ระบบคิดยอดถูกสุดทันที</div>
+          <div class="howto-title">AI สแกน &amp; ล็อคราคา</div>
+          <div class="howto-desc">ระบบอ่านเหรียญและล็อคราคาถูกสุดให้อัตโนมัติ</div>
         </div>
         <div class="howto-step">
           <div class="howto-num">3</div>
@@ -1257,7 +1249,7 @@
           <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
         <div class="font-head" style="font-weight:700;font-size:14.5px;color:#14452F;">แตะเลือกรูปแคปหน้าจอจากแอป LINE (เลือกหลายรูปได้)</div>
-        <div style="font-size:12px;color:#475569;margin-top:2px;">แนบรูปลายที่ต้องการ แล้วแตะเลือกจำนวนเหรียญ ระบบคิดราคาพิเศษให้ทันที ไม่มีค้าง</div>
+        <div style="font-size:12px;color:#475569;margin-top:2px;">ระบบ AI อ่านเลขเหรียญด้านหน้าสุดและล็อคราคาถูกสุดของร้านให้อัตโนมัติ</div>
         <span class="upload-cta-pill">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>เลือกรูปแคปหน้าจอจากอัลบั้ม</span>
@@ -2387,7 +2379,235 @@
       return task;
     }
 
-    // แนบรูปแคปหน้าจอแบบทันที (ไม่รัน AI หนักเครื่อง แตะเลือกจำนวนเหรียญ 1 คลิก ลื่นทุกเครื่อง!)
+    // สร้างภาพคมชัดเป็น Blob สำหรับสแกนเหรียญ (รองรับทั้งโหมดสว่าง, Dark Mode และปุ่มเขียว LINE + คืนแรม Canvas ทันที)
+    async function buildOcrScanImage(srcUrl, mode = "priceZone") {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const iw = img.naturalWidth || img.width || 1;
+          const ih = img.naturalHeight || img.height || 1;
+          const isTallPortrait = ih > iw * 1.3;
+
+          let sy = 0;
+          let sh = ih;
+          if ((mode === "priceZone" || mode === "greenBtn") && isTallPortrait) {
+            sy = Math.round(ih * 0.065); // ตัดแถบนาฬิกา/แบตเตอรี่บนสุดของมือถือออก
+            sh = Math.round(ih * 0.52);  // โฟกัสช่วงชื่อชุด ป้ายเหรียญ และปุ่มซื้อ
+          } else if (isTallPortrait) {
+            sy = Math.round(ih * 0.055);
+            sh = ih - sy;
+          }
+
+          // รักษาความคมชัดตัวเลขเหรียญ (840-1000px) โดยไม่กินแรมเกินไป
+          const targetW = Math.min(1000, Math.max(840, iw));
+          const scale = targetW / iw;
+          const cw = Math.max(1, Math.round(iw * scale));
+          const ch = Math.max(1, Math.round(sh * scale));
+
+          const c = document.createElement("canvas");
+          c.width = cw;
+          c.height = ch;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, sy, iw, sh, 0, 0, cw, ch);
+
+          try {
+            const imgData = ctx.getImageData(0, 0, cw, ch);
+            const d = imgData.data;
+
+            if (mode === "greenBtn") {
+              // แยกตัวอักษรสีขาวบนปุ่มเขียว LINE (#06C755) ให้เป็นตัวดำบนพื้นขาว
+              for (let i = 0; i < d.length; i += 4) {
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                const isWhiteText = r > 215 && g > 215 && b > 215;
+                const isGreenBg = g > r + 25 && g > b + 15;
+                let v = 255;
+                if (isGreenBg) v = 255;
+                else if (isWhiteText) v = 0;
+                else {
+                  const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                  v = gray < 130 ? 0 : 255;
+                }
+                d[i] = d[i + 1] = d[i + 2] = v;
+              }
+            } else {
+              // ตรวจจับ Dark Mode อัตโนมัติ (ถ้าภาพมืดจะกลับสีให้เป็นตัวอักษรดำบนพื้นขาว)
+              let sumGray = 0;
+              const pixelCount = d.length / 4;
+              for (let i = 0; i < d.length; i += 4) {
+                sumGray += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              }
+              const isDarkMode = pixelCount > 0 && (sumGray / pixelCount) < 125;
+              const contrast = 1.4;
+              for (let i = 0; i < d.length; i += 4) {
+                let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                if (isDarkMode) gray = 255 - gray;
+                const boosted = Math.max(0, Math.min(255, (gray - 128) * contrast + 128));
+                d[i] = d[i + 1] = d[i + 2] = boosted;
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+          } catch (_) {}
+
+          c.toBlob(blob => {
+            c.width = 0;
+            c.height = 0;
+            resolve(blob || srcUrl);
+          }, "image/jpeg", 0.88);
+        };
+        img.onerror = () => resolve(srcUrl);
+        img.src = srcUrl;
+      });
+    }
+
+    // อ่านเฉพาะ "เลขเหรียญด้านหน้าสุด" และไม่ไปอ่านราคาบาทในวงเล็บ (...) เด็ดขาด
+    function extractCoinFromOcrText(rawText) {
+      const thaiDigits = "๐๑๒๓๔๕๖๗๘๙";
+      let raw = String(rawText || "").replace(/[๐-๙]/g, ch => String(thaiDigits.indexOf(ch)));
+
+      const lower = raw.toLowerCase();
+      let cat = "สติกเกอร์";
+      if (lower.includes("melody") || raw.includes("เมโลดี้") || raw.includes("เพลง")) cat = "เพลงไลน์";
+      else if (lower.includes("theme") || raw.includes("ธีม")) cat = "ธีม";
+      else if (lower.includes("emoji") || raw.includes("อิโมจิ")) cat = "อิโมจิ";
+
+      // แก้สัญลักษณ์เหรียญที่ OCR มักอ่านเพี้ยนเป็น (C) / (c) / (0) / (O) ไม่ให้ไปตัดทั้งบรรทัดทิ้ง
+      raw = raw
+        .replace(/[(\（]\s*[cCoO0@©€]\s*[)\）]/g, " © ")
+        // แก้เลข 0 ที่ OCR อ่านเพี้ยนเป็นตัว O/o ในเลขเหรียญ เช่น 1OO, 5O, 15O, 7O, 12O, 13O
+        .replace(/(^|[^\dA-Za-z])1[Oo]{2}(?=[^\dA-Za-z]|$)/g, "$1100")
+        .replace(/(^|[^\dA-Za-z])(15|13|12|7|5)[Oo](?=[^\dA-Za-z]|$)/g, "$1$20");
+
+      // ลบราคาบาทในวงเล็บ เช่น (85 บาท), (35 บาท), (69฿) และวงเล็บที่อยู่หลังตัวเลขเหรียญ
+      const stripPriceParens = (s) => String(s || "")
+        .replace(/[(\（]\s*[\d,.\s]*(?:บาท|฿|thb|baht)[^)\）\r\n]*[)\）]?/gi, " ")
+        .replace(/(\d+)\s*[(\（][^\r\n]*/g, "$1 ");
+
+      // ลบเวลา (19:50), เปอร์เซ็นต์แบต (85%, 100%), วันที่, และตัวเลขที่มีหน่วยบาท/฿/THB
+      const stripNonCoinNoise = (s) => String(s || "")
+        .replace(/\b\d{1,2}\s*[:]\s*\d{2}(?:\s*[:]\s*\d{2})?\b/g, " ")
+        .replace(/\b\d{1,3}\s*%/g, " ")
+        .replace(/\b\d{1,2}\s*[\/\-]\s*\d{1,2}\s*[\/\-]\s*\d{2,4}\b/g, " ")
+        .replace(/(?:฿|thb)\s*\d+(?:\.\d+)?/gi, " ")
+        .replace(/\d+(?:\.\d+)?\s*(?:บาท|฿|thb|ตัว|สติกเกอร์|stickers?)/gi, " ");
+
+      const cleanedFull = stripNonCoinNoise(stripPriceParens(raw));
+      const lines = raw.split(/\r?\n/);
+      const COIN_RE_STR = "(150|130|120|100|85|70|50)";
+
+      // ลำดับความแม่นยำ 1: บรรทัดที่มีราคาในวงเล็บต่อท้าย เช่น "120 (85 บาท)" หรือ "© 50 เหรียญ (35 บาท)" -> เอาเลขเหรียญหน้าวงเล็บ
+      for (const line of lines) {
+        const mParen = line.match(new RegExp(`(?:^|[^\\d])(?:[©COQG@•●€(\\（]\\s*|0)?${COIN_RE_STR}(?:\\s*(?:เหรียญ|เหรยญ|เหรืยญ|เหลียญ|หรียญ|coins?|c))?\\s*[(\\（]\\s*\\d+`, "i"));
+        if (mParen) {
+          return { coin: Number(mParen[1]), cat };
+        }
+      }
+
+      // ลำดับความแม่นยำ 2: อ่านเลขที่อยู่หน้าคำว่า "เหรียญ" / "Coin" โดยตรง
+      const mExplicit = cleanedFull.match(new RegExp(`(?:^|[^\\d])(?:[©COQG@•●€(\\（]\\s*|0)?${COIN_RE_STR}\\s*(?:เหรียญ|เหรยญ|เหรืยญ|เหลียญ|หรียญ|หรยญ|coins?)`, "i"));
+      if (mExplicit) {
+        return { coin: Number(mExplicit[1]), cat };
+      }
+
+      // ลำดับความแม่นยำ 3: บรรทัดที่มีคำว่า ซื้อ / ราคา / ส่งของขวัญ / Buy / Price
+      for (const line of cleanedFull.split(/\r?\n/)) {
+        if (!/(?:ซื้อ|ราคา|ส่งของขวัญ|buy|purchase|gift|price|coin|เหรียญ)/i.test(line)) continue;
+        const mKw = line.match(new RegExp(`(?:^|[^\\d])(?:[©COQG@•●€(\\（]\\s*|0)?${COIN_RE_STR}(?=$|[^\\d])`, "i"));
+        if (mKw) {
+          return { coin: Number(mKw[1]), cat };
+        }
+      }
+
+      // ลำดับความแม่นยำ 4: เลขเหรียญที่อยู่ด้านหน้าสุดของบรรทัด (หลังล้างไอคอนเหรียญ © / C / ( ออกแล้ว)
+      for (const line of cleanedFull.split(/\r?\n/)) {
+        const trimmed = line.replace(/^[\s©COQG@•●€★☆✓✔\-–—:+(\（]+/i, "").trim();
+        if (!trimmed) continue;
+        const noPrefix = trimmed.replace(/^(?:ซื้อ|ราคา|ส่งของขวัญ|buy|price)\s*/i, "").trim();
+        const mStart = noPrefix.match(new RegExp(`^0?${COIN_RE_STR}(?=$|[^\\d])`));
+        if (mStart) {
+          return { coin: Number(mStart[1]), cat };
+        }
+      }
+
+      // ลำดับความแม่นยำ 5: เลขเหรียญที่ถูกต้องตัวแรกสุดที่เหลือหลังล้าง noise และราคาบาทออกหมดแล้ว
+      const mAny = cleanedFull.match(new RegExp(`(?:^|[^\\d])(?:[©COQG@•●€(\\（]\\s*|0)?${COIN_RE_STR}(?=$|[^\\d])`, "i"));
+      if (mAny) {
+        return { coin: Number(mAny[1]), cat };
+      }
+
+      return { coin: 0, cat };
+    }
+
+    // สแกนเหรียญความแม่นยำสูง (ใช้ Worker "tha+eng" ตัวเดียวร่วมกับระบบตรวจสลิป ไม่ต้องโหลดซ้ำ ไม่ค้าง)
+    async function scanCoinImageAccurate(previewUrl) {
+      if (!previewUrl) return { coin: 0, cat: "สติกเกอร์" };
+      await new Promise(r => setTimeout(r, 40));
+
+      // รอบที่ 1: โฟกัสโซนราคาเหรียญ (ตัดแถบเวลา/แบตบนสุด + รองรับ Dark Mode อัตโนมัติ)
+      const zoneBlob = await buildOcrScanImage(previewUrl, "priceZone");
+      const txt1 = await runOcrQueued(zoneBlob, "tha+eng", 18000);
+      let parsed = extractCoinFromOcrText(txt1);
+      if (parsed.coin > 0) return parsed;
+
+      // รอบที่ 2: สแกนเต็มภาพ (กรณีลูกค้าครอปรูปมาเฉพาะส่วน หรือเลื่อนหน้าจอลงมา)
+      const fullBlob = await buildOcrScanImage(previewUrl, "full");
+      const txt2 = await runOcrQueued(fullBlob, "tha+eng", 18000);
+      const parsed2 = extractCoinFromOcrText(txt2);
+      if (parsed2.coin > 0) return parsed2;
+      if (parsed2.cat !== "สติกเกอร์") parsed.cat = parsed2.cat;
+
+      // รอบที่ 3: แยกตัวอักษรสีขาวบนปุ่มสีเขียวของ LINE
+      const greenBlob = await buildOcrScanImage(previewUrl, "greenBtn");
+      const txt3 = await runOcrQueued(greenBlob, "tha+eng", 15000);
+      const parsed3 = extractCoinFromOcrText(txt3);
+      if (parsed3.coin > 0) {
+        if (parsed3.cat === "สติกเกอร์" && parsed.cat !== "สติกเกอร์") parsed3.cat = parsed.cat;
+        return parsed3;
+      }
+
+      return parsed;
+    }
+
+    async function runCoinScanForItem(it) {
+      if (!it || !it.img) return;
+      it.st = "loading";
+      it.c = 0;
+      it.lock = false;
+      renderCartUI();
+
+      try {
+        const parsed = await scanCoinImageAccurate(it.img);
+        it.cat = parsed.cat;
+        if (parsed.coin > 0) {
+          it.c = parsed.coin;
+          it.lock = true; // ล็อคราคาเหรียญอัตโนมัติทันที ห้ามแก้ไข
+          it.st = "ok";
+          playChime(true);
+          showNotice(`🔒 สแกนสำเร็จและล็อคราคา ${it.c} เหรียญ (${getRatePrice(it.c)}฿)`);
+        } else {
+          it.c = 0;
+          it.lock = false;
+          it.st = "warn";
+          playChime(false);
+          showNotice("⚠️ สแกนไม่พบจำนวนเหรียญ กรุณาแคปให้เห็นเลขเหรียญชัดเจนแล้วลองใหม่ครับ", true);
+        }
+      } catch (_) {
+        it.c = 0;
+        it.lock = false;
+        it.st = "warn";
+        playChime(false);
+      }
+      handleAmountChangedInvalidateSlip();
+      renderCartUI();
+    }
+
+    async function rescanItemCoin(idx) {
+      const it = items[idx];
+      if (!it || it.lock || it.free || it.st === "loading") return;
+      await runCoinScanForItem(it);
+    }
+
     async function handleUploadFiles(fileList) {
       const files = Array.from(fileList || []);
       const inp = document.getElementById("imgIn");
@@ -2396,36 +2616,22 @@
       await new Promise(r => setTimeout(r, 30));
 
       for (const f of files) {
-        const comp = await compressImageFile(f, 820, 0.78);
+        const comp = await compressImageFile(f, 1080, 0.85);
         const previewUrl = comp ? comp.objectUrl : "";
-        items.push({
+        const it = {
           name: f.name ? f.name.replace(/\.[^.]+$/, "").slice(0, 40) : "รายการจากรูปแคป",
           c: 0,
           cat: "สติกเกอร์",
           lock: false,
           free: false,
-          st: "pick",
+          st: "loading",
           img: previewUrl,
           file: comp ? comp.file : f
-        });
+        };
+        items.push(it);
+        renderCartUI();
+        await runCoinScanForItem(it);
       }
-      playChime(true);
-      handleAmountChangedInvalidateSlip();
-      renderCartUI();
-      showNotice("แนบรูปเรียบร้อย • แตะเลือกจำนวนเหรียญด้านล่างได้เลยครับ");
-    }
-
-    function pickItemCoin(idx, coinVal) {
-      const it = items[idx];
-      if (!it || it.lock || it.free) return;
-      const c = Number(coinVal) || 0;
-      if (c <= 0) return;
-      it.c = c;
-      it.cat = c === 85 ? "เพลงไลน์" : "สติกเกอร์";
-      it.st = "ok";
-      playChime(true);
-      handleAmountChangedInvalidateSlip();
-      renderCartUI();
     }
 
     function calcTotals() {
@@ -2462,32 +2668,38 @@
         listBox.innerHTML = `<div style="text-align:center;color:#64748B;font-size:12.5px;padding:10px 4px 2px;">ยังไม่มีรายการ • แตะเลือกรูปแคปหน้าจอ หรือเลือกจากชุดแนะนำด้านล่างครับ</div>`;
       } else {
         listBox.innerHTML = items.map((it, idx) => {
-          let pill = `<span class="lock-pill ok">เลือกแล้ว ${it.c} เหรียญ</span>`;
+          let pill = `<span class="lock-pill ok"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ล็อคราคาเหรียญแล้ว</span>`;
           if (it.free) pill = `<span class="lock-pill free">สิทธิ์แลกแต้มฟรี 0฿</span>`;
-          else if (it.lock) pill = `<span class="lock-pill ok"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ล็อคราคาจากชุดแนะนำ</span>`;
-          else if (!it.c) pill = `<span class="lock-pill warn">กรุณาแตะเลือกจำนวนเหรียญ</span>`;
+          else if (it.st === "loading") pill = `<span class="lock-pill load">AI กำลังสแกนเหรียญ...</span>`;
+          else if (it.st === "warn" || !it.lock || !it.c) pill = `<span class="lock-pill warn">สแกนไม่พบจำนวนเหรียญ</span>`;
 
           const origP = ORIG_MAP[it.c] || 0;
           const shopP = it.free ? 0 : getRatePrice(it.c);
 
-          const coinButtonsHtml = (!it.lock && !it.free)
-            ? `<div class="coin-pills-grid">
-                ${RATES.map(r => `
-                  <button type="button" class="coin-pill-btn ${r.hl ? "melody" : ""} ${Number(it.c) === r.c ? "active" : ""}" onclick="pickItemCoin(${idx}, ${r.c})">
-                    ${r.hl ? `🎵 เพลงไลน์ ${r.c} เหรียญ` : `${r.c} เหรียญ`}<span>${r.p}฿</span>
-                  </button>
-                `).join("")}
-              </div>`
-            : `<div class="item-meta-grid">
-                <div class="item-coin-pill">${escHtml(it.cat)} • ${it.c} เหรียญ</div>
+          let bottomHtml = "";
+          if (it.st === "loading") {
+            bottomHtml = `<div style="font-size:11.5px;color:#0369A1;font-weight:600;">กำลังอ่านจำนวนเหรียญจากภาพและล็อคราคาอัตโนมัติ...</div>`;
+          } else if (it.lock || it.free) {
+            bottomHtml = `
+              <div class="item-meta-grid">
+                <div class="item-coin-pill">🔒 ${escHtml(it.cat)} • ${it.c} เหรียญ</div>
                 <div style="text-align:right;">
                   ${!it.free && origP > shopP ? `<span class="rate-old-txt" style="margin-right:4px;">${origP}฿</span>` : ""}
-                  <span class="item-price-tag">${it.free ? "ฟรี 0฿" : (it.c ? shopP + "฿" : "-")}</span>
+                  <span class="item-price-tag">${it.free ? "ฟรี 0฿" : `${shopP}฿`}</span>
                 </div>
-              </div>`;
+              </div>
+            `;
+          } else {
+            bottomHtml = `
+              <div class="item-scan-warn-box">
+                <span>อ่านเลขเหรียญไม่ชัดเจน กรุณาแคปรูปให้เห็นจำนวนเหรียญชัดๆ แล้วลองใหม่ครับ</span>
+                <button type="button" class="item-rescan-btn" onclick="rescanItemCoin(${idx})">🔄 สแกนใหม่</button>
+              </div>
+            `;
+          }
 
           return `
-            <div class="item-card ${it.c > 0 ? "locked" : ""}">
+            <div class="item-card ${(it.lock || it.free) ? "locked" : ""}">
               <div class="item-thumb-box" onclick="${it.img ? `zoomItemImg(${idx})` : ""}">
                 ${it.img ? `<img src="${it.img}" alt="" /><span class="item-thumb-zoom"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>` : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14452F" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`}
               </div>
@@ -2498,8 +2710,9 @@
                     <button type="button" class="item-del-btn" onclick="removeMainItem(${idx})">ลบ</button>
                   </div>
                   <div class="font-head" style="font-weight:700;font-size:13px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
+                  ${it.st === "loading" ? `<div class="scan-progress-bar"></div>` : ""}
                 </div>
-                ${coinButtonsHtml}
+                ${bottomHtml}
               </div>
             </div>
           `;
@@ -2513,7 +2726,7 @@
             ${it.img ? `<img src="${it.img}" style="width:44px;height:44px;border-radius:8px;object-fit:contain;background:#FFF;" alt="" />` : `<div style="width:44px;height:44px;border-radius:8px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;">🎁</div>`}
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
-              <div style="font-size:12px;color:#B91C1C;font-weight:700;">${it.c ? `${it.c} เหรียญ` : "ยังไม่เลือกเหรียญ"} • ${it.free ? "ฟรี 0฿" : (it.c ? getRatePrice(it.c) + "฿" : "-")}</div>
+              <div style="font-size:12px;color:#B91C1C;font-weight:700;">${it.st === "loading" ? "กำลังสแกนเหรียญ..." : (it.lock || it.free ? `🔒 ${it.c} เหรียญ • ${it.free ? "ฟรี 0฿" : getRatePrice(it.c) + "฿"}` : "สแกนไม่พบเหรียญ")}</div>
             </div>
             <button type="button" onclick="removeMainItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-weight:700;font-size:11.5px;cursor:pointer;">ลบ</button>
           </div>
@@ -3647,7 +3860,8 @@
         return showNotice("⚠️ ขณะนี้ร้านปิดรับออเดอร์ชั่วคราวครับ", true);
       }
       if (!items.length) return showNotice("⚠️ กรุณาเพิ่มสติกเกอร์ / อิโมจิ / ธีม อย่างน้อย 1 รายการก่อนครับ", true);
-      if (items.some(x => Number(x.c || 0) <= 0)) return showNotice("⚠️ กรุณาแตะเลือกจำนวนเหรียญให้ครบทุกรายการก่อนครับ", true);
+      if (items.some(x => x.st === "loading")) return showNotice("⏳ กรุณารอ AI สแกนเหรียญให้เสร็จก่อนครับ", true);
+      if (items.some(x => !x.free && (!x.lock || Number(x.c || 0) <= 0))) return showNotice("⚠️ มีรายการที่ยังสแกนไม่พบจำนวนเหรียญ กรุณาลบแล้วอัปโหลดรูปแคปที่เห็นเหรียญชัดเจนครับ", true);
 
       const info = getReceiverInfo();
       if (!info.raw && !recQrFile) {
@@ -3700,8 +3914,11 @@
       if (!info.raw && !recQrFile) {
         return showNotice("⚠️ กรุณากรอก LINE ID / เบอร์โทรผู้รับ หรือแนบรูป QR ก่อนครับ", true);
       }
-      if (!items.length || items.some(x => Number(x.c || 0) <= 0)) {
-        return showNotice("⚠️ กรุณาเลือกรายการและจำนวนเหรียญให้ครบก่อนครับ", true);
+      if (!items.length || items.some(x => x.st === "loading")) {
+        return showNotice("⏳ กรุณารอ AI สแกนเหรียญให้เสร็จก่อนครับ", true);
+      }
+      if (items.some(x => !x.free && (!x.lock || Number(x.c || 0) <= 0))) {
+        return showNotice("⚠️ มีรายการที่ยังสแกนไม่พบจำนวนเหรียญ กรุณาลบแล้วอัปโหลดรูปที่เห็นเหรียญชัดเจนครับ", true);
       }
 
       const { netTotal } = calcTotals();
