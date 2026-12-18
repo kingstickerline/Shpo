@@ -996,6 +996,63 @@
       width: 48px; height: 60px; border-radius: 8px; object-fit: cover;
       border: 1px solid #CBD5E1; cursor: zoom-in; flex-shrink: 0;
     }
+    .pay-qr-canvas-wrap {
+      display: inline-flex; flex-direction: column; align-items: center;
+      background: #FFFFFF; border: 1.5px solid #1E3A8A; border-radius: 14px;
+      overflow: hidden; max-width: 248px; width: 100%;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      cursor: zoom-in;
+    }
+    .pay-qr-canvas-wrap canvas,
+    .pay-qr-canvas-wrap img {
+      display: block; width: 100%; height: auto;
+    }
+    .pay-qr-actions {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 8px; flex-wrap: wrap;
+    }
+    .btn-save-qr {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+      color: #FFFFFF; border: none; border-radius: 999px;
+      padding: 7px 14px; font-family: 'Prompt', sans-serif;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 3px 9px rgba(29, 78, 216, 0.25);
+    }
+    .btn-save-qr:active { transform: scale(0.97); }
+    .pay-qr-lock-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #EFF6FF; border: 1px solid #93C5FD; color: #1E40AF;
+      font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; margin-top: 6px;
+    }
+    .pay-qr-lock-pill.shortfall {
+      background: #FFFBEB; border-color: #F59E0B; color: #92400E;
+    }
+    .slip-list-wrap {
+      display: flex; flex-direction: column; gap: 7px; margin-top: 8px;
+    }
+    .slip-item-row {
+      display: flex; align-items: center; gap: 9px;
+      background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 7px 9px;
+    }
+    .slip-item-row.ok { border-color: #86EFAC; background: #F0FDF4; }
+    .slip-item-row.partial { border-color: #FCD34D; background: #FFFBEB; }
+    .slip-item-row img {
+      width: 44px; height: 56px; border-radius: 8px; object-fit: cover;
+      border: 1px solid #CBD5E1; cursor: zoom-in; flex-shrink: 0;
+    }
+    .slip-status-box.warn {
+      display: block; background: #FFFBEB; border: 1.5px solid #F59E0B; color: #92400E;
+    }
+    .btn-slip-chat-help {
+      margin-top: 8px; width: 100%;
+      background: #FFFFFF; color: #991B1B; border: 1.5px solid #FCA5A5;
+      border-radius: 10px; padding: 8px 10px;
+      font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-slip-chat-help:active { background: #FEF2F2; }
     .slip-reselect-btn {
       border: 1px solid #14452F; background: #ECFDF5; color: #14452F;
       border-radius: 7px; padding: 4px 8px; font-family: 'Prompt', sans-serif;
@@ -1424,13 +1481,13 @@
       </div>
     </section>
 
-    <!-- Lucky Christmas Gift Box Banner -->
-    <div class="lucky-banner" onclick="openLuckyModal()">
+    <!-- Lucky Christmas - New Year Gift Box Banner -->
+    <div id="luckyBannerBox" class="lucky-banner" onclick="openLuckyModal()">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         <span class="anim-gift" style="font-size:26px;">🎁</span>
         <div style="min-width:0;">
-          <div class="font-head" style="font-weight:700;font-size:13.5px;color:#FEF08A;">กล่องสุ่มของขวัญคริสต์มาส!</div>
-          <div id="luckyBannerSub" style="font-size:11.8px;color:#FFF;opacity:0.95;">เปิดกล่องฟรีวันละ 1 ครั้ง ลุ้นโค้ดส่วนลดสูงสุด 5฿</div>
+          <div class="font-head" style="font-weight:700;font-size:13.5px;color:#FEF08A;">กล่องสุ่มของขวัญ คริสต์มาส–ปีใหม่!</div>
+          <div id="luckyBannerSub" style="font-size:11.8px;color:#FFF;opacity:0.95;">เปิดกล่องฟรีวันละ 1 ครั้ง ลุ้นส่วนลดสูงสุด 5฿ • ถึง 5 ม.ค. 2027</div>
         </div>
       </div>
       <button type="button" id="luckyBannerBtn" class="btn-lucky-open">สุ่มเลย ✨</button>
@@ -1767,9 +1824,10 @@
       <div id="payItemsList" class="pay-items-card"></div>
 
       <div class="pay-promo-card">
-        <div class="font-head" style="font-size:12.5px;font-weight:700;color:#92400E;margin-bottom:6px;">🎟️ โค้ดส่วนลดโปรโมชั่น (ถ้ามี)</div>
+        <div class="font-head" style="font-size:12.5px;font-weight:700;color:#92400E;margin-bottom:6px;">🎟️ โค้ดส่วนลดโปรโมชั่น คริสต์มาส–ปีใหม่ (ถ้ามี)</div>
+        <div id="payActivePromoChips" class="adm-preset-row" style="display:none;margin-bottom:6px;"></div>
         <div style="display:flex;gap:6px;">
-          <input id="promoCodeIn" type="text" placeholder="กรอกรหัสส่วนลด เช่น XMAS3" style="text-transform:uppercase;" />
+          <input id="promoCodeIn" type="text" placeholder="กรอกโค้ด เช่น HNY2027 หรือโค้ดจากกล่องสุ่ม" style="text-transform:uppercase;" />
           <button type="button" onclick="applyPromoCode()" style="background:var(--green);color:#FFF;border:none;border-radius:9px;padding:0 14px;font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap;">ใช้โค้ด</button>
         </div>
         <div id="promoStatus" style="font-size:12px;margin-top:4px;font-weight:600;"></div>
@@ -1790,17 +1848,7 @@
           <span id="slipUploadSub" class="slip-upload-sub">แตะเพื่อเลือกรูปสลิปต้นฉบับจากอัลบั้ม (รองรับทุกธนาคาร)</span>
         </label>
 
-        <div id="slipPreviewRow" class="slip-preview-row">
-          <img id="slipPreviewImg" src="" onclick="zoomImg(this.src)" alt="สลิปโอนเงิน" />
-          <div style="flex:1;min-width:0;font-size:12px;">
-            <div id="slipPreviewName" style="font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-            <div style="color:#475569;font-size:11px;">แตะที่รูปเพื่อขยาย • หลักฐานการโอนเงิน</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
-            <label for="slipIn" class="slip-reselect-btn" style="text-align:center;">เปลี่ยนรูป</label>
-            <button type="button" onclick="clearSlipSelection()" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">ลบ</button>
-          </div>
-        </div>
+        <div id="slipListBox" class="slip-list-wrap" style="display:none;"></div>
 
         <div id="slipStatusBox" class="slip-status-box"></div>
       </div>
@@ -1813,7 +1861,7 @@
   <div class="modal" id="luckyModal" onclick="if(event.target===this)closeM('luckyModal')">
     <div class="modal-box">
       <div class="modal-head">
-        <span>🎁 กล่องสุ่มของขวัญคริสต์มาส</span>
+        <span>🎁 กล่องสุ่มของขวัญ คริสต์มาส–ปีใหม่</span>
         <button type="button" class="close-x" onclick="closeM('luckyModal')">✕</button>
       </div>
       <div style="font-size:13px;color:#374151;margin-bottom:8px;">
@@ -1899,20 +1947,21 @@
     <img id="zoomModalImg" src="" style="max-width:94vw;max-height:88vh;border-radius:15px;box-shadow:0 12px 32px rgba(0,0,0,0.45);" alt="ขยายภาพ" />
   </div>
 
-  <!-- Owner Password Gate Modal (บังคับถามรหัส 0960453601 ทุกครั้ง) -->
+  <!-- Owner Password Gate Modal (ตรวจสอบรหัสผ่านฝั่งเซิร์ฟเวอร์เท่านั้น) -->
   <div class="modal" id="ownerPassModal" onclick="if(event.target===this)closeM('ownerPassModal')">
     <div class="modal-box" style="max-width:380px;">
       <div class="modal-head">
         <span>🔐 ยืนยันรหัสผ่านเจ้าของร้าน</span>
         <button type="button" class="close-x" onclick="closeM('ownerPassModal')">✕</button>
       </div>
-      <div style="font-size:12.5px;color:#475569;margin-bottom:8px;">กรุณากรอกรหัสผ่านทุกครั้งก่อนเข้าจัดการหลังบ้าน</div>
-      <input id="ownerPassInput" type="password" inputmode="numeric" autocomplete="off" placeholder="กรอกรหัสผ่านเจ้าของร้าน" style="margin-bottom:9px;" onkeydown="if(event.key==='Enter')verifyOwnerPassword()" />
-      <button type="button" class="btn-pay" style="width:100%;" onclick="verifyOwnerPassword()">ปลดล็อคเข้าสู่ระบบจัดการร้าน</button>
+      <div style="font-size:12.5px;color:#475569;margin-bottom:8px;">กรุณากรอกรหัสผ่านเจ้าของร้านเพื่อยืนยันตัวตนกับเซิร์ฟเวอร์</div>
+      <input id="ownerPassInput" type="password" autocomplete="off" placeholder="กรอกรหัสผ่านเจ้าของร้าน" style="margin-bottom:7px;" onkeydown="if(event.key==='Enter')verifyOwnerPassword()" />
+      <div id="ownerPassErr" style="display:none;color:#B91C1C;font-size:12px;font-weight:700;margin-bottom:7px;"></div>
+      <button type="button" id="ownerPassBtn" class="btn-pay" style="width:100%;" onclick="verifyOwnerPassword()">ปลดล็อคเข้าสู่ระบบจัดการร้าน</button>
     </div>
   </div>
 
-  <!-- Secret Owner Admin Modal (แตะโลโก้ 5 ครั้งติดกัน — ล็อคทันทีเมื่อปิด) -->
+  <!-- Secret Owner Admin Modal (ล็อคทันทีเมื่อปิด + โทเค็นหมดอายุอัตโนมัติใน 30 นาที) -->
   <div class="modal" id="adminModal" onclick="if(event.target===this)closeAdminModal()">
     <div class="modal-box" style="max-width:500px;">
       <div class="modal-head">
@@ -1921,8 +1970,8 @@
       </div>
 
       <div style="background:#ECFDF5;border:1.5px solid #86EFAC;border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:12px;color:#14532D;">
-        <b>🔒 ล็อครหัสผ่านเจ้าของร้านถาวร (0960453601)</b><br/>
-        <span>ล็อคอัตโนมัติทุกครั้งที่ปิดหน้าต่าง • มีระบบตรวจจับสินค้าซ้ำก่อนบันทึก</span>
+        <b>🔒 โหมดปลอดภัยสูงสุด (ตรวจรหัสฝั่งเซิร์ฟเวอร์ Cloudflare)</b><br/>
+        <span>ล็อคอัตโนมัติเมื่อปิดหน้าต่าง • โทเค็นหมดอายุใน 30 นาที • ล็อค IP ทันทีเมื่อเดาผิด 5 ครั้ง</span>
       </div>
 
       <div class="admin-tab-bar">
@@ -1930,6 +1979,7 @@
         <button type="button" id="admTabBtn_topnew" class="admin-tab-btn" onclick="switchAdmTab('topnew', this)">2. 🎞️ สไลด์แบนเนอร์บน</button>
         <button type="button" id="admTabBtn_alert" class="admin-tab-btn" onclick="switchAdmTab('alert', this)">3. แจ้งเตือนออเดอร์</button>
         <button type="button" id="admTabBtn_status" class="admin-tab-btn" onclick="switchAdmTab('status', this)">4. เปิด/ปิดร้าน</button>
+        <button type="button" id="admTabBtn_promo" class="admin-tab-btn" style="grid-column:span 2;" onclick="switchAdmTab('promo', this)">5. 🎁 ตั้งค่าเรทกล่องสุ่ม &amp; โค้ดส่วนลดปีใหม่</button>
       </div>
 
       <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง (สติกเกอร์ / อิโมจิ / ธีม) -->
@@ -2094,9 +2144,70 @@
             <option value="maintenance">🛠️ ปิดปรับปรุงระบบชั่วคราว (งดรับออเดอร์)</option>
             <option value="closed">🔴 ปิดร้านชั่วคราว (นอกเวลาทำการ)</option>
           </select>
-          <input id="admShopNoticeIn" type="text" placeholder="ข้อความแจ้งลูกค้าเพิ่มเติม (ถ้ามี)" style="margin-bottom:8px;" />
-          <button type="button" class="btn-pay" style="width:100%;padding:9px;" onclick="saveAdminShopStatus()">💾 บันทึกสถานะร้าน</button>
+          <input id="admShopNoticeIn" type="text" placeholder="ข้อความแจ้งลูกค้าเพิ่มเติม (ถ้ามี)" style="margin-bottom:10px;" />
+          <div style="border-top:1px dashed #CBD5E1;padding-top:9px;margin-bottom:8px;">
+            <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#1E3A8A;line-height:1.45;">
+              <b>🔒 ล็อคบัญชีรับเงิน PromptPay ฝั่งเซิร์ฟเวอร์</b><br/>
+              เพื่อป้องกันคนแอบเปลี่ยนบัญชีรับเงิน ระบบจะไม่ให้แก้เบอร์พร้อมเพย์ผ่านหน้าเว็บ (ใช้บัญชีจาก QR เดิมของร้านหรือตั้งค่าใน Cloudflare Secrets เท่านั้น)
+            </div>
+          </div>
+          <button type="button" class="btn-pay" style="width:100%;padding:9px;" onclick="saveAdminShopStatus()">💾 บันทึกการตั้งค่าร้าน</button>
         </div>
+      </div>
+
+      <!-- Tab 5: ตั้งค่าเรทโอกาสออกของกล่องสุ่ม + สร้าง/จัดการโค้ดส่วนลดจนถึงปีใหม่ -->
+      <div id="admTabPromo" style="display:none;">
+        <div style="background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:13px;padding:10px;margin-bottom:10px;">
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#92400E;margin-bottom:6px;">🎁 ตั้งค่าโอกาสออก (%) ของกล่องสุ่ม (ลดเรท 5฿ ได้เอง)</div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#14452F;margin-bottom:7px;cursor:pointer;">
+            <input id="admLuckyEnabledChk" type="checkbox" checked style="width:16px;height:16px;accent-color:#14452F;" />
+            <span>เปิดใช้งานกล่องสุ่มหน้าเว็บ</span>
+          </label>
+          <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:5px;margin-bottom:6px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:2px;">ลด 1฿ (%)</div>
+              <input id="admSpinW1" type="tel" value="45" oninput="updateAdmSpinTotalText()" />
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:2px;">ลด 2฿ (%)</div>
+              <input id="admSpinW2" type="tel" value="35" oninput="updateAdmSpinTotalText()" />
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:2px;">ลด 3฿ (%)</div>
+              <input id="admSpinW3" type="tel" value="15" oninput="updateAdmSpinTotalText()" />
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#B91C1C;margin-bottom:2px;">ลด 5฿ (%)</div>
+              <input id="admSpinW5" type="tel" value="5" oninput="updateAdmSpinTotalText()" />
+            </div>
+          </div>
+          <div id="admSpinRateHint" style="font-size:11.3px;color:#78350F;margin-bottom:7px;">รวมน้ำหนัก 100% • โอกาสได้ลด 5฿ = 5.0% (ประมาณ 1 ใน 20 คน)</div>
+          <div style="margin-bottom:8px;">
+            <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:3px;">วันหมดเขตกล่องสุ่ม (ปปปป-ดด-วว):</div>
+            <input id="admLuckyEndIn" type="text" value="2027-01-05" placeholder="เช่น 2027-01-05" />
+          </div>
+          <button type="button" class="btn-pay" style="width:100%;padding:8px;font-size:12.5px;" onclick="saveAdminLuckyConfig()">💾 บันทึกเรทกล่องสุ่มทันที</button>
+        </div>
+
+        <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:13px;padding:10px;margin-bottom:9px;">
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🎟️ สร้างโค้ดส่วนลดแคมเปญ (ใช้ได้ยาวถึงปีใหม่)</div>
+          <div style="display:grid;grid-template-columns:1.3fr 0.8fr;gap:6px;margin-bottom:6px;">
+            <input id="admNewPromoCode" type="text" placeholder="ชื่อโค้ด เช่น NEWYEAR27" style="text-transform:uppercase;" />
+            <input id="admNewPromoDisc" type="tel" placeholder="ลดกี่บาท (เช่น 3)" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+            <input id="admNewPromoMin" type="tel" value="40" placeholder="ขั้นต่ำกี่บาท (0=ไม่จำกัด)" />
+            <input id="admNewPromoEnd" type="text" value="2027-01-05" placeholder="หมดเขต เช่น 2027-01-05" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin-bottom:7px;">
+            <input id="admNewPromoMax" type="tel" value="0" placeholder="จำกัดสิทธิ์ (0=ไม่จำกัด)" />
+            <input id="admNewPromoLabel" type="text" placeholder="คำอธิบาย เช่น โค้ดปีใหม่ลด 3฿" />
+          </div>
+          <button type="button" class="btn-pay" style="width:100%;padding:8px;font-size:12.5px;" onclick="addAdminCampaignPromo()">➕ เพิ่มโค้ดส่วนลดนี้</button>
+        </div>
+
+        <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">📋 โค้ดส่วนลดแคมเปญทั้งหมด (<span id="admPromoCount">0</span> โค้ด)</div>
+        <div id="admPromoList" style="max-height:220px;overflow-y:auto;"></div>
       </div>
     </div>
   </div>
@@ -2421,13 +2532,17 @@
     let ptsTimer = null;
     let recQrFile = null;
     let recQrDataUrl = "";
-    let slipVerifyState = "idle"; // idle | loading | ok | mismatch | invalid
-    let slipDetectedAmount = null;
-    let slipRawFile = null;
-    let slipCompressedFile = null;
-    let slipPreviewUrl = "";
-    let slipVerifiedForAmount = -1;
+    const MAX_SLIP_FILES = 3;
+    const SHOP_FALLBACK_QR_URL = "https://raw.githubusercontent.com/kingstickerline/Shpo/main/IMG_6825.jpeg";
+    let slipItems = []; // [{ id, rawFile, compressedFile, previewUrl, name, amount, status, hash, reason }]
+    let slipVerifyState = "idle"; // idle | loading | partial | ok | mismatch | invalid
+    let slipLastErrorReason = "";
+    let slipLastRejectedFile = null;
+    let slipLastRejectedAmount = null;
     let slipVerifyRunId = 0;
+    let cachedStaticQrPayload = null; // decoded EMVCo string from IMG_6825.jpeg
+    let lastRenderedQrDataUrl = "";
+    let lastRenderedQrAmount = 0;
     let appliedPromo = null;
     let chatRoomId = "";
     let chatImgFile = null;
@@ -2435,7 +2550,8 @@
     let lastChatRenderSig = "";
     let chatFastPollTimer = null;
     let selectedStars = 5;
-    let shopConfig = { shopStatus: "online", shopStatusText: "", shopNotice: "", adminLockEnabled: false, totalOrders: 128 };
+    let shopConfig = { shopStatus: "online", shopStatusText: "", shopNotice: "", promptpayTarget: "", promptpayName: "", luckyConfig: { enabled: true, endDate: "2027-01-05", weights: { w1: 45, w2: 35, w3: 15, w5: 5 } }, activePromos: [], adminLockEnabled: false, totalOrders: 128 };
+    let adminPromosList = [];
     let activeAudio = null;
     let activeDetailIdx = -1;
     let activeDetailSound = "";
@@ -2947,7 +3063,8 @@
         totCoins += Number(it.c || 0);
         if (!it.free) subTotal += getRatePrice(it.c);
       }
-      const discount = appliedPromo ? Math.min(subTotal, Number(appliedPromo.discount || 0)) : 0;
+      const promoMinOk = !appliedPromo || subTotal >= Number(appliedPromo.minOrder || 0);
+      const discount = (appliedPromo && promoMinOk) ? Math.min(subTotal, Number(appliedPromo.discount || 0)) : 0;
       const netTotal = Math.max(0, subTotal - discount);
       return { totCoins, subTotal, discount, netTotal };
     }
@@ -3789,15 +3906,56 @@
       return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
     }
 
+    function formatEndDateThai(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return iso || "";
+      const months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      return `${Number(m[3])} ${months[Number(m[2])] || m[2]} ${m[1]}`;
+    }
+
     function syncLuckyBanner() {
+      const box = document.getElementById("luckyBannerBox");
+      const subEl = document.getElementById("luckyBannerSub");
+      const btnEl = document.getElementById("luckyBannerBtn");
+      const today = getBangkokTodayStr();
+      const lCfg = (shopConfig && shopConfig.luckyConfig) || { enabled: true, endDate: "2027-01-05" };
+      const isExpired = Boolean(lCfg.endDate && today > lCfg.endDate);
+      if (box) {
+        box.style.display = (lCfg.enabled === false || isExpired) ? "none" : "flex";
+      }
+      if (subEl && lCfg.endDate) {
+        subEl.textContent = `เปิดกล่องฟรีวันละ 1 ครั้ง ลุ้นส่วนลดสูงสุด 5฿ • ถึง ${formatEndDateThai(lCfg.endDate)}`;
+      }
       try {
         const saved = JSON.parse(localStorage.getItem("ks_lucky_today") || "null");
-        if (saved && saved.date === getBangkokTodayStr() && saved.code) {
-          document.getElementById("luckyBannerSub").textContent = `วันนี้ได้โค้ด ${saved.code} (${saved.label}) สำหรับ ${saved.identity}`;
-          document.getElementById("luckyBannerBtn").textContent = `โค้ด ${saved.code}`;
+        if (saved && saved.date === today && saved.code) {
+          if (subEl) subEl.textContent = `วันนี้ได้โค้ด ${saved.code} (${saved.label}) สำหรับ ${saved.identity}`;
+          if (btnEl) btnEl.textContent = `โค้ด ${saved.code}`;
           if (!appliedPromo) appliedPromo = { code: saved.code, discount: saved.discount, label: saved.label, owner: saved.identity };
         }
       } catch (_) {}
+    }
+
+    function renderPayActivePromoChips() {
+      const box = document.getElementById("payActivePromoChips");
+      if (!box) return;
+      const list = Array.isArray(shopConfig && shopConfig.activePromos) ? shopConfig.activePromos : [];
+      if (!list.length) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      box.style.display = "flex";
+      box.innerHTML = list.slice(0, 6).map(p => {
+        const minTxt = Number(p.minOrder || 0) > 0 ? ` ขั้นต่ำ ${p.minOrder}฿` : "";
+        return `<button type="button" class="adm-preset-chip" style="border-color:#F59E0B;background:#FFFBEB;color:#92400E;" onclick="pickQuickPromoCode('${escHtml(p.code)}')">🎟️ ${escHtml(p.code)} (ลด ${p.discount}฿${minTxt})</button>`;
+      }).join("");
+    }
+
+    function pickQuickPromoCode(code) {
+      const inp = document.getElementById("promoCodeIn");
+      if (inp) inp.value = code;
+      applyPromoCode();
     }
 
     function openLuckyModal() {
@@ -3855,16 +4013,17 @@
       const code = document.getElementById("promoCodeIn").value.trim().toUpperCase();
       const stEl = document.getElementById("promoStatus");
       const info = getReceiverInfo();
-      if (!code || !info.key) {
+      if (!code) {
         stEl.style.color = "#B91C1C";
-        stEl.textContent = "⚠️ กรุณากรอกโค้ดและไอดีผู้รับให้ครบก่อนครับ";
+        stEl.textContent = "⚠️ กรุณากรอกโค้ดส่วนลดก่อนครับ";
         return;
       }
+      const { subTotal } = calcTotals();
       try {
-        const res = await apiFetch(`/promo?code=${encodeURIComponent(code)}&id=${encodeURIComponent(info.key)}`);
+        const res = await apiFetch(`/promo?code=${encodeURIComponent(code)}&id=${encodeURIComponent(info.key || "")}&total=${encodeURIComponent(subTotal)}`);
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          appliedPromo = { code, discount: Number(data.discount || 0), label: data.label, owner: info.key };
+          appliedPromo = { code, discount: Number(data.discount || 0), minOrder: Number(data.minOrder || 0), label: data.label, owner: info.key };
           stEl.style.color = "#15803D";
           stEl.textContent = `✅ ใช้โค้ด ${code} สำเร็จ (${data.label})`;
         } else {
@@ -3881,13 +4040,368 @@
     }
 
     /* =========================================================
-       PAYMENT & ORDER SUBMISSION
+       PAYMENT & ORDER SUBMISSION (Dynamic PromptPay QR ล็อคยอด + แนบสลิปหลายใบรวมยอด + ปุ่มส่งเข้าแชท)
        ========================================================= */
     function openCartModal() { renderCartUI(); openM("cartModal"); }
 
-    // =========================================================
-    // ระบบตรวจสอบสลิปโอนเงินและบังคับยอดตรงระบบเท่านั้น
-    // =========================================================
+    // ----- 1) EMVCo PromptPay Dynamic QR Engine (รองรับทั้งถอดรหัสจาก IMG_6825.jpeg อัตโนมัติ และเบอร์พร้อมเพย์) -----
+    let _qrGenPromise = null;
+    let _jsQrPromise = null;
+
+    function loadScriptAny(urls, checkFn) {
+      return new Promise((resolve, reject) => {
+        if (checkFn()) return resolve(true);
+        let idx = 0;
+        const next = () => {
+          if (idx >= urls.length) return reject(new Error("All CDN failed"));
+          const sc = document.createElement("script");
+          sc.src = urls[idx++];
+          sc.async = true;
+          sc.onload = () => checkFn() ? resolve(true) : next();
+          sc.onerror = () => next();
+          document.head.appendChild(sc);
+        };
+        next();
+      });
+    }
+
+    function ensureQrGenLoaded() {
+      if (typeof window.qrcode === "function") return Promise.resolve(true);
+      if (!_qrGenPromise) {
+        _qrGenPromise = loadScriptAny([
+          "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
+          "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"
+        ], () => typeof window.qrcode === "function").catch(() => { _qrGenPromise = null; return false; });
+      }
+      return _qrGenPromise;
+    }
+
+    function ensureJsQrLoaded() {
+      if (typeof window.jsQR === "function") return Promise.resolve(true);
+      if (!_jsQrPromise) {
+        _jsQrPromise = loadScriptAny([
+          "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",
+          "https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"
+        ], () => typeof window.jsQR === "function").catch(() => { _jsQrPromise = null; return false; });
+      }
+      return _jsQrPromise;
+    }
+
+    function emvTlv(tag, val) {
+      const s = String(val || "");
+      return tag + String(s.length).padStart(2, "0") + s;
+    }
+
+    function emvCrc16Ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= (str.charCodeAt(i) << 8);
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function parseEmvTlv(payload) {
+      const s = String(payload || "").trim();
+      const out = [];
+      let i = 0;
+      while (i + 4 <= s.length) {
+        const tag = s.slice(i, i + 2);
+        const lenStr = s.slice(i + 2, i + 4);
+        if (!/^\d{2}$/.test(lenStr)) return null;
+        const len = Number(lenStr);
+        const val = s.slice(i + 4, i + 4 + len);
+        if (val.length !== len) return null;
+        out.push([tag, val]);
+        i += 4 + len;
+      }
+      return (i === s.length && out.length > 0) ? out : null;
+    }
+
+    function injectAmountIntoEmvQr(rawPayload, amount) {
+      const tags = parseEmvTlv(rawPayload);
+      if (!tags) return "";
+      const map = Object.fromEntries(tags);
+      if (map["00"] !== "01") return "";
+      if (!map["29"] && !map["30"] && !map["31"]) return "";
+
+      const amtStr = Number(amount || 0).toFixed(2);
+      const nextTags = [];
+      let has01 = false;
+      let inserted54 = false;
+
+      for (const [k, v] of tags) {
+        if (k === "63" || k === "54") continue;
+        if (k === "01") {
+          nextTags.push(["01", "12"]);
+          has01 = true;
+          continue;
+        }
+        if (k === "58" && !inserted54) {
+          nextTags.push(["54", amtStr]);
+          inserted54 = true;
+        }
+        nextTags.push([k, v]);
+      }
+      if (!has01) nextTags.splice(1, 0, ["01", "12"]);
+      if (!inserted54) nextTags.push(["54", amtStr]);
+
+      const body = nextTags.map(([k, v]) => emvTlv(k, v)).join("") + "6304";
+      return body + emvCrc16Ccitt(body);
+    }
+
+    function buildPromptPayFromTarget(target, amount) {
+      const digits = String(target || "").replace(/\D/g, "");
+      let accTag = "";
+      if (digits.length >= 15) {
+        accTag = emvTlv("03", digits.slice(0, 15));
+      } else if (digits.length === 13) {
+        accTag = emvTlv("02", digits);
+      } else if (digits.length === 10 && digits.startsWith("0")) {
+        accTag = emvTlv("01", "0066" + digits.slice(1));
+      } else {
+        return "";
+      }
+      const merchantInfo = emvTlv("00", "A000000677010111") + accTag;
+      const body = "000201" + "010212" + emvTlv("29", merchantInfo) + "5303764" + emvTlv("54", Number(amount || 0).toFixed(2)) + "5802TH" + "6304";
+      return body + emvCrc16Ccitt(body);
+    }
+
+    async function decodeShopBaseQrPayload() {
+      if (cachedStaticQrPayload !== null) return cachedStaticQrPayload;
+      try {
+        const ls = localStorage.getItem("ks_decoded_shop_qr_v1");
+        if (ls && parseEmvTlv(ls)) {
+          cachedStaticQrPayload = ls;
+          return ls;
+        }
+      } catch (_) {}
+
+      const loadImgCors = (url) => new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = url + (url.includes("?") ? "&" : "?") + "cors=1";
+      });
+
+      const img = await loadImgCors(SHOP_FALLBACK_QR_URL);
+      if (!img) {
+        cachedStaticQrPayload = "";
+        return "";
+      }
+
+      // ลองใช้ Native BarcodeDetector ก่อน (เร็วมากใน Chrome/Android)
+      try {
+        if (typeof window.BarcodeDetector === "function") {
+          const det = new window.BarcodeDetector({ formats: ["qr_code"] });
+          const codes = await det.detect(img);
+          for (const c of codes || []) {
+            if (c && c.rawValue && parseEmvTlv(c.rawValue)) {
+              cachedStaticQrPayload = c.rawValue.trim();
+              try { localStorage.setItem("ks_decoded_shop_qr_v1", cachedStaticQrPayload); } catch (_) {}
+              return cachedStaticQrPayload;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // ถอดรหัสด้วย jsQR (รองรับทั้ง Safari iOS และทุกเบราว์เซอร์)
+      const okJsQr = await ensureJsQrLoaded();
+      if (!okJsQr || typeof window.jsQR !== "function") {
+        cachedStaticQrPayload = "";
+        return "";
+      }
+
+      const tryScanRegion = (sx, sy, sw, sh, targetW) => {
+        const scale = targetW / Math.max(1, sw);
+        const cw = Math.max(1, Math.round(sw * scale));
+        const ch = Math.max(1, Math.round(sh * scale));
+        const c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+        let found = "";
+        try {
+          const idata = ctx.getImageData(0, 0, cw, ch);
+          const res = window.jsQR(idata.data, cw, ch, { inversionAttempts: "dontInvert" });
+          if (res && res.data && parseEmvTlv(res.data)) found = res.data.trim();
+        } catch (_) {}
+        c.width = 0; c.height = 0;
+        return found;
+      };
+
+      const iw = img.naturalWidth || img.width || 1;
+      const ih = img.naturalHeight || img.height || 1;
+      let decoded = tryScanRegion(0, 0, iw, ih, Math.min(720, iw));
+      if (!decoded) {
+        decoded = tryScanRegion(0, Math.round(ih * 0.14), iw, Math.round(ih * 0.72), Math.min(760, iw));
+      }
+      cachedStaticQrPayload = decoded || "";
+      if (cachedStaticQrPayload) {
+        try { localStorage.setItem("ks_decoded_shop_qr_v1", cachedStaticQrPayload); } catch (_) {}
+      }
+      return cachedStaticQrPayload;
+    }
+
+    async function renderLockedPromptPayQrCard(amountToPay, isShortfall = false) {
+      const targetEl = document.getElementById("dynamicQrHost");
+      const pillEl = document.getElementById("dynamicQrLockPill");
+      const saveBtn = document.getElementById("saveDynamicQrBtn");
+      if (!targetEl) return;
+
+      const amt = Math.round(Number(amountToPay || 0) * 100) / 100;
+      lastRenderedQrAmount = amt;
+      if (amt <= 0) return;
+
+      let payload = "";
+      const customTarget = String((shopConfig && shopConfig.promptpayTarget) || "").trim();
+      if (customTarget) {
+        payload = buildPromptPayFromTarget(customTarget, amt);
+      }
+      if (!payload) {
+        const baseQr = await decodeShopBaseQrPayload();
+        if (baseQr) payload = injectAmountIntoEmvQr(baseQr, amt);
+      }
+
+      // ถ้ายังไม่ได้ payload (เช่น ออฟไลน์/CORS บล็อก) ให้แสดงรูป QR เดิมของร้านทันที
+      if (!payload) {
+        lastRenderedQrDataUrl = SHOP_FALLBACK_QR_URL;
+        targetEl.innerHTML = `<img src="${SHOP_FALLBACK_QR_URL}" onclick="zoomImg(this.src)" style="max-width:210px;width:100%;border-radius:12px;border:1px solid #E2E8F0;cursor:zoom-in;" alt="QR PromptPay" />`;
+        if (pillEl) {
+          pillEl.className = "pay-qr-lock-pill";
+          pillEl.textContent = `กรุณาพิมพ์ยอดโอนให้ตรง ${amt.toFixed(2)} บาท`;
+        }
+        if (saveBtn) saveBtn.style.display = "none";
+        return;
+      }
+
+      const qrReady = await ensureQrGenLoaded();
+      if (qrReady && typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(payload);
+          qr.make();
+
+          const modCount = qr.getModuleCount();
+          const qrBoxSize = 276;
+          const quiet = 16;
+          const cell = Math.floor((qrBoxSize - quiet * 2) / modCount);
+          const actualQr = cell * modCount;
+          const padLeft = Math.floor((340 - actualQr) / 2);
+
+          const c = document.createElement("canvas");
+          c.width = 340;
+          c.height = 420;
+          const ctx = c.getContext("2d");
+
+          // พื้นหลังการ์ดขาวสะอาด
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          // แถบหัว Thai QR Payment / PromptPay
+          const grad = ctx.createLinearGradient(0, 0, c.width, 0);
+          grad.addColorStop(0, "#0F2B5B");
+          grad.addColorStop(1, "#1D4ED8");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, c.width, 54);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 17px Prompt, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("THAI QR PAYMENT • PROMPTPAY", c.width / 2, 26);
+          ctx.fillStyle = "#FEF08A";
+          ctx.font = "600 12px Prompt, sans-serif";
+          ctx.fillText(isShortfall ? "สแกนโอนส่วนต่าง (ล็อคยอดอัตโนมัติ)" : "สแกนชำระเงิน (ล็อคยอดอัตโนมัติ)", c.width / 2, 45);
+
+          // วาด QR Code คมชัด
+          const qrTop = 66 + Math.floor((qrBoxSize - actualQr) / 2);
+          ctx.fillStyle = "#0F172A";
+          for (let r = 0; r < modCount; r++) {
+            for (let col = 0; col < modCount; col++) {
+              if (qr.isDark(r, col)) {
+                ctx.fillRect(padLeft + col * cell, qrTop + r * cell, cell, cell);
+              }
+            }
+          }
+
+          // แถบแสดงยอดเงินล็อคด้านล่าง
+          ctx.fillStyle = isShortfall ? "#FFFBEB" : "#ECFDF5";
+          ctx.fillRect(18, 348, c.width - 36, 58);
+          ctx.strokeStyle = isShortfall ? "#F59E0B" : "#16A34A";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(18, 348, c.width - 36, 58);
+
+          ctx.fillStyle = isShortfall ? "#92400E" : "#14452F";
+          ctx.font = "bold 21px Prompt, sans-serif";
+          ctx.fillText(`ยอดโอน ${amt.toFixed(2)} บาท`, c.width / 2, 376);
+
+          const shopLabel = (shopConfig && shopConfig.promptpayName) || "Kingstickerline_sofast";
+          ctx.fillStyle = "#475569";
+          ctx.font = "600 12px Prompt, sans-serif";
+          ctx.fillText(`${shopLabel} • สแกนแล้วไม่ต้องพิมพ์ยอดเอง`, c.width / 2, 397);
+
+          lastRenderedQrDataUrl = c.toDataURL("image/png");
+          targetEl.innerHTML = `<div class="pay-qr-canvas-wrap" onclick="zoomImg(lastRenderedQrDataUrl)"><img src="${lastRenderedQrDataUrl}" alt="PromptPay QR ล็อคยอด ${amt.toFixed(2)} บาท" /></div>`;
+          if (pillEl) {
+            pillEl.className = `pay-qr-lock-pill ${isShortfall ? "shortfall" : ""}`;
+            pillEl.textContent = isShortfall
+              ? `🔒 ปรับ QR ล็อคยอดส่วนต่าง ${amt.toFixed(2)} บาท ให้อัตโนมัติแล้ว`
+              : `🔒 QR ล็อคยอด ${amt.toFixed(2)} บาท อัตโนมัติ — สแกนได้เลยไม่ต้องพิมพ์เลข`;
+          }
+          if (saveBtn) {
+            saveBtn.style.display = "inline-flex";
+            saveBtn.textContent = `💾 บันทึกรูป QR (${amt.toFixed(2)}฿)`;
+          }
+          return;
+        } catch (_) {}
+      }
+
+      // Fallback 2: ใช้ภาพ QR สร้างจาก payload เดียวกันผ่าน qrserver
+      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=8&data=${encodeURIComponent(payload)}`;
+      lastRenderedQrDataUrl = qrImgUrl;
+      targetEl.innerHTML = `<div class="pay-qr-canvas-wrap" onclick="zoomImg('${qrImgUrl}')"><img src="${qrImgUrl}" onerror="this.onerror=null;this.src='${SHOP_FALLBACK_QR_URL}'" alt="PromptPay QR" /></div>`;
+      if (pillEl) {
+        pillEl.className = `pay-qr-lock-pill ${isShortfall ? "shortfall" : ""}`;
+        pillEl.textContent = `🔒 QR ล็อคยอด ${amt.toFixed(2)} บาท อัตโนมัติ`;
+      }
+      if (saveBtn) saveBtn.style.display = "none";
+    }
+
+    function downloadDynamicQrImage() {
+      if (!lastRenderedQrDataUrl) return;
+      if (lastRenderedQrDataUrl.startsWith("data:image")) {
+        try {
+          const a = document.createElement("a");
+          a.href = lastRenderedQrDataUrl;
+          a.download = `PromptPay_${lastRenderedQrAmount.toFixed(2)}THB.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showNotice(`💾 บันทึกรูป QR ยอด ${lastRenderedQrAmount.toFixed(2)}฿ เรียบร้อย! เปิดแอปธนาคารสแกนได้เลย`);
+          return;
+        } catch (_) {}
+      }
+      zoomImg(lastRenderedQrDataUrl);
+      showNotice("แตะค้างที่รูป QR เพื่อบันทึกลงอัลบั้มได้เลยครับ");
+    }
+
+    // ----- 2) ระบบตรวจสอบสลิปโอนเงิน + รองรับแนบหลายใบรวมยอด (สูงสุด 3 ใบ) + ปุ่มลัดแชท -----
+    async function computeBlobSha256Hex(file) {
+      try {
+        if (!file || !window.crypto || !window.crypto.subtle) return "";
+        const buf = await file.arrayBuffer();
+        const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (_) {
+        return `${file.name || ""}:${file.size || 0}:${file.lastModified || 0}`;
+      }
+    }
+
     function normalizeThaiDigits(str) {
       const thai = "๐๑๒๓๔๕๖๗๘๙";
       return String(str || "").replace(/[๐-๙]/g, ch => String(thai.indexOf(ch)));
@@ -3898,7 +4412,6 @@
       let s = String(tok).trim()
         .replace(/[Oo]/g, "0")
         .replace(/\s+/g, "");
-      // กรณี OCR อ่านทศนิยมเป็นจุลภาค เช่น 40,00 หรือ 1,250,00
       if (/^\d{1,3}(?:,\d{3})*,\d{2}$/.test(s)) {
         const lastComma = s.lastIndexOf(",");
         s = s.slice(0, lastComma).replace(/,/g, "") + "." + s.slice(lastComma + 1);
@@ -3910,11 +4423,10 @@
       return Math.round(val * 100) / 100;
     }
 
-    function extractSlipAmountAndValidate(rawText, expectedTotal) {
+    function extractSlipAmountAndValidate(rawText, expectedTarget) {
       const norm = normalizeThaiDigits(rawText);
       const lines = norm.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
-      // 1) ตรวจว่าเป็นรูปสลิปโอนเงินจากแอปธนาคาร/วอลเล็ตจริงหรือไม่ (กันรูปมั่ว/มีม/รูปแคปสติกเกอร์)
       const hasSuccessWord = /(โอนเงินสำเร็จ|ทำรายการสำเร็จ|รายการสำเร็จ|ชำระเงินสำเร็จ|จ่ายบิลสำเร็จ|สำเร็จแล้ว|โอนเงิน|เติมเงิน|สแกนจ่าย|transfer\s*success|successful|completed|payment\s*success)/i.test(norm);
       const hasAmountLabel = /(จำนวนเงิน|จำนวน\s*[:.]?|ยอดโอน|ยอดเงิน|amount|total)/i.test(norm);
       const hasSlipMeta = /(ค่าธรรมเนียม|รหัสอ้างอิง|เลขที่รายการ|หมายเลขรายการ|เลขที่อ้างอิง|วันที่ทำรายการ|เวลาทำรายการ|ผู้โอน|ผู้รับ|ไปยัง|พร้อมเพย์|promptpay|fee|ref\.?|transaction)/i.test(norm);
@@ -3929,7 +4441,6 @@
 
       const looksLikeSlip = signalScore >= 2 || (hasSuccessWord && hasBahtUnit) || (hasAmountLabel && hasBahtUnit && (hasSlipMeta || hasBankWord));
 
-      // กรองบรรทัดที่ไม่ใช่ยอดโอน (ค่าธรรมเนียม / คงเหลือ)
       const isNoiseLine = (line) => /(ค่าธรรมเนียม|fee|คงเหลือ|balance)/i.test(line);
       const stripTimesAndIds = (line) => String(line || "")
         .replace(/\b\d{1,2}\s*:\s*\d{2}(?:\s*:\s*\d{2})?\b/g, " ")
@@ -3937,10 +4448,10 @@
         .replace(/\b\d{1,2}\s*[\/\-]\s*\d{1,2}\s*[\/\-]\s*\d{2,4}\b/g, " ");
 
       const moneyRe = /(?:^|[^\d])(\d{1,3}(?:,\d{3})*(?:[.,][0-9Oo]{2})|\d{1,6}(?:[.,][0-9Oo]{2})?)(?=$|[^\d])/g;
-      const p1Amounts = []; // บนบรรทัดจำนวนเงิน/Amount โดยตรง
-      const p2Amounts = []; // บรรทัดถัดจากจำนวนเงิน/Amount
-      const p3Amounts = []; // บนบรรทัดที่มีหน่วย บาท/THB/฿
-      const p4Amounts = []; // ตัวเลขทศนิยม .XX ทั่วไปที่ไม่ใช่ค่าธรรมเนียม
+      const p1Amounts = [];
+      const p2Amounts = [];
+      const p3Amounts = [];
+      const p4Amounts = [];
 
       const collectFromLine = (line, arr, requireDecimal = false) => {
         if (!line || isNoiseLine(line)) return;
@@ -3949,7 +4460,6 @@
         moneyRe.lastIndex = 0;
         while ((m = moneyRe.exec(cleaned)) !== null) {
           const tok = m[1];
-          // ข้ามเลขยาว >= 7 หลัก (เลขบัญชี/รหัสอ้างอิง)
           if (/^\d{7,}$/.test(tok.replace(/[.,]/g, ""))) continue;
           const hasDec = /[.,][0-9Oo]{2}$/.test(tok);
           if (requireDecimal && !hasDec) continue;
@@ -3978,7 +4488,7 @@
         : (p3Amounts.length ? p3Amounts : p4Amounts));
 
       const allCandidates = [...p1Amounts, ...p2Amounts, ...p3Amounts, ...p4Amounts];
-      const expected = Math.round(Number(expectedTotal || 0) * 100) / 100;
+      const expected = Math.round(Number(expectedTarget || 0) * 100) / 100;
 
       const exactInStrong = [...p1Amounts, ...p2Amounts, ...p3Amounts].find(v => Math.abs(v - expected) < 0.01);
       const exactInAny = allCandidates.find(v => Math.abs(v - expected) < 0.01);
@@ -3995,16 +4505,23 @@
         return {
           status: "ok",
           detectedAmount: expected,
-          reason: `ตรวจพบสลิปโอนเงินและยอดตรงระบบ ${expected.toFixed(2)} บาท`
+          reason: `ตรวจพบสลิปโอนเงินและยอดตรง ${expected.toFixed(2)} บาท`
         };
       }
 
       if (primaryPool.length > 0) {
-        const firstBad = primaryPool[0];
+        const amt = primaryPool[0];
+        if (amt > 0 && amt < expected - 0.01) {
+          return {
+            status: "partial",
+            detectedAmount: amt,
+            reason: `ตรวจพบยอดโอน ${amt.toFixed(2)} บาท (ยังขาดอีก ${(expected - amt).toFixed(2)} บาท)`
+          };
+        }
         return {
           status: "mismatch",
-          detectedAmount: firstBad,
-          reason: `ยอดโอนในสลิปไม่ตรงกับระบบ (ตรวจพบ ${firstBad.toFixed(2)} บาท แต่ต้องโอน ${expected.toFixed(2)} บาท)`
+          detectedAmount: amt,
+          reason: `ยอดโอนในสลิป (${amt.toFixed(2)} บาท) สูงกว่ายอดที่ต้องชำระ (${expected.toFixed(2)} บาท)`
         };
       }
 
@@ -4060,15 +4577,51 @@
       });
     }
 
+    function getSlipPaidSummary() {
+      const { netTotal } = calcTotals();
+      const totalPaid = Math.round(slipItems.reduce((s, x) => s + Number(x.amount || 0), 0) * 100) / 100;
+      const remaining = Math.max(0, Math.round((netTotal - totalPaid) * 100) / 100);
+      const isComplete = netTotal === 0 || (slipItems.length > 0 && Math.abs(totalPaid - netTotal) < 0.01);
+      return { netTotal, totalPaid, remaining, isComplete };
+    }
+
+    function renderSlipListUI() {
+      const box = document.getElementById("slipListBox");
+      if (!box) return;
+      if (!slipItems.length) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      box.style.display = "flex";
+      const { isComplete } = getSlipPaidSummary();
+      box.innerHTML = slipItems.map((s, idx) => `
+        <div class="slip-item-row ${isComplete ? "ok" : "partial"}">
+          <img src="${s.previewUrl}" onclick="zoomImg('${s.previewUrl}')" alt="สลิปใบที่ ${idx + 1}" />
+          <div style="flex:1;min-width:0;font-size:12px;">
+            <div class="font-head" style="font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">สลิปใบที่ ${idx + 1} • ${Number(s.amount || 0).toFixed(2)} บาท</div>
+            <div style="color:#475569;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(s.name || "หลักฐานการโอนเงิน")} (แตะเพื่อขยาย)</div>
+          </div>
+          <button type="button" onclick="removeSlipAt(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:5px 9px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">ลบ</button>
+        </div>
+      `).join("");
+    }
+
     function updateSendOrderButtonUI() {
       const btn = document.getElementById("sendOrderBtn");
       const statusBox = document.getElementById("slipStatusBox");
+      const zone = document.getElementById("slipUploadZone");
+      const btnTxt = document.getElementById("slipUploadBtnText");
+      const subTxt = document.getElementById("slipUploadSub");
       if (!btn) return;
-      const { netTotal } = calcTotals();
+
+      const { netTotal, totalPaid, remaining, isComplete } = getSlipPaidSummary();
+      renderSlipListUI();
 
       if (netTotal === 0) {
         btn.disabled = false;
         btn.textContent = "✅ ยืนยันคำสั่งซื้อแลกสิทธิ์ฟรี (0.00 บาท)";
+        if (zone) zone.style.display = "none";
         if (statusBox) { statusBox.className = "slip-status-box"; statusBox.innerHTML = ""; }
         return;
       }
@@ -4076,23 +4629,65 @@
       if (slipVerifyState === "loading") {
         btn.disabled = true;
         btn.textContent = "⏳ กำลังตรวจสอบหลักฐานการโอนเงิน...";
+        if (zone) zone.style.display = "none";
         if (statusBox) {
           statusBox.className = "slip-status-box loading";
-          statusBox.innerHTML = `กำลังตรวจสอบความถูกต้องของสลิปและเทียบกับยอดชำระสุทธิ <b>${netTotal.toFixed(2)} บาท</b> กรุณารอสักครู่...<div class="scan-progress-bar"></div>`;
+          statusBox.innerHTML = `กำลังตรวจสอบสลิปโอนเงินและเทียบกับยอดที่ต้องชำระ <b>${remaining.toFixed(2)} บาท</b> กรุณารอสักครู่...<div class="scan-progress-bar"></div>`;
         }
-      } else if (slipVerifyState === "ok" && Math.abs(slipVerifiedForAmount - netTotal) < 0.01) {
+        return;
+      }
+
+      if (isComplete) {
+        slipVerifyState = "ok";
         btn.disabled = false;
         btn.textContent = `✅ ยืนยันและส่งคำสั่งซื้อ (${netTotal.toFixed(2)} บาท)`;
+        if (zone) zone.style.display = "none";
         if (statusBox) {
           statusBox.className = "slip-status-box ok";
-          statusBox.innerHTML = `✅ <b>ตรวจสอบหลักฐานการชำระเงินเรียบร้อยแล้ว</b><br/><span style="font-weight:500;">พบยอดโอนตรงตามคำสั่งซื้อ <b>${netTotal.toFixed(2)} บาท</b> ท่านสามารถกดยืนยันคำสั่งซื้อได้ทันที</span>`;
+          const multiNote = slipItems.length > 1 ? ` (รวมจากสลิป ${slipItems.length} ใบ)` : "";
+          statusBox.innerHTML = `✅ <b>ตรวจสอบหลักฐานการชำระเงินครบถ้วนแล้ว</b><br/><span style="font-weight:500;">ยอดโอนรวมตรงตามคำสั่งซื้อ <b>${totalPaid.toFixed(2)} บาท</b>${multiNote} กดยืนยันคำสั่งซื้อด้านล่างได้เลยครับ</span>`;
         }
-      } else if (slipVerifyState === "mismatch") {
+        return;
+      }
+
+      // กรณีมีสลิปแล้วแต่ยอดรวมยังขาดอยู่ (โอนขาด -> ให้โอนเพิ่มและแนบใบที่ 2-3 ได้!)
+      if (slipItems.length > 0 && remaining > 0.01) {
         btn.disabled = true;
-        btn.textContent = `ยอดโอนไม่ตรงตามระบบ (${netTotal.toFixed(2)} บาท)`;
-      } else if (slipVerifyState === "invalid") {
+        btn.textContent = `ยังขาดอีก ${remaining.toFixed(2)} บาท — โอนเพิ่มแล้วแนบสลิปใบที่ ${slipItems.length + 1}`;
+        const canAddMore = slipItems.length < MAX_SLIP_FILES;
+        if (zone) zone.style.display = canAddMore ? "flex" : "none";
+        if (btnTxt) btnTxt.textContent = `➕ แนบสลิปโอนเพิ่ม (ใบที่ ${slipItems.length + 1}) • ${remaining.toFixed(2)} บาท`;
+        if (subTxt) subTxt.textContent = `QR ด้านบนปรับเป็นยอด ${remaining.toFixed(2)} บาท ให้อัตโนมัติแล้ว สแกนโอนเพิ่มได้เลย`;
+        if (statusBox) {
+          statusBox.className = "slip-status-box warn";
+          statusBox.innerHTML = `
+            <b>⚠️ ยอดโอนยังไม่ครบ (โอนแล้ว ${totalPaid.toFixed(2)} / ${netTotal.toFixed(2)} บาท)</b><br/>
+            <span style="font-weight:500;">ยังขาดอีก <b>${remaining.toFixed(2)} บาท</b> — สแกน QR ด้านบน (ล็อคยอดส่วนต่าง ${remaining.toFixed(2)}฿ ให้แล้ว) แล้วกดแนบสลิปใบถัดไปได้เลยครับ${!canAddMore ? " (ครบโควตาสูงสุด 3 ใบแล้ว กรุณาส่งให้แอดมินตรวจในแชท)" : ""}</span>
+            <button type="button" class="btn-slip-chat-help" onclick="escalateSlipToAdminChat()">💬 โอนขาด / อยากให้แอดมินช่วยตรวจ? ส่งสลิปเข้าแชททันที</button>
+          `;
+        }
+        return;
+      }
+
+      // กรณีแนบแล้วไม่ผ่าน (ยอดเกิน หรืออ่านไม่ชัด หรือไม่ใช่สลิปธนาคาร)
+      if (zone) zone.style.display = "flex";
+      if (btnTxt) btnTxt.textContent = `แนบรูปสลิปโอนเงิน (${netTotal.toFixed(2)} บาท)`;
+      if (subTxt) subTxt.textContent = "แตะเพื่อเลือกรูปสลิปต้นฉบับจากแอปธนาคาร • ไม่ตัดขอบ ไม่เบลอ";
+
+      if (slipVerifyState === "mismatch" || slipVerifyState === "invalid") {
         btn.disabled = true;
-        btn.textContent = `หลักฐานการโอนเงินไม่ถูกต้องหรือไม่ชัดเจน`;
+        btn.textContent = slipVerifyState === "mismatch"
+          ? `ยอดโอนในสลิปไม่ตรง (${netTotal.toFixed(2)} บาท)`
+          : `หลักฐานไม่ถูกต้องหรือไม่ชัดเจน`;
+        if (statusBox) {
+          statusBox.className = "slip-status-box err";
+          statusBox.innerHTML = `
+            <b>ไม่สามารถยืนยันสลิปใบนี้ได้</b><br/>
+            ${escHtml(slipLastErrorReason || "กรุณาแนบสลิปต้นฉบับที่มียอดตรงตามระบบ")}<br/>
+            <span style="font-weight:500;font-size:11.5px;">หากโอนเงินแล้วแต่ระบบอ่านยอดเพี้ยน กดปุ่มด้านล่างส่งสลิปให้แอดมินตรวจได้ทันทีครับ</span>
+            <button type="button" class="btn-slip-chat-help" onclick="escalateSlipToAdminChat()">💬 ระบบอ่านยอดผิด / โอนไม่ตรง? ส่งสลิปให้แอดมินตรวจในแชท</button>
+          `;
+        }
       } else {
         btn.disabled = true;
         btn.textContent = `กรุณาแนบสลิปยอด ${netTotal.toFixed(2)} บาท ก่อนยืนยัน`;
@@ -4100,145 +4695,194 @@
       }
     }
 
+    function refreshDynamicQrForCurrentBalance() {
+      const { netTotal, remaining } = getSlipPaidSummary();
+      if (netTotal <= 0) return;
+      const isShortfall = slipItems.length > 0 && remaining > 0.01 && remaining < netTotal;
+      const targetAmt = isShortfall ? remaining : netTotal;
+      const badge = document.getElementById("payQrAmtBadge");
+      if (badge) {
+        badge.textContent = isShortfall
+          ? `📲 สแกนโอนส่วนต่างเพิ่มอีก • ${targetAmt.toFixed(2)} บาท`
+          : `📲 ชำระเงินผ่าน PromptPay QR • ${targetAmt.toFixed(2)} บาท`;
+      }
+      renderLockedPromptPayQrCard(targetAmt, isShortfall);
+    }
+
     function handleAmountChangedInvalidateSlip() {
-      const { netTotal } = calcTotals();
-      if (!slipRawFile) {
-        slipVerifyState = "idle";
-        slipDetectedAmount = null;
-        slipVerifiedForAmount = -1;
-        updateSendOrderButtonUI();
+      const { netTotal, totalPaid } = getSlipPaidSummary();
+      if (netTotal === 0 || (slipItems.length > 0 && totalPaid > netTotal + 0.01)) {
+        clearSlipSelection();
         return;
       }
+      updateSendOrderButtonUI();
+      if (document.getElementById("payModal") && document.getElementById("payModal").classList.contains("open")) {
+        refreshDynamicQrForCurrentBalance();
+      }
+    }
+
+    async function removeSlipAt(idx) {
+      const removed = slipItems.splice(idx, 1)[0];
+      if (removed && removed.previewUrl) revokeBlobUrl(removed.previewUrl);
+      slipLastErrorReason = "";
+      slipVerifyState = slipItems.length ? "partial" : "idle";
+      updateSendOrderButtonUI();
+      refreshDynamicQrForCurrentBalance();
+    }
+
+    function clearSlipSelection() {
+      slipVerifyRunId++;
+      for (const s of slipItems) {
+        if (s && s.previewUrl) revokeBlobUrl(s.previewUrl);
+      }
+      slipItems = [];
+      slipVerifyState = "idle";
+      slipLastErrorReason = "";
+      slipLastRejectedFile = null;
+      slipLastRejectedAmount = null;
+      const inp = document.getElementById("slipIn");
+      if (inp) inp.value = "";
+      updateSendOrderButtonUI();
+      if (document.getElementById("payModal") && document.getElementById("payModal").classList.contains("open")) {
+        refreshDynamicQrForCurrentBalance();
+      }
+    }
+
+    async function onSlipFileSelected(inp) {
+      const f = inp && inp.files && inp.files[0];
+      if (inp) inp.value = "";
+      if (!f) return;
+
+      const { netTotal, remaining } = getSlipPaidSummary();
       if (netTotal === 0) {
         updateSendOrderButtonUI();
         return;
       }
-      if (Math.abs(slipVerifiedForAmount - netTotal) >= 0.01) {
-        verifySlipWithOcr(slipPreviewUrl, netTotal);
+      if (slipItems.length >= MAX_SLIP_FILES) {
+        return showNotice(`แนบสลิปได้สูงสุด ${MAX_SLIP_FILES} ใบครับ หากยังไม่ครบกรุณากดส่งเข้าแชทแอดมิน`, true);
       }
-    }
 
-    async function verifySlipWithOcr(dataUrl, expectedTotal) {
+      const fileHash = await computeBlobSha256Hex(f);
+      if (fileHash && slipItems.some(s => s.hash === fileHash)) {
+        playChime(false);
+        return showNotice("⚠️ สลิปใบนี้ถูกแนบไปแล้วครับ กรุณาแนบสลิปโอนเพิ่มใบใหม่", true);
+      }
+
+      const comp = await compressImageFile(f, 960, 0.82);
+      const compFile = comp ? comp.file : f;
+      const previewUrl = comp ? comp.objectUrl : "";
+
       const runId = ++slipVerifyRunId;
       slipVerifyState = "loading";
-      slipDetectedAmount = null;
-      slipVerifiedForAmount = -1;
+      slipLastErrorReason = "";
+      slipLastRejectedFile = compFile;
+      slipLastRejectedAmount = null;
       updateSendOrderButtonUI();
 
       try {
         await ensureTesseractLoaded();
-        if (!window.Tesseract || !dataUrl) {
-          slipVerifyState = "invalid";
-          const sb = document.getElementById("slipStatusBox");
-          if (sb) {
-            sb.className = "slip-status-box err";
-            sb.innerHTML = `ไม่สามารถเริ่มระบบตรวจสอบสลิปได้ในขณะนี้ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่อีกครั้ง`;
-          }
-          updateSendOrderButtonUI();
-          return;
+        if (!window.Tesseract || !previewUrl) {
+          throw new Error("Tesseract unavailable");
         }
 
         await new Promise(r => setTimeout(r, 40));
-        const fullBlob = await buildSlipOcrImage(dataUrl, "full");
+        const fullBlob = await buildSlipOcrImage(previewUrl, "full");
         const txt1 = await runOcrQueued(fullBlob, "tha+eng", 20000);
-        if (runId !== slipVerifyRunId) return;
-        let check = extractSlipAmountAndValidate(txt1, expectedTotal);
+        if (runId !== slipVerifyRunId) { revokeBlobUrl(previewUrl); return; }
+        let check = extractSlipAmountAndValidate(txt1, remaining);
 
         if (check.status !== "ok") {
-          const midBlob = await buildSlipOcrImage(dataUrl, "mid");
+          const midBlob = await buildSlipOcrImage(previewUrl, "mid");
           const txt2 = await runOcrQueued(midBlob, "tha+eng", 20000);
-          if (runId !== slipVerifyRunId) return;
-          const check2 = extractSlipAmountAndValidate(txt2, expectedTotal);
+          if (runId !== slipVerifyRunId) { revokeBlobUrl(previewUrl); return; }
+          const check2 = extractSlipAmountAndValidate(txt2, remaining);
           if (check2.status === "ok" || (check.status === "invalid" && check2.detectedAmount !== null)) {
             check = check2;
           }
         }
 
-        slipVerifyState = check.status;
-        slipDetectedAmount = check.detectedAmount;
-        const sb = document.getElementById("slipStatusBox");
+        if (check.status === "ok" || check.status === "partial") {
+          const amt = Number(check.detectedAmount || 0);
+          slipItems.push({
+            id: Date.now() + Math.random(),
+            rawFile: f,
+            compressedFile: compFile,
+            previewUrl,
+            name: f.name || `สลิปใบที่ ${slipItems.length + 1}`,
+            amount: amt,
+            hash: fileHash,
+            status: check.status
+          });
+          slipLastRejectedFile = null;
+          slipLastRejectedAmount = null;
 
-        if (check.status === "ok") {
-          slipVerifiedForAmount = expectedTotal;
-          playChime(true);
-          showNotice(`✅ ตรวจสอบสลิปผ่าน • ยอดตรง ${expectedTotal.toFixed(2)} บาท`);
-        } else if (check.status === "mismatch") {
-          playChime(false);
-          if (sb) {
-            sb.className = "slip-status-box err";
-            sb.innerHTML = `<b>ไม่สามารถยืนยันคำสั่งซื้อได้: ยอดโอนไม่ตรงตามกำหนด</b><br/>${escHtml(check.reason)}<br/><span style="font-weight:500;font-size:11.5px;">กรุณาตรวจสอบและแนบสลิปที่มียอดโอนตรงตามจำนวน <b>${expectedTotal.toFixed(2)} บาท</b> เท่านั้น</span>`;
+          const after = getSlipPaidSummary();
+          if (after.isComplete) {
+            slipVerifyState = "ok";
+            playChime(true);
+            showNotice(`✅ ตรวจสอบสลิปครบยอด ${netTotal.toFixed(2)} บาท เรียบร้อย!`);
+          } else {
+            slipVerifyState = "partial";
+            playChime(false);
+            showNotice(`⚠️ โอนแล้ว ${after.totalPaid.toFixed(2)}฿ ยังขาดอีก ${after.remaining.toFixed(2)}฿ — QR ปรับยอดให้อัตโนมัติแล้ว!`, true);
           }
-          showNotice(`ยอดโอนในสลิปไม่ตรงกับ ${expectedTotal.toFixed(2)} บาท`, true);
+          updateSendOrderButtonUI();
+          refreshDynamicQrForCurrentBalance();
         } else {
+          revokeBlobUrl(previewUrl);
+          slipVerifyState = check.status;
+          slipLastErrorReason = check.reason;
+          slipLastRejectedFile = compFile;
+          slipLastRejectedAmount = check.detectedAmount;
           playChime(false);
-          if (sb) {
-            sb.className = "slip-status-box err";
-            sb.innerHTML = `<b>ไม่สามารถยืนยันคำสั่งซื้อได้: หลักฐานไม่ถูกต้องหรือไม่ชัดเจน</b><br/>${escHtml(check.reason)}<br/><span style="font-weight:500;font-size:11.5px;">ข้อแนะนำ: กรุณาใช้รูปภาพสลิปต้นฉบับที่บันทึกจากแอปธนาคารโดยตรง และไม่ตัดขอบภาพ</span>`;
-          }
-          showNotice("ไม่พบหลักฐานสลิปโอนเงินหรืออ่านยอดไม่ชัดเจน กรุณาแนบสลิปต้นฉบับ", true);
+          showNotice(check.status === "mismatch" ? "ยอดในสลิปสูงกว่ายอดที่ต้องชำระ กรุณาตรวจสอบ" : "อ่านสลิปไม่ชัดเจน กรุณาแนบใหม่หรือส่งเข้าแชท", true);
+          updateSendOrderButtonUI();
         }
       } catch (_) {
         if (runId !== slipVerifyRunId) return;
+        revokeBlobUrl(previewUrl);
         slipVerifyState = "invalid";
-        const sb = document.getElementById("slipStatusBox");
-        if (sb) {
-          sb.className = "slip-status-box err";
-          sb.innerHTML = `เกิดข้อขัดข้องระหว่างการตรวจสอบสลิป กรุณาลองแนบรูปภาพสลิปใหม่อีกครั้ง`;
-        }
-      }
-      updateSendOrderButtonUI();
-    }
-
-    async function onSlipFileSelected(inp) {
-      const f = inp && inp.files && inp.files[0];
-      if (!f) {
-        clearSlipSelection();
-        return;
-      }
-      const { netTotal } = calcTotals();
-      revokeBlobUrl(slipPreviewUrl);
-      const comp = await compressImageFile(f, 960, 0.82);
-      slipRawFile = f;
-      slipCompressedFile = comp ? comp.file : f;
-      slipPreviewUrl = comp ? comp.objectUrl : "";
-
-      const row = document.getElementById("slipPreviewRow");
-      const zone = document.getElementById("slipUploadZone");
-      const img = document.getElementById("slipPreviewImg");
-      const nm = document.getElementById("slipPreviewName");
-      if (row && img && nm && slipPreviewUrl) {
-        img.src = slipPreviewUrl;
-        nm.textContent = f.name || "หลักฐานการโอนเงิน";
-        row.style.display = "flex";
-        if (zone) zone.style.display = "none";
-      }
-
-      if (netTotal === 0) {
-        slipVerifyState = "ok";
-        slipVerifiedForAmount = 0;
+        slipLastErrorReason = "เกิดข้อขัดข้องระหว่างตรวจสอบสลิป กรุณาลองแนบใหม่หรือส่งให้แอดมินตรวจในแชท";
         updateSendOrderButtonUI();
-        return;
       }
-      await verifySlipWithOcr(slipPreviewUrl, netTotal);
     }
 
-    function clearSlipSelection() {
-      slipVerifyRunId++;
-      revokeBlobUrl(slipPreviewUrl);
-      slipRawFile = null;
-      slipCompressedFile = null;
-      slipPreviewUrl = "";
-      slipVerifyState = "idle";
-      slipDetectedAmount = null;
-      slipVerifiedForAmount = -1;
-      const inp = document.getElementById("slipIn");
-      if (inp) inp.value = "";
-      const row = document.getElementById("slipPreviewRow");
-      if (row) row.style.display = "none";
-      const zone = document.getElementById("slipUploadZone");
-      const { netTotal } = calcTotals();
-      if (zone) zone.style.display = netTotal > 0 ? "flex" : "none";
-      updateSendOrderButtonUI();
+    async function escalateSlipToAdminChat() {
+      const info = getReceiverInfo();
+      const { netTotal, totalPaid, remaining } = getSlipPaidSummary();
+      const itemSummary = items.map((it, i) => `${i + 1}. ${it.name} (${it.c} เหรียญ)`).join(", ");
+      const msgLines = [
+        `🆘 ขอให้แอดมินช่วยตรวจสลิป/ยอดโอนครับ`,
+        `👤 ผู้รับ: ${info.raw || "แนบรูป QR"}`,
+        `📦 รายการ: ${itemSummary || "-"}`,
+        `💰 ยอดระบบ: ${netTotal.toFixed(2)} บาท`,
+      ];
+      if (slipItems.length) {
+        msgLines.push(`🧾 แนบสลิปแล้ว ${slipItems.length} ใบ (รวม ${totalPaid.toFixed(2)}฿ / ขาด ${remaining.toFixed(2)}฿)`);
+      } else if (slipLastRejectedAmount !== null) {
+        msgLines.push(`🧾 ระบบอ่านยอดจากสลิปได้: ${Number(slipLastRejectedAmount).toFixed(2)} บาท`);
+      }
+      if (slipLastErrorReason) msgLines.push(`ℹ️ หมายเหตุระบบ: ${slipLastErrorReason}`);
+
+      closeM("payModal");
+      await openChatModal();
+
+      const fileToSend = (slipItems.length && slipItems[slipItems.length - 1].compressedFile) || slipLastRejectedFile || null;
+      const fd = new FormData();
+      fd.append("room", ensureChatRoom());
+      fd.append("text", msgLines.join("\n"));
+      if (fileToSend) fd.append("image", fileToSend, "slip_help.jpg");
+
+      try {
+        const res = await apiFetch("/chat", { method: "POST", body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && Array.isArray(data.messages)) {
+          renderChatMessages(data.messages, true);
+          showNotice("💬 ส่งข้อมูลและสลิปให้แอดมินในแชทเรียบร้อยแล้วครับ!");
+        }
+      } catch (_) {
+        showNotice("⚠️ ส่งแชทอัตโนมัติไม่สำเร็จ กรุณาพิมพ์แจ้งแอดมินด้านล่างครับ", true);
+      }
     }
 
     function renderPaySummary() {
@@ -4271,7 +4915,7 @@
             <div class="pay-sum-total-box">
               <div>
                 <div class="pay-sum-total-lbl">ยอดชำระสุทธิ</div>
-                <div style="font-size:11px;color:#92400E;">โอนตรงตามยอดที่ระบุเท่านั้น</div>
+                <div style="font-size:11px;color:#92400E;">QR ด้านล่างล็อคยอดให้อัตโนมัติ</div>
               </div>
               <div class="pay-sum-total-val">${netTotal.toFixed(2)} ฿</div>
             </div>
@@ -4285,22 +4929,22 @@
 
       const qrBox = document.getElementById("qrBox");
       const slipLock = document.getElementById("slipLockNotice");
-      const slipZone = document.getElementById("slipUploadZone");
-      const slipBtnTxt = document.getElementById("slipUploadBtnText");
-      const slipSub = document.getElementById("slipUploadSub");
 
       if (netTotal === 0) {
         qrBox.innerHTML = `<div style="background:#ECFDF5;border:1.5px solid #86EFAC;color:#15803D;padding:11px;border-radius:13px;font-weight:700;text-align:center;margin-bottom:10px;">🎉 ยอดชำระ 0.00 บาท (สิทธิ์แลกแต้มฟรี) สามารถกดยืนยันคำสั่งซื้อด้านล่างได้ทันที</div>`;
         if (slipLock) slipLock.style.display = "none";
-        if (slipZone) slipZone.style.display = "none";
       } else {
         qrBox.innerHTML = `
           <div class="pay-qr-card">
-            <div class="pay-qr-amt-badge">📲 ชำระเงินผ่าน PromptPay QR • ${netTotal.toFixed(2)} บาท</div>
-            <div>
-              <img src="https://raw.githubusercontent.com/kingstickerline/Shpo/main/IMG_6825.jpeg" onclick="zoomImg(this.src)" style="max-width:210px;width:100%;border-radius:12px;border:1px solid #E2E8F0;cursor:zoom-in;" alt="QR PromptPay" />
+            <div id="payQrAmtBadge" class="pay-qr-amt-badge">📲 ชำระเงินผ่าน PromptPay QR • ${netTotal.toFixed(2)} บาท</div>
+            <div id="dynamicQrHost" style="min-height:180px;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:12px;color:#64748B;">⏳ กำลังสร้าง QR ล็อคยอด ${netTotal.toFixed(2)} บาท...</span>
             </div>
-            <div style="font-size:11.5px;color:#475569;margin-top:6px;">แตะที่รูป QR เพื่อขยายใหญ่ • ชำระเสร็จแล้วกรุณาแนบสลิปด้านล่าง</div>
+            <div id="dynamicQrLockPill" class="pay-qr-lock-pill">🔒 กำลังเตรียม QR ล็อคยอดอัตโนมัติ...</div>
+            <div class="pay-qr-actions">
+              <button type="button" id="saveDynamicQrBtn" class="btn-save-qr" style="display:none;" onclick="downloadDynamicQrImage()">💾 บันทึกรูป QR (${netTotal.toFixed(2)}฿)</button>
+            </div>
+            <div style="font-size:11.3px;color:#475569;margin-top:6px;">แตะที่รูป QR เพื่อขยายใหญ่ • ชำระเสร็จแล้วแนบสลิปด้านล่างได้เลยครับ</div>
           </div>
         `;
         if (slipLock) {
@@ -4310,15 +4954,13 @@
               <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <span>ข้อกำหนดการตรวจสอบและยืนยันการชำระเงิน</span>
             </div>
-            <div>กรุณาโอนเงินให้ตรงตามยอดชำระสุทธิ <b>${netTotal.toFixed(2)} บาท</b> เท่านั้น เพื่อความถูกต้องและรวดเร็วในการจัดส่ง ระบบจะตรวจสอบยอดโอนจากหลักฐานการชำระเงินโดยอัตโนมัติ หากยอดเงินไม่ตรงตามที่ระบุหรือหลักฐานไม่ใช่สลิปการโอนเงินจากธนาคาร ระบบจะไม่สามารถยืนยันคำสั่งซื้อได้</div>
+            <div>ระบบสร้าง <b>PromptPay QR แบบล็อคยอด ${netTotal.toFixed(2)} บาท</b> ให้อัตโนมัติแล้ว หากเผลอโอนขาดสามารถโอนเพิ่มและแนบสลิปรวมกันได้สูงสุด <b>${MAX_SLIP_FILES} ใบ</b> จนกว่ายอดจะครบครับ</div>
           `;
         }
-        if (slipZone) slipZone.style.display = slipRawFile ? "none" : "flex";
-        if (slipBtnTxt) slipBtnTxt.textContent = `แนบรูปสลิปโอนเงิน (${netTotal.toFixed(2)} บาท)`;
-        if (slipSub) slipSub.textContent = "แตะเพื่อเลือกรูปสลิปต้นฉบับจากแอปธนาคาร • ไม่ตัดขอบ ไม่เบลอ";
       }
 
       handleAmountChangedInvalidateSlip();
+      if (netTotal > 0) refreshDynamicQrForCurrentBalance();
     }
 
     function openPayModal() {
@@ -4349,6 +4991,7 @@
         </div>
       `).join("");
 
+      renderPayActivePromoChips();
       const pIn = document.getElementById("promoCodeIn");
       const pSt = document.getElementById("promoStatus");
       if (appliedPromo && appliedPromo.code) {
@@ -4359,8 +5002,8 @@
         pIn.value = ""; pSt.textContent = "";
       }
 
-      renderPaySummary();
       openM("payModal");
+      renderPaySummary();
     }
 
     function dataUrlToFile(dataUrl, filename) {
@@ -4387,13 +5030,13 @@
         return showNotice("⚠️ มีรายการที่ยังสแกนไม่พบจำนวนเหรียญ กรุณาลบแล้วอัปโหลดรูปที่เห็นเหรียญชัดเจนครับ", true);
       }
 
-      const { netTotal } = calcTotals();
+      const { netTotal, totalPaid, isComplete } = getSlipPaidSummary();
       if (netTotal > 0) {
-        if (!slipRawFile) {
+        if (!slipItems.length) {
           return showNotice(`กรุณาแนบรูปสลิปการโอนเงินยอด ${netTotal.toFixed(2)} บาท ก่อนยืนยัน`, true);
         }
-        if (slipVerifyState !== "ok" || Math.abs(slipVerifiedForAmount - netTotal) >= 0.01) {
-          return showNotice(`ไม่สามารถยืนยันคำสั่งซื้อได้ กรุณาแนบสลิปที่มียอดตรง ${netTotal.toFixed(2)} บาท เท่านั้น`, true);
+        if (!isComplete) {
+          return showNotice(`ยอดโอนยังไม่ครบ ${netTotal.toFixed(2)} บาท กรุณาโอนเพิ่มและแนบสลิปใบถัดไปครับ`, true);
         }
       }
 
@@ -4420,10 +5063,16 @@
         fd.append("items", JSON.stringify(items.map(serializeItem)));
 
         if (netTotal > 0) {
-          fd.append("slipVerifyStatus", slipVerifyState);
-          fd.append("slipDetectedAmount", slipDetectedAmount !== null ? String(slipDetectedAmount) : "");
+          fd.append("slipVerifyStatus", "ok");
+          fd.append("slipDetectedAmount", String(totalPaid));
           fd.append("slipExpectedAmount", String(netTotal));
-          fd.append("slip", slipCompressedFile || slipRawFile);
+          fd.append("slipCount", String(slipItems.length));
+          fd.append("slipAmounts", JSON.stringify(slipItems.map(s => Number(s.amount || 0))));
+          // ใบที่ 1 ส่งชื่อ "slip" เพื่อรองรับหลังบ้านทุกเวอร์ชัน และใบที่ 2-3 ส่งเป็น slip_2, slip_3
+          fd.append("slip", slipItems[0].compressedFile || slipItems[0].rawFile, "slip_1.jpg");
+          for (let sIdx = 1; sIdx < slipItems.length; sIdx++) {
+            fd.append(`slip_${sIdx + 1}`, slipItems[sIdx].compressedFile || slipItems[sIdx].rawFile, `slip_${sIdx + 1}.jpg`);
+          }
         }
 
         for (let i = 0; i < items.length; i++) {
@@ -4442,7 +5091,7 @@
           const sb = document.getElementById("slipStatusBox");
           if (sb && data.slipError) {
             sb.className = "slip-status-box err";
-            sb.innerHTML = `<b>ระบบไม่สามารถยืนยันคำสั่งซื้อได้</b><br/>${escHtml(data.error || "หลักฐานการชำระเงินไม่ผ่านการตรวจสอบ")}`;
+            sb.innerHTML = `<b>ระบบไม่สามารถยืนยันคำสั่งซื้อได้</b><br/>${escHtml(data.error || "หลักฐานการชำระเงินไม่ผ่านการตรวจสอบ")}<button type="button" class="btn-slip-chat-help" onclick="escalateSlipToAdminChat()">💬 ส่งสลิปให้แอดมินตรวจในแชท</button>`;
           }
           playChime(false);
           showNotice(`❌ ${data.error || "ส่งคำสั่งซื้อไม่สำเร็จ"}`, true);
@@ -4884,39 +5533,76 @@
       window._ksSecTap = setTimeout(() => { secretTapCount = 0; }, 750);
     }
 
-    let activeAdminKey = "";
+    let activeAdminToken = "";
 
     function getAdminHeaders() {
-      return activeAdminKey ? { "X-Admin-Key": activeAdminKey } : {};
+      return activeAdminToken ? { "X-Admin-Token": activeAdminToken } : {};
+    }
+
+    function handleAdminUnauthorized() {
+      activeAdminToken = "";
+      closeM("adminModal");
+      showNotice("🔒 เซสชันหมดอายุ กรุณากรอกรหัสผ่านเข้าหลังบ้านใหม่ครับ", true);
+      openAdminGate();
     }
 
     function openAdminGate() {
-      activeAdminKey = "";
+      activeAdminToken = "";
       try { sessionStorage.removeItem("ks_admin_key"); } catch (_) {}
       const inp = document.getElementById("ownerPassInput");
       if (inp) inp.value = "";
+      const errEl = document.getElementById("ownerPassErr");
+      if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
       openM("ownerPassModal");
       setTimeout(() => { if (inp) inp.focus(); }, 100);
     }
 
     async function verifyOwnerPassword() {
       const inp = document.getElementById("ownerPassInput");
+      const btn = document.getElementById("ownerPassBtn");
+      const errEl = document.getElementById("ownerPassErr");
       const pw = (inp ? inp.value : "").trim();
       if (!pw) return showNotice("⚠️ กรุณากรอกรหัสผ่านก่อนครับ", true);
-      if (pw !== "0960453601") {
+
+      if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังตรวจสอบกับเซิร์ฟเวอร์..."; }
+      try {
+        const res = await apiFetch("/admin/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pw })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.token) {
+          if (inp) inp.value = "";
+          const msg = data.error || "รหัสผ่านไม่ถูกต้อง";
+          if (errEl) { errEl.textContent = `❌ ${msg}`; errEl.style.display = "block"; }
+          showNotice(`❌ ${msg}`, true);
+          return;
+        }
+        activeAdminToken = data.token;
         if (inp) inp.value = "";
-        return showNotice("❌ รหัสผ่านไม่ถูกต้อง", true);
+        closeM("ownerPassModal");
+        openAdminModalUI();
+        showNotice("🔓 ยืนยันตัวตนสำเร็จ (โทเค็นหมดอายุอัตโนมัติใน 30 นาที)");
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่ครับ", true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "ปลดล็อคเข้าสู่ระบบจัดการร้าน"; }
       }
-      activeAdminKey = pw;
-      if (inp) inp.value = "";
-      closeM("ownerPassModal");
-      openAdminModalUI();
     }
 
     function closeAdminModal() {
-      activeAdminKey = "";
+      const tokToRevoke = activeAdminToken;
+      activeAdminToken = "";
       try { sessionStorage.removeItem("ks_admin_key"); } catch (_) {}
       closeM("adminModal");
+      if (tokToRevoke) {
+        apiFetch("/admin/logout", {
+          method: "POST",
+          headers: { "X-Admin-Token": tokToRevoke }
+        }).catch(() => {});
+      }
     }
 
     function openAdminModalUI() {
@@ -4944,7 +5630,10 @@
       document.getElementById("admTabTopNew").style.display = tab === "topnew" ? "block" : "none";
       document.getElementById("admTabAlert").style.display = tab === "alert" ? "block" : "none";
       document.getElementById("admTabStatus").style.display = tab === "status" ? "block" : "none";
+      const pTab = document.getElementById("admTabPromo");
+      if (pTab) pTab.style.display = tab === "promo" ? "block" : "none";
       if (tab === "topnew") renderAdminTopNewList();
+      if (tab === "promo") loadAdminPromosPanel();
     }
 
     // สแกนลิงก์จากแอป LINE (ลองเรียก /line-meta ก่อน และมี LINE CDN Fallback ตรงในหน้าเว็บไม่ให้สแกนไม่พบ!)
@@ -5310,6 +5999,7 @@
           headers: { "Content-Type": "application/json", ...getAdminHeaders() },
           body: JSON.stringify({ items: catalogItems })
         });
+        if (res.status === 401) { handleAdminUnauthorized(); return false; }
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
           showNotice(`❌ ${data.error || "บันทึกไม่สำเร็จ"}`, true);
@@ -5820,6 +6510,7 @@
           headers: { "Content-Type": "application/json", ...getAdminHeaders() },
           body: JSON.stringify({ orderId, message })
         });
+        if (res.status === 401) return handleAdminUnauthorized();
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           document.getElementById("admAlertMsgIn").value = "";
@@ -5841,6 +6532,7 @@
           headers: { "Content-Type": "application/json", ...getAdminHeaders() },
           body: JSON.stringify({ shopStatus, shopNotice })
         });
+        if (res.status === 401) return handleAdminUnauthorized();
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           await loadShopConfig();
@@ -5851,6 +6543,151 @@
       } catch (_) {
         showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
       }
+    }
+
+    // =========================================================
+    // ADMIN TAB 5: จัดการเรทกล่องสุ่ม & โค้ดส่วนลดจนถึงปีใหม่
+    // =========================================================
+    function updateAdmSpinTotalText() {
+      const w1 = Math.max(0, Number(document.getElementById("admSpinW1")?.value || 0));
+      const w2 = Math.max(0, Number(document.getElementById("admSpinW2")?.value || 0));
+      const w3 = Math.max(0, Number(document.getElementById("admSpinW3")?.value || 0));
+      const w5 = Math.max(0, Number(document.getElementById("admSpinW5")?.value || 0));
+      const sum = w1 + w2 + w3 + w5;
+      const pct5 = sum > 0 ? ((w5 / sum) * 100).toFixed(1) : "0.0";
+      const hint = document.getElementById("admSpinRateHint");
+      if (hint) {
+        hint.textContent = sum > 0
+          ? `รวมน้ำหนัก ${sum} • โอกาสออกลด 5฿ จริง = ${pct5}%${w5 > 0 ? ` (เฉลี่ย 1 ใน ${Math.max(1, Math.round(sum / w5))} คน)` : " (ปิดการสุ่ม 5฿)"}`
+          : "⚠️ กรุณาใส่ตัวเลขอย่างน้อย 1 ช่องครับ";
+      }
+    }
+
+    function fillAdminLuckyInputs(lCfg) {
+      const cfg = lCfg || { enabled: true, endDate: "2027-01-05", weights: { w1: 45, w2: 35, w3: 15, w5: 5 } };
+      const w = cfg.weights || { w1: 45, w2: 35, w3: 15, w5: 5 };
+      const chk = document.getElementById("admLuckyEnabledChk");
+      if (chk) chk.checked = cfg.enabled !== false;
+      if (document.getElementById("admSpinW1")) document.getElementById("admSpinW1").value = String(w.w1 ?? 45);
+      if (document.getElementById("admSpinW2")) document.getElementById("admSpinW2").value = String(w.w2 ?? 35);
+      if (document.getElementById("admSpinW3")) document.getElementById("admSpinW3").value = String(w.w3 ?? 15);
+      if (document.getElementById("admSpinW5")) document.getElementById("admSpinW5").value = String(w.w5 ?? 5);
+      if (document.getElementById("admLuckyEndIn")) document.getElementById("admLuckyEndIn").value = cfg.endDate || "2027-01-05";
+      updateAdmSpinTotalText();
+    }
+
+    function renderAdminPromoList() {
+      const box = document.getElementById("admPromoList");
+      const cntEl = document.getElementById("admPromoCount");
+      if (cntEl) cntEl.textContent = adminPromosList.length;
+      if (!box) return;
+      if (!adminPromosList.length) {
+        box.innerHTML = `<div style="text-align:center;color:#64748B;font-size:12px;padding:12px;">ยังไม่มีโค้ดส่วนลดแคมเปญ เพิ่มด้านบนได้เลยครับ</div>`;
+        return;
+      }
+      box.innerHTML = adminPromosList.map((p, idx) => `
+        <div style="display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1px solid ${p.active !== false ? "#86EFAC" : "#CBD5E1"};border-radius:10px;padding:8px;margin-bottom:6px;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:800;font-size:12.5px;color:#14452F;">🎟️ ${escHtml(p.code)} • ลด ${p.discount}฿ ${p.active === false ? '<span style="color:#B91C1C;font-size:10.5px;">(ปิดอยู่)</span>' : ''}</div>
+            <div style="font-size:11px;color:#475569;margin-top:2px;">
+              ขั้นต่ำ ${p.minOrder || 0}฿ • หมดเขต ${escHtml(p.endDate || "-")} • ใช้แล้ว ${p.usedCount || 0}${p.maxUses ? "/" + p.maxUses : ""} ครั้ง
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="adm-move-btn ${p.active === false ? "to-new" : ""}" onclick="toggleAdminPromoActive(${idx})">${p.active === false ? "เปิดใช้" : "พักโค้ด"}</button>
+            <button type="button" onclick="deleteAdminPromo(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer;">ลบ</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadAdminPromosPanel() {
+      fillAdminLuckyInputs(shopConfig.luckyConfig);
+      try {
+        const res = await apiFetch("/admin/promos", { headers: getAdminHeaders() });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok) {
+          if (data.luckyConfig) {
+            shopConfig.luckyConfig = data.luckyConfig;
+            fillAdminLuckyInputs(data.luckyConfig);
+          }
+          adminPromosList = Array.isArray(data.promos) ? data.promos : [];
+          renderAdminPromoList();
+        }
+      } catch (_) {}
+    }
+
+    async function pushAdminPromos(payload, successMsg) {
+      try {
+        const res = await apiFetch("/admin/promos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 401) { handleAdminUnauthorized(); return false; }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (data.luckyConfig) shopConfig.luckyConfig = data.luckyConfig;
+          if (Array.isArray(data.promos)) adminPromosList = data.promos;
+          renderAdminPromoList();
+          await loadShopConfig();
+          playChime(true);
+          showNotice(successMsg || "✅ บันทึกเรียบร้อย!");
+          return true;
+        }
+        showNotice(`❌ ${data.error || "บันทึกไม่สำเร็จ"}`, true);
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      }
+      return false;
+    }
+
+    async function saveAdminLuckyConfig() {
+      const luckyConfig = {
+        enabled: Boolean(document.getElementById("admLuckyEnabledChk")?.checked),
+        endDate: (document.getElementById("admLuckyEndIn")?.value || "2027-01-05").trim(),
+        weights: {
+          w1: Math.max(0, Number(document.getElementById("admSpinW1")?.value || 0)),
+          w2: Math.max(0, Number(document.getElementById("admSpinW2")?.value || 0)),
+          w3: Math.max(0, Number(document.getElementById("admSpinW3")?.value || 0)),
+          w5: Math.max(0, Number(document.getElementById("admSpinW5")?.value || 0)),
+        }
+      };
+      if (luckyConfig.weights.w1 + luckyConfig.weights.w2 + luckyConfig.weights.w3 + luckyConfig.weights.w5 <= 0) {
+        return showNotice("⚠️ กรุณาใส่ค่าน้ำหนักอย่างน้อย 1 ช่องครับ", true);
+      }
+      await pushAdminPromos({ luckyConfig }, "✅ อัปเดตเรทกล่องสุ่มเรียบร้อยแล้ว!");
+    }
+
+    async function addAdminCampaignPromo() {
+      const code = (document.getElementById("admNewPromoCode")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const discount = Math.max(1, Number(document.getElementById("admNewPromoDisc")?.value || 0));
+      const minOrder = Math.max(0, Number(document.getElementById("admNewPromoMin")?.value || 0));
+      const endDate = (document.getElementById("admNewPromoEnd")?.value || "2027-01-05").trim();
+      const maxUses = Math.max(0, Number(document.getElementById("admNewPromoMax")?.value || 0));
+      const label = (document.getElementById("admNewPromoLabel")?.value || "").trim() || `ส่วนลด ${discount} บาท${minOrder > 0 ? ` (ขั้นต่ำ ${minOrder}฿)` : ""}`;
+      if (code.length < 2) return showNotice("⚠️ กรุณากรอกชื่อโค้ดอย่างน้อย 2 ตัวอักษร (ภาษาอังกฤษ/ตัวเลข)", true);
+      if (!discount) return showNotice("⚠️ กรุณากรอกจำนวนเงินส่วนลดครับ", true);
+
+      const nextList = adminPromosList.filter(p => String(p.code || "").toUpperCase() !== code);
+      nextList.unshift({ code, discount, minOrder, endDate, maxUses, usedCount: 0, active: true, label });
+      const ok = await pushAdminPromos({ promos: nextList }, `✅ เพิ่มโค้ด ${code} (ลด ${discount}฿ ถึง ${endDate}) แล้ว!`);
+      if (ok) {
+        if (document.getElementById("admNewPromoCode")) document.getElementById("admNewPromoCode").value = "";
+        if (document.getElementById("admNewPromoDisc")) document.getElementById("admNewPromoDisc").value = "";
+        if (document.getElementById("admNewPromoLabel")) document.getElementById("admNewPromoLabel").value = "";
+      }
+    }
+
+    async function toggleAdminPromoActive(idx) {
+      if (!adminPromosList[idx]) return;
+      adminPromosList[idx].active = adminPromosList[idx].active === false;
+      await pushAdminPromos({ promos: adminPromosList }, "✅ อัปเดตสถานะโค้ดส่วนลดแล้ว!");
+    }
+
+    async function deleteAdminPromo(idx) {
+      adminPromosList.splice(idx, 1);
+      await pushAdminPromos({ promos: adminPromosList }, "🗑️ ลบโค้ดส่วนลดเรียบร้อย");
     }
 
     /* =========================================================
@@ -5874,6 +6711,7 @@
           const payBtn = document.getElementById("mainPayBtn");
           payBtn.disabled = isOff;
           payBtn.textContent = isOff ? "ปิดรับออเดอร์ชั่วคราว" : "💳 ชำระเงิน & สั่งซื้อ";
+          syncLuckyBanner();
         }
       } catch (_) {}
     }
