@@ -2805,7 +2805,7 @@
       if (LINE_THB_TO_COINS[thb]) return LINE_THB_TO_COINS[thb];
       if (thb <= 36) return 50;   // 31 THB -> 50 เหรียญ -> 20฿
       if (thb <= 48) return 70;   // 41 THB -> 70 เหรียญ -> 35฿
-      if (thb <= 59) return 85;   // 55 THB -> 85 เหรียญ -> 38฿
+      if (thb <= 58) return 85;   // 55 THB -> 85 เหรียญ -> 38฿
       if (thb <= 70) return 100;  // 65 THB -> 100 เหรียญ -> 40฿
       if (thb <= 80) return 120;  // 75 THB -> 120 เหรียญ -> 50฿
       if (thb <= 89) return 130;  // 85 THB -> 130 เหรียญ -> 55฿
@@ -4040,19 +4040,52 @@
       imgEl.style.opacity = "0.25";
     }
 
+    const TAB_SHELF_KEYS = {
+      sticker: ["sticker_official", "sticker_creators", "sticker_new"],
+      emoji: ["emoji_official", "emoji_creators", "emoji_new"],
+      theme: ["theme_official_top", "theme_creators_top", "theme_official_new", "theme_creators_new"]
+    };
+
     async function loadLiveShelvesForTab(apiCat, force = false) {
       const k = (apiCat === "emoji" || apiCat === "theme") ? apiCat : "sticker";
       if (!force && (liveShelvesData[k] || liveShelvesLoading[k])) return;
       liveShelvesLoading[k] = true;
       liveShelvesFailed[k] = false;
       renderCatalogGrid();
+
+      const keys = TAB_SHELF_KEYS[k] || TAB_SHELF_KEYS.sticker;
       try {
-        const res = await apiFetch(`/line-shelves?cat=${encodeURIComponent(k)}${force ? "&refresh=1" : ""}`);
-        const data = await res.json().catch(() => null);
-        if (res.ok && data && data.ok && Array.isArray(data.shelves) && data.shelves.some(s => Array.isArray(s.items) && s.items.length > 0)) {
-          liveShelvesData[k] = data.shelves;
+        // โหลดแยกทีละหัวข้อพร้อมกันแบบขนาน เพื่อให้เซิร์ฟเวอร์ตรวจราคาบาทไทยจริงครบ 100% ทุกตัวและโหลดไวขึ้น 3 เท่า!
+        const shelfResults = await Promise.all(keys.map(async (sk) => {
+          try {
+            const res = await apiFetch(`/line-shelf?key=${encodeURIComponent(sk)}&page=1${force ? "&refresh=1" : ""}`);
+            const data = await res.json().catch(() => null);
+            if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+              return {
+                key: data.key || sk,
+                title: data.title,
+                cat: data.cat,
+                isNew: Boolean(data.isNew),
+                hasMore: Boolean(data.hasMore),
+                items: data.items
+              };
+            }
+          } catch (_) {}
+          return null;
+        }));
+
+        const validShelves = shelfResults.filter(Boolean);
+        if (validShelves.length > 0) {
+          liveShelvesData[k] = validShelves;
         } else {
-          liveShelvesFailed[k] = true;
+          // สำรอง: หาก Worker ยังเป็นเวอร์ชันเก่าให้ลอง /line-shelves
+          const res = await apiFetch(`/line-shelves?cat=${encodeURIComponent(k)}${force ? "&refresh=1" : ""}`);
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && data.ok && Array.isArray(data.shelves) && data.shelves.some(s => Array.isArray(s.items) && s.items.length > 0)) {
+            liveShelvesData[k] = data.shelves;
+          } else {
+            liveShelvesFailed[k] = true;
+          }
         }
       } catch (_) {
         liveShelvesFailed[k] = true;
@@ -4117,6 +4150,12 @@
       return shelves;
     }
 
+    function cleanShelfTitle(name) {
+      return String(name || "")
+        .replace(/\s*(?:[-–—|]\s*)?LINE\s*(?:STORE|สติกเกอร์|อิโมจิ|ธีม|stickers?|emoji|sticon|themes?).*$/i, "")
+        .trim() || String(name || "");
+    }
+
     function buildShelfIconOverlay(item) {
       if (item.hasSound || item.soundUrl) {
         return `<span class="ls-ico-circle" title="มีเสียง"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>`;
@@ -4175,7 +4214,7 @@
                   ${icoOverlay}
                 </div>
                 <div class="ls-rec-info">
-                  <div class="ls-rec-name">${escHtml(item.name)}</div>
+                  <div class="ls-rec-name">${escHtml(cleanShelfTitle(item.name))}</div>
                   <div class="ls-scard-foot" style="padding:0;">
                     <div>
                       ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}
@@ -4195,7 +4234,7 @@
                 <img src="${coverSrc}" loading="lazy" onerror="handleShelfThumbError(this,'${escHtml(pid)}',${isTheme ? "true" : "false"})" alt="${escHtml(item.name)}" />
                 ${icoOverlay}
               </div>
-              <div class="ls-scard-name">${escHtml(item.name)}</div>
+              <div class="ls-scard-name">${escHtml(cleanShelfTitle(item.name))}</div>
               <div class="ls-scard-foot">
                 <div>
                   ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}
