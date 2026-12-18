@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <!-- Kingstickerline_sofast Latest Build -->
 <head>
@@ -2548,7 +2548,7 @@
         <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:13px;padding:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
             <div class="font-head" style="font-weight:700;font-size:13px;color:#0F172A;">📦 2) แก้ราคาสินค้าเป็นชุดๆ / เลือกหลายชุดแก้พร้อมกัน</div>
-            <button type="button" id="admLoadAllShelvesPriceBtn" onclick="loadAllShelvesForAdminPricing()" style="border:1px solid #0284C7;background:#E0F2FE;color:#0369A1;border-radius:999px;padding:3px 9px;font-family:'Prompt',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;">🔄 โหลดตัวโชว์ครบทุกหมวด</button>
+            <button type="button" id="admLoadAllShelvesPriceBtn" onclick="loadAllShelvesForAdminPricing(true)" style="border:1px solid #0284C7;background:#E0F2FE;color:#0369A1;border-radius:999px;padding:3px 9px;font-family:'Prompt',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;">🔄 ล้างแคช &amp; ดึงราคาใหม่ครบทุกหมวด</button>
           </div>
 
           <div id="admPriceThbFilterRow" class="adm-filter-row" style="margin-bottom:5px;"></div>
@@ -2910,13 +2910,14 @@
     // 31 THB=20฿, 41 THB=35฿, 55 THB=38฿, 65 THB=40฿, 75 THB=50฿, 85 THB=55฿, 99 THB=60฿
     const LINE_THB_TO_COINS = { 31: 50, 41: 70, 55: 85, 65: 100, 75: 120, 85: 130, 99: 150 };
     const COINS_TO_LINE_THB = { 50: 31, 70: 41, 85: 55, 100: 65, 120: 75, 130: 85, 150: 99 };
-    function mapLineThbToCoins(rawThb) {
+    function mapLineThbToCoins(rawThb, cat = "สติกเกอร์") {
       const thb = Math.round(Number(rawThb || 0));
       if (!Number.isFinite(thb) || thb <= 0) return 0;
       if (LINE_THB_TO_COINS[thb]) return LINE_THB_TO_COINS[thb];
+      const isMelody = normalizeItemCat(cat) === "เพลงไลน์";
       if (thb <= 36) return 50;   // 31 THB -> 50 เหรียญ -> 20฿
       if (thb <= 48) return 70;   // 41 THB -> 70 เหรียญ -> 35฿
-      if (thb <= 58) return 85;   // 55 THB -> 85 เหรียญ -> 38฿
+      if (isMelody && thb <= 58) return 85; // 55 THB -> 85 เหรียญ -> 38฿ (เฉพาะเพลงไลน์)
       if (thb <= 70) return 100;  // 65 THB -> 100 เหรียญ -> 40฿
       if (thb <= 80) return 120;  // 75 THB -> 120 เหรียญ -> 50฿
       if (thb <= 89) return 130;  // 85 THB -> 130 เหรียญ -> 55฿
@@ -2948,20 +2949,25 @@
       } catch (_) {}
     }
 
-    function resolveWebThbToShopPrice(rawThb) {
+    function resolveWebThbToShopPrice(rawThb, cat = "สติกเกอร์") {
       const thb = Math.round(Number(rawThb || 0));
       if (!Number.isFinite(thb) || thb <= 0) return 0;
       if (shopWebPriceMap[String(thb)] !== undefined && Number(shopWebPriceMap[String(thb)]) > 0) {
         return Number(shopWebPriceMap[String(thb)]);
       }
-      const tiers = Object.keys(shopWebPriceMap).map(Number).filter(n => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
-      if (!tiers.length) return getRatePrice(mapLineThbToCoins(thb));
+      const isMelody = normalizeItemCat(cat) === "เพลงไลน์";
+      let tiers = Object.keys(shopWebPriceMap).map(Number).filter(n => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+      if (!isMelody && thb !== 55) {
+        const nonMel = tiers.filter(t => t !== 55);
+        if (nonMel.length) tiers = nonMel;
+      }
+      if (!tiers.length) return getRatePrice(mapLineThbToCoins(thb, cat));
       let best = tiers[0], bestDiff = Math.abs(thb - tiers[0]);
       for (const t of tiers) {
         const d = Math.abs(thb - t);
-        if (d < bestDiff) { bestDiff = d; best = t; }
+        if (d <= bestDiff) { bestDiff = d; best = t; }
       }
-      return Number(shopWebPriceMap[String(best)] || 0) || getRatePrice(mapLineThbToCoins(thb));
+      return Number(shopWebPriceMap[String(best)] || 0) || getRatePrice(mapLineThbToCoins(thb, cat));
     }
 
     // แปลงราคาสินค้าเว็บ LINE Store (บาท) -> ราคาขายของร้าน (ยึดราคาที่เจ้าของร้านกำหนดเองก่อน ตามด้วยตารางราคาเว็บ THB)
@@ -2978,24 +2984,24 @@
       if (ov) {
         if (Number(ov.storePriceThb || 0) >= 15) rawThb = Number(ov.storePriceThb);
         if (Number(ov.c || 0) && getRatePrice(ov.c)) c = Number(ov.c);
-        else if (rawThb >= 15) c = mapLineThbToCoins(rawThb) || c;
+        else if (rawThb >= 15) c = mapLineThbToCoins(rawThb, normCat) || c;
         if (!getRatePrice(c)) c = normCat === "ธีม" ? 150 : 50;
         const thb = rawThb >= 15 ? rawThb : (COINS_TO_LINE_THB[c] || ORIG_MAP[c] || 31);
-        const p = Number(ov.p || 0) > 0 ? Number(ov.p) : (resolveWebThbToShopPrice(thb) || getRatePrice(c) || 20);
+        const p = Number(ov.p || 0) > 0 ? Number(ov.p) : (resolveWebThbToShopPrice(thb, normCat) || getRatePrice(c) || 20);
         if (Number(ov.p || 0) > 0) isCustom = true;
         return { c, p, thb, isCustom };
       }
 
       if (rawThb >= 15 && rawThb <= 500) {
-        const mappedC = mapLineThbToCoins(rawThb);
+        const mappedC = mapLineThbToCoins(rawThb, normCat);
         if (mappedC && getRatePrice(mappedC)) c = mappedC;
-        const p = resolveWebThbToShopPrice(rawThb) || getRatePrice(c) || Number(it.p || 20);
+        const p = resolveWebThbToShopPrice(rawThb, normCat) || getRatePrice(c) || Number(it.p || 20);
         return { c, p, thb: rawThb, isCustom: false };
       }
 
       if (!getRatePrice(c)) c = normCat === "ธีม" ? 150 : 50;
       const thb = COINS_TO_LINE_THB[c] || ORIG_MAP[c] || 31;
-      const p = resolveWebThbToShopPrice(thb) || getRatePrice(c) || Number(it.p || 20);
+      const p = resolveWebThbToShopPrice(thb, normCat) || getRatePrice(c) || Number(it.p || 20);
       return { c, p, thb, isCustom: false };
     }
 
@@ -4229,7 +4235,7 @@
 
     function hydrateShelvesFromLocalCache() {
       try {
-        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v2") || "null");
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v3") || "null");
         if (!raw || typeof raw !== "object") return;
         const now = Date.now();
         for (const k of ["sticker", "emoji", "theme"]) {
@@ -4243,9 +4249,9 @@
 
     function persistShelfCache(k, shelves) {
       try {
-        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v2") || "{}") || {};
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v3") || "{}") || {};
         raw[k] = { shelves, at: Date.now() };
-        localStorage.setItem("ks_shelves_cache_v2", JSON.stringify(raw));
+        localStorage.setItem("ks_shelves_cache_v3", JSON.stringify(raw));
       } catch (_) {}
     }
 
@@ -8492,20 +8498,32 @@
       } catch (_) {}
     }
 
-    async function loadAllShelvesForAdminPricing() {
+    async function loadAllShelvesForAdminPricing(forceFresh = false) {
       const btn = document.getElementById("admLoadAllShelvesPriceBtn");
-      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังโหลดครบ 3 หมวด..."; }
+      if (btn) { btn.disabled = true; btn.textContent = forceFresh ? "⏳ กำลังล้างแคช & ดึงราคาจริง..." : "⏳ กำลังโหลดครบ 3 หมวด..."; }
       try {
+        if (forceFresh) {
+          try { localStorage.removeItem("ks_shelves_cache_v3"); } catch (_) {}
+          try {
+            await apiFetch("/admin/clear-price-cache", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", ...getAdminHeaders() }
+            });
+          } catch (_) {}
+          liveShelvesFreshFetched.sticker = false;
+          liveShelvesFreshFetched.emoji = false;
+          liveShelvesFreshFetched.theme = false;
+        }
         await Promise.all([
-          loadLiveShelvesForTab("sticker", false),
-          loadLiveShelvesForTab("emoji", false),
-          loadLiveShelvesForTab("theme", false)
+          loadLiveShelvesForTab("sticker", forceFresh),
+          loadLiveShelvesForTab("emoji", forceFresh),
+          loadLiveShelvesForTab("theme", forceFresh)
         ]);
         renderAdminWebPriceMapList();
         renderAdminPricingItemsList();
-        showNotice("✅ โหลดสินค้าตัวโชว์ครบทุกหมวด (สติกเกอร์ / อิโมจิ / ธีม) แล้วครับ!");
+        showNotice("✅ อัปเดตราคาจริงจากเว็บ LINE Store ครบทุกหมวดเรียบร้อยแล้วครับ!");
       } catch (_) {}
-      if (btn) { btn.disabled = false; btn.textContent = "🔄 โหลดตัวโชว์ครบทุกหมวด"; }
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 ล้างแคช & ดึงราคาใหม่ครบทุกหมวด"; }
     }
 
     function renderAdminWebPriceMapList() {
@@ -8520,8 +8538,8 @@
 
       box.innerHTML = tiers.map(thb => {
         const k = String(thb);
-        const curVal = Number(admDraftWebMap[k] || resolveWebThbToShopPrice(thb) || 20);
-        const oldVal = Number(shopWebPriceMap[k] || resolveWebThbToShopPrice(thb) || 20);
+        const curVal = Number(admDraftWebMap[k] || resolveWebThbToShopPrice(thb, normCat) || 20);
+        const oldVal = Number(shopWebPriceMap[k] || resolveWebThbToShopPrice(thb, normCat) || 20);
         const count = allItems.filter(x => x.effThb === thb).length;
         const isChk = admCheckedTiers.has(k);
         return `
@@ -8698,7 +8716,7 @@
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:12px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
               <div style="font-size:10.5px;color:#475569;margin-top:2px;">
-                <span>${escHtml(it.srcLabel)}</span> • <span>เดิมร้าน <b>${it.oldShopPrice}฿</b></span>
+                <span>${escHtml(it.srcLabel)}</span> • <span>สโตร์: <b>${escHtml(it.rawPriceText || (it.origThb + ' THB'))}</b></span> • <span>เดิมร้าน <b>${it.oldShopPrice}฿</b></span>
                 ${it.isCustom ? ` <span style="color:#B45309;font-weight:700;">✏️ กำหนดเอง</span>` : ""}
               </div>
               <div style="display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap;">
