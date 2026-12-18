@@ -1666,17 +1666,17 @@
       <div class="catalog-banner-v2">
         <div class="catalog-banner-top">
           <div>
-            <div class="catalog-banner-title">★ ชุดแนะนำ &amp; ค้นหา LINE Store</div>
-            <div class="catalog-banner-sub">พิมพ์หาลายที่ชอบจาก LINE Store ไทยได้เลย • แตะลองเล่นครบทุกตัว</div>
+            <div class="catalog-banner-title">★ มีครบทุกชุดใน LINE • อยากได้ลายไหนค้นหาได้เลย!</div>
+            <div class="catalog-banner-sub">พิมพ์ชื่อสติกเกอร์ อิโมจิ หรือธีมที่ต้องการ ค้นหาแล้วแตะลองเล่นก่อนสั่งได้ทุกตัว</div>
           </div>
-          <span id="catalogTotalCountBadge" class="catalog-banner-count">0 ชุด</span>
+          <span id="catalogTotalCountBadge" class="catalog-banner-count">ครบทุกชุดใน LINE</span>
         </div>
         <div id="catTabsRow" class="cat-main-tabs"></div>
 
         <!-- ช่องค้นหาสดจาก LINE Store ไทย (แบบที่ 3) -->
         <div class="ls-search-wrap">
           <div class="ls-search-row">
-            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 ค้นหาชื่อลายจาก LINE Store..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
+            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 พิมพ์ชื่อลายที่ต้องการ เช่น คาโย, หมีบราวน์, แมว..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
             <button type="button" id="liveSearchBtn" class="ls-search-btn" onclick="runLiveLineSearch()">ค้นหา</button>
             <button type="button" id="liveSearchClearBtn" class="ls-search-clear-btn" style="display:none;" onclick="clearLiveLineSearch()">✕</button>
           </div>
@@ -2168,7 +2168,8 @@
             <input id="admAutoDailySyncChk" type="checkbox" style="width:15px;height:15px;accent-color:#1D4ED8;" />
             <span>เปิดดึงลายใหม่จาก LINE Store อัตโนมัติทุกวันตอนเที่ยงคืน</span>
           </label>
-          <button type="button" id="admSyncNowBtn" class="btn-pay" style="width:100%;padding:8px;font-size:12.5px;background:linear-gradient(135deg,#1D4ED8 0%,#14452F 100%);" onclick="runAdminAutoSyncLineStore()">⚡ ดึงลายฮิต &amp; มาใหม่จาก LINE Store ลงเว็บทันที</button>
+          <button type="button" id="admSyncNowBtn" class="btn-pay" style="width:100%;padding:8px;font-size:12.5px;background:linear-gradient(135deg,#1D4ED8 0%,#14452F 100%);margin-bottom:6px;" onclick="runAdminAutoSyncLineStore()">⚡ ดึงลายฮิต &amp; มาใหม่จาก LINE Store ลงเว็บทันที</button>
+          <button type="button" id="admRefreshPricesBtn" class="btn-outline" style="width:100%;padding:7px;font-size:12px;" onclick="runAdminRefreshShopPrices()">🔄 สแกนอัปเดตราคาสินค้าในร้านทั้งหมดให้ตรง LINE Store</button>
         </div>
         <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:13px;padding:10px;margin-bottom:10px;">
           <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🔗 วางลิงก์ LINE (สติกเกอร์ / อิโมจิ / ธีม)</div>
@@ -3503,7 +3504,7 @@
       const defaultPill = normCat === "ธีม" ? "THEME • มาใหม่" : (normCat === "อิโมจิ" ? "EMOJI • มาใหม่" : "STICKER • มาใหม่");
       const pillTxt = String(item.topTag || "").trim() || defaultPill;
       const subTxt = String(item.topSubtitle || "").trim() || (item.desc ? String(item.desc).slice(0, 42) : "เหรียญแท้ 100% ส่งไว 1-3 นาที");
-      const shopPrice = item.p || getRatePrice(item.c);
+      const shopPrice = getRatePrice(item.c) || item.p;
       const origPrice = ORIG_MAP[item.c] || (shopPrice + 15);
       const coverSrc = item.animUrl || item.imgUrl || "";
       const fallbackSrc = item.imgUrl || "";
@@ -3643,7 +3644,7 @@
 
       const visibleTotal = catalogItems.filter(it => ["สติกเกอร์", "อิโมจิ", "ธีม"].includes(normalizeItemCat(it.cat))).length;
       const totalBadge = document.getElementById("catalogTotalCountBadge");
-      if (totalBadge) totalBadge.textContent = `รวม ${visibleTotal} ชุด`;
+      if (totalBadge) totalBadge.textContent = "ครบทุกชุดใน LINE";
     }
 
     function renderCatalogGrid() {
@@ -3830,7 +3831,7 @@
       const resolvedPid = resolveProductIdFromItem(it);
       if (resolvedPid && !it.productId) it.productId = resolvedPid;
 
-      const shopPrice = it.p || getRatePrice(it.c);
+      const shopPrice = getRatePrice(it.c) || it.p;
       const origPrice = ORIG_MAP[it.c] || (shopPrice + 15);
 
       document.getElementById("pdTitle").textContent = it.name;
@@ -7096,13 +7097,25 @@
         const data = await res.json().catch(() => null);
         if (liveSearchQuery !== q) return;
         if (res.ok && data && data.ok && Array.isArray(data.items)) {
-          const seen = new Set(localHits.map(x => `${normalizeItemCat(x.cat)}:${resolveProductIdFromItem(x)}`));
-          const merged = [...localHits];
+          const byKey = new Map();
+          const merged = localHits.map(x => {
+            const copy = { ...x };
+            byKey.set(`${normalizeItemCat(copy.cat)}:${resolveProductIdFromItem(copy)}`, copy);
+            return copy;
+          });
           for (const it of data.items) {
             const k = `${normalizeItemCat(it.cat)}:${String(it.productId || "").trim()}`;
-            if (!seen.has(k)) {
-              seen.add(k);
-              merged.push({ ...it, _fromShop: false });
+            if (byKey.has(k)) {
+              const ex = byKey.get(k);
+              if (it.c && getRatePrice(it.c)) {
+                ex.c = Number(it.c);
+                ex.p = getRatePrice(it.c);
+                if (it.storePriceThb) ex.storePriceThb = it.storePriceThb;
+              }
+            } else {
+              const added = { ...it, _fromShop: false };
+              byKey.set(k, added);
+              merged.push(added);
             }
           }
           liveSearchResults = merged;
@@ -7434,6 +7447,35 @@
         showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = "⚡ ดึงลายฮิต & มาใหม่จาก LINE Store ลงเว็บทันที"; }
+      }
+    }
+
+    async function runAdminRefreshShopPrices() {
+      const btn = document.getElementById("admRefreshPricesBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังสแกนเช็กราคาจริงจาก LINE Store..."; }
+      try {
+        const res = await apiFetch("/admin/refresh-prices", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() }
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (Array.isArray(data.items) && data.items.length) catalogItems = data.items;
+          renderTopNewSlider();
+          renderCatalogTabs();
+          renderCatalogGrid();
+          renderAdminCatalogList();
+          renderAdminTopNewList();
+          playChime(true);
+          showNotice(`✅ อัปเดตราคาสินค้า ${data.checked || 0} ชุดให้ตรงตามเรท LINE Store แล้ว!`);
+        } else {
+          showNotice(`⚠️ ${data.error || "อัปเดตราคาไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "🔄 สแกนอัปเดตราคาสินค้าในร้านทั้งหมดให้ตรง LINE Store"; }
       }
     }
 
