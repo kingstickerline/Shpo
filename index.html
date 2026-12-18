@@ -2468,6 +2468,22 @@
       { c: 85, p: 38, orig: 59, note: "🎵 เพลงไลน์ / LINE Melody 85 เหรียญ (ราคาพิเศษ)", hl: true }
     ];
     const ORIG_MAP = { 50: 35, 70: 49, 85: 59, 100: 69, 120: 85, 130: 90, 150: 105 };
+    // ตารางแปลงราคาจากเว็บ LINE Store ไทย (THB) -> เหรียญ -> ราคาขายของร้าน
+    // 31 THB=20฿, 41 THB=35฿, 55 THB=38฿, 65 THB=40฿, 75 THB=50฿, 85 THB=55฿, 99 THB=60฿
+    const LINE_THB_TO_COINS = { 31: 50, 41: 70, 55: 85, 65: 100, 75: 120, 85: 130, 99: 150 };
+    const COINS_TO_LINE_THB = { 50: 31, 70: 41, 85: 55, 100: 65, 120: 75, 130: 85, 150: 99 };
+    function mapLineThbToCoins(rawThb) {
+      const thb = Math.round(Number(rawThb || 0));
+      if (!Number.isFinite(thb) || thb <= 0) return 0;
+      if (LINE_THB_TO_COINS[thb]) return LINE_THB_TO_COINS[thb];
+      if (thb <= 36) return 50;
+      if (thb <= 48) return 70;
+      if (thb <= 60) return 85;
+      if (thb <= 70) return 100;
+      if (thb <= 80) return 120;
+      if (thb <= 92) return 130;
+      return 150;
+    }
 
     // สร้างรายการสติกเกอร์จริงครบทุกตัวจาก LINE CDN (ใช้สำหรับชุดแนะนำ & ชุดที่ระบุ ID เริ่มต้น)
     function buildRealStickerRange(startId, count, hasAnimation = true, hasSound = false) {
@@ -3186,6 +3202,17 @@
         return { coin: Number(mAny[1]), cat };
       }
 
+      // ลำดับความแม่นยำ 6: กรณีแคปรูปจากหน้าเว็บ LINE Store (แสดงราคาเป็น THB / ฿ เช่น 31 THB, 41 THB, 55 THB, 65 THB, 75 THB, 85 THB, 99 THB)
+      const mWebThb = raw.match(/(?:THB|฿)\s*(\d{2,3})(?:\.\d{2})?/i)
+        || raw.match(/(\d{2,3})(?:\.\d{2})?\s*(?:THB|฿|บาท)/i);
+      if (mWebThb) {
+        const thbVal = Number(mWebThb[1]);
+        if (thbVal >= 15 && thbVal <= 200) {
+          const mappedCoin = mapLineThbToCoins(thbVal);
+          if (mappedCoin > 0) return { coin: mappedCoin, cat };
+        }
+      }
+
       return { coin: 0, cat };
     }
 
@@ -3646,7 +3673,7 @@
       grid.innerHTML = pageSlice.map(({ item, idx }) => {
         const normCat = normalizeItemCat(item.cat);
         const isTheme = normCat === "ธีม";
-        const shopPrice = item.p || getRatePrice(item.c);
+        const shopPrice = getRatePrice(item.c) || item.p;
         const orig = ORIG_MAP[item.c] || (shopPrice + 15);
         const saved = Math.max(0, orig - shopPrice);
         const poseCount = Array.isArray(item.stickers) && item.stickers.length ? item.stickers.length : 0;
@@ -6037,7 +6064,8 @@
       }
 
       document.getElementById("admScanImg").src = meta.image || "";
-      document.getElementById("admScanInfo").textContent = `${meta.title} • ${meta.coins} เหรียญ (${getRatePrice(meta.coins)}฿)${extraDesc ? " • " + extraDesc : ""}`;
+      const thbTag = meta.storePriceThb ? `เว็บ ${meta.storePriceThb} THB → ` : "";
+      document.getElementById("admScanInfo").textContent = `${meta.title} • ${thbTag}${meta.coins} เหรียญ (ขาย ${getRatePrice(meta.coins)}฿)${extraDesc ? " • " + extraDesc : ""}`;
       showNotice("สแกนข้อมูลลิงก์จาก LINE ครบสมบูรณ์แล้ว!");
     }
 
@@ -6899,8 +6927,8 @@
     function buildProductCardHtml(item, onOpenExpr, onAddExpr, badgeOverride = "") {
       const normCat = normalizeItemCat(item.cat);
       const isTheme = normCat === "ธีม";
-      const shopPrice = item.p || getRatePrice(item.c);
-      const orig = ORIG_MAP[item.c] || (shopPrice + 15);
+      const shopPrice = getRatePrice(item.c) || item.p;
+      const orig = Number(item.storePriceThb || 0) > shopPrice ? Number(item.storePriceThb) : (COINS_TO_LINE_THB[item.c] || ORIG_MAP[item.c] || (shopPrice + 15));
       const saved = Math.max(0, orig - shopPrice);
       const hint = isTheme ? "ดูธีมครบ 5 หน้าจอ" : "แตะลองเล่นครบทุกตัว";
       const coverSrc = item.animUrl || item.imgUrl || "";
@@ -7254,7 +7282,7 @@
                 ${it.inShop
                   ? `<span class="adm-badge-tag new">✅ ลงร้านแล้ว</span>`
                   : `<span class="adm-badge-tag hot">🆕 ยังไม่ลงร้าน</span>`}
-                <span>${escHtml(normalizeItemCat(it.cat))} • ${it.c} เหรียญ (${shopP}฿)</span>
+                <span>${escHtml(normalizeItemCat(it.cat))} • เว็บ ${it.storePriceThb || COINS_TO_LINE_THB[it.c] || "-"} THB → <b>ขาย ${shopP}฿</b> (${it.c} เหรียญ)</span>
               </div>
             </div>
             <div class="adm-item-actions">
