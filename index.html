@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="th">
 <!-- Kingstickerline_sofast Latest Build -->
 <head>
@@ -1811,6 +1811,54 @@
     .adm-move-btn.to-new {
       border-color: #86EFAC; background: #ECFDF5; color: #15803D;
     }
+    .adm-pmap-row {
+      display: grid;
+      grid-template-columns: 22px 1.2fr 0.9fr 74px;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+    }
+    .adm-pmap-row.checked {
+      border-color: #14452F;
+      background: #F0FDF4;
+    }
+    .adm-pmap-inp {
+      padding: 5px 6px !important;
+      font-size: 13px !important;
+      font-weight: 700;
+      text-align: center;
+      color: #B91C1C !important;
+      border-color: #94A3B8 !important;
+    }
+    .adm-pitem-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 7px;
+      margin-bottom: 6px;
+    }
+    .adm-pitem-row.checked {
+      border-color: #14452F;
+      background: #F0FDF4;
+    }
+    .adm-pitem-row.custom {
+      border-color: #F59E0B;
+      background: #FFFDF5;
+    }
+    .adm-mini-num {
+      width: 56px !important;
+      padding: 4px 5px !important;
+      font-size: 12px !important;
+      font-weight: 700;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -2458,12 +2506,75 @@
       </div>
 
       <div class="admin-tab-bar">
+        <button type="button" id="admTabBtn_pricing" class="admin-tab-btn" style="grid-column:span 2;background:linear-gradient(135deg,#FEF3C7 0%,#FDE68A 100%);color:#78350F;border-color:#F59E0B;" onclick="switchAdmTab('pricing', this)">💰 ตั้งราคาเว็บสโตร์ (แก้ยกชุดตามราคาบาท / เลือกทั้งหมดแก้ราคาได้)</button>
         <button type="button" id="admTabBtn_catalog" class="admin-tab-btn active" onclick="switchAdmTab('catalog', this)">1. เพิ่ม/แก้ไขสินค้า</button>
         <button type="button" id="admTabBtn_linenew" class="admin-tab-btn" onclick="switchAdmTab('linenew', this)">2. 🆕 มาใหม่จาก LINE<span id="admNewLineBadge" class="adm-notif-badge" style="display:none;">0</span></button>
         <button type="button" id="admTabBtn_topnew" class="admin-tab-btn" onclick="switchAdmTab('topnew', this)">3. 🎞️ สไลด์แบนเนอร์บน</button>
         <button type="button" id="admTabBtn_alert" class="admin-tab-btn" onclick="switchAdmTab('alert', this)">4. แจ้งเตือนออเดอร์</button>
         <button type="button" id="admTabBtn_status" class="admin-tab-btn" onclick="switchAdmTab('status', this)">5. เปิด/ปิดร้าน</button>
         <button type="button" id="admTabBtn_promo" class="admin-tab-btn" onclick="switchAdmTab('promo', this)">6. 🎁 กล่องสุ่ม &amp; โค้ดลด</button>
+      </div>
+
+      <!-- Tab 0: ตั้งราคาเว็บ LINE Store (บาท) แบบยกชุด + แก้ราคาสินค้าตัวโชว์เป็นชุดๆ -->
+      <div id="admTabPricing" style="display:none;">
+        <div style="background:linear-gradient(135deg,#FFFBEB 0%,#ECFDF5 100%);border:1.5px solid #14452F;border-radius:13px;padding:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+            <div class="font-head" style="font-weight:700;font-size:13.5px;color:#14452F;">💰 1) ตั้งราคาขายยกชุดตามราคาเว็บ LINE Store (บาท)</div>
+            <button type="button" onclick="addCustomWebThbTier()" style="border:1px solid #14452F;background:#FFFFFF;color:#14452F;border-radius:999px;padding:2px 9px;font-family:'Prompt',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;">+ เพิ่มราคาบาทอื่น</button>
+          </div>
+          <div style="font-size:11.3px;color:#475569;margin-bottom:7px;line-height:1.45;">
+            แก้ตรงนี้ทีเดียว สินค้าตัวโชว์ &amp; ช่องค้นหาทั้งเว็บที่อยู่ราคานั้นบนเว็บ <b>store.line.me/th</b> จะเปลี่ยนตามทันที!<br/>
+            <span style="color:#047857;font-weight:600;">* ไม่กระทบระบบสแกนรูปแคปเหรียญจากแอป LINE (แยกคนละระบบกัน 100%)</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+            <button type="button" class="adm-preset-chip" onclick="toggleAllTierCheckboxes(true)">☑️ เลือกทั้งหมด</button>
+            <button type="button" class="adm-preset-chip" onclick="toggleAllTierCheckboxes(false)">ยกเลิกเลือก</button>
+            <input id="admTierBulkPriceIn" type="tel" placeholder="ตั้งราคาที่เลือก (฿)" style="width:128px;padding:4px 7px;font-size:11.5px;" />
+            <button type="button" class="adm-edit-btn" onclick="applyBulkPriceToCheckedTiers()">ใช้กับที่เลือก</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:22px 1.2fr 0.9fr 74px;gap:6px;font-size:10.5px;font-weight:700;color:#475569;padding:0 8px 4px;">
+            <span></span>
+            <span>ราคาในเว็บ LINE Store</span>
+            <span>ราคาเดิมร้าน</span>
+            <span style="text-align:center;">ขายใหม่ (฿)</span>
+          </div>
+          <div id="admWebPriceMapList"></div>
+
+          <button type="button" id="admSaveWebMapBtn" class="btn-pay" style="width:100%;padding:9px;font-size:12.5px;margin-top:6px;" onclick="saveAdminWebPriceMap()">💾 บันทึกตารางราคาเว็บสโตร์ (อัปเดตทั้งเว็บทันที!)</button>
+        </div>
+
+        <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:13px;padding:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+            <div class="font-head" style="font-weight:700;font-size:13px;color:#0F172A;">📦 2) แก้ราคาสินค้าเป็นชุดๆ / เลือกหลายชุดแก้พร้อมกัน</div>
+            <button type="button" id="admLoadAllShelvesPriceBtn" onclick="loadAllShelvesForAdminPricing()" style="border:1px solid #0284C7;background:#E0F2FE;color:#0369A1;border-radius:999px;padding:3px 9px;font-family:'Prompt',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;">🔄 โหลดตัวโชว์ครบทุกหมวด</button>
+          </div>
+
+          <div id="admPriceThbFilterRow" class="adm-filter-row" style="margin-bottom:5px;"></div>
+          <div id="admPriceCatFilterRow" class="adm-filter-row" style="margin-bottom:6px;"></div>
+          <input id="admPriceSearchIn" type="text" placeholder="🔍 ค้นหาชื่อชุดที่อยากแก้ราคา..." oninput="renderAdminPricingItemsList()" style="padding:6px 9px;font-size:12px;margin-bottom:7px;" />
+
+          <!-- แถบเลือกทั้งหมด + แก้ราคาพร้อมกัน -->
+          <div style="background:#ECFDF5;border:1px solid #86EFAC;border-radius:10px;padding:8px;margin-bottom:7px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="adm-preset-chip" style="border-color:#14452F;color:#14452F;" onclick="selectAllPricingItems(true)">☑️ เลือกทั้งหมด (<span id="admPriceVisibleCnt">0</span>)</button>
+                <button type="button" class="adm-preset-chip" onclick="selectAllPricingItems(false)">ยกเลิกเลือก</button>
+              </div>
+              <span id="admPriceSelectedTag" style="font-size:11.5px;font-weight:700;color:#14452F;">เลือกแล้ว 0 ชุด</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px;">
+              <input id="admBulkWebThbIn" type="tel" placeholder="แก้ราคาเว็บ THB (ไม่บังคับ)" style="padding:5px 7px;font-size:12px;" />
+              <input id="admBulkShopPriceIn" type="tel" placeholder="ตั้งราคาขายร้านใหม่ (฿)" style="padding:5px 7px;font-size:12px;" />
+            </div>
+            <button type="button" class="btn-pay" style="width:100%;padding:7px;font-size:12px;" onclick="applyBulkPriceToSelectedItems()">⚡ ใช้ราคานี้กับชุดที่เลือกทั้งหมด</button>
+          </div>
+
+          <div id="admPricingItemsList" style="max-height:280px;overflow-y:auto;"></div>
+
+          <button type="button" id="admSaveItemPricesBtn" class="btn-pay" style="width:100%;padding:9px;font-size:12.5px;margin-top:7px;background:linear-gradient(135deg,#B91C1C 0%,#14452F 100%);" onclick="saveAdminItemPriceOverrides()">💾 บันทึกราคาชุดที่แก้ทั้งหมดขึ้นหน้าเว็บทันที</button>
+        </div>
       </div>
 
       <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง + ดึงลายฮิต/มาใหม่อัตโนมัติจาก LINE Store -->
@@ -2812,19 +2923,89 @@
       return 150;                 // 99 THB -> 150 เหรียญ -> 60฿
     }
 
-    // แปลงราคาสินค้าให้ตรงตามตาราง THB ของ LINE Store ไทยเสมอ (31=20, 41=35, 55=38, 65=40, 75=50, 85=55, 99=60)
+    const DEFAULT_WEB_PRICE_MAP = { "31": 20, "41": 35, "55": 38, "65": 40, "75": 50, "85": 55, "99": 60 };
+    let shopWebPriceMap = { ...DEFAULT_WEB_PRICE_MAP };
+    let shopPriceOverrides = {};
+
+    function loadCachedPricingFromLocal() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ks_pricing_cfg_v1") || "null");
+        if (raw && raw.webPriceMap && typeof raw.webPriceMap === "object") {
+          shopWebPriceMap = { ...DEFAULT_WEB_PRICE_MAP, ...raw.webPriceMap };
+        }
+        if (raw && raw.priceOverrides && typeof raw.priceOverrides === "object") {
+          shopPriceOverrides = raw.priceOverrides;
+        }
+      } catch (_) {}
+    }
+    function savePricingToLocal() {
+      try {
+        localStorage.setItem("ks_pricing_cfg_v1", JSON.stringify({
+          webPriceMap: shopWebPriceMap,
+          priceOverrides: shopPriceOverrides,
+          savedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function resolveWebThbToShopPrice(rawThb) {
+      const thb = Math.round(Number(rawThb || 0));
+      if (!Number.isFinite(thb) || thb <= 0) return 0;
+      if (shopWebPriceMap[String(thb)] !== undefined && Number(shopWebPriceMap[String(thb)]) > 0) {
+        return Number(shopWebPriceMap[String(thb)]);
+      }
+      const tiers = Object.keys(shopWebPriceMap).map(Number).filter(n => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+      if (!tiers.length) return getRatePrice(mapLineThbToCoins(thb));
+      let best = tiers[0], bestDiff = Math.abs(thb - tiers[0]);
+      for (const t of tiers) {
+        const d = Math.abs(thb - t);
+        if (d < bestDiff) { bestDiff = d; best = t; }
+      }
+      return Number(shopWebPriceMap[String(best)] || 0) || getRatePrice(mapLineThbToCoins(thb));
+    }
+
+    // แปลงราคาสินค้าเว็บ LINE Store (บาท) -> ราคาขายของร้าน (ยึดราคาที่เจ้าของร้านกำหนดเองก่อน ตามด้วยตารางราคาเว็บ THB)
     function resolveItemCoinsAndPrice(it) {
-      if (!it) return { c: 50, p: 20, thb: 31 };
+      if (!it) return { c: 50, p: 20, thb: 31, isCustom: false };
+      const normCat = normalizeItemCat(it.cat);
+      const pid = resolveProductIdFromItem(it);
+      const ov = (pid && (shopPriceOverrides[`${normCat}:${pid}`] || shopPriceOverrides[pid])) || null;
+
       let c = Number(it.c || 0);
-      const rawThb = Number(it.storePriceThb || 0);
-      if (rawThb >= 15 && rawThb <= 250) {
+      let rawThb = Number(it.storePriceThb || 0);
+      let isCustom = false;
+
+      if (ov) {
+        if (Number(ov.storePriceThb || 0) >= 15) rawThb = Number(ov.storePriceThb);
+        if (Number(ov.c || 0) && getRatePrice(ov.c)) c = Number(ov.c);
+        else if (rawThb >= 15) c = mapLineThbToCoins(rawThb) || c;
+        if (!getRatePrice(c)) c = normCat === "ธีม" ? 150 : 50;
+        const thb = rawThb >= 15 ? rawThb : (COINS_TO_LINE_THB[c] || ORIG_MAP[c] || 31);
+        const p = Number(ov.p || 0) > 0 ? Number(ov.p) : (resolveWebThbToShopPrice(thb) || getRatePrice(c) || 20);
+        if (Number(ov.p || 0) > 0) isCustom = true;
+        return { c, p, thb, isCustom };
+      }
+
+      if (rawThb >= 15 && rawThb <= 500) {
         const mappedC = mapLineThbToCoins(rawThb);
         if (mappedC && getRatePrice(mappedC)) c = mappedC;
+        const p = resolveWebThbToShopPrice(rawThb) || getRatePrice(c) || Number(it.p || 20);
+        return { c, p, thb: rawThb, isCustom: false };
       }
-      if (!getRatePrice(c)) c = normalizeItemCat(it.cat) === "ธีม" ? 150 : 50;
-      const p = getRatePrice(c) || Number(it.p || 20);
-      const thb = rawThb >= 15 ? rawThb : (COINS_TO_LINE_THB[c] || ORIG_MAP[c] || (p + 15));
-      return { c, p, thb };
+
+      if (!getRatePrice(c)) c = normCat === "ธีม" ? 150 : 50;
+      const thb = COINS_TO_LINE_THB[c] || ORIG_MAP[c] || 31;
+      const p = resolveWebThbToShopPrice(thb) || getRatePrice(c) || Number(it.p || 20);
+      return { c, p, thb, isCustom: false };
+    }
+
+    // คิดราคาสินค้าในตะกร้า: ถ้ามาจากสแกนรูปเหรียญในแอป LINE ใช้เรทเหรียญเดิม 100%, ถ้ามาจากเว็บสโตร์ใช้ราคาเว็บสโตร์/ราคาที่ร้านตั้งเอง!
+    function getCartItemPrice(it) {
+      if (!it || it.free) return 0;
+      if (it.webPricing || Number(it.storePriceThb || 0) >= 15) {
+        return resolveItemCoinsAndPrice(it).p;
+      }
+      return getRatePrice(it.c);
     }
 
     // สร้างรายการสติกเกอร์จริงครบทุกตัวจาก LINE CDN (ใช้สำหรับชุดแนะนำ & ชุดที่ระบุ ID เริ่มต้น)
@@ -3657,7 +3838,7 @@
       let totCoins = 0, subTotal = 0;
       for (const it of items) {
         totCoins += Number(it.c || 0);
-        if (!it.free) subTotal += getRatePrice(it.c);
+        if (!it.free) subTotal += getCartItemPrice(it);
       }
       const promoMinOk = !appliedPromo || subTotal >= Number(appliedPromo.minOrder || 0);
       const discount = (appliedPromo && promoMinOk) ? Math.min(subTotal, Number(appliedPromo.discount || 0)) : 0;
@@ -3694,7 +3875,7 @@
           else if (it.st === "warn" || !it.lock || !it.c) pill = `<span class="lock-pill warn">สแกนไม่พบจำนวนเหรียญ</span>`;
 
           const origP = ORIG_MAP[it.c] || 0;
-          const shopP = it.free ? 0 : getRatePrice(it.c);
+          const shopP = it.free ? 0 : getCartItemPrice(it);
 
           let bottomHtml = "";
           if (it.st === "loading") {
@@ -3746,7 +3927,7 @@
             ${it.img ? `<img src="${it.img}" style="width:44px;height:44px;border-radius:8px;object-fit:contain;background:#FFF;" alt="" />` : `<div style="width:44px;height:44px;border-radius:8px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;">🎁</div>`}
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
-              <div style="font-size:12px;color:#B91C1C;font-weight:700;">${it.st === "loading" ? "กำลังสแกนเหรียญ..." : (it.lock || it.free ? `🔒 ${it.c} เหรียญ • ${it.free ? "ฟรี 0฿" : getRatePrice(it.c) + "฿"}` : "สแกนไม่พบเหรียญ")}</div>
+              <div style="font-size:12px;color:#B91C1C;font-weight:700;">${it.st === "loading" ? "กำลังสแกนเหรียญ..." : (it.lock || it.free ? `🔒 ${it.c} เหรียญ • ${it.free ? "ฟรี 0฿" : getCartItemPrice(it) + "฿"}` : "สแกนไม่พบเหรียญ")}</div>
             </div>
             <button type="button" onclick="removeMainItem(${idx})" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:7px;padding:4px 8px;font-weight:700;font-size:11.5px;cursor:pointer;">ลบ</button>
           </div>
@@ -4046,16 +4227,40 @@
       theme: ["theme_official_top", "theme_creators_top", "theme_official_new", "theme_creators_new"]
     };
 
+    function hydrateShelvesFromLocalCache() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v2") || "null");
+        if (!raw || typeof raw !== "object") return;
+        const now = Date.now();
+        for (const k of ["sticker", "emoji", "theme"]) {
+          const entry = raw[k];
+          if (entry && Array.isArray(entry.shelves) && entry.shelves.length && (now - Number(entry.at || 0) < 12 * 3600 * 1000)) {
+            liveShelvesData[k] = entry.shelves;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function persistShelfCache(k, shelves) {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v2") || "{}") || {};
+        raw[k] = { shelves, at: Date.now() };
+        localStorage.setItem("ks_shelves_cache_v2", JSON.stringify(raw));
+      } catch (_) {}
+    }
+
+    const liveShelvesFreshFetched = { sticker: false, emoji: false, theme: false };
+
     async function loadLiveShelvesForTab(apiCat, force = false) {
       const k = (apiCat === "emoji" || apiCat === "theme") ? apiCat : "sticker";
-      if (!force && (liveShelvesData[k] || liveShelvesLoading[k])) return;
+      if (!force && (liveShelvesFreshFetched[k] || liveShelvesLoading[k])) return;
       liveShelvesLoading[k] = true;
       liveShelvesFailed[k] = false;
-      renderCatalogGrid();
+      if (!liveShelvesData[k]) renderCatalogGrid();
 
       const keys = TAB_SHELF_KEYS[k] || TAB_SHELF_KEYS.sticker;
       try {
-        // โหลดแยกทีละหัวข้อพร้อมกันแบบขนาน เพื่อให้เซิร์ฟเวอร์ตรวจราคาบาทไทยจริงครบ 100% ทุกตัวและโหลดไวขึ้น 3 เท่า!
+        // โหลดแยกทีละหัวข้อพร้อมกันแบบขนาน + แคชบนเบราว์เซอร์ ทำให้เปิดขึ้นไวทันที 0ms!
         const shelfResults = await Promise.all(keys.map(async (sk) => {
           try {
             const res = await apiFetch(`/line-shelf?key=${encodeURIComponent(sk)}&page=1${force ? "&refresh=1" : ""}`);
@@ -4077,18 +4282,21 @@
         const validShelves = shelfResults.filter(Boolean);
         if (validShelves.length > 0) {
           liveShelvesData[k] = validShelves;
+          liveShelvesFreshFetched[k] = true;
+          persistShelfCache(k, validShelves);
         } else {
-          // สำรอง: หาก Worker ยังเป็นเวอร์ชันเก่าให้ลอง /line-shelves
           const res = await apiFetch(`/line-shelves?cat=${encodeURIComponent(k)}${force ? "&refresh=1" : ""}`);
           const data = await res.json().catch(() => null);
           if (res.ok && data && data.ok && Array.isArray(data.shelves) && data.shelves.some(s => Array.isArray(s.items) && s.items.length > 0)) {
             liveShelvesData[k] = data.shelves;
-          } else {
+            liveShelvesFreshFetched[k] = true;
+            persistShelfCache(k, data.shelves);
+          } else if (!liveShelvesData[k]) {
             liveShelvesFailed[k] = true;
           }
         }
       } catch (_) {
-        liveShelvesFailed[k] = true;
+        if (!liveShelvesData[k]) liveShelvesFailed[k] = true;
       }
       liveShelvesLoading[k] = false;
       renderCatalogGrid();
@@ -4420,8 +4628,11 @@
       if (!it) return;
       const pr = resolveItemCoinsAndPrice(it);
       items.push({
-        name: it.name,
+        name: cleanShelfTitle(it.name),
         c: pr.c,
+        p: pr.p,
+        storePriceThb: pr.thb,
+        webPricing: true,
         cat: normalizeItemCat(it.cat),
         lock: true,
         free: false,
@@ -5884,7 +6095,7 @@
             <div class="font-head" style="font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i + 1}. ${escHtml(it.name)}</div>
             <div style="color:#475569;font-size:11.8px;">${escHtml(it.cat)} • ${it.c} เหรียญ</div>
           </div>
-          <b class="font-head" style="color:#B91C1C;font-size:14px;flex-shrink:0;">${it.free ? "ฟรี 0฿" : `${getRatePrice(it.c)}฿`}</b>
+          <b class="font-head" style="color:#B91C1C;font-size:14px;flex-shrink:0;">${it.free ? "ฟรี 0฿" : `${getCartItemPrice(it)}฿`}</b>
         </div>
       `).join("");
 
@@ -5942,6 +6153,8 @@
         c: Number(it.c),
         cat: it.cat,
         free: Boolean(it.free),
+        webPricing: Boolean(it.webPricing),
+        storePriceThb: Number(it.storePriceThb || 0),
         imgUrl: (it.img && it.img.startsWith("https://")) ? it.img : "",
         productId: it.productId || "",
         lineUrl: it.lineUrl || ""
@@ -6529,6 +6742,8 @@
         const autoBtn = document.getElementById(`admTabBtn_${tab}`);
         if (autoBtn) autoBtn.classList.add("active");
       }
+      const prTab = document.getElementById("admTabPricing");
+      if (prTab) prTab.style.display = tab === "pricing" ? "block" : "none";
       document.getElementById("admTabCatalog").style.display = tab === "catalog" ? "block" : "none";
       const lnTab = document.getElementById("admTabLineNew");
       if (lnTab) lnTab.style.display = tab === "linenew" ? "block" : "none";
@@ -6537,6 +6752,7 @@
       document.getElementById("admTabStatus").style.display = tab === "status" ? "block" : "none";
       const pTab = document.getElementById("admTabPromo");
       if (pTab) pTab.style.display = tab === "promo" ? "block" : "none";
+      if (tab === "pricing") openAdminPricingPanel();
       if (tab === "linenew") loadAdminLineNewFeed(false, false);
       if (tab === "topnew") renderAdminTopNewList();
       if (tab === "promo") loadAdminPromosPanel();
@@ -7618,7 +7834,17 @@
           const payBtn = document.getElementById("mainPayBtn");
           payBtn.disabled = isOff;
           payBtn.textContent = isOff ? "ปิดรับออเดอร์ชั่วคราว" : "💳 ชำระเงิน & สั่งซื้อ";
+          if (data.webPriceMap && typeof data.webPriceMap === "object") {
+            shopWebPriceMap = { ...DEFAULT_WEB_PRICE_MAP, ...data.webPriceMap };
+          }
+          if (data.priceOverrides && typeof data.priceOverrides === "object") {
+            shopPriceOverrides = data.priceOverrides;
+          }
+          savePricingToLocal();
           syncLuckyBanner();
+          renderTopNewSlider();
+          renderCatalogGrid();
+          renderCartUI();
         }
       } catch (_) {}
     }
@@ -8186,6 +8412,406 @@
       }
     }
 
+    // =========================================================
+    // ADMIN PRICING MANAGER: ตั้งราคาตามราคาเว็บ LINE Store (THB) + เลือกแก้เป็นชุดๆ / เลือกทั้งหมด
+    // =========================================================
+    let admDraftWebMap = {};
+    let admDraftOverrides = {};
+    let admCheckedTiers = new Set();
+    let admCheckedItemKeys = new Set();
+    let admPriceThbFilter = "all";
+    let admPriceCatFilter = "all";
+
+    function collectAllManageableWebItems() {
+      const merged = [];
+      const seen = new Set();
+      const pushOne = (it, srcLabel) => {
+        if (!it) return;
+        const cat = normalizeItemCat(it.cat);
+        const pid = resolveProductIdFromItem(it);
+        if (!pid) return;
+        const key = `${cat}:${pid}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const origThb = Number(it.storePriceThb || COINS_TO_LINE_THB[it.c] || 31);
+        const draftOv = admDraftOverrides[key];
+        const effThb = (draftOv && Number(draftOv.storePriceThb) >= 15) ? Number(draftOv.storePriceThb) : origThb;
+        const mapPrice = Number(admDraftWebMap[String(effThb)] || resolveWebThbToShopPrice(effThb) || getRatePrice(it.c) || 20);
+        const effPrice = (draftOv && Number(draftOv.p) > 0) ? Number(draftOv.p) : mapPrice;
+        const savedBefore = resolveItemCoinsAndPrice(it).p;
+        merged.push({
+          key, pid, cat, srcLabel,
+          name: cleanShelfTitle(it.name),
+          imgUrl: it.imgUrl || "",
+          origThb, effThb,
+          rawPriceText: it.rawPriceText || `${origThb} THB`,
+          oldShopPrice: savedBefore,
+          effPrice,
+          isCustom: Boolean(draftOv && (Number(draftOv.p) > 0 || Number(draftOv.storePriceThb) >= 15))
+        });
+      };
+
+      for (const tabKey of ["sticker", "emoji", "theme"]) {
+        const shelves = Array.isArray(liveShelvesData[tabKey]) ? liveShelvesData[tabKey] : [];
+        for (const sh of shelves) {
+          for (const it of (sh && Array.isArray(sh.items) ? sh.items : [])) {
+            pushOne(it, `ตัวโชว์: ${sh.title}`);
+          }
+        }
+      }
+      for (const it of catalogItems) {
+        pushOne(it, "สินค้าในร้าน");
+      }
+      return merged;
+    }
+
+    async function openAdminPricingPanel() {
+      admDraftWebMap = { ...DEFAULT_WEB_PRICE_MAP, ...shopWebPriceMap };
+      admDraftOverrides = JSON.parse(JSON.stringify(shopPriceOverrides || {}));
+      admCheckedTiers = new Set();
+      admCheckedItemKeys = new Set();
+      renderAdminWebPriceMapList();
+      renderAdminPricingItemsList();
+      try {
+        const res = await apiFetch("/admin/pricing", { headers: getAdminHeaders() });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok) {
+          if (data.webPriceMap) {
+            shopWebPriceMap = { ...DEFAULT_WEB_PRICE_MAP, ...data.webPriceMap };
+            admDraftWebMap = { ...shopWebPriceMap };
+          }
+          if (data.priceOverrides) {
+            shopPriceOverrides = data.priceOverrides;
+            admDraftOverrides = JSON.parse(JSON.stringify(shopPriceOverrides));
+          }
+          savePricingToLocal();
+          renderAdminWebPriceMapList();
+          renderAdminPricingItemsList();
+        }
+      } catch (_) {}
+    }
+
+    async function loadAllShelvesForAdminPricing() {
+      const btn = document.getElementById("admLoadAllShelvesPriceBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังโหลดครบ 3 หมวด..."; }
+      try {
+        await Promise.all([
+          loadLiveShelvesForTab("sticker", false),
+          loadLiveShelvesForTab("emoji", false),
+          loadLiveShelvesForTab("theme", false)
+        ]);
+        renderAdminWebPriceMapList();
+        renderAdminPricingItemsList();
+        showNotice("✅ โหลดสินค้าตัวโชว์ครบทุกหมวด (สติกเกอร์ / อิโมจิ / ธีม) แล้วครับ!");
+      } catch (_) {}
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 โหลดตัวโชว์ครบทุกหมวด"; }
+    }
+
+    function renderAdminWebPriceMapList() {
+      const box = document.getElementById("admWebPriceMapList");
+      if (!box) return;
+      const allItems = collectAllManageableWebItems();
+      const tierSet = new Set(Object.keys(admDraftWebMap).map(Number).filter(n => n > 0));
+      for (const it of allItems) {
+        if (it.effThb >= 15 && it.effThb <= 500) tierSet.add(it.effThb);
+      }
+      const tiers = Array.from(tierSet).sort((a, b) => a - b);
+
+      box.innerHTML = tiers.map(thb => {
+        const k = String(thb);
+        const curVal = Number(admDraftWebMap[k] || resolveWebThbToShopPrice(thb) || 20);
+        const oldVal = Number(shopWebPriceMap[k] || resolveWebThbToShopPrice(thb) || 20);
+        const count = allItems.filter(x => x.effThb === thb).length;
+        const isChk = admCheckedTiers.has(k);
+        return `
+          <div class="adm-pmap-row ${isChk ? "checked" : ""}">
+            <input type="checkbox" ${isChk ? "checked" : ""} onchange="toggleTierCheckbox('${k}', this.checked)" style="width:16px;height:16px;accent-color:#14452F;" />
+            <div>
+              <div class="font-head" style="font-size:12.5px;font-weight:700;color:#0F172A;">เว็บ ${thb} THB</div>
+              <div style="font-size:10.5px;color:#64748B;">พบ ${count} ชุดที่ราคานี้</div>
+            </div>
+            <div style="font-size:11.5px;color:#475569;font-weight:600;">เดิม <b>${oldVal}฿</b></div>
+            <input type="tel" class="adm-pmap-inp" value="${curVal}" oninput="onDraftWebTierChange('${k}', this.value)" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleTierCheckbox(thbKey, checked) {
+      if (checked) admCheckedTiers.add(thbKey);
+      else admCheckedTiers.delete(thbKey);
+      renderAdminWebPriceMapList();
+    }
+
+    function toggleAllTierCheckboxes(selectAll) {
+      admCheckedTiers = new Set();
+      if (selectAll) {
+        const allItems = collectAllManageableWebItems();
+        Object.keys(admDraftWebMap).forEach(k => admCheckedTiers.add(String(k)));
+        allItems.forEach(it => { if (it.effThb >= 15) admCheckedTiers.add(String(it.effThb)); });
+      }
+      renderAdminWebPriceMapList();
+    }
+
+    function onDraftWebTierChange(thbKey, rawVal) {
+      const n = Math.round(Number(String(rawVal || "").replace(/\D/g, "")));
+      if (n > 0 && n <= 500) {
+        admDraftWebMap[String(thbKey)] = n;
+        renderAdminPricingItemsList();
+      }
+    }
+
+    function applyBulkPriceToCheckedTiers() {
+      if (!admCheckedTiers.size) return showNotice("⚠️ กรุณาติ๊กเลือกเรทราคาเว็บอย่างน้อย 1 แถวก่อนครับ", true);
+      const inp = document.getElementById("admTierBulkPriceIn");
+      const val = Math.round(Number(String((inp && inp.value) || "").replace(/\D/g, "")));
+      if (!val || val <= 0 || val > 500) return showNotice("⚠️ กรุณากรอกราคาขายใหม่เป็นตัวเลข (เช่น 35, 40, 50) ครับ", true);
+      for (const k of admCheckedTiers) admDraftWebMap[String(k)] = val;
+      renderAdminWebPriceMapList();
+      renderAdminPricingItemsList();
+      showNotice(`✅ ตั้งราคาขาย ${val}฿ ให้กับ ${admCheckedTiers.size} เรทแล้ว กดปุ่มบันทึกเพื่อยืนยันครับ`);
+    }
+
+    function addCustomWebThbTier() {
+      const thbStr = prompt("กรอกราคาบาทจริงบนเว็บ LINE Store (เช่น 35, 60, 69, 90, 105):");
+      const thb = Math.round(Number(String(thbStr || "").replace(/\D/g, "")));
+      if (!thb || thb < 10 || thb > 500) return;
+      const sellStr = prompt(`ราคาเว็บ ${thb} THB อยากให้ร้านขายกี่บาท? (เช่น 25, 40, 55):`);
+      const sell = Math.round(Number(String(sellStr || "").replace(/\D/g, "")));
+      if (!sell || sell < 1 || sell > 500) return;
+      admDraftWebMap[String(thb)] = sell;
+      admCheckedTiers.add(String(thb));
+      renderAdminWebPriceMapList();
+      renderAdminPricingItemsList();
+      showNotice(`➕ เพิ่มเรท เว็บ ${thb} THB → ขาย ${sell}฿ แล้ว (กดปุ่มบันทึกเพื่อใช้งานจริง)`);
+    }
+
+    async function saveAdminWebPriceMap() {
+      const btn = document.getElementById("admSaveWebMapBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังบันทึกตารางราคาทั้งเว็บ..."; }
+      try {
+        const res = await apiFetch("/admin/pricing", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify({ webPriceMap: admDraftWebMap })
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          shopWebPriceMap = { ...DEFAULT_WEB_PRICE_MAP, ...(data.webPriceMap || admDraftWebMap) };
+          admDraftWebMap = { ...shopWebPriceMap };
+          if (Array.isArray(data.catalog) && data.catalog.length) catalogItems = data.catalog;
+          savePricingToLocal();
+          renderTopNewSlider();
+          renderCatalogGrid();
+          renderCartUI();
+          renderAdminCatalogList();
+          renderAdminWebPriceMapList();
+          renderAdminPricingItemsList();
+          playChime(true);
+          showNotice("✅ บันทึกตารางราคาเว็บ LINE Store แล้ว! ราคาทั้งเว็บอัปเดตทันที!");
+        } else {
+          showNotice(`⚠️ ${data.error || "บันทึกไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "💾 บันทึกตารางราคาเว็บสโตร์ (อัปเดตทั้งเว็บทันที!)"; }
+      }
+    }
+
+    function setAdmPriceThbFilter(val) {
+      admPriceThbFilter = val;
+      renderAdminPricingItemsList();
+    }
+
+    function setAdmPriceCatFilter(val) {
+      admPriceCatFilter = val;
+      renderAdminPricingItemsList();
+    }
+
+    function getFilteredPricingItems() {
+      const all = collectAllManageableWebItems();
+      const q = String((document.getElementById("admPriceSearchIn") && document.getElementById("admPriceSearchIn").value) || "").trim().toLowerCase();
+      return all.filter(it => {
+        if (admPriceThbFilter !== "all" && String(it.effThb) !== String(admPriceThbFilter)) return false;
+        if (admPriceCatFilter === "custom" && !it.isCustom) return false;
+        if (["สติกเกอร์", "อิโมจิ", "ธีม"].includes(admPriceCatFilter) && it.cat !== admPriceCatFilter) return false;
+        if (q && !it.name.toLowerCase().includes(q) && !it.pid.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderAdminPricingItemsList() {
+      const all = collectAllManageableWebItems();
+      const thbRow = document.getElementById("admPriceThbFilterRow");
+      const catRow = document.getElementById("admPriceCatFilterRow");
+      const listBox = document.getElementById("admPricingItemsList");
+      if (!listBox) return;
+
+      const thbCounts = {};
+      for (const it of all) thbCounts[it.effThb] = (thbCounts[it.effThb] || 0) + 1;
+      const thbKeys = Object.keys(thbCounts).map(Number).sort((a, b) => a - b);
+
+      if (thbRow) {
+        const pills = [
+          { k: "all", lbl: `ทุกเรท (${all.length})` },
+          ...thbKeys.map(t => ({ k: String(t), lbl: `เว็บ ${t}฿ (${thbCounts[t]})` }))
+        ];
+        thbRow.innerHTML = pills.map(p =>
+          `<button type="button" class="adm-fbtn ${admPriceThbFilter === p.k ? "active" : ""}" onclick="setAdmPriceThbFilter('${p.k}')">${p.lbl}</button>`
+        ).join("");
+      }
+
+      if (catRow) {
+        const cTabs = [
+          { k: "all", lbl: "ทุกหมวด" },
+          { k: "สติกเกอร์", lbl: "สติกเกอร์" },
+          { k: "อิโมจิ", lbl: "อิโมจิ" },
+          { k: "ธีม", lbl: "ธีม" },
+          { k: "custom", lbl: `✏️ แก้เอง (${all.filter(x => x.isCustom).length})` }
+        ];
+        catRow.innerHTML = cTabs.map(c =>
+          `<button type="button" class="adm-fbtn ${admPriceCatFilter === c.k ? "active" : ""}" onclick="setAdmPriceCatFilter('${c.k}')">${c.lbl}</button>`
+        ).join("");
+      }
+
+      const filtered = getFilteredPricingItems();
+      const visEl = document.getElementById("admPriceVisibleCnt");
+      if (visEl) visEl.textContent = filtered.length;
+      const selTag = document.getElementById("admPriceSelectedTag");
+      if (selTag) selTag.textContent = `เลือกแล้ว ${admCheckedItemKeys.size} ชุด`;
+
+      if (!filtered.length) {
+        listBox.innerHTML = `<div style="text-align:center;color:#64748B;font-size:12px;padding:14px;">ไม่พบชุดสินค้าในเงื่อนไขนี้ • ลองกด "🔄 โหลดตัวโชว์ครบทุกหมวด" ด้านบนครับ</div>`;
+        return;
+      }
+
+      listBox.innerHTML = filtered.slice(0, 80).map(it => {
+        const isChk = admCheckedItemKeys.has(it.key);
+        const safeK = escHtml(it.key);
+        return `
+          <div class="adm-pitem-row ${isChk ? "checked" : (it.isCustom ? "custom" : "")}">
+            <input type="checkbox" ${isChk ? "checked" : ""} onchange="togglePricingItemCheck('${safeK}', this.checked)" style="width:16px;height:16px;accent-color:#14452F;flex-shrink:0;" />
+            <img src="${it.imgUrl}" style="width:40px;height:40px;border-radius:8px;object-fit:contain;background:#F8FAFC;border:1px solid #E2E8F0;flex-shrink:0;" alt="" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:12px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
+              <div style="font-size:10.5px;color:#475569;margin-top:2px;">
+                <span>${escHtml(it.srcLabel)}</span> • <span>เดิมร้าน <b>${it.oldShopPrice}฿</b></span>
+                ${it.isCustom ? ` <span style="color:#B45309;font-weight:700;">✏️ กำหนดเอง</span>` : ""}
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap;">
+                <span style="font-size:10.5px;color:#64748B;">เว็บ THB:</span>
+                <input type="tel" class="adm-mini-num" value="${it.effThb}" onchange="editSingleItemDraftPrice('${safeK}', 'thb', this.value)" />
+                <span style="font-size:10.5px;color:#B91C1C;font-weight:700;">ขาย(฿):</span>
+                <input type="tel" class="adm-mini-num" style="color:#B91C1C;border-color:#FCA5A5;" value="${it.effPrice}" onchange="editSingleItemDraftPrice('${safeK}', 'p', this.value)" />
+                ${it.isCustom ? `<button type="button" onclick="resetSingleItemPriceOverride('${safeK}')" style="border:1px solid #CBD5E1;background:#FFF;color:#475569;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:700;cursor:pointer;">↺ รีเซ็ต</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function togglePricingItemCheck(itemKey, checked) {
+      if (checked) admCheckedItemKeys.add(itemKey);
+      else admCheckedItemKeys.delete(itemKey);
+      const selTag = document.getElementById("admPriceSelectedTag");
+      if (selTag) selTag.textContent = `เลือกแล้ว ${admCheckedItemKeys.size} ชุด`;
+    }
+
+    function selectAllPricingItems(selectAll) {
+      if (!selectAll) {
+        admCheckedItemKeys = new Set();
+      } else {
+        for (const it of getFilteredPricingItems()) admCheckedItemKeys.add(it.key);
+      }
+      renderAdminPricingItemsList();
+    }
+
+    function editSingleItemDraftPrice(itemKey, field, rawVal) {
+      const n = Math.round(Number(String(rawVal || "").replace(/\D/g, "")));
+      if (!n || n <= 0 || n > 500) return;
+      const cur = admDraftOverrides[itemKey] ? { ...admDraftOverrides[itemKey] } : {};
+      if (field === "thb") {
+        cur.storePriceThb = n;
+        cur.c = mapLineThbToCoins(n);
+        if (!cur.p) cur.p = Number(admDraftWebMap[String(n)] || resolveWebThbToShopPrice(n) || 20);
+      } else {
+        cur.p = n;
+      }
+      cur.updatedAt = Date.now();
+      admDraftOverrides[itemKey] = cur;
+      renderAdminPricingItemsList();
+    }
+
+    function resetSingleItemPriceOverride(itemKey) {
+      delete admDraftOverrides[itemKey];
+      renderAdminPricingItemsList();
+    }
+
+    function applyBulkPriceToSelectedItems() {
+      if (!admCheckedItemKeys.size) return showNotice("⚠️ กรุณาติ๊กเลือกสินค้าอย่างน้อย 1 ชุด (หรือกด 'เลือกทั้งหมด') ก่อนครับ", true);
+      const webThbRaw = (document.getElementById("admBulkWebThbIn") && document.getElementById("admBulkWebThbIn").value) || "";
+      const shopPRaw = (document.getElementById("admBulkShopPriceIn") && document.getElementById("admBulkShopPriceIn").value) || "";
+      const webThb = Math.round(Number(String(webThbRaw).replace(/\D/g, "")));
+      const shopP = Math.round(Number(String(shopPRaw).replace(/\D/g, "")));
+      if ((!webThb || webThb < 15) && (!shopP || shopP <= 0)) {
+        return showNotice("⚠️ กรุณากรอก 'ตั้งราคาขายร้านใหม่ (฿)' หรือ 'ราคาเว็บ THB' อย่างน้อย 1 ช่องครับ", true);
+      }
+      for (const key of admCheckedItemKeys) {
+        const cur = admDraftOverrides[key] ? { ...admDraftOverrides[key] } : {};
+        if (webThb >= 15 && webThb <= 500) {
+          cur.storePriceThb = webThb;
+          cur.c = mapLineThbToCoins(webThb);
+        }
+        if (shopP > 0 && shopP <= 500) {
+          cur.p = shopP;
+        }
+        cur.updatedAt = Date.now();
+        admDraftOverrides[key] = cur;
+      }
+      renderAdminPricingItemsList();
+      showNotice(`⚡ ปรับราคา ${admCheckedItemKeys.size} ชุดเรียบร้อย! กดปุ่มสีแดงด้านล่างเพื่อบันทึกขึ้นหน้าเว็บครับ`);
+    }
+
+    async function saveAdminItemPriceOverrides() {
+      const btn = document.getElementById("admSaveItemPricesBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังบันทึกราคาชุดที่แก้ขึ้นหน้าเว็บ..."; }
+      try {
+        const res = await apiFetch("/admin/pricing", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify({ webPriceMap: admDraftWebMap, priceOverrides: admDraftOverrides, replaceOverrides: true })
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          shopWebPriceMap = { ...DEFAULT_WEB_PRICE_MAP, ...(data.webPriceMap || admDraftWebMap) };
+          shopPriceOverrides = data.priceOverrides || {};
+          admDraftWebMap = { ...shopWebPriceMap };
+          admDraftOverrides = JSON.parse(JSON.stringify(shopPriceOverrides));
+          if (Array.isArray(data.catalog) && data.catalog.length) catalogItems = data.catalog;
+          savePricingToLocal();
+          renderTopNewSlider();
+          renderCatalogGrid();
+          renderCartUI();
+          renderAdminCatalogList();
+          renderAdminWebPriceMapList();
+          renderAdminPricingItemsList();
+          playChime(true);
+          showNotice("✅ บันทึกราคาทั้งหมดขึ้นหน้าเว็บเรียบร้อยแล้วครับ!");
+        } else {
+          showNotice(`⚠️ ${data.error || "บันทึกไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "💾 บันทึกราคาชุดที่แก้ทั้งหมดขึ้นหน้าเว็บทันที"; }
+      }
+    }
+
     async function loadLiveCatalog() {
       try {
         const res = await apiFetch("/catalog");
@@ -8239,6 +8865,8 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       ensureChatRoom();
+      loadCachedPricingFromLocal();
+      hydrateShelvesFromLocalCache();
       initSnow();
       initLiveTicker();
       renderRates();
@@ -8251,6 +8879,11 @@
       loadShopConfig();
       loadLiveCatalog();
       loadLiveShelvesForTab("sticker");
+      // โหลดแท็บอิโมจิ & ธีมรอไว้ในเบื้องหลังเงียบๆ เพื่อให้กดสลับแท็บเปิดขึ้นทันที!
+      setTimeout(() => {
+        loadLiveShelvesForTab("emoji");
+        loadLiveShelvesForTab("theme");
+      }, 1200);
       loadReviews();
       pollActiveOrders();
       loadChatMessages(false);
