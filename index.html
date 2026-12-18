@@ -2755,28 +2755,13 @@
       const thb = Math.round(Number(rawThb || 0));
       if (!Number.isFinite(thb) || thb <= 0) return 0;
       if (LINE_THB_TO_COINS[thb]) return LINE_THB_TO_COINS[thb];
-      if (thb <= 36) return 50;   // 31 THB -> 50 เหรียญ -> 20฿
-      if (thb <= 48) return 70;   // 41 THB -> 70 เหรียญ -> 35฿
-      if (thb <= 59) return 85;   // 55 THB -> 85 เหรียญ -> 38฿
-      if (thb <= 70) return 100;  // 65 THB -> 100 เหรียญ -> 40฿
-      if (thb <= 80) return 120;  // 75 THB -> 120 เหรียญ -> 50฿
-      if (thb <= 89) return 130;  // 85 THB -> 130 เหรียญ -> 55฿
-      return 150;                 // 99 THB -> 150 เหรียญ -> 60฿
-    }
-
-    // แปลงราคาสินค้าให้ตรงตามตาราง THB ของ LINE Store ไทยเสมอ (31=20, 41=35, 55=38, 65=40, 75=50, 85=55, 99=60)
-    function resolveItemCoinsAndPrice(it) {
-      if (!it) return { c: 50, p: 20, thb: 31 };
-      let c = Number(it.c || 0);
-      const rawThb = Number(it.storePriceThb || 0);
-      if (rawThb >= 15 && rawThb <= 250) {
-        const mappedC = mapLineThbToCoins(rawThb);
-        if (mappedC && getRatePrice(mappedC)) c = mappedC;
-      }
-      if (!getRatePrice(c)) c = normalizeItemCat(it.cat) === "ธีม" ? 150 : 50;
-      const p = getRatePrice(c) || Number(it.p || 20);
-      const thb = rawThb >= 15 ? rawThb : (COINS_TO_LINE_THB[c] || ORIG_MAP[c] || (p + 15));
-      return { c, p, thb };
+      if (thb <= 36) return 50;
+      if (thb <= 48) return 70;
+      if (thb <= 60) return 85;
+      if (thb <= 70) return 100;
+      if (thb <= 80) return 120;
+      if (thb <= 92) return 130;
+      return 150;
     }
 
     // สร้างรายการสติกเกอร์จริงครบทุกตัวจาก LINE CDN (ใช้สำหรับชุดแนะนำ & ชุดที่ระบุ ID เริ่มต้น)
@@ -3003,8 +2988,8 @@
 
     const DEFAULT_CATALOG = [
       {
-        name: "หมีบราวน์ & โคนี่ & แซลลี่ ดุ๊กดิ๊กพิเศษ",
-        c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", badgeType: "hot",
+        name: "หมีบราวน์ & โคนี่ & แซลลี่ ดุ๊กดิ๊กพิเศษ (100 เหรียญ)",
+        c: 100, p: 40, cat: "สติกเกอร์", badgeType: "hot",
         desc: "สติกเกอร์หมีบราวน์ดุ๊กดิ๊กครบชุด 40 ท่าทาง กดแตะลองเล่นได้ครบทุกตัวเหมือนในแอป LINE",
         productId: "11537", hasAnimation: true, hasSound: false,
         imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/LINEStorePC/main.png",
@@ -3013,8 +2998,8 @@
         stickers: buildRealStickerRange(52002734, 40, true, false)
       },
       {
-        name: "ช็อกโก้ & เพื่อนๆ ดุ๊กดิ๊กยอดฮิต",
-        c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", badgeType: "new",
+        name: "ช็อกโก้ & เพื่อนๆ ดุ๊กดิ๊กยอดฮิต (100 เหรียญ)",
+        c: 100, p: 40, cat: "สติกเกอร์", badgeType: "new",
         desc: "ครบชุด 40 ท่าทางน่ารักดุ๊กดิ๊ก กดจิ้มดูและลองเล่นได้ครบทุกตัวเลยครับ",
         productId: "11538", hasAnimation: true, hasSound: false,
         imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/LINEStorePC/main.png",
@@ -3023,17 +3008,17 @@
         stickers: buildRealStickerRange(51626494, 40, true, false)
       },
       {
-        name: "บราวน์ & เพื่อนๆ อิโมจิทางการ",
-        c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "อิโมจิ", badgeType: "new",
+        name: "อิโมจิน่ารักดุ๊กดิ๊กครบชุด (50 เหรียญ)",
+        c: 50, p: 20, cat: "อิโมจิ", badgeType: "new",
         desc: "อิโมจิแต่งแชท LINE ครบชุด 40 ตัว กดลองส่งดูตัวอย่างในห้องแชทได้เลย",
         productId: "5ac1bfd5040ab15980c9b435", hasAnimation: false, hasSound: false,
         imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1bfd5040ab15980c9b435/iphone/main.png",
         stickers: buildRealEmojiRange("5ac1bfd5040ab15980c9b435", 40, false)
       },
       {
-        name: "ธีมบราวน์ & โคนี่ ยอดฮิต",
-        c: 150, p: 60, storePriceThb: 99, priceVerified: true, cat: "ธีม", badgeType: "hot",
-        desc: "ธีมแท้ 100% กดดูภาพตัวอย่างหน้าจอจริงครบทั้ง 5 ภาพและขยายเต็มจอได้ทันที",
+        name: "ธีม LINE ยอดฮิต (150 เหรียญ)",
+        c: 150, p: 60, cat: "ธีม", badgeType: "hot",
+        desc: "ธีมแท้จาก LINE Store 100% กดดูภาพตัวอย่างหน้าจอจริงครบทั้ง 4 ภาพและขยายเต็มจอได้ทันที",
         productId: "d93c073e-fcca-440b-93f6-e7e45a7645fa",
         imgUrl: "https://shop.line-scdn.net/themeshop/v1/products/d9/3c/07/d93c073e-fcca-440b-93f6-e7e45a7645fa/4/WEBSTORE/icon_198x278.png",
         themeScreens: buildRealThemeScreens(
@@ -3800,9 +3785,8 @@
       const defaultPill = normCat === "ธีม" ? "THEME • มาใหม่" : (normCat === "อิโมจิ" ? "EMOJI • มาใหม่" : "STICKER • มาใหม่");
       const pillTxt = String(item.topTag || "").trim() || defaultPill;
       const subTxt = String(item.topSubtitle || "").trim() || (item.desc ? String(item.desc).slice(0, 42) : "เหรียญแท้ 100% ส่งไว 1-3 นาที");
-      const _spr = resolveItemCoinsAndPrice(item);
-      const shopPrice = _spr.p;
-      const origPrice = _spr.thb;
+      const shopPrice = getRatePrice(item.c) || item.p;
+      const origPrice = ORIG_MAP[item.c] || (shopPrice + 15);
       const coverSrc = item.animUrl || item.imgUrl || "";
       const fallbackSrc = item.imgUrl || "";
 
@@ -3931,11 +3915,21 @@
           title: "สติกเกอร์ทางการ",
           cat: "สติกเกอร์",
           items: [
-            { name: "หมีบราวน์ & โคนี่ & แซลลี่ ดุ๊กดิ๊กพิเศษ", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", productId: "11537", hasAnimation: true, hasSound: false, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/LINEStorePC/main.png", animUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/IOS/main_animation@2x.png" },
-            { name: "ช็อกโก้ & เพื่อนๆ ดุ๊กดิ๊กยอดฮิต", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", productId: "11538", hasAnimation: true, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/LINEStorePC/main.png", animUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/IOS/main_animation@2x.png" },
-            { name: "บราวน์ & โคนี่ สเปเชียลเลิฟ", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", productId: "789", hasAnimation: false, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/789/LINEStorePC/main.png" },
-            { name: "แซลลี่ & เพื่อนๆ สุดป่วน", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", productId: "1070", hasAnimation: false, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/1070/LINEStorePC/main.png" },
-            { name: "บราวน์สายชิลล์ ดุ๊กดิ๊กมีเสียง", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "สติกเกอร์", productId: "8438", hasAnimation: true, hasSound: true, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/8438/LINEStorePC/main.png" }
+            { name: "หมีบราวน์ & โคนี่ & แซลลี่ ดุ๊กดิ๊กพิเศษ", c: 100, p: 40, cat: "สติกเกอร์", productId: "11537", hasAnimation: true, hasSound: false, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/LINEStorePC/main.png", animUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/IOS/main_animation@2x.png" },
+            { name: "ช็อกโก้ & เพื่อนๆ ดุ๊กดิ๊กยอดฮิต", c: 100, p: 40, cat: "สติกเกอร์", productId: "11538", hasAnimation: true, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/LINEStorePC/main.png", animUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/IOS/main_animation@2x.png" },
+            { name: "บราวน์ & โคนี่ สเปเชียลเลิฟ", c: 100, p: 40, cat: "สติกเกอร์", productId: "789", hasAnimation: false, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/789/LINEStorePC/main.png" },
+            { name: "แซลลี่ & เพื่อนๆ สุดป่วน", c: 100, p: 40, cat: "สติกเกอร์", productId: "1070", hasAnimation: false, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/1070/LINEStorePC/main.png" },
+            { name: "บราวน์สายชิลล์ ดุ๊กดิ๊กมีเสียง", c: 100, p: 40, cat: "สติกเกอร์", productId: "8438", hasAnimation: true, hasSound: true, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/8438/LINEStorePC/main.png" }
+          ]
+        },
+        {
+          key: "sticker_creators",
+          title: "ครีเอเตอร์สติกเกอร์",
+          cat: "สติกเกอร์",
+          items: [
+            { name: "บราวน์ & โคนี่ ทำงานสู้ชีวิต", c: 50, p: 20, cat: "สติกเกอร์", productId: "11537", hasAnimation: true, hasSound: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/LINEStorePC/main.png" },
+            { name: "ช็อกโก้สายอ้อน น่ารักมาก", c: 50, p: 20, cat: "สติกเกอร์", productId: "11538", hasAnimation: true, hasSound: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/LINEStorePC/main.png" },
+            { name: "แซลลี่คำฮิต ใช้ส่งได้ทุกวัน", c: 50, p: 20, cat: "สติกเกอร์", productId: "1070", hasAnimation: false, hasSound: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/1070/LINEStorePC/main.png" }
           ]
         }
       ],
@@ -3945,9 +3939,18 @@
           title: "อิโมจิทางการ",
           cat: "อิโมจิ",
           items: [
-            { name: "บราวน์ & โคนี่ อิโมจิทางการ", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "อิโมจิ", productId: "5ac1bfd5040ab15980c9b435", hasAnimation: false, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1bfd5040ab15980c9b435/iphone/main.png" },
-            { name: "บราวน์ & เพื่อนๆ อิโมจิ Vol.2", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "อิโมจิ", productId: "5ac1de17040ab15980c9b438", hasAnimation: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1de17040ab15980c9b438/iphone/main.png" },
-            { name: "โคนี่ & แซลลี่ อิโมจิสดใส", c: 100, p: 40, storePriceThb: 65, priceVerified: true, cat: "อิโมจิ", productId: "5ac21a8c040ab15980c9b43f", hasAnimation: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac21a8c040ab15980c9b43f/iphone/main.png" }
+            { name: "บราวน์ & โคนี่ อิโมจิคลาสสิก", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac1bfd5040ab15980c9b435", hasAnimation: false, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1bfd5040ab15980c9b435/iphone/main.png" },
+            { name: "อิโมจิน่ารักแต่งแชท Vol.2", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac1de17040ab15980c9b438", hasAnimation: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1de17040ab15980c9b438/iphone/main.png" },
+            { name: "อิโมจิสีพาสเทล สดใส", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac21a8c040ab15980c9b43f", hasAnimation: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac21a8c040ab15980c9b43f/iphone/main.png" }
+          ]
+        },
+        {
+          key: "emoji_creators",
+          title: "ครีเอเตอร์อิโมจิ",
+          cat: "อิโมจิ",
+          items: [
+            { name: "อิโมจิมินิมอล แต่งข้อความ", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac21a8c040ab15980c9b43f", hasAnimation: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac21a8c040ab15980c9b43f/iphone/main.png" },
+            { name: "อิโมจิน้องหมี & กระต่าย", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac1bfd5040ab15980c9b435", hasAnimation: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1bfd5040ab15980c9b435/iphone/main.png" }
           ]
         }
       ],
@@ -3957,15 +3960,34 @@
           title: "ธีมทางการสุดฮิต",
           cat: "ธีม",
           items: [
-            { name: "ธีมบราวน์ & โคนี่ คลาสสิก", c: 150, p: 60, storePriceThb: 99, priceVerified: true, cat: "ธีม", productId: "d93c073e-fcca-440b-93f6-e7e45a7645fa", isNewBadge: true, imgUrl: "https://shop.line-scdn.net/themeshop/v1/products/d9/3c/07/d93c073e-fcca-440b-93f6-e7e45a7645fa/4/WEBSTORE/icon_198x278.png" }
+            { name: "ธีมบราวน์ & โคนี่ คลาสสิก", c: 150, p: 60, cat: "ธีม", productId: "d93c073e-fcca-440b-93f6-e7e45a7645fa", isNewBadge: true, imgUrl: "https://shop.line-scdn.net/themeshop/v1/products/d9/3c/07/d93c073e-fcca-440b-93f6-e7e45a7645fa/4/WEBSTORE/icon_198x278.png" }
           ]
+        },
+        {
+          key: "theme_creators_top",
+          title: "ครีเอเตอร์ธีมสุดฮิต",
+          cat: "ธีม",
+          items: []
+        },
+        {
+          key: "theme_official_new",
+          title: "ธีมทางการใหม่ล่าสุด",
+          cat: "ธีม",
+          isNew: true,
+          items: []
+        },
+        {
+          key: "theme_creators_new",
+          title: "ครีเอเตอร์ธีมใหม่ล่าสุด",
+          cat: "ธีม",
+          isNew: true,
+          items: []
         }
       ]
     };
 
     let liveShelvesData = { sticker: null, emoji: null, theme: null };
     let liveShelvesLoading = { sticker: false, emoji: false, theme: false };
-    let liveShelvesFailed = { sticker: false, emoji: false, theme: false };
     let renderedShelvesMap = {};
     let activeShelfViewKey = "";
 
@@ -3973,19 +3995,14 @@
       const k = (apiCat === "emoji" || apiCat === "theme") ? apiCat : "sticker";
       if (!force && (liveShelvesData[k] || liveShelvesLoading[k])) return;
       liveShelvesLoading[k] = true;
-      liveShelvesFailed[k] = false;
       renderCatalogGrid();
       try {
         const res = await apiFetch(`/line-shelves?cat=${encodeURIComponent(k)}${force ? "&refresh=1" : ""}`);
         const data = await res.json().catch(() => null);
         if (res.ok && data && data.ok && Array.isArray(data.shelves) && data.shelves.some(s => Array.isArray(s.items) && s.items.length > 0)) {
           liveShelvesData[k] = data.shelves;
-        } else {
-          liveShelvesFailed[k] = true;
         }
-      } catch (_) {
-        liveShelvesFailed[k] = true;
-      }
+      } catch (_) {}
       liveShelvesLoading[k] = false;
       renderCatalogGrid();
     }
@@ -4006,10 +4023,7 @@
     function getActiveTabShelvesList() {
       const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : "sticker");
       const shopCatItems = catalogItems.filter(it => it && normalizeItemCat(it.cat) === catMain);
-      // ระหว่างโหลดรายการจริงไม่นำของสำรองมาแสดงทับ ให้แสดงเฉพาะเมื่อโหลดจริงเสร็จหรือเครือข่ายขัดข้อง
-      const remoteShelves = Array.isArray(liveShelvesData[apiCat])
-        ? liveShelvesData[apiCat]
-        : (liveShelvesFailed[apiCat] ? (FALLBACK_SHELVES[apiCat] || []) : []);
+      const remoteShelves = Array.isArray(liveShelvesData[apiCat]) ? liveShelvesData[apiCat] : (FALLBACK_SHELVES[apiCat] || []);
 
       const shelves = [];
       if (shopCatItems.length > 0) {
@@ -4060,7 +4074,7 @@
       }
 
       const loadingBanner = liveShelvesLoading[apiCat] && !liveShelvesData[apiCat]
-        ? `<div class="ls-shelf-loading-note">⏳ กำลังโหลดรายการล่าสุดและตรวจสอบราคาจริงหมวด${escHtml(catMain)}...</div>`
+        ? `<div class="ls-shelf-loading-note">⏳ กำลังอัปเดตรายการล่าสุดของหมวด${escHtml(catMain)}...</div>`
         : "";
 
       if (!shelves.length) {
@@ -4071,7 +4085,7 @@
       const shelvesHtml = shelves.map(sh => {
         const isTheme = normalizeItemCat(sh.cat) === "ธีม";
         const cardsHtml = sh.items.map((item, iIdx) => {
-          const pr = resolveItemCoinsAndPrice(item);
+          const shopPrice = getRatePrice(item.c) || item.p || 20;
           const coverSrc = item.imgUrl || item.animUrl || "";
           const showN = Boolean(item.isNewBadge || sh.isNew || item.badgeType === "new");
           const icoOverlay = isTheme ? "" : buildShelfIconOverlay(item);
@@ -4088,8 +4102,8 @@
                   <div class="ls-rec-name">${escHtml(item.name)}</div>
                   <div class="ls-scard-foot" style="padding:0;">
                     <div>
-                      ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}
-                      <span class="ls-scard-price">${pr.p}฿</span>
+                      <span class="ls-scard-price">${shopPrice}฿</span>
+                      <span class="ls-scard-coin"> • ${item.c}©</span>
                     </div>
                     <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
                   </div>
@@ -4107,10 +4121,7 @@
               </div>
               <div class="ls-scard-name">${escHtml(item.name)}</div>
               <div class="ls-scard-foot">
-                <div>
-                  ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}
-                  <span class="ls-scard-price">${pr.p}฿</span>
-                </div>
+                <span class="ls-scard-price">${shopPrice}฿</span>
                 <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
               </div>
             </div>
@@ -4128,7 +4139,7 @@
         `;
       }).join("");
 
-      host.innerHTML = shelvesHtml + (liveShelvesLoading[apiCat] && !liveShelvesData[apiCat] ? `<div style="margin-top:8px;">${loadingBanner}</div>` : "");
+      host.innerHTML = loadingBanner + shelvesHtml;
     }
 
     function openShelfItemDetail(shelfKey, itemIdx) {
@@ -4196,10 +4207,9 @@
 
     function addItemObjToCart(it, openPayAfter = false) {
       if (!it) return;
-      const pr = resolveItemCoinsAndPrice(it);
       items.push({
         name: it.name,
-        c: pr.c,
+        c: Number(it.c),
         cat: normalizeItemCat(it.cat),
         lock: true,
         free: false,
@@ -4286,42 +4296,18 @@
       const resolvedPid = resolveProductIdFromItem(it);
       if (resolvedPid && !it.productId) it.productId = resolvedPid;
 
-      const renderModalPriceUI = () => {
-        const pr = resolveItemCoinsAndPrice(it);
-        document.getElementById("pdPriceBox").innerHTML = `
-          <span class="pd-coin-label">${escHtml(normalizeItemCat(it.cat))} • ${pr.c} เหรียญ</span>
-          <div class="pd-price-group">
-            ${pr.thb > pr.p ? `<span class="pd-price-orig">ปกติ ${pr.thb}฿</span>` : ""}
-            <span class="pd-price-final">${pr.p} บาท</span>
-          </div>
-        `;
-      };
+      const shopPrice = getRatePrice(it.c) || it.p;
+      const origPrice = ORIG_MAP[it.c] || (shopPrice + 15);
 
       document.getElementById("pdTitle").textContent = it.name;
       document.getElementById("pdDescBox").textContent = it.desc || `${it.cat} เหรียญแท้ 100% ใช้งานได้ถาวร ส่งไวภายใน 1-3 นาที`;
-      renderModalPriceUI();
-
-      // ตรวจสอบราคาบาทไทยจริงแบบสดให้ตรงเป๊ะเสมอเมื่อแตะดูรายละเอียด (ถ้ายังไม่ได้ยืนยันราคาในรอบนี้)
-      if (resolvedPid && !it.priceVerified && !it._livePriceChecked) {
-        it._livePriceChecked = true;
-        apiFetch(`/line-price?id=${encodeURIComponent(resolvedPid)}&cat=${encodeURIComponent(normalizeItemCat(it.cat))}&title=${encodeURIComponent(it.name || "")}`)
-          .then(r => r.json().catch(() => null))
-          .then(d => {
-            if (d && d.ok && d.coins && d.priceVerified) {
-              it.c = Number(d.coins);
-              it.p = getRatePrice(it.c) || Number(d.shopPrice || it.p);
-              if (d.storePriceThb) it.storePriceThb = Number(d.storePriceThb);
-              it.priceVerified = true;
-              if (activeDetailItemObj === it) {
-                renderModalPriceUI();
-                const firstChip = document.querySelector("#pdFeatureBadges .pd-feat-chip");
-                if (firstChip) firstChip.textContent = `${normalizeItemCat(it.cat)} • ${it.c} เหรียญ`;
-              }
-              renderCatalogGrid();
-            }
-          })
-          .catch(() => {});
-      }
+      document.getElementById("pdPriceBox").innerHTML = `
+        <span class="pd-coin-label">${escHtml(it.cat)} • ${it.c} เหรียญ</span>
+        <div class="pd-price-group">
+          ${origPrice > shopPrice ? `<span class="pd-price-orig">ปกติ ${origPrice}฿</span>` : ""}
+          <span class="pd-price-final">${shopPrice} บาท</span>
+        </div>
+      `;
       document.getElementById("pdAddCartBtn").onclick = () => addItemObjToCart(it, false);
       document.getElementById("pdBuyNowBtn").onclick = () => addItemObjToCart(it, true);
 
@@ -7407,9 +7393,8 @@
     function buildProductCardHtml(item, onOpenExpr, onAddExpr, badgeOverride = "") {
       const normCat = normalizeItemCat(item.cat);
       const isTheme = normCat === "ธีม";
-      const _cpr = resolveItemCoinsAndPrice(item);
-      const shopPrice = _cpr.p;
-      const orig = _cpr.thb;
+      const shopPrice = getRatePrice(item.c) || item.p;
+      const orig = Number(item.storePriceThb || 0) > shopPrice ? Number(item.storePriceThb) : (COINS_TO_LINE_THB[item.c] || ORIG_MAP[item.c] || (shopPrice + 15));
       const saved = Math.max(0, orig - shopPrice);
       const hint = isTheme ? "ดูธีมครบ 5 หน้าจอ" : "แตะลองเล่นครบทุกตัว";
       const coverSrc = item.animUrl || item.imgUrl || "";
