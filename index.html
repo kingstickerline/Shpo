@@ -779,6 +779,281 @@
       border-color: #14452F;
     }
 
+    /* Option 1: Horizontal Shelves inside Catalog (ชั้นวางเลื่อนซ้าย-ขวาแยกตามหัวข้อ) */
+    .ls-shelf-block {
+      padding: 2px 0 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #E5ECE8;
+    }
+    .ls-shelf-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 2px;
+    }
+    .ls-shelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ls-shelf-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ls-shelf-chevron {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #F1F5F3;
+      border: 1px solid #D5E2DA;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .ls-shelf-head:active .ls-shelf-chevron {
+      background: #14452F;
+      color: #FEF08A;
+    }
+    .ls-shelf-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ls-shelf-track::-webkit-scrollbar { display: none; }
+
+    /* การ์ดแนะนำสำหรับคุณ (แนวนอน) */
+    .ls-rec-card {
+      flex: 0 0 198px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #FAFDFB;
+      border: 1.5px solid #DCE7E0;
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .ls-rec-card:active { transform: scale(0.97); border-color: #14452F; }
+    .ls-rec-thumb {
+      width: 66px;
+      height: 66px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px solid #E2ECE6;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .ls-rec-thumb img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+    }
+    .ls-rec-thumb.is-theme img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ls-rec-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .ls-rec-name {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.3;
+      color: #0F172A;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* การ์ดสติกเกอร์ & อิโมจิ (จัตุรัสคลีนๆ) */
+    .ls-scard {
+      flex: 0 0 104px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .ls-scard:active .ls-scard-thumb { transform: scale(0.95); }
+    .ls-scard-thumb {
+      width: 104px;
+      height: 104px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 6px;
+      transition: transform 0.14s ease;
+    }
+    .ls-scard-thumb img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* การ์ดธีม (แนวตั้งเหมือนหน้าจอมือถือ) */
+    .ls-scard.is-theme {
+      flex: 0 0 100px;
+    }
+    .ls-scard.is-theme .ls-scard-thumb {
+      width: 100px;
+      height: 138px;
+      border-radius: 12px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+    .ls-scard.is-theme .ls-scard-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* ป้าย N แดง + ไอคอนเล่น/เสียง มุมขวาล่าง */
+    .ls-badge-n {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(239, 68, 68, 0.4);
+      z-index: 3;
+    }
+    .ls-ico-circle {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #CBD5E1;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+      z-index: 3;
+    }
+    .ls-scard-name {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 11.5px;
+      line-height: 1.32;
+      color: #0F172A;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 30px;
+      margin-bottom: 4px;
+    }
+    .ls-scard-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 2px;
+    }
+    .ls-scard-price {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #B91C1C;
+    }
+    .ls-scard-coin {
+      font-size: 9.8px;
+      color: #64748B;
+      font-weight: 500;
+    }
+    .ls-mini-add {
+      border: none;
+      background: #14452F;
+      color: #FEF08A;
+      border-radius: 7px;
+      width: 24px;
+      height: 22px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ls-mini-add:active { transform: scale(0.9); background: #0C2F20; }
+    .ls-shelf-all-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F0FAF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .ls-shelf-loading-note {
+      font-size: 11px;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 999px;
+      padding: 2px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
     .cat-sub-seg {
       background: #EFF4F1; border: 1px solid #D5E2DA; border-radius: 12px;
       padding: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
@@ -1661,22 +1936,22 @@
       <div id="itemsListBox"></div>
     </section>
 
-    <!-- ชุดแนะนำจากร้าน + ค้นหา LINE Store สดๆ (สติกเกอร์ / อิโมจิ / ธีม) -->
+    <!-- ค้นหาและเลือกชมสติกเกอร์ / อิโมจิ / ธีม แบบชั้นวางแยกหัวข้อ (แบบที่ 1) -->
     <section class="catalog-card-v2">
       <div class="catalog-banner-v2">
         <div class="catalog-banner-top">
           <div>
-            <div class="catalog-banner-title">★ มีครบทุกชุดใน LINE • อยากได้ลายไหนค้นหาได้เลย!</div>
-            <div class="catalog-banner-sub">พิมพ์ชื่อสติกเกอร์ อิโมจิ หรือธีมที่ต้องการ ค้นหาแล้วแตะลองเล่นก่อนสั่งได้ทุกตัว</div>
+            <div class="catalog-banner-title">★ มีครบทุกลาย • อยากได้ชุดไหนค้นหาได้เลย!</div>
+            <div class="catalog-banner-sub">รวมสติกเกอร์ อิโมจิ และธีมครบทุกสไตล์ • แตะลองเล่นก่อนสั่งได้ทุกตัว</div>
           </div>
-          <span id="catalogTotalCountBadge" class="catalog-banner-count">ครบทุกชุดใน LINE</span>
+          <span id="catalogTotalCountBadge" class="catalog-banner-count">มีครบทุกแบบ</span>
         </div>
         <div id="catTabsRow" class="cat-main-tabs"></div>
 
-        <!-- ช่องค้นหาสดจาก LINE Store ไทย (แบบที่ 3) -->
+        <!-- ช่องค้นหาทุกลายที่ต้องการ -->
         <div class="ls-search-wrap">
           <div class="ls-search-row">
-            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 พิมพ์ชื่อลายที่ต้องการ เช่น คาโย, หมีบราวน์, แมว..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
+            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 พิมพ์ชื่อลายที่ต้องการค้นหาได้เลย เช่น หมีบราวน์, แมว, คาโย..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
             <button type="button" id="liveSearchBtn" class="ls-search-btn" onclick="runLiveLineSearch()">ค้นหา</button>
             <button type="button" id="liveSearchClearBtn" class="ls-search-clear-btn" style="display:none;" onclick="clearLiveLineSearch()">✕</button>
           </div>
@@ -1694,26 +1969,29 @@
       </div>
 
       <div class="catalog-body-v2">
-        <!-- โหมดแสดงผลการค้นหาสดจาก LINE Store -->
+        <!-- โหมดแสดงผลการค้นหา -->
         <div id="liveSearchPanel" style="display:none;">
           <div class="ls-search-header">
-            <div style="font-family:'Prompt',sans-serif;font-size:12.5px;font-weight:700;color:#14452F;" id="liveSearchTitle">🔍 ผลการค้นหา LINE Store</div>
-            <button type="button" onclick="clearLiveLineSearch()" style="border:1px solid #14452F;background:#FFFFFF;color:#14452F;border-radius:999px;padding:3px 10px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">← กลับดูชุดแนะนำ</button>
+            <div style="font-family:'Prompt',sans-serif;font-size:12.5px;font-weight:700;color:#14452F;" id="liveSearchTitle">🔍 ผลการค้นหา</div>
+            <button type="button" onclick="clearLiveLineSearch()" style="border:1px solid #14452F;background:#FFFFFF;color:#14452F;border-radius:999px;padding:3px 10px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">← กลับหน้ารวมหมวด</button>
           </div>
           <div id="liveSearchCatRow" class="ls-search-cat-row"></div>
           <div id="liveSearchGrid" class="quick-grid"></div>
-          <button type="button" id="liveSearchMoreBtn" class="ls-more-btn" style="display:none;" onclick="loadMoreLiveLineSearch()">โหลดผลค้นหาเพิ่มจาก LINE Store →</button>
+          <button type="button" id="liveSearchMoreBtn" class="ls-more-btn" style="display:none;" onclick="loadMoreLiveLineSearch()">โหลดลายเพิ่มเติม →</button>
         </div>
 
-        <!-- โหมดปกติ: ชุดแนะนำของร้าน -->
-        <div id="defaultCatalogPanel">
-          <div id="catSubTabsRow" class="cat-sub-seg"></div>
-          <div id="catalogGrid" class="quick-grid"></div>
-          <div id="catalogPager" class="catalog-pager">
-            <button type="button" id="catPrevBtn" class="pager-btn" onclick="changeCatalogPage(-1)">← ก่อนหน้า</button>
-            <span id="catPageInfo" class="pager-info">หน้า 1 / 1</span>
-            <button type="button" id="catNextBtn" class="pager-btn" onclick="changeCatalogPage(1)">ถัดไป →</button>
+        <!-- โหมดดูทั้งหมดของหัวข้อที่กด > เข้ามา -->
+        <div id="shelfAllPanel" style="display:none;">
+          <div class="ls-shelf-all-head">
+            <div id="shelfAllTitle" class="font-head" style="font-size:13.5px;font-weight:700;color:#14452F;">รายการทั้งหมด</div>
+            <button type="button" onclick="closeShelfViewAll()" style="border:1px solid #14452F;background:#FFFFFF;color:#14452F;border-radius:999px;padding:3px 10px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">← กลับ</button>
           </div>
+          <div id="shelfAllGrid" class="quick-grid"></div>
+        </div>
+
+        <!-- โหมดปกติ: ชั้นวางสินค้าแยกตามหัวข้อ (เลื่อนซ้าย-ขวา + กด > ดูทั้งหมด) -->
+        <div id="defaultCatalogPanel">
+          <div id="catalogShelvesHost"></div>
         </div>
       </div>
     </section>
@@ -3435,13 +3713,16 @@
 
     function switchCatalogMain(mainCat) {
       catMain = mainCat;
+      activeShelfViewKey = "";
       catalogPage = 1;
-      if (!catalogItems.some(it => matchCatalogItem(it, catMain, catSub))) {
-        const alt = catSub === "new" ? "hot" : "new";
-        if (catalogItems.some(it => matchCatalogItem(it, catMain, alt))) catSub = alt;
-      }
+      const allPanel = document.getElementById("shelfAllPanel");
+      const defPanel = document.getElementById("defaultCatalogPanel");
+      if (allPanel) allPanel.style.display = "none";
+      if (!liveSearchActive && defPanel) defPanel.style.display = "block";
       renderCatalogTabs();
       renderCatalogGrid();
+      const apiCat = mainCat === "อิโมจิ" ? "emoji" : (mainCat === "ธีม" ? "theme" : "sticker");
+      loadLiveShelvesForTab(apiCat);
     }
 
     function switchCatalogSub(subMode) {
@@ -3624,103 +3905,287 @@
       restartLsHeroAutoSlide();
     }
 
+    // =========================================================
+    // OPTION 1: แสดงชั้นวางสินค้าแยกตามหัวข้อ (สติกเกอร์ / อิโมจิ / ธีม LINE)
+    // =========================================================
+    const FALLBACK_SHELVES = {
+      sticker: [
+        {
+          key: "sticker_official",
+          title: "สติกเกอร์ทางการ",
+          cat: "สติกเกอร์",
+          items: [
+            { name: "หมีบราวน์ & โคนี่ & แซลลี่ ดุ๊กดิ๊กพิเศษ", c: 100, p: 40, cat: "สติกเกอร์", productId: "11537", hasAnimation: true, hasSound: false, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/LINEStorePC/main.png", animUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/IOS/main_animation@2x.png" },
+            { name: "ช็อกโก้ & เพื่อนๆ ดุ๊กดิ๊กยอดฮิต", c: 100, p: 40, cat: "สติกเกอร์", productId: "11538", hasAnimation: true, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/LINEStorePC/main.png", animUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/IOS/main_animation@2x.png" },
+            { name: "บราวน์ & โคนี่ สเปเชียลเลิฟ", c: 100, p: 40, cat: "สติกเกอร์", productId: "789", hasAnimation: false, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/789/LINEStorePC/main.png" },
+            { name: "แซลลี่ & เพื่อนๆ สุดป่วน", c: 100, p: 40, cat: "สติกเกอร์", productId: "1070", hasAnimation: false, hasSound: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/1070/LINEStorePC/main.png" },
+            { name: "บราวน์สายชิลล์ ดุ๊กดิ๊กมีเสียง", c: 100, p: 40, cat: "สติกเกอร์", productId: "8438", hasAnimation: true, hasSound: true, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/8438/LINEStorePC/main.png" }
+          ]
+        },
+        {
+          key: "sticker_creators",
+          title: "ครีเอเตอร์สติกเกอร์",
+          cat: "สติกเกอร์",
+          items: [
+            { name: "บราวน์ & โคนี่ ทำงานสู้ชีวิต", c: 50, p: 20, cat: "สติกเกอร์", productId: "11537", hasAnimation: true, hasSound: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11537/LINEStorePC/main.png" },
+            { name: "ช็อกโก้สายอ้อน น่ารักมาก", c: 50, p: 20, cat: "สติกเกอร์", productId: "11538", hasAnimation: true, hasSound: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/11538/LINEStorePC/main.png" },
+            { name: "แซลลี่คำฮิต ใช้ส่งได้ทุกวัน", c: 50, p: 20, cat: "สติกเกอร์", productId: "1070", hasAnimation: false, hasSound: false, imgUrl: "https://stickershop.line-scdn.net/stickershop/v1/product/1070/LINEStorePC/main.png" }
+          ]
+        }
+      ],
+      emoji: [
+        {
+          key: "emoji_official",
+          title: "อิโมจิทางการ",
+          cat: "อิโมจิ",
+          items: [
+            { name: "บราวน์ & โคนี่ อิโมจิคลาสสิก", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac1bfd5040ab15980c9b435", hasAnimation: false, isNewBadge: true, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1bfd5040ab15980c9b435/iphone/main.png" },
+            { name: "อิโมจิน่ารักแต่งแชท Vol.2", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac1de17040ab15980c9b438", hasAnimation: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1de17040ab15980c9b438/iphone/main.png" },
+            { name: "อิโมจิสีพาสเทล สดใส", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac21a8c040ab15980c9b43f", hasAnimation: false, isNewBadge: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac21a8c040ab15980c9b43f/iphone/main.png" }
+          ]
+        },
+        {
+          key: "emoji_creators",
+          title: "ครีเอเตอร์อิโมจิ",
+          cat: "อิโมจิ",
+          items: [
+            { name: "อิโมจิมินิมอล แต่งข้อความ", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac21a8c040ab15980c9b43f", hasAnimation: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac21a8c040ab15980c9b43f/iphone/main.png" },
+            { name: "อิโมจิน้องหมี & กระต่าย", c: 50, p: 20, cat: "อิโมจิ", productId: "5ac1bfd5040ab15980c9b435", hasAnimation: false, imgUrl: "https://stickershop.line-scdn.net/sticonshop/v1/product/5ac1bfd5040ab15980c9b435/iphone/main.png" }
+          ]
+        }
+      ],
+      theme: [
+        {
+          key: "theme_official_top",
+          title: "ธีมทางการสุดฮิต",
+          cat: "ธีม",
+          items: [
+            { name: "ธีมบราวน์ & โคนี่ คลาสสิก", c: 150, p: 60, cat: "ธีม", productId: "d93c073e-fcca-440b-93f6-e7e45a7645fa", isNewBadge: true, imgUrl: "https://shop.line-scdn.net/themeshop/v1/products/d9/3c/07/d93c073e-fcca-440b-93f6-e7e45a7645fa/4/WEBSTORE/icon_198x278.png" }
+          ]
+        },
+        {
+          key: "theme_creators_top",
+          title: "ครีเอเตอร์ธีมสุดฮิต",
+          cat: "ธีม",
+          items: []
+        },
+        {
+          key: "theme_official_new",
+          title: "ธีมทางการใหม่ล่าสุด",
+          cat: "ธีม",
+          isNew: true,
+          items: []
+        },
+        {
+          key: "theme_creators_new",
+          title: "ครีเอเตอร์ธีมใหม่ล่าสุด",
+          cat: "ธีม",
+          isNew: true,
+          items: []
+        }
+      ]
+    };
+
+    let liveShelvesData = { sticker: null, emoji: null, theme: null };
+    let liveShelvesLoading = { sticker: false, emoji: false, theme: false };
+    let renderedShelvesMap = {};
+    let activeShelfViewKey = "";
+
+    async function loadLiveShelvesForTab(apiCat, force = false) {
+      const k = (apiCat === "emoji" || apiCat === "theme") ? apiCat : "sticker";
+      if (!force && (liveShelvesData[k] || liveShelvesLoading[k])) return;
+      liveShelvesLoading[k] = true;
+      renderCatalogGrid();
+      try {
+        const res = await apiFetch(`/line-shelves?cat=${encodeURIComponent(k)}${force ? "&refresh=1" : ""}`);
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok && Array.isArray(data.shelves) && data.shelves.some(s => Array.isArray(s.items) && s.items.length > 0)) {
+          liveShelvesData[k] = data.shelves;
+        }
+      } catch (_) {}
+      liveShelvesLoading[k] = false;
+      renderCatalogGrid();
+    }
+
     function renderCatalogTabs() {
       const mainTabs = [
         { k: "สติกเกอร์", label: "สติกเกอร์" },
         { k: "อิโมจิ", label: "อิโมจิ" },
         { k: "ธีม", label: "ธีม LINE" }
       ];
-      document.getElementById("catTabsRow").innerHTML = mainTabs.map(t => {
-        const cnt = catalogItems.filter(it => normalizeItemCat(it.cat) === t.k).length;
-        return `<button type="button" class="cat-main-btn ${catMain === t.k ? "active" : ""}" onclick="switchCatalogMain('${t.k}')">${t.label} (${cnt})</button>`;
-      }).join("");
-
-      const newCnt = catalogItems.filter(it => matchCatalogItem(it, catMain, "new")).length;
-      const hotCnt = catalogItems.filter(it => matchCatalogItem(it, catMain, "hot")).length;
-      document.getElementById("catSubTabsRow").innerHTML = `
-        <button type="button" class="cat-sub-btn ${catSub === "new" ? "active-new" : ""}" onclick="switchCatalogSub('new')">✦ มาใหม่ล่าสุด (${newCnt})</button>
-        <button type="button" class="cat-sub-btn ${catSub === "hot" ? "active-hot" : ""}" onclick="switchCatalogSub('hot')">★ ยอดฮิตขายดี (${hotCnt})</button>
-      `;
-
-      const visibleTotal = catalogItems.filter(it => ["สติกเกอร์", "อิโมจิ", "ธีม"].includes(normalizeItemCat(it.cat))).length;
+      document.getElementById("catTabsRow").innerHTML = mainTabs.map(t =>
+        `<button type="button" class="cat-main-btn ${catMain === t.k ? "active" : ""}" onclick="switchCatalogMain('${t.k}')">${t.label}</button>`
+      ).join("");
       const totalBadge = document.getElementById("catalogTotalCountBadge");
-      if (totalBadge) totalBadge.textContent = "ครบทุกชุดใน LINE";
+      if (totalBadge) totalBadge.textContent = "มีครบทุกแบบ";
+    }
+
+    function getActiveTabShelvesList() {
+      const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : "sticker");
+      const shopCatItems = catalogItems.filter(it => it && normalizeItemCat(it.cat) === catMain);
+      const remoteShelves = Array.isArray(liveShelvesData[apiCat]) ? liveShelvesData[apiCat] : (FALLBACK_SHELVES[apiCat] || []);
+
+      const shelves = [];
+      if (shopCatItems.length > 0) {
+        shelves.push({
+          key: `rec_${apiCat}`,
+          title: "แนะนำสำหรับคุณ",
+          cat: catMain,
+          layout: "rec",
+          items: shopCatItems.slice(0, 14)
+        });
+      }
+      for (const sh of remoteShelves) {
+        if (sh && Array.isArray(sh.items) && sh.items.length > 0) {
+          shelves.push({
+            key: sh.key,
+            title: sh.title,
+            cat: sh.cat || catMain,
+            isNew: Boolean(sh.isNew),
+            layout: "shelf",
+            items: sh.items
+          });
+        }
+      }
+      return shelves;
+    }
+
+    function buildShelfIconOverlay(item) {
+      if (item.hasSound || item.soundUrl) {
+        return `<span class="ls-ico-circle" title="มีเสียง"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>`;
+      }
+      if (item.hasAnimation || item.animUrl) {
+        return `<span class="ls-ico-circle" title="ขยับได้"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`;
+      }
+      return "";
     }
 
     function renderCatalogGrid() {
-      const grid = document.getElementById("catalogGrid");
-      const list = catalogItems
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => matchCatalogItem(item, catMain, catSub));
+      const host = document.getElementById("catalogShelvesHost");
+      if (!host) return;
+      const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : "sticker");
+      const shelves = getActiveTabShelvesList();
+      renderedShelvesMap = {};
+      for (const sh of shelves) renderedShelvesMap[sh.key] = sh;
 
-      const totalPages = Math.max(1, Math.ceil(list.length / CATALOG_PAGE_SIZE));
-      if (catalogPage > totalPages) catalogPage = totalPages;
+      // หากกำลังเปิดหน้าดูทั้งหมดของหัวข้ออยู่ ให้รีเรนเดอร์หน้านั้นด้วย
+      if (activeShelfViewKey && renderedShelvesMap[activeShelfViewKey]) {
+        openShelfViewAll(activeShelfViewKey, true);
+      }
 
-      const pageInfo = document.getElementById("catPageInfo");
-      if (pageInfo) pageInfo.textContent = `หน้า ${catalogPage} / ${totalPages}`;
-      const prevBtn = document.getElementById("catPrevBtn");
-      const nextBtn = document.getElementById("catNextBtn");
-      if (prevBtn) prevBtn.disabled = catalogPage <= 1;
-      if (nextBtn) nextBtn.disabled = catalogPage >= totalPages;
+      const loadingBanner = liveShelvesLoading[apiCat] && !liveShelvesData[apiCat]
+        ? `<div class="ls-shelf-loading-note">⏳ กำลังอัปเดตรายการล่าสุดของหมวด${escHtml(catMain)}...</div>`
+        : "";
 
-      if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:span 2;text-align:center;color:#475569;font-size:13px;padding:18px;">ยังไม่มีสินค้าในหมวดนี้ครับ</div>`;
+      if (!shelves.length) {
+        host.innerHTML = loadingBanner + `<div style="text-align:center;color:#475569;font-size:13px;padding:18px;">กำลังโหลดรายการตัวอย่าง... หรือพิมพ์ชื่อลายที่ต้องการในช่องค้นหาด้านบนได้เลยครับ</div>`;
         return;
       }
 
-      const start = (catalogPage - 1) * CATALOG_PAGE_SIZE;
-      const pageSlice = list.slice(start, start + CATALOG_PAGE_SIZE);
+      const shelvesHtml = shelves.map(sh => {
+        const isTheme = normalizeItemCat(sh.cat) === "ธีม";
+        const cardsHtml = sh.items.map((item, iIdx) => {
+          const shopPrice = getRatePrice(item.c) || item.p || 20;
+          const coverSrc = item.imgUrl || item.animUrl || "";
+          const showN = Boolean(item.isNewBadge || sh.isNew || item.badgeType === "new");
+          const icoOverlay = isTheme ? "" : buildShelfIconOverlay(item);
 
-      grid.innerHTML = pageSlice.map(({ item, idx }) => {
-        const normCat = normalizeItemCat(item.cat);
-        const isTheme = normCat === "ธีม";
-        const shopPrice = getRatePrice(item.c) || item.p;
-        const orig = ORIG_MAP[item.c] || (shopPrice + 15);
-        const saved = Math.max(0, orig - shopPrice);
-        const poseCount = Array.isArray(item.stickers) && item.stickers.length ? item.stickers.length : 0;
-        const screenCount = Array.isArray(item.themeScreens) && item.themeScreens.length ? item.themeScreens.length : 5;
+          if (sh.layout === "rec") {
+            return `
+              <div class="ls-rec-card" onclick="openShelfItemDetail('${escHtml(sh.key)}', ${iIdx})">
+                <div class="ls-rec-thumb ${isTheme ? "is-theme" : ""}">
+                  ${showN ? `<span class="ls-badge-n" style="width:18px;height:18px;font-size:9.5px;top:3px;right:3px;">N</span>` : ""}
+                  <img src="${coverSrc}" loading="lazy" alt="${escHtml(item.name)}" />
+                  ${icoOverlay}
+                </div>
+                <div class="ls-rec-info">
+                  <div class="ls-rec-name">${escHtml(item.name)}</div>
+                  <div class="ls-scard-foot" style="padding:0;">
+                    <div>
+                      <span class="ls-scard-price">${shopPrice}฿</span>
+                      <span class="ls-scard-coin"> • ${item.c}©</span>
+                    </div>
+                    <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
 
-        const hint = isTheme
-          ? `ดูธีมครบ ${screenCount} หน้าจอ`
-          : (poseCount ? `กดเล่นครบ ${poseCount} ตัว` : "กดเล่นครบทุกตัว");
-
-        const coverSrc = item.animUrl || item.imgUrl;
-        const soundBadge = (item.hasSound || item.soundUrl)
-          ? `<span class="art-feat-dot" title="มีเสียง"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>`
-          : "";
-        const animBadge = (item.hasAnimation || item.animUrl)
-          ? `<span class="art-feat-dot" title="ขยับได้"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`
-          : "";
-
-        const artContent = isTheme
-          ? `<div class="theme-phone-frame"><img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}" alt="${escHtml(item.name)}" /></div>`
-          : `<img src="${coverSrc}" onerror="if(this.src!=='${item.imgUrl}'){this.src='${item.imgUrl}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
+          return `
+            <div class="ls-scard ${isTheme ? "is-theme" : ""}" onclick="openShelfItemDetail('${escHtml(sh.key)}', ${iIdx})">
+              <div class="ls-scard-thumb">
+                ${showN ? `<span class="ls-badge-n">N</span>` : ""}
+                <img src="${coverSrc}" loading="lazy" alt="${escHtml(item.name)}" />
+                ${icoOverlay}
+              </div>
+              <div class="ls-scard-name">${escHtml(item.name)}</div>
+              <div class="ls-scard-foot">
+                <span class="ls-scard-price">${shopPrice}฿</span>
+                <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
 
         return `
-          <div class="quick-card">
-            <div>
-              <div class="quick-art ${isTheme ? "theme-cover" : ""}" onclick="openProductDetail(${idx})">
-                <span class="art-badge ${item.badgeType === "hot" ? "hot" : ""}">${item.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่"} • ${escHtml(normCat)}</span>
-                <div class="art-feature-pills">${animBadge}${soundBadge}</div>
-                ${artContent}
-                <span class="art-hint-pill">${hint}</span>
-              </div>
-              <div class="quick-name" onclick="openProductDetail(${idx})">${escHtml(item.name)}</div>
-              <div class="quick-meta-row">
-                <span class="quick-coin-chip">${item.c} เหรียญ</span>
-                ${saved > 0 ? `<span class="quick-save-chip">ประหยัด ${saved}฿</span>` : ""}
-              </div>
+          <div class="ls-shelf-block">
+            <div class="ls-shelf-head" onclick="openShelfViewAll('${escHtml(sh.key)}')">
+              <div class="ls-shelf-title">${escHtml(sh.title)}</div>
+              <span class="ls-shelf-chevron" title="ดูทั้งหมด">›</span>
             </div>
-            <div class="quick-foot">
-              <div>
-                <span class="rate-old-txt">${orig}฿</span>
-                <b class="font-head" style="color:#B91C1C;font-size:15.5px;margin-left:2px;">${shopPrice}฿</b>
-              </div>
-              <button type="button" class="btn-add-sm" onclick="addCatalogItemToCart(${idx})">+ ใส่ตะกร้า</button>
-            </div>
+            <div class="ls-shelf-track">${cardsHtml}</div>
           </div>
         `;
       }).join("");
+
+      host.innerHTML = loadingBanner + shelvesHtml;
+    }
+
+    function openShelfItemDetail(shelfKey, itemIdx) {
+      const sh = renderedShelvesMap[shelfKey];
+      const it = sh && sh.items && sh.items[itemIdx];
+      if (it) openProductDetailObj(it);
+    }
+
+    function addShelfItemToCart(shelfKey, itemIdx) {
+      const sh = renderedShelvesMap[shelfKey];
+      const it = sh && sh.items && sh.items[itemIdx];
+      if (it) addItemObjToCart(it, false);
+    }
+
+    function openShelfViewAll(shelfKey, silent = false) {
+      const sh = renderedShelvesMap[shelfKey];
+      if (!sh || !Array.isArray(sh.items)) return;
+      activeShelfViewKey = shelfKey;
+      const allPanel = document.getElementById("shelfAllPanel");
+      const defPanel = document.getElementById("defaultCatalogPanel");
+      const titleEl = document.getElementById("shelfAllTitle");
+      const gridEl = document.getElementById("shelfAllGrid");
+      if (titleEl) titleEl.textContent = `${sh.title} (${sh.items.length} ชุด)`;
+      if (gridEl) {
+        gridEl.innerHTML = sh.items.map((item, iIdx) =>
+          buildProductCardHtml(
+            item,
+            `openShelfItemDetail('${escHtml(shelfKey)}', ${iIdx})`,
+            `addShelfItemToCart('${escHtml(shelfKey)}', ${iIdx})`,
+            sh.title
+          )
+        ).join("");
+      }
+      if (!liveSearchActive) {
+        if (defPanel) defPanel.style.display = "none";
+        if (allPanel) allPanel.style.display = "block";
+        if (!silent && allPanel) allPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function closeShelfViewAll() {
+      activeShelfViewKey = "";
+      const allPanel = document.getElementById("shelfAllPanel");
+      const defPanel = document.getElementById("defaultCatalogPanel");
+      if (allPanel) allPanel.style.display = "none";
+      if (!liveSearchActive && defPanel) defPanel.style.display = "block";
     }
 
     // ดึง productId อัตโนมัติแม้รายการเก่าจะไม่ได้บันทึก productId ไว้ตรงๆ (ดึงจาก URL รูปปก LINE CDN)
@@ -3835,7 +4300,7 @@
       const origPrice = ORIG_MAP[it.c] || (shopPrice + 15);
 
       document.getElementById("pdTitle").textContent = it.name;
-      document.getElementById("pdDescBox").textContent = it.desc || `${it.cat} เหรียญแท้ 100% จาก LINE Store ใช้งานได้ถาวร ส่งไวภายใน 1-3 นาที`;
+      document.getElementById("pdDescBox").textContent = it.desc || `${it.cat} เหรียญแท้ 100% ใช้งานได้ถาวร ส่งไวภายใน 1-3 นาที`;
       document.getElementById("pdPriceBox").innerHTML = `
         <span class="pd-coin-label">${escHtml(it.cat)} • ${it.c} เหรียญ</span>
         <div class="pd-price-group">
@@ -3929,7 +4394,7 @@
         if (!stickers.length && resolvedPid) {
           packWrap.style.display = "block";
           document.getElementById("pdPackCount").textContent = "...";
-          packGrid.innerHTML = `<div style="grid-column:span 4;text-align:center;padding:18px;font-size:12.5px;color:#475569;">กำลังโหลด${escHtml(it.cat)}ครบทุกตัวจาก LINE Store...</div>`;
+          packGrid.innerHTML = `<div style="grid-column:span 4;text-align:center;padding:18px;font-size:12.5px;color:#475569;">กำลังโหลด${escHtml(it.cat)}ครบทุกตัว...</div>`;
 
           if (it.cat === "สติกเกอร์") {
             const fetched = await fetchStickerPackSmart(resolvedPid);
@@ -6992,7 +7457,10 @@
       if (clr) clr.style.display = "none";
       const sp = document.getElementById("liveSearchPanel");
       const dp = document.getElementById("defaultCatalogPanel");
+      const ap = document.getElementById("shelfAllPanel");
+      activeShelfViewKey = "";
       if (sp) sp.style.display = "none";
+      if (ap) ap.style.display = "none";
       if (dp) dp.style.display = "block";
     }
 
@@ -7018,14 +7486,14 @@
 
       if (titleEl) {
         titleEl.textContent = isLoadingLive
-          ? `⏳ กำลังค้นหา "${liveSearchQuery}" จาก LINE Store...`
+          ? `⏳ กำลังค้นหาลาย "${liveSearchQuery}"...`
           : `🔍 พบ ${liveSearchResults.length} ชุด สำหรับ "${liveSearchQuery}"`;
       }
 
       if (!liveSearchResults.length) {
         grid.innerHTML = isLoadingLive
-          ? `<div style="grid-column:span 2;text-align:center;padding:20px;color:#14452F;font-size:13px;font-weight:600;">⏳ กำลังดึงผลการค้นหาสดจาก LINE Store ไทย...<div class="scan-progress-bar" style="max-width:220px;margin:8px auto 0;"></div></div>`
-          : `<div style="grid-column:span 2;text-align:center;padding:18px;color:#475569;font-size:13px;">ไม่พบลาย "${escHtml(liveSearchQuery)}" ใน LINE Store ลองพิมพ์คำสั้นลง หรือแคปรูปจากแอป LINE อัปโหลดด้านบนได้เลยครับ</div>`;
+          ? `<div style="grid-column:span 2;text-align:center;padding:20px;color:#14452F;font-size:13px;font-weight:600;">⏳ กำลังค้นหาลายที่ต้องการให้ครับ...<div class="scan-progress-bar" style="max-width:220px;margin:8px auto 0;"></div></div>`
+          : `<div style="grid-column:span 2;text-align:center;padding:18px;color:#475569;font-size:13px;">ไม่พบลาย "${escHtml(liveSearchQuery)}" ลองพิมพ์คำค้นสั้นลง หรือแคปรูปมาอัปโหลดด้านบนได้เลยครับ</div>`;
         return;
       }
 
@@ -7034,11 +7502,11 @@
           item,
           `openSearchProductDetail(${sIdx})`,
           `addSearchItemToCart(${sIdx})`,
-          item._fromShop ? `ในร้าน • ${normalizeItemCat(item.cat)}` : `LINE Store • ${normalizeItemCat(item.cat)}`
+          item._fromShop ? `แนะนำ • ${normalizeItemCat(item.cat)}` : `${normalizeItemCat(item.cat)}`
         )
       ).join("");
       const loadingFoot = isLoadingLive
-        ? `<div style="grid-column:span 2;text-align:center;font-size:11.5px;color:#0369A1;padding:6px;">⏳ กำลังโหลดลายเพิ่มเติมจาก LINE Store ไทย...</div>`
+        ? `<div style="grid-column:span 2;text-align:center;font-size:11.5px;color:#0369A1;padding:6px;">⏳ กำลังโหลดลายเพิ่มเติม...</div>`
         : "";
       grid.innerHTML = cardsHtml + loadingFoot;
     }
@@ -7052,7 +7520,7 @@
       }
       btn.style.display = "block";
       btn.disabled = loading;
-      btn.textContent = loading ? "⏳ กำลังโหลดลายเพิ่มจาก LINE Store..." : "โหลดผลค้นหาเพิ่มจาก LINE Store →";
+      btn.textContent = loading ? "⏳ กำลังโหลดลายเพิ่มเติม..." : "โหลดลายเพิ่มเติม →";
     }
 
     async function runLiveLineSearch() {
@@ -7071,7 +7539,9 @@
       if (clr) clr.style.display = "inline-block";
       const sp = document.getElementById("liveSearchPanel");
       const dp = document.getElementById("defaultCatalogPanel");
+      const ap = document.getElementById("shelfAllPanel");
       if (sp) sp.style.display = "block";
+      if (ap) ap.style.display = "none";
       if (dp) dp.style.display = "none";
 
       // 1) แสดงผลที่ตรงในแคตตาล็อกร้านทันที (0ms)
@@ -7543,6 +8013,7 @@
       renderTracker();
       loadShopConfig();
       loadLiveCatalog();
+      loadLiveShelvesForTab("sticker");
       loadReviews();
       pollActiveOrders();
       loadChatMessages(false);
