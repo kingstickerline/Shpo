@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+<!-- Kingstickerline_sofast Latest Build -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -670,6 +671,114 @@
       box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
     }
     .catalog-body-v2 { padding: 11px 12px 13px; }
+    /* Live LINE Store Search Bar inside Catalog */
+    .ls-search-wrap {
+      margin-top: 9px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(254, 240, 138, 0.42);
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .ls-search-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .ls-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border-radius: 9px !important;
+      padding: 7px 10px !important;
+      font-size: 12.5px !important;
+      box-shadow: none !important;
+    }
+    .ls-search-btn {
+      background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 100%);
+      color: #451A03;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ls-search-clear-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ls-quick-chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      margin-top: 6px;
+      padding-bottom: 1px;
+      scrollbar-width: none;
+    }
+    .ls-quick-chips::-webkit-scrollbar { display: none; }
+    .ls-qchip {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FEFCE8;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ls-qchip:active { background: #FEF08A; color: #451A03; }
+    .ls-search-header {
+      background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 1px solid #93C5FD;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ls-search-cat-row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 9px;
+      overflow-x: auto;
+    }
+    .ls-scat-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ls-scat-btn.active {
+      background: #14452F;
+      color: #FEF08A;
+      border-color: #14452F;
+    }
+
     .cat-sub-seg {
       background: #EFF4F1; border: 1px solid #D5E2DA; border-radius: 12px;
       padding: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
@@ -1336,6 +1445,20 @@
       font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 700; color: #475569; cursor: pointer;
     }
     .admin-tab-btn.active { background: var(--green); color: #FFF; border-color: var(--green); }
+    .adm-notif-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px;
+      border-radius: 999px; background: #DC2626; color: #FFFFFF;
+      font-size: 10.5px; font-weight: 800; line-height: 1;
+      box-shadow: 0 1px 4px rgba(220, 38, 38, 0.45);
+    }
+    .ls-more-btn {
+      width: 100%; margin-top: 9px; padding: 9px 12px;
+      border: 1.5px solid #14452F; background: #ECFDF5; color: #14452F;
+      border-radius: 11px; font-family: 'Prompt', sans-serif;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .ls-more-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .adm-filter-box {
       background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 11px;
       padding: 8px; margin-bottom: 8px;
@@ -1538,25 +1661,59 @@
       <div id="itemsListBox"></div>
     </section>
 
-    <!-- ชุดแนะนำจากร้าน — หัวแบนเนอร์คริสต์มาสพรีเมียม (3 หมวด: สติกเกอร์ / อิโมจิ / ธีม) -->
+    <!-- ชุดแนะนำจากร้าน + ค้นหา LINE Store สดๆ (สติกเกอร์ / อิโมจิ / ธีม) -->
     <section class="catalog-card-v2">
       <div class="catalog-banner-v2">
         <div class="catalog-banner-top">
           <div>
-            <div class="catalog-banner-title">★ ชุดแนะนำจากร้าน • Kingsticker</div>
-            <div class="catalog-banner-sub">สติกเกอร์ • อิโมจิ • ธีมครบ 5 หน้าจอ • แตะลองเล่นครบทุกตัว</div>
+            <div class="catalog-banner-title">★ ชุดแนะนำ &amp; ค้นหา LINE Store</div>
+            <div class="catalog-banner-sub">พิมพ์หาลายที่ชอบจาก LINE Store ไทยได้เลย • แตะลองเล่นครบทุกตัว</div>
           </div>
           <span id="catalogTotalCountBadge" class="catalog-banner-count">0 ชุด</span>
         </div>
         <div id="catTabsRow" class="cat-main-tabs"></div>
+
+        <!-- ช่องค้นหาสดจาก LINE Store ไทย (แบบที่ 3) -->
+        <div class="ls-search-wrap">
+          <div class="ls-search-row">
+            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 ค้นหาชื่อลายจาก LINE Store..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
+            <button type="button" id="liveSearchBtn" class="ls-search-btn" onclick="runLiveLineSearch()">ค้นหา</button>
+            <button type="button" id="liveSearchClearBtn" class="ls-search-clear-btn" style="display:none;" onclick="clearLiveLineSearch()">✕</button>
+          </div>
+          <div class="ls-quick-chips">
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('หมีบราวน์')">🐻 หมีบราวน์</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('แมว')">🐱 แมว</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('กวนๆ')">😜 กวนๆ</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('ปีใหม่')">🎆 ปีใหม่</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('คริสต์มาส')">🎄 คริสต์มาส</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('คู่รัก')">💕 คู่รัก</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('ทำงาน')">💼 ทำงาน</button>
+            <button type="button" class="ls-qchip" onclick="quickLineSearch('มินิมอล')">✨ มินิมอล</button>
+          </div>
+        </div>
       </div>
+
       <div class="catalog-body-v2">
-        <div id="catSubTabsRow" class="cat-sub-seg"></div>
-        <div id="catalogGrid" class="quick-grid"></div>
-        <div id="catalogPager" class="catalog-pager">
-          <button type="button" id="catPrevBtn" class="pager-btn" onclick="changeCatalogPage(-1)">← ก่อนหน้า</button>
-          <span id="catPageInfo" class="pager-info">หน้า 1 / 1</span>
-          <button type="button" id="catNextBtn" class="pager-btn" onclick="changeCatalogPage(1)">ถัดไป →</button>
+        <!-- โหมดแสดงผลการค้นหาสดจาก LINE Store -->
+        <div id="liveSearchPanel" style="display:none;">
+          <div class="ls-search-header">
+            <div style="font-family:'Prompt',sans-serif;font-size:12.5px;font-weight:700;color:#14452F;" id="liveSearchTitle">🔍 ผลการค้นหา LINE Store</div>
+            <button type="button" onclick="clearLiveLineSearch()" style="border:1px solid #14452F;background:#FFFFFF;color:#14452F;border-radius:999px;padding:3px 10px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">← กลับดูชุดแนะนำ</button>
+          </div>
+          <div id="liveSearchCatRow" class="ls-search-cat-row"></div>
+          <div id="liveSearchGrid" class="quick-grid"></div>
+          <button type="button" id="liveSearchMoreBtn" class="ls-more-btn" style="display:none;" onclick="loadMoreLiveLineSearch()">โหลดผลค้นหาเพิ่มจาก LINE Store →</button>
+        </div>
+
+        <!-- โหมดปกติ: ชุดแนะนำของร้าน -->
+        <div id="defaultCatalogPanel">
+          <div id="catSubTabsRow" class="cat-sub-seg"></div>
+          <div id="catalogGrid" class="quick-grid"></div>
+          <div id="catalogPager" class="catalog-pager">
+            <button type="button" id="catPrevBtn" class="pager-btn" onclick="changeCatalogPage(-1)">← ก่อนหน้า</button>
+            <span id="catPageInfo" class="pager-info">หน้า 1 / 1</span>
+            <button type="button" id="catNextBtn" class="pager-btn" onclick="changeCatalogPage(1)">ถัดไป →</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1976,14 +2133,43 @@
 
       <div class="admin-tab-bar">
         <button type="button" id="admTabBtn_catalog" class="admin-tab-btn active" onclick="switchAdmTab('catalog', this)">1. เพิ่ม/แก้ไขสินค้า</button>
-        <button type="button" id="admTabBtn_topnew" class="admin-tab-btn" onclick="switchAdmTab('topnew', this)">2. 🎞️ สไลด์แบนเนอร์บน</button>
-        <button type="button" id="admTabBtn_alert" class="admin-tab-btn" onclick="switchAdmTab('alert', this)">3. แจ้งเตือนออเดอร์</button>
-        <button type="button" id="admTabBtn_status" class="admin-tab-btn" onclick="switchAdmTab('status', this)">4. เปิด/ปิดร้าน</button>
-        <button type="button" id="admTabBtn_promo" class="admin-tab-btn" style="grid-column:span 2;" onclick="switchAdmTab('promo', this)">5. 🎁 ตั้งค่าเรทกล่องสุ่ม &amp; โค้ดส่วนลดปีใหม่</button>
+        <button type="button" id="admTabBtn_linenew" class="admin-tab-btn" onclick="switchAdmTab('linenew', this)">2. 🆕 มาใหม่จาก LINE<span id="admNewLineBadge" class="adm-notif-badge" style="display:none;">0</span></button>
+        <button type="button" id="admTabBtn_topnew" class="admin-tab-btn" onclick="switchAdmTab('topnew', this)">3. 🎞️ สไลด์แบนเนอร์บน</button>
+        <button type="button" id="admTabBtn_alert" class="admin-tab-btn" onclick="switchAdmTab('alert', this)">4. แจ้งเตือนออเดอร์</button>
+        <button type="button" id="admTabBtn_status" class="admin-tab-btn" onclick="switchAdmTab('status', this)">5. เปิด/ปิดร้าน</button>
+        <button type="button" id="admTabBtn_promo" class="admin-tab-btn" onclick="switchAdmTab('promo', this)">6. 🎁 กล่องสุ่ม &amp; โค้ดลด</button>
       </div>
 
-      <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง (สติกเกอร์ / อิโมจิ / ธีม) -->
+      <!-- Tab 1: เพิ่มสินค้าจากลิงก์ LINE จริง + ดึงลายฮิต/มาใหม่อัตโนมัติจาก LINE Store -->
       <div id="admTabCatalog">
+        <div style="background:linear-gradient(135deg,#EFF6FF 0%,#ECFDF5 100%);border:1.5px solid #3B82F6;border-radius:13px;padding:10px;margin-bottom:10px;">
+          <div class="font-head" style="font-weight:700;font-size:13px;color:#1E3A8A;margin-bottom:5px;">🤖 ดึงสติกเกอร์ / อิโมจิ / ธีม จาก LINE Store ไทยอัตโนมัติ (1 คลิก)</div>
+          <div style="font-size:11.3px;color:#475569;margin-bottom:7px;line-height:1.42;">ดึงอันดับยอดฮิตและลายมาใหม่จาก LINE Store ลงหน้าร้านทันที (คัดซ้ำอัตโนมัติ + เก็บแบบเบา รองรับสูงสุด 1,000 ชุด เว็บยังเปิดลื่น)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:5px;margin-bottom:6px;">
+            <select id="admSyncCatIn">
+              <option value="all">ครบทุกหมวด</option>
+              <option value="สติกเกอร์">เฉพาะสติกเกอร์</option>
+              <option value="อิโมจิ">เฉพาะอิโมจิ</option>
+              <option value="ธีม">เฉพาะธีม</option>
+            </select>
+            <select id="admSyncModeIn">
+              <option value="both">ยอดฮิต + มาใหม่</option>
+              <option value="hot">🔥 เฉพาะยอดฮิต</option>
+              <option value="new">✨ เฉพาะมาใหม่</option>
+            </select>
+            <select id="admSyncLimitIn">
+              <option value="12">12 ชุด</option>
+              <option value="24" selected>24 ชุด</option>
+              <option value="40">40 ชุด</option>
+              <option value="60">60 ชุด</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#1E3A8A;margin-bottom:7px;cursor:pointer;">
+            <input id="admAutoDailySyncChk" type="checkbox" style="width:15px;height:15px;accent-color:#1D4ED8;" />
+            <span>เปิดดึงลายใหม่จาก LINE Store อัตโนมัติทุกวันตอนเที่ยงคืน</span>
+          </label>
+          <button type="button" id="admSyncNowBtn" class="btn-pay" style="width:100%;padding:8px;font-size:12.5px;background:linear-gradient(135deg,#1D4ED8 0%,#14452F 100%);" onclick="runAdminAutoSyncLineStore()">⚡ ดึงลายฮิต &amp; มาใหม่จาก LINE Store ลงเว็บทันที</button>
+        </div>
         <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:13px;padding:10px;margin-bottom:10px;">
           <div class="font-head" style="font-weight:700;font-size:13px;color:#14452F;margin-bottom:6px;">🔗 วางลิงก์ LINE (สติกเกอร์ / อิโมจิ / ธีม)</div>
           <div style="display:flex;gap:6px;margin-bottom:6px;">
@@ -2046,6 +2232,36 @@
           <input id="admSearchIn" type="text" placeholder="🔍 ค้นหาชื่อสินค้าในร้าน..." oninput="onAdmSearchInput(this.value)" style="padding:6px 9px;font-size:12.5px;" />
         </div>
         <div id="admCatList" style="max-height:280px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- Tab 2: แจ้งเตือน & เลือกลงสินค้ามาใหม่จาก LINE Store ประเทศไทย -->
+      <div id="admTabLineNew" style="display:none;">
+        <div style="background:linear-gradient(135deg,#FEF2F2 0%,#FFFBEB 100%);border:1.5px solid #F59E0B;border-radius:13px;padding:10px;margin-bottom:9px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+            <div class="font-head" style="font-weight:700;font-size:13px;color:#991B1B;">🆕 แจ้งเตือนสินค้ามาใหม่จาก LINE Store ไทย</div>
+            <button type="button" id="admLineNewRefreshBtn" onclick="loadAdminLineNewFeed(true, false)" style="border:1px solid #14452F;background:#FFFFFF;color:#14452F;border-radius:999px;padding:3px 9px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">🔄 เช็กใหม่</button>
+          </div>
+          <div id="admLineNewSummary" style="font-size:11.8px;color:#78350F;margin-bottom:7px;font-weight:600;">กำลังตรวจสอบรายการมาใหม่จาก LINE Store ประเทศไทย...</div>
+
+          <!-- สลับดูชุดทางการ (Official) กับ ครีเอเตอร์มาใหม่ (Creators) -->
+          <div class="adm-filter-row" style="margin-bottom:6px;">
+            <button type="button" id="admFeedSrc_official" class="adm-fbtn active" onclick="setAdmLineNewSource('official')">⭐ ชุดทางการ (Official)</button>
+            <button type="button" id="admFeedSrc_creators" class="adm-fbtn" onclick="setAdmLineNewSource('creators')">🎨 ครีเอเตอร์มาใหม่</button>
+          </div>
+          <div id="admLineNewCatRow" class="adm-filter-row" style="margin-bottom:7px;"></div>
+
+          <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#14452F;margin-bottom:7px;cursor:pointer;">
+            <input id="admNotifyTgNewChk" type="checkbox" checked style="width:15px;height:15px;accent-color:#B91C1C;" onchange="toggleAdmNotifyTgNew(this.checked)" />
+            <span>🔔 แจ้งเตือนเข้า Telegram อัตโนมัติเมื่อมีชุด Official มาใหม่</span>
+          </label>
+
+          <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:6px;">
+            <button type="button" id="admAddAllFeedBtn" class="btn-pay" style="padding:7px 8px;font-size:11.8px;" onclick="addAllUnaddedFeedItems()">⚡ ลงร้านทั้งหมดที่ยังไม่มี</button>
+            <button type="button" id="admSendTgNewNowBtn" class="btn-outline" style="padding:7px 8px;font-size:11.5px;" onclick="triggerTgNewReleaseCheckNow()">📲 ส่งแจ้งเตือนเข้า Telegram</button>
+          </div>
+        </div>
+
+        <div id="admLineNewList" style="max-height:330px;overflow-y:auto;"></div>
       </div>
 
       <!-- Tab 2: จัดการสไลด์แบนเนอร์แบบ LINE STORE ด้านบนสุด -->
@@ -2524,7 +2740,18 @@
     let catMain = "สติกเกอร์";
     let catSub = "new";
     let catalogPage = 1;
-    const CATALOG_PAGE_SIZE = 4;
+    const CATALOG_PAGE_SIZE = 6;
+    let liveSearchActive = false;
+    let liveSearchQuery = "";
+    let liveSearchCat = "all";
+    let liveSearchResults = [];
+    let liveSearchOffset = 0;
+    let liveSearchHasMore = false;
+    let admLineNewSource = "official";
+    let admLineNewCat = "all";
+    let admLineNewItems = [];
+    let activeDetailItemObj = null;
+    window._linePackCache = {};
     let isScannedItemDuplicate = false;
     let receiverMode = "id";
     let giftRecipientType = "self";
@@ -3485,13 +3712,12 @@
       return "";
     }
 
-    function addCatalogItemToCart(idx, openPayAfter = false) {
-      const it = catalogItems[idx];
+    function addItemObjToCart(it, openPayAfter = false) {
       if (!it) return;
       items.push({
         name: it.name,
         c: Number(it.c),
-        cat: it.cat,
+        cat: normalizeItemCat(it.cat),
         lock: true,
         free: false,
         st: "ok",
@@ -3506,6 +3732,23 @@
         closeProductDetail();
         openPayModal();
       }
+    }
+
+    function addCatalogItemToCart(idx, openPayAfter = false) {
+      addItemObjToCart(catalogItems[idx], openPayAfter);
+    }
+
+    function addSearchItemToCart(sIdx, openPayAfter = false) {
+      addItemObjToCart(liveSearchResults[sIdx], openPayAfter);
+    }
+
+    function openSearchProductDetail(sIdx) {
+      const it = liveSearchResults[sIdx];
+      if (it) openProductDetailObj(it);
+    }
+
+    function retryActiveProductDetail() {
+      if (activeDetailItemObj) openProductDetailObj(activeDetailItemObj);
     }
 
     function renderThemeShowcase(activeIdx) {
@@ -3546,6 +3789,12 @@
       const it = catalogItems[idx];
       if (!it) return;
       activeDetailIdx = idx;
+      await openProductDetailObj(it);
+    }
+
+    async function openProductDetailObj(it) {
+      if (!it) return;
+      activeDetailItemObj = it;
       activeDetailSound = it.soundUrl || "";
       activeDetailAnim = it.animUrl || it.imgUrl || "";
       activeDetailStatic = it.imgUrl || "";
@@ -3566,8 +3815,8 @@
           <span class="pd-price-final">${shopPrice} บาท</span>
         </div>
       `;
-      document.getElementById("pdAddCartBtn").onclick = () => addCatalogItemToCart(idx, false);
-      document.getElementById("pdBuyNowBtn").onclick = () => addCatalogItemToCart(idx, true);
+      document.getElementById("pdAddCartBtn").onclick = () => addItemObjToCart(it, false);
+      document.getElementById("pdBuyNowBtn").onclick = () => addItemObjToCart(it, true);
 
       const featBox = document.getElementById("pdFeatureBadges");
       const badges = [`<span class="pd-feat-chip">${escHtml(it.cat)} • ${it.c} เหรียญ</span>`];
@@ -3643,7 +3892,10 @@
 
       if (it.cat === "สติกเกอร์" || it.cat === "อิโมจิ") {
         // 1. ใช้รายการทั้งหมดที่เก็บไว้ในสินค้าเลยถ้ามี (แสดงผลทันที 0ms ครบทุกท่าทาง!)
-        let stickers = Array.isArray(it.stickers) && it.stickers.length ? it.stickers : [];
+        const cacheKey = `${normalizeItemCat(it.cat)}:${resolvedPid}`;
+        let stickers = (Array.isArray(it.stickers) && it.stickers.length)
+          ? it.stickers
+          : (resolvedPid && Array.isArray(window._linePackCache[cacheKey]) ? window._linePackCache[cacheKey] : []);
 
         // 2. หากยังไม่มีแคช ให้ดึงครบทุกตัวแบบ 3 ชั้น (Worker -> LINE CDN ตรง -> JSON Relay สำรอง)
         if (!stickers.length && resolvedPid) {
@@ -3697,12 +3949,13 @@
               <div class="pack-tile-num">${escHtml(s.label || ('#' + (sIdx + 1)))}</div>
             </div>
           `).join("");
+          if (resolvedPid && stickers.length) window._linePackCache[cacheKey] = stickers;
           window._currentPackStickers = stickers;
           window._currentPackCat = it.cat;
         } else if (resolvedPid) {
           packWrap.style.display = "block";
           document.getElementById("pdPackCount").textContent = "0";
-          packGrid.innerHTML = `<div style="grid-column:span 4;text-align:center;padding:14px;font-size:12.5px;color:#475569;">ยังโหลดรายการทุกตัวไม่สำเร็จ <button type="button" onclick="openProductDetail(${idx})" style="margin-left:6px;background:#14452F;color:#FFF;border:none;border-radius:8px;padding:4px 10px;font-family:'Anuphan',sans-serif;font-size:11.5px;cursor:pointer;">ลองโหลดใหม่</button></div>`;
+          packGrid.innerHTML = `<div style="grid-column:span 4;text-align:center;padding:14px;font-size:12.5px;color:#475569;">ยังโหลดรายการทุกตัวไม่สำเร็จ <button type="button" onclick="retryActiveProductDetail()" style="margin-left:6px;background:#14452F;color:#FFF;border:none;border-radius:8px;padding:4px 10px;font-family:'Anuphan',sans-serif;font-size:11.5px;cursor:pointer;">ลองโหลดใหม่</button></div>`;
         } else {
           packWrap.style.display = "none";
         }
@@ -4248,7 +4501,19 @@
       return cachedStaticQrPayload;
     }
 
-    async function renderLockedPromptPayQrCard(amountToPay, isShortfall = false) {
+    function copyPayAmount(amtVal) {
+      const txt = Number(amtVal || 0).toFixed(2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt)
+          .then(() => showNotice(`📋 คัดลอกยอด ${txt} บาท แล้ว! วางในแอปธนาคารได้เลย`))
+          .catch(() => showNotice(`ยอดที่ต้องโอนคือ ${txt} บาทครับ`));
+      } else {
+        showNotice(`ยอดที่ต้องโอนคือ ${txt} บาทครับ`);
+      }
+    }
+
+    // แสดง QR รับเงินปกติของร้าน (ไม่ต้องล็อคยอด — รองรับโอนเต็มหรือโอนเพิ่มส่วนต่าง)
+    function renderShopQrCard(amountToPay, isShortfall = false) {
       const targetEl = document.getElementById("dynamicQrHost");
       const pillEl = document.getElementById("dynamicQrLockPill");
       const saveBtn = document.getElementById("saveDynamicQrBtn");
@@ -4256,138 +4521,21 @@
 
       const amt = Math.round(Number(amountToPay || 0) * 100) / 100;
       lastRenderedQrAmount = amt;
+      lastRenderedQrDataUrl = SHOP_FALLBACK_QR_URL;
       if (amt <= 0) return;
 
-      let payload = "";
-      const customTarget = String((shopConfig && shopConfig.promptpayTarget) || "").trim();
-      if (customTarget) {
-        payload = buildPromptPayFromTarget(customTarget, amt);
-      }
-      if (!payload) {
-        const baseQr = await decodeShopBaseQrPayload();
-        if (baseQr) payload = injectAmountIntoEmvQr(baseQr, amt);
-      }
-
-      // ถ้ายังไม่ได้ payload (เช่น ออฟไลน์/CORS บล็อก) ให้แสดงรูป QR เดิมของร้านทันที
-      if (!payload) {
-        lastRenderedQrDataUrl = SHOP_FALLBACK_QR_URL;
-        targetEl.innerHTML = `<img src="${SHOP_FALLBACK_QR_URL}" onclick="zoomImg(this.src)" style="max-width:210px;width:100%;border-radius:12px;border:1px solid #E2E8F0;cursor:zoom-in;" alt="QR PromptPay" />`;
-        if (pillEl) {
-          pillEl.className = "pay-qr-lock-pill";
-          pillEl.textContent = `กรุณาพิมพ์ยอดโอนให้ตรง ${amt.toFixed(2)} บาท`;
-        }
-        if (saveBtn) saveBtn.style.display = "none";
-        return;
-      }
-
-      const qrReady = await ensureQrGenLoaded();
-      if (qrReady && typeof window.qrcode === "function") {
-        try {
-          const qr = window.qrcode(0, "M");
-          qr.addData(payload);
-          qr.make();
-
-          const modCount = qr.getModuleCount();
-          const qrBoxSize = 276;
-          const quiet = 16;
-          const cell = Math.floor((qrBoxSize - quiet * 2) / modCount);
-          const actualQr = cell * modCount;
-          const padLeft = Math.floor((340 - actualQr) / 2);
-
-          const c = document.createElement("canvas");
-          c.width = 340;
-          c.height = 420;
-          const ctx = c.getContext("2d");
-
-          // พื้นหลังการ์ดขาวสะอาด
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(0, 0, c.width, c.height);
-
-          // แถบหัว Thai QR Payment / PromptPay
-          const grad = ctx.createLinearGradient(0, 0, c.width, 0);
-          grad.addColorStop(0, "#0F2B5B");
-          grad.addColorStop(1, "#1D4ED8");
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, c.width, 54);
-
-          ctx.fillStyle = "#FFFFFF";
-          ctx.font = "bold 17px Prompt, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("THAI QR PAYMENT • PROMPTPAY", c.width / 2, 26);
-          ctx.fillStyle = "#FEF08A";
-          ctx.font = "600 12px Prompt, sans-serif";
-          ctx.fillText(isShortfall ? "สแกนโอนส่วนต่าง (ล็อคยอดอัตโนมัติ)" : "สแกนชำระเงิน (ล็อคยอดอัตโนมัติ)", c.width / 2, 45);
-
-          // วาด QR Code คมชัด
-          const qrTop = 66 + Math.floor((qrBoxSize - actualQr) / 2);
-          ctx.fillStyle = "#0F172A";
-          for (let r = 0; r < modCount; r++) {
-            for (let col = 0; col < modCount; col++) {
-              if (qr.isDark(r, col)) {
-                ctx.fillRect(padLeft + col * cell, qrTop + r * cell, cell, cell);
-              }
-            }
-          }
-
-          // แถบแสดงยอดเงินล็อคด้านล่าง
-          ctx.fillStyle = isShortfall ? "#FFFBEB" : "#ECFDF5";
-          ctx.fillRect(18, 348, c.width - 36, 58);
-          ctx.strokeStyle = isShortfall ? "#F59E0B" : "#16A34A";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(18, 348, c.width - 36, 58);
-
-          ctx.fillStyle = isShortfall ? "#92400E" : "#14452F";
-          ctx.font = "bold 21px Prompt, sans-serif";
-          ctx.fillText(`ยอดโอน ${amt.toFixed(2)} บาท`, c.width / 2, 376);
-
-          const shopLabel = (shopConfig && shopConfig.promptpayName) || "Kingstickerline_sofast";
-          ctx.fillStyle = "#475569";
-          ctx.font = "600 12px Prompt, sans-serif";
-          ctx.fillText(`${shopLabel} • สแกนแล้วไม่ต้องพิมพ์ยอดเอง`, c.width / 2, 397);
-
-          lastRenderedQrDataUrl = c.toDataURL("image/png");
-          targetEl.innerHTML = `<div class="pay-qr-canvas-wrap" onclick="zoomImg(lastRenderedQrDataUrl)"><img src="${lastRenderedQrDataUrl}" alt="PromptPay QR ล็อคยอด ${amt.toFixed(2)} บาท" /></div>`;
-          if (pillEl) {
-            pillEl.className = `pay-qr-lock-pill ${isShortfall ? "shortfall" : ""}`;
-            pillEl.textContent = isShortfall
-              ? `🔒 ปรับ QR ล็อคยอดส่วนต่าง ${amt.toFixed(2)} บาท ให้อัตโนมัติแล้ว`
-              : `🔒 QR ล็อคยอด ${amt.toFixed(2)} บาท อัตโนมัติ — สแกนได้เลยไม่ต้องพิมพ์เลข`;
-          }
-          if (saveBtn) {
-            saveBtn.style.display = "inline-flex";
-            saveBtn.textContent = `💾 บันทึกรูป QR (${amt.toFixed(2)}฿)`;
-          }
-          return;
-        } catch (_) {}
-      }
-
-      // Fallback 2: ใช้ภาพ QR สร้างจาก payload เดียวกันผ่าน qrserver
-      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=8&data=${encodeURIComponent(payload)}`;
-      lastRenderedQrDataUrl = qrImgUrl;
-      targetEl.innerHTML = `<div class="pay-qr-canvas-wrap" onclick="zoomImg('${qrImgUrl}')"><img src="${qrImgUrl}" onerror="this.onerror=null;this.src='${SHOP_FALLBACK_QR_URL}'" alt="PromptPay QR" /></div>`;
+      targetEl.innerHTML = `<img src="${SHOP_FALLBACK_QR_URL}" onclick="zoomImg(this.src)" style="max-width:215px;width:100%;border-radius:12px;border:1.5px solid ${isShortfall ? "#F59E0B" : "#CBD5E1"};cursor:zoom-in;box-shadow:0 4px 12px rgba(15,23,42,0.08);" alt="QR PromptPay ร้าน" />`;
       if (pillEl) {
         pillEl.className = `pay-qr-lock-pill ${isShortfall ? "shortfall" : ""}`;
-        pillEl.textContent = `🔒 QR ล็อคยอด ${amt.toFixed(2)} บาท อัตโนมัติ`;
+        pillEl.textContent = isShortfall
+          ? `⚠️ สแกน QR เดิมเพื่อโอนเพิ่มส่วนต่างอีก ${amt.toFixed(2)} บาท`
+          : `กรุณาโอนยอด ${amt.toFixed(2)} บาท (หากโอนขาดสามารถโอนเพิ่มแนบสลิปได้)`;
       }
-      if (saveBtn) saveBtn.style.display = "none";
-    }
-
-    function downloadDynamicQrImage() {
-      if (!lastRenderedQrDataUrl) return;
-      if (lastRenderedQrDataUrl.startsWith("data:image")) {
-        try {
-          const a = document.createElement("a");
-          a.href = lastRenderedQrDataUrl;
-          a.download = `PromptPay_${lastRenderedQrAmount.toFixed(2)}THB.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showNotice(`💾 บันทึกรูป QR ยอด ${lastRenderedQrAmount.toFixed(2)}฿ เรียบร้อย! เปิดแอปธนาคารสแกนได้เลย`);
-          return;
-        } catch (_) {}
+      if (saveBtn) {
+        saveBtn.style.display = "inline-flex";
+        saveBtn.textContent = `📋 คัดลอกยอดโอน (${amt.toFixed(2)}฿)`;
+        saveBtn.onclick = () => copyPayAmount(amt);
       }
-      zoomImg(lastRenderedQrDataUrl);
-      showNotice("แตะค้างที่รูป QR เพื่อบันทึกลงอัลบั้มได้เลยครับ");
     }
 
     // ----- 2) ระบบตรวจสอบสลิปโอนเงิน + รองรับแนบหลายใบรวมยอด (สูงสุด 3 ใบ) + ปุ่มลัดแชท -----
@@ -4632,7 +4780,7 @@
         if (zone) zone.style.display = "none";
         if (statusBox) {
           statusBox.className = "slip-status-box loading";
-          statusBox.innerHTML = `กำลังตรวจสอบสลิปโอนเงินและเทียบกับยอดที่ต้องชำระ <b>${remaining.toFixed(2)} บาท</b> กรุณารอสักครู่...<div class="scan-progress-bar"></div>`;
+          statusBox.innerHTML = `กำลังตรวจสอบสลิปโอนเงินและเทียบกับยอดที่ยังค้างชำระ <b>${remaining.toFixed(2)} บาท</b> กรุณารอสักครู่...<div class="scan-progress-bar"></div>`;
         }
         return;
       }
@@ -4650,20 +4798,27 @@
         return;
       }
 
-      // กรณีมีสลิปแล้วแต่ยอดรวมยังขาดอยู่ (โอนขาด -> ให้โอนเพิ่มและแนบใบที่ 2-3 ได้!)
+      // กรณีมีสลิปแล้วแต่ยอดรวมยังไม่ครบ -> โชว์ยอดที่ขาดชัดเจน + ให้โอนเพิ่มและแนบสลิปใบถัดไปได้ (สูงสุด 3 ใบ)
       if (slipItems.length > 0 && remaining > 0.01) {
         btn.disabled = true;
         btn.textContent = `ยังขาดอีก ${remaining.toFixed(2)} บาท — โอนเพิ่มแล้วแนบสลิปใบที่ ${slipItems.length + 1}`;
         const canAddMore = slipItems.length < MAX_SLIP_FILES;
         if (zone) zone.style.display = canAddMore ? "flex" : "none";
-        if (btnTxt) btnTxt.textContent = `➕ แนบสลิปโอนเพิ่ม (ใบที่ ${slipItems.length + 1}) • ${remaining.toFixed(2)} บาท`;
-        if (subTxt) subTxt.textContent = `QR ด้านบนปรับเป็นยอด ${remaining.toFixed(2)} บาท ให้อัตโนมัติแล้ว สแกนโอนเพิ่มได้เลย`;
+        if (btnTxt) btnTxt.textContent = `➕ โอนเพิ่มแล้ว แนบสลิปใบที่ ${slipItems.length + 1} (ขาดอีก ${remaining.toFixed(2)}฿)`;
+        if (subTxt) subTxt.textContent = `สแกน QR ร้านด้านบนเพื่อโอนเพิ่มอีก ${remaining.toFixed(2)} บาท แล้วแนบสลิปใบใหม่เพื่อรวมยอดให้ครบ`;
+        const extraErrHtml = (slipVerifyState === "mismatch" || slipVerifyState === "invalid") && slipLastErrorReason
+          ? `<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:11.8px;">❌ สลิปล่าสุดไม่ผ่าน: ${escHtml(slipLastErrorReason)}</div>`
+          : "";
         if (statusBox) {
           statusBox.className = "slip-status-box warn";
           statusBox.innerHTML = `
-            <b>⚠️ ยอดโอนยังไม่ครบ (โอนแล้ว ${totalPaid.toFixed(2)} / ${netTotal.toFixed(2)} บาท)</b><br/>
-            <span style="font-weight:500;">ยังขาดอีก <b>${remaining.toFixed(2)} บาท</b> — สแกน QR ด้านบน (ล็อคยอดส่วนต่าง ${remaining.toFixed(2)}฿ ให้แล้ว) แล้วกดแนบสลิปใบถัดไปได้เลยครับ${!canAddMore ? " (ครบโควตาสูงสุด 3 ใบแล้ว กรุณาส่งให้แอดมินตรวจในแชท)" : ""}</span>
-            <button type="button" class="btn-slip-chat-help" onclick="escalateSlipToAdminChat()">💬 โอนขาด / อยากให้แอดมินช่วยตรวจ? ส่งสลิปเข้าแชททันที</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <b>⚠️ ยอดโอนยังไม่ครบ (โอนแล้ว ${totalPaid.toFixed(2)} / ${netTotal.toFixed(2)} บาท)</b>
+              <button type="button" onclick="copyPayAmount(${remaining})" style="border:1px solid #D97706;background:#FFFFFF;color:#92400E;border-radius:999px;padding:2px 9px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">📋 คัดลอกยอดขาด ${remaining.toFixed(2)}฿</button>
+            </div>
+            <div style="font-weight:500;">ยังขาดอีก <b style="color:#B91C1C;font-size:13.5px;">${remaining.toFixed(2)} บาท</b> — สแกน QR ด้านบนโอนเพิ่มแล้วกดปุ่มสีเขียวด้านบนเพื่อแนบสลิปใบที่ ${slipItems.length + 1} รวมยอดได้เลยครับ${!canAddMore ? " (แนบครบสูงสุด 3 ใบแล้ว กรุณาส่งให้แอดมินตรวจในแชท)" : ""}</div>
+            ${extraErrHtml}
+            <button type="button" class="btn-slip-chat-help" onclick="escalateSlipToAdminChat()">💬 โอนไม่ครบ / อยากให้แอดมินช่วยตรวจ? ส่งสลิปทั้งหมดเข้าแชททันที</button>
           `;
         }
         return;
@@ -4672,7 +4827,7 @@
       // กรณีแนบแล้วไม่ผ่าน (ยอดเกิน หรืออ่านไม่ชัด หรือไม่ใช่สลิปธนาคาร)
       if (zone) zone.style.display = "flex";
       if (btnTxt) btnTxt.textContent = `แนบรูปสลิปโอนเงิน (${netTotal.toFixed(2)} บาท)`;
-      if (subTxt) subTxt.textContent = "แตะเพื่อเลือกรูปสลิปต้นฉบับจากแอปธนาคาร • ไม่ตัดขอบ ไม่เบลอ";
+      if (subTxt) subTxt.textContent = `แตะเพื่อเลือกรูปสลิปจากแอปธนาคาร • หากโอนไม่ครบสามารถโอนเพิ่มแนบได้สูงสุด ${MAX_SLIP_FILES} ใบ`;
 
       if (slipVerifyState === "mismatch" || slipVerifyState === "invalid") {
         btn.disabled = true;
@@ -4703,10 +4858,10 @@
       const badge = document.getElementById("payQrAmtBadge");
       if (badge) {
         badge.textContent = isShortfall
-          ? `📲 สแกนโอนส่วนต่างเพิ่มอีก • ${targetAmt.toFixed(2)} บาท`
-          : `📲 ชำระเงินผ่าน PromptPay QR • ${targetAmt.toFixed(2)} บาท`;
+          ? `📲 โอนส่วนต่างเพิ่มอีก • ${targetAmt.toFixed(2)} บาท`
+          : `📲 สแกนชำระเงินผ่าน QR ร้าน • ${targetAmt.toFixed(2)} บาท`;
       }
-      renderLockedPromptPayQrCard(targetAmt, isShortfall);
+      renderShopQrCard(targetAmt, isShortfall);
     }
 
     function handleAmountChangedInvalidateSlip() {
@@ -4824,7 +4979,7 @@
           } else {
             slipVerifyState = "partial";
             playChime(false);
-            showNotice(`⚠️ โอนแล้ว ${after.totalPaid.toFixed(2)}฿ ยังขาดอีก ${after.remaining.toFixed(2)}฿ — QR ปรับยอดให้อัตโนมัติแล้ว!`, true);
+            showNotice(`⚠️ โอนแล้ว ${after.totalPaid.toFixed(2)}฿ ยังขาดอีก ${after.remaining.toFixed(2)}฿ — โอนเพิ่มแล้วแนบสลิปใบถัดไปได้เลย!`, true);
           }
           updateSendOrderButtonUI();
           refreshDynamicQrForCurrentBalance();
@@ -4867,18 +5022,33 @@
       closeM("payModal");
       await openChatModal();
 
-      const fileToSend = (slipItems.length && slipItems[slipItems.length - 1].compressedFile) || slipLastRejectedFile || null;
-      const fd = new FormData();
-      fd.append("room", ensureChatRoom());
-      fd.append("text", msgLines.join("\n"));
-      if (fileToSend) fd.append("image", fileToSend, "slip_help.jpg");
+      const filesToSend = slipItems.length
+        ? slipItems.map((s, idx) => ({ file: s.compressedFile || s.rawFile, label: `สลิปใบที่ ${idx + 1} (${Number(s.amount || 0).toFixed(2)}฿)` }))
+        : (slipLastRejectedFile ? [{ file: slipLastRejectedFile, label: "สลิปที่แนบล่าสุด" }] : []);
 
       try {
-        const res = await apiFetch("/chat", { method: "POST", body: fd });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok && Array.isArray(data.messages)) {
-          renderChatMessages(data.messages, true);
-          showNotice("💬 ส่งข้อมูลและสลิปให้แอดมินในแชทเรียบร้อยแล้วครับ!");
+        let lastMessages = null;
+        if (!filesToSend.length) {
+          const fd = new FormData();
+          fd.append("room", ensureChatRoom());
+          fd.append("text", msgLines.join("\n"));
+          const res = await apiFetch("/chat", { method: "POST", body: fd });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok && Array.isArray(data.messages)) lastMessages = data.messages;
+        } else {
+          for (let i = 0; i < filesToSend.length; i++) {
+            const fd = new FormData();
+            fd.append("room", ensureChatRoom());
+            fd.append("text", i === 0 ? msgLines.join("\n") : `📎 แนบเพิ่ม: ${filesToSend[i].label}`);
+            if (filesToSend[i].file) fd.append("image", filesToSend[i].file, `slip_help_${i + 1}.jpg`);
+            const res = await apiFetch("/chat", { method: "POST", body: fd });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.ok && Array.isArray(data.messages)) lastMessages = data.messages;
+          }
+        }
+        if (lastMessages) {
+          renderChatMessages(lastMessages, true);
+          showNotice(`💬 ส่งข้อมูลและสลิป${filesToSend.length > 1 ? `ครบทั้ง ${filesToSend.length} ใบ` : ""}ให้แอดมินในแชทเรียบร้อยแล้วครับ!`);
         }
       } catch (_) {
         showNotice("⚠️ ส่งแชทอัตโนมัติไม่สำเร็จ กรุณาพิมพ์แจ้งแอดมินด้านล่างครับ", true);
@@ -4915,7 +5085,7 @@
             <div class="pay-sum-total-box">
               <div>
                 <div class="pay-sum-total-lbl">ยอดชำระสุทธิ</div>
-                <div style="font-size:11px;color:#92400E;">QR ด้านล่างล็อคยอดให้อัตโนมัติ</div>
+                <div style="font-size:11px;color:#92400E;">โอนตามยอดนี้ (หากโอนขาดโอนเพิ่มได้)</div>
               </div>
               <div class="pay-sum-total-val">${netTotal.toFixed(2)} ฿</div>
             </div>
@@ -4936,13 +5106,11 @@
       } else {
         qrBox.innerHTML = `
           <div class="pay-qr-card">
-            <div id="payQrAmtBadge" class="pay-qr-amt-badge">📲 ชำระเงินผ่าน PromptPay QR • ${netTotal.toFixed(2)} บาท</div>
-            <div id="dynamicQrHost" style="min-height:180px;display:flex;align-items:center;justify-content:center;">
-              <span style="font-size:12px;color:#64748B;">⏳ กำลังสร้าง QR ล็อคยอด ${netTotal.toFixed(2)} บาท...</span>
-            </div>
-            <div id="dynamicQrLockPill" class="pay-qr-lock-pill">🔒 กำลังเตรียม QR ล็อคยอดอัตโนมัติ...</div>
+            <div id="payQrAmtBadge" class="pay-qr-amt-badge">📲 สแกนชำระเงินผ่าน QR ร้าน • ${netTotal.toFixed(2)} บาท</div>
+            <div id="dynamicQrHost" style="min-height:180px;display:flex;align-items:center;justify-content:center;"></div>
+            <div id="dynamicQrLockPill" class="pay-qr-lock-pill">กรุณาโอนยอด ${netTotal.toFixed(2)} บาท (หากโอนขาดโอนเพิ่มแนบสลิปได้)</div>
             <div class="pay-qr-actions">
-              <button type="button" id="saveDynamicQrBtn" class="btn-save-qr" style="display:none;" onclick="downloadDynamicQrImage()">💾 บันทึกรูป QR (${netTotal.toFixed(2)}฿)</button>
+              <button type="button" id="saveDynamicQrBtn" class="btn-save-qr" onclick="copyPayAmount(${netTotal})">📋 คัดลอกยอดโอน (${netTotal.toFixed(2)}฿)</button>
             </div>
             <div style="font-size:11.3px;color:#475569;margin-top:6px;">แตะที่รูป QR เพื่อขยายใหญ่ • ชำระเสร็จแล้วแนบสลิปด้านล่างได้เลยครับ</div>
           </div>
@@ -4952,9 +5120,9 @@
           slipLock.innerHTML = `
             <div class="slip-policy-head">
               <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span>ข้อกำหนดการตรวจสอบและยืนยันการชำระเงิน</span>
+              <span>ระบบตรวจยอดสลิปอัตโนมัติ (รองรับโอนเพิ่มเมื่อยอดไม่ครบ)</span>
             </div>
-            <div>ระบบสร้าง <b>PromptPay QR แบบล็อคยอด ${netTotal.toFixed(2)} บาท</b> ให้อัตโนมัติแล้ว หากเผลอโอนขาดสามารถโอนเพิ่มและแนบสลิปรวมกันได้สูงสุด <b>${MAX_SLIP_FILES} ใบ</b> จนกว่ายอดจะครบครับ</div>
+            <div>โอนตามยอดสุทธิ <b>${netTotal.toFixed(2)} บาท</b> แล้วแนบสลิปด้านล่าง หากเผลอโอนไม่ครบระบบจะคำนวณยอดที่ยังขาดให้ และสามารถโอนเพิ่มแนบสลิปรวมกันได้สูงสุด <b>${MAX_SLIP_FILES} ใบ</b> ครับ</div>
           `;
         }
       }
@@ -5614,9 +5782,15 @@
       if (sIn) sIn.value = "";
       document.getElementById("admShopStatusIn").value = shopConfig.shopStatus || "online";
       document.getElementById("admShopNoticeIn").value = shopConfig.shopNotice || "";
+      const syncChk = document.getElementById("admAutoDailySyncChk");
+      if (syncChk) syncChk.checked = Boolean(shopConfig.autoSyncLineStore);
+      const notifyChk = document.getElementById("admNotifyTgNewChk");
+      if (notifyChk) notifyChk.checked = shopConfig.notifyNewLineReleases !== false;
       renderAdminCatalogList();
       renderAdminTopNewList();
       openM("adminModal");
+      // เช็กสินค้า Official มาใหม่จาก LINE Store ทันทีเพื่อแสดงตัวเลขแจ้งเตือนบนแท็บ
+      loadAdminLineNewFeed(false, true);
     }
 
     function switchAdmTab(tab, btn) {
@@ -5627,11 +5801,14 @@
         if (autoBtn) autoBtn.classList.add("active");
       }
       document.getElementById("admTabCatalog").style.display = tab === "catalog" ? "block" : "none";
+      const lnTab = document.getElementById("admTabLineNew");
+      if (lnTab) lnTab.style.display = tab === "linenew" ? "block" : "none";
       document.getElementById("admTabTopNew").style.display = tab === "topnew" ? "block" : "none";
       document.getElementById("admTabAlert").style.display = tab === "alert" ? "block" : "none";
       document.getElementById("admTabStatus").style.display = tab === "status" ? "block" : "none";
       const pTab = document.getElementById("admTabPromo");
       if (pTab) pTab.style.display = tab === "promo" ? "block" : "none";
+      if (tab === "linenew") loadAdminLineNewFeed(false, false);
       if (tab === "topnew") renderAdminTopNewList();
       if (tab === "promo") loadAdminPromosPanel();
     }
@@ -6716,6 +6893,522 @@
       } catch (_) {}
     }
 
+    // =========================================================
+    // LIVE LINE STORE SEARCH (แบบที่ 3) & AUTO-SYNC (แบบที่ 1+2)
+    // =========================================================
+    function buildProductCardHtml(item, onOpenExpr, onAddExpr, badgeOverride = "") {
+      const normCat = normalizeItemCat(item.cat);
+      const isTheme = normCat === "ธีม";
+      const shopPrice = item.p || getRatePrice(item.c);
+      const orig = ORIG_MAP[item.c] || (shopPrice + 15);
+      const saved = Math.max(0, orig - shopPrice);
+      const hint = isTheme ? "ดูธีมครบ 5 หน้าจอ" : "แตะลองเล่นครบทุกตัว";
+      const coverSrc = item.animUrl || item.imgUrl || "";
+      const fallbackSrc = item.imgUrl || "";
+      const soundBadge = (item.hasSound || item.soundUrl)
+        ? `<span class="art-feat-dot" title="มีเสียง"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>`
+        : "";
+      const animBadge = (item.hasAnimation || item.animUrl)
+        ? `<span class="art-feat-dot" title="ขยับได้"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`
+        : "";
+      const artContent = isTheme
+        ? `<div class="theme-phone-frame"><img src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}" alt="${escHtml(item.name)}" /></div>`
+        : `<img src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
+      const badgeTxt = badgeOverride || `${item.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่"} • ${normCat}`;
+      return `
+        <div class="quick-card">
+          <div>
+            <div class="quick-art ${isTheme ? "theme-cover" : ""}" onclick="${onOpenExpr}">
+              <span class="art-badge ${item.badgeType === "hot" ? "hot" : ""}">${escHtml(badgeTxt)}</span>
+              <div class="art-feature-pills">${animBadge}${soundBadge}</div>
+              ${artContent}
+              <span class="art-hint-pill">${hint}</span>
+            </div>
+            <div class="quick-name" onclick="${onOpenExpr}">${escHtml(item.name)}</div>
+            <div class="quick-meta-row">
+              <span class="quick-coin-chip">${item.c} เหรียญ</span>
+              ${saved > 0 ? `<span class="quick-save-chip">ประหยัด ${saved}฿</span>` : ""}
+            </div>
+          </div>
+          <div class="quick-foot">
+            <div>
+              <span class="rate-old-txt">${orig}฿</span>
+              <b class="font-head" style="color:#B91C1C;font-size:15.5px;margin-left:2px;">${shopPrice}฿</b>
+            </div>
+            <button type="button" class="btn-add-sm" onclick="${onAddExpr}">+ ใส่ตะกร้า</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickLineSearch(keyword) {
+      const inp = document.getElementById("liveSearchIn");
+      if (inp) inp.value = keyword;
+      liveSearchCat = "all";
+      runLiveLineSearch();
+    }
+
+    function setLiveSearchCat(catKey) {
+      liveSearchCat = catKey;
+      runLiveLineSearch();
+    }
+
+    function clearLiveLineSearch() {
+      liveSearchActive = false;
+      liveSearchQuery = "";
+      liveSearchResults = [];
+      const inp = document.getElementById("liveSearchIn");
+      if (inp) inp.value = "";
+      const clr = document.getElementById("liveSearchClearBtn");
+      if (clr) clr.style.display = "none";
+      const sp = document.getElementById("liveSearchPanel");
+      const dp = document.getElementById("defaultCatalogPanel");
+      if (sp) sp.style.display = "none";
+      if (dp) dp.style.display = "block";
+    }
+
+    function renderLiveSearchCatTabs() {
+      const row = document.getElementById("liveSearchCatRow");
+      if (!row) return;
+      const cats = [
+        { k: "all", lbl: "ทั้งหมด" },
+        { k: "sticker", lbl: "สติกเกอร์" },
+        { k: "emoji", lbl: "อิโมจิ" },
+        { k: "theme", lbl: "ธีม LINE" }
+      ];
+      row.innerHTML = cats.map(c =>
+        `<button type="button" class="ls-scat-btn ${liveSearchCat === c.k ? "active" : ""}" onclick="setLiveSearchCat('${c.k}')">${c.lbl}</button>`
+      ).join("");
+    }
+
+    function renderLiveSearchResults(isLoadingLive = false) {
+      const grid = document.getElementById("liveSearchGrid");
+      const titleEl = document.getElementById("liveSearchTitle");
+      if (!grid) return;
+      renderLiveSearchCatTabs();
+
+      if (titleEl) {
+        titleEl.textContent = isLoadingLive
+          ? `⏳ กำลังค้นหา "${liveSearchQuery}" จาก LINE Store...`
+          : `🔍 พบ ${liveSearchResults.length} ชุด สำหรับ "${liveSearchQuery}"`;
+      }
+
+      if (!liveSearchResults.length) {
+        grid.innerHTML = isLoadingLive
+          ? `<div style="grid-column:span 2;text-align:center;padding:20px;color:#14452F;font-size:13px;font-weight:600;">⏳ กำลังดึงผลการค้นหาสดจาก LINE Store ไทย...<div class="scan-progress-bar" style="max-width:220px;margin:8px auto 0;"></div></div>`
+          : `<div style="grid-column:span 2;text-align:center;padding:18px;color:#475569;font-size:13px;">ไม่พบลาย "${escHtml(liveSearchQuery)}" ใน LINE Store ลองพิมพ์คำสั้นลง หรือแคปรูปจากแอป LINE อัปโหลดด้านบนได้เลยครับ</div>`;
+        return;
+      }
+
+      const cardsHtml = liveSearchResults.map((item, sIdx) =>
+        buildProductCardHtml(
+          item,
+          `openSearchProductDetail(${sIdx})`,
+          `addSearchItemToCart(${sIdx})`,
+          item._fromShop ? `ในร้าน • ${normalizeItemCat(item.cat)}` : `LINE Store • ${normalizeItemCat(item.cat)}`
+        )
+      ).join("");
+      const loadingFoot = isLoadingLive
+        ? `<div style="grid-column:span 2;text-align:center;font-size:11.5px;color:#0369A1;padding:6px;">⏳ กำลังโหลดลายเพิ่มเติมจาก LINE Store ไทย...</div>`
+        : "";
+      grid.innerHTML = cardsHtml + loadingFoot;
+    }
+
+    function updateLiveSearchMoreBtn(loading = false) {
+      const btn = document.getElementById("liveSearchMoreBtn");
+      if (!btn) return;
+      if (!liveSearchActive || !liveSearchHasMore) {
+        btn.style.display = "none";
+        return;
+      }
+      btn.style.display = "block";
+      btn.disabled = loading;
+      btn.textContent = loading ? "⏳ กำลังโหลดลายเพิ่มจาก LINE Store..." : "โหลดผลค้นหาเพิ่มจาก LINE Store →";
+    }
+
+    async function runLiveLineSearch() {
+      const inp = document.getElementById("liveSearchIn");
+      const q = (inp ? inp.value : "").trim();
+      if (!q) return clearLiveLineSearch();
+      if (/(?:https?:\/\/|line\.me|lin\.ee)/i.test(q)) {
+        return showNotice("⚠️ กรุณาพิมพ์ชื่อลายที่ต้องการค้นหาครับ (ไม่รองรับการวางลิงก์)", true);
+      }
+
+      liveSearchActive = true;
+      liveSearchQuery = q;
+      liveSearchOffset = 0;
+      liveSearchHasMore = false;
+      const clr = document.getElementById("liveSearchClearBtn");
+      if (clr) clr.style.display = "inline-block";
+      const sp = document.getElementById("liveSearchPanel");
+      const dp = document.getElementById("defaultCatalogPanel");
+      if (sp) sp.style.display = "block";
+      if (dp) dp.style.display = "none";
+
+      // 1) แสดงผลที่ตรงในแคตตาล็อกร้านทันที (0ms)
+      const qLow = q.toLowerCase();
+      const catFilterMap = { sticker: "สติกเกอร์", emoji: "อิโมจิ", theme: "ธีม" };
+      const targetCat = catFilterMap[liveSearchCat] || "";
+      const localHits = catalogItems
+        .filter(it => {
+          if (!it) return false;
+          if (targetCat && normalizeItemCat(it.cat) !== targetCat) return false;
+          return String(it.name || "").toLowerCase().includes(qLow) || String(it.desc || "").toLowerCase().includes(qLow);
+        })
+        .slice(0, 12)
+        .map(it => ({ ...it, _fromShop: true }));
+
+      liveSearchResults = [...localHits];
+      renderLiveSearchResults(true);
+      updateLiveSearchMoreBtn(false);
+
+      // 2) ดึงผลค้นหาสดจาก LINE Store ไทยผ่าน Cloudflare Worker (/line-search) รองรับโหลดเพิ่มได้ไม่จำกัด
+      try {
+        const res = await apiFetch(`/line-search?q=${encodeURIComponent(q)}&cat=${encodeURIComponent(liveSearchCat)}&limit=24&offset=0`);
+        const data = await res.json().catch(() => null);
+        if (liveSearchQuery !== q) return;
+        if (res.ok && data && data.ok && Array.isArray(data.items)) {
+          const seen = new Set(localHits.map(x => `${normalizeItemCat(x.cat)}:${resolveProductIdFromItem(x)}`));
+          const merged = [...localHits];
+          for (const it of data.items) {
+            const k = `${normalizeItemCat(it.cat)}:${String(it.productId || "").trim()}`;
+            if (!seen.has(k)) {
+              seen.add(k);
+              merged.push({ ...it, _fromShop: false });
+            }
+          }
+          liveSearchResults = merged;
+          liveSearchOffset = Number(data.nextOffset || data.items.length || 0);
+          liveSearchHasMore = Boolean(data.hasMore);
+        }
+      } catch (_) {}
+      if (liveSearchQuery === q) {
+        renderLiveSearchResults(false);
+        updateLiveSearchMoreBtn(false);
+      }
+    }
+
+    async function loadMoreLiveLineSearch() {
+      if (!liveSearchActive || !liveSearchQuery || !liveSearchHasMore) return;
+      const q = liveSearchQuery;
+      updateLiveSearchMoreBtn(true);
+      try {
+        const res = await apiFetch(`/line-search?q=${encodeURIComponent(q)}&cat=${encodeURIComponent(liveSearchCat)}&limit=24&offset=${liveSearchOffset}`);
+        const data = await res.json().catch(() => null);
+        if (liveSearchQuery !== q) return;
+        if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length) {
+          const seen = new Set(liveSearchResults.map(x => `${normalizeItemCat(x.cat)}:${resolveProductIdFromItem(x)}`));
+          let addedCount = 0;
+          for (const it of data.items) {
+            const k = `${normalizeItemCat(it.cat)}:${String(it.productId || "").trim()}`;
+            if (!seen.has(k)) {
+              seen.add(k);
+              liveSearchResults.push({ ...it, _fromShop: false });
+              addedCount++;
+            }
+          }
+          liveSearchOffset = Number(data.nextOffset || (liveSearchOffset + data.items.length));
+          liveSearchHasMore = addedCount > 0 && Boolean(data.hasMore);
+          renderLiveSearchResults(false);
+        } else {
+          liveSearchHasMore = false;
+        }
+      } catch (_) {
+        showNotice("⚠️ โหลดผลค้นหาเพิ่มไม่สำเร็จ ลองกดอีกครั้งครับ", true);
+      } finally {
+        updateLiveSearchMoreBtn(false);
+      }
+    }
+
+    // =========================================================
+    // ADMIN TAB 2: แจ้งเตือน & เลือกลงสินค้ามาใหม่จาก LINE Store ไทย
+    // =========================================================
+    function updateAdmNewLineBadge(unseenCount) {
+      const badge = document.getElementById("admNewLineBadge");
+      if (!badge) return;
+      const n = Number(unseenCount || 0);
+      if (n > 0) {
+        badge.textContent = n > 99 ? "99+" : String(n);
+        badge.style.display = "inline-flex";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function setAdmLineNewSource(src) {
+      admLineNewSource = src === "creators" ? "creators" : "official";
+      const b1 = document.getElementById("admFeedSrc_official");
+      const b2 = document.getElementById("admFeedSrc_creators");
+      if (b1) b1.classList.toggle("active", admLineNewSource === "official");
+      if (b2) b2.classList.toggle("active", admLineNewSource === "creators");
+      loadAdminLineNewFeed(false, false);
+    }
+
+    function setAdmLineNewCat(cat) {
+      admLineNewCat = cat || "all";
+      renderAdminLineNewFeedList();
+    }
+
+    async function loadAdminLineNewFeed(forceRefresh = false, silentBadgeOnly = false) {
+      const sumEl = document.getElementById("admLineNewSummary");
+      const listEl = document.getElementById("admLineNewList");
+      const refBtn = document.getElementById("admLineNewRefreshBtn");
+      if (!silentBadgeOnly && sumEl) sumEl.textContent = "⏳ กำลังเช็กรายการมาใหม่ล่าสุดจาก LINE Store ไทย...";
+      if (!silentBadgeOnly && listEl && (!admLineNewItems.length || forceRefresh)) {
+        listEl.innerHTML = `<div style="text-align:center;padding:18px;color:#475569;font-size:12.5px;">⏳ กำลังดึงสินค้ามาใหม่จาก LINE Store ประเทศไทย...</div>`;
+      }
+      if (refBtn && !silentBadgeOnly) refBtn.disabled = true;
+
+      const reqSource = silentBadgeOnly ? "official" : admLineNewSource;
+      try {
+        const res = await apiFetch(`/admin/line-new-feed?source=${encodeURIComponent(reqSource)}&cat=all&limit=36&refresh=${forceRefresh ? "1" : "0"}`, {
+          headers: { ...getAdminHeaders() }
+        });
+        if (res.status === 401) {
+          if (!silentBadgeOnly) handleAdminUnauthorized();
+          return;
+        }
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok && Array.isArray(data.items)) {
+          if (reqSource === "official") updateAdmNewLineBadge(data.unseenCount);
+          if (!silentBadgeOnly || admLineNewSource === reqSource) {
+            admLineNewItems = data.items;
+            renderAdminLineNewFeedList();
+          }
+          if (forceRefresh && !silentBadgeOnly) {
+            showNotice(`🔄 อัปเดตรายการมาใหม่จาก LINE Store แล้ว (ยังไม่ลงร้าน ${data.unseenCount || 0} ชุด)`);
+          }
+        } else if (!silentBadgeOnly && sumEl) {
+          sumEl.textContent = "⚠️ ดึงข้อมูลจาก LINE Store ไม่สำเร็จชั่วคราว ลองกดเช็กใหม่อีกครั้งครับ";
+        }
+      } catch (_) {
+        if (!silentBadgeOnly && sumEl) sumEl.textContent = "⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้";
+      } finally {
+        if (refBtn && !silentBadgeOnly) refBtn.disabled = false;
+      }
+    }
+
+    function renderAdminLineNewFeedList() {
+      const catRow = document.getElementById("admLineNewCatRow");
+      const sumEl = document.getElementById("admLineNewSummary");
+      const listEl = document.getElementById("admLineNewList");
+      const addAllBtn = document.getElementById("admAddAllFeedBtn");
+      if (!listEl) return;
+
+      // อัปเดตสถานะ inShop เทียบกับ catalogItems ปัจจุบันแบบเรียลไทม์
+      const shopKeys = new Set(catalogItems.map(x => `${normalizeItemCat(x.cat)}:${resolveProductIdFromItem(x)}`));
+      const shopNames = new Set(catalogItems.map(x => `${normalizeItemCat(x.cat)}:${normalizeTitleKey(x.name)}`));
+      admLineNewItems.forEach(it => {
+        const k = `${normalizeItemCat(it.cat)}:${String(it.productId || "").trim()}`;
+        const nk = `${normalizeItemCat(it.cat)}:${normalizeTitleKey(it.name)}`;
+        it.inShop = shopKeys.has(k) || shopNames.has(nk);
+      });
+
+      const unaddedAll = admLineNewItems.filter(x => !x.inShop);
+      if (admLineNewSource === "official") updateAdmNewLineBadge(unaddedAll.length);
+
+      if (catRow) {
+        const cats = [
+          { k: "all", lbl: "ทุกหมวด" },
+          { k: "สติกเกอร์", lbl: "สติกเกอร์" },
+          { k: "อิโมจิ", lbl: "อิโมจิ" },
+          { k: "ธีม", lbl: "ธีม" }
+        ];
+        catRow.innerHTML = cats.map(c => {
+          const n = c.k === "all" ? admLineNewItems.length : admLineNewItems.filter(it => normalizeItemCat(it.cat) === c.k).length;
+          return `<button type="button" class="adm-fbtn ${admLineNewCat === c.k ? "active" : ""}" onclick="setAdmLineNewCat('${c.k}')">${c.lbl} (${n})</button>`;
+        }).join("");
+      }
+
+      const filtered = admLineNewItems
+        .map((it, idx) => ({ it, idx }))
+        .filter(({ it }) => admLineNewCat === "all" || normalizeItemCat(it.cat) === admLineNewCat);
+      const unaddedFiltered = filtered.filter(({ it }) => !it.inShop);
+
+      if (sumEl) {
+        const srcLbl = admLineNewSource === "creators" ? "ครีเอเตอร์มาใหม่" : "ชุดทางการ (Official LINE)";
+        sumEl.innerHTML = unaddedAll.length > 0
+          ? `🔔 พบ <b>${srcLbl}</b> ที่ยังไม่ได้ลงร้าน <b>${unaddedAll.length} ชุด</b> (จากทั้งหมด ${admLineNewItems.length} ชุด)`
+          : `✅ ${srcLbl} ทั้ง ${admLineNewItems.length} ชุด ล่าสุดอยู่ในหน้าร้านครบแล้วครับ!`;
+      }
+      if (addAllBtn) {
+        addAllBtn.disabled = unaddedFiltered.length === 0;
+        addAllBtn.textContent = unaddedFiltered.length > 0
+          ? `⚡ ลงร้านทั้งหมดที่ยังไม่มี (${unaddedFiltered.length} ชุด)`
+          : "✅ ลงครบหมดแล้ว";
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:16px;color:#64748B;font-size:12.5px;">ไม่พบรายการในหมวดนี้ครับ</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ it, idx }) => {
+        const shopP = it.p || getRatePrice(it.c);
+        return `
+          <div style="display:flex;align-items:center;gap:8px;background:${it.inShop ? "#F8FAFC" : "#FFFFFF"};border:1.5px solid ${it.inShop ? "#CBD5E1" : "#F59E0B"};border-radius:10px;padding:7px;margin-bottom:6px;">
+            <img src="${it.imgUrl || ""}" style="width:44px;height:44px;border-radius:8px;object-fit:contain;background:#F1F5F9;flex-shrink:0;" alt="" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:12.5px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.name)}</div>
+              <div style="font-size:11px;color:#475569;margin-top:2px;">
+                ${it.inShop
+                  ? `<span class="adm-badge-tag new">✅ ลงร้านแล้ว</span>`
+                  : `<span class="adm-badge-tag hot">🆕 ยังไม่ลงร้าน</span>`}
+                <span>${escHtml(normalizeItemCat(it.cat))} • ${it.c} เหรียญ (${shopP}฿)</span>
+              </div>
+            </div>
+            <div class="adm-item-actions">
+              ${it.inShop
+                ? `<span style="font-size:11px;font-weight:700;color:#15803D;padding:4px 6px;">มีในร้านแล้ว</span>`
+                : `<button type="button" class="adm-edit-btn" style="background:#ECFDF5;border-color:#16A34A;color:#15803D;" onclick="addOneFeedItemToShop(${idx}, false)">+ ลงหน้าร้าน</button>
+                   <button type="button" class="adm-pin-btn" onclick="addOneFeedItemToShop(${idx}, true)">🎞️ ลง+สไลด์บน</button>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function addOneFeedItemToShop(feedIdx, pinToTop = false) {
+      const it = admLineNewItems[feedIdx];
+      if (!it || it.inShop) return;
+      try {
+        const res = await apiFetch("/admin/add-from-feed", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify({ item: it, pinToTop })
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (Array.isArray(data.items) && data.items.length) catalogItems = data.items;
+          it.inShop = true;
+          renderTopNewSlider();
+          renderCatalogTabs();
+          renderCatalogGrid();
+          renderAdminCatalogList();
+          renderAdminTopNewList();
+          renderAdminLineNewFeedList();
+          playChime(true);
+          showNotice(pinToTop ? `🎞️ เพิ่ม "${it.name}" ขึ้นหน้าร้าน + สไลด์บนแล้ว!` : `✅ เพิ่ม "${it.name}" ลงหน้าร้านแล้ว!`);
+        } else {
+          showNotice(`⚠️ ${data.error || "เพิ่มไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      }
+    }
+
+    async function addAllUnaddedFeedItems() {
+      const targets = admLineNewItems.filter(it => !it.inShop && (admLineNewCat === "all" || normalizeItemCat(it.cat) === admLineNewCat));
+      if (!targets.length) return showNotice("รายการทั้งหมดอยู่ในร้านครบแล้วครับ");
+      const btn = document.getElementById("admAddAllFeedBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังลงหน้าร้านทั้งหมด..."; }
+      try {
+        const res = await apiFetch("/admin/add-from-feed", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify({ items: targets, pinToTop: false })
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (Array.isArray(data.items) && data.items.length) catalogItems = data.items;
+          renderTopNewSlider();
+          renderCatalogTabs();
+          renderCatalogGrid();
+          renderAdminCatalogList();
+          renderAdminTopNewList();
+          renderAdminLineNewFeedList();
+          playChime(true);
+          showNotice(`⚡ เพิ่มสินค้ามาใหม่ลงหน้าร้าน ${data.added || 0} ชุดแล้ว! (รวมทั้งหมด ${data.total || catalogItems.length} ชุด)`);
+        } else {
+          showNotice(`⚠️ ${data.error || "เพิ่มไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      } finally {
+        renderAdminLineNewFeedList();
+      }
+    }
+
+    async function toggleAdmNotifyTgNew(enabled) {
+      try {
+        const res = await apiFetch("/admin/shop-status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify({
+            shopStatus: shopConfig.shopStatus || "online",
+            shopNotice: shopConfig.shopNotice || "",
+            notifyNewLineReleases: Boolean(enabled)
+          })
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        if (res.ok) {
+          shopConfig.notifyNewLineReleases = Boolean(enabled);
+          showNotice(enabled ? "🔔 เปิดแจ้งเตือนของใหม่เข้า Telegram อัตโนมัติแล้ว" : "🔕 ปิดแจ้งเตือนของใหม่เข้า Telegram แล้ว");
+        }
+      } catch (_) {}
+    }
+
+    async function triggerTgNewReleaseCheckNow() {
+      const btn = document.getElementById("admSendTgNewNowBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังส่ง..."; }
+      try {
+        const res = await apiFetch("/admin/check-new-telegram", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() }
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          playChime(true);
+          showNotice(`📲 ส่งรายการของใหม่ (${data.notified || 0} ชุด) เข้า Telegram เรียบร้อย!`);
+        } else {
+          showNotice(`⚠️ ${data.error || "ส่งไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "📲 ส่งแจ้งเตือนเข้า Telegram"; }
+      }
+    }
+
+    async function runAdminAutoSyncLineStore() {
+      const btn = document.getElementById("admSyncNowBtn");
+      const cat = (document.getElementById("admSyncCatIn") && document.getElementById("admSyncCatIn").value) || "all";
+      const mode = (document.getElementById("admSyncModeIn") && document.getElementById("admSyncModeIn").value) || "both";
+      const limit = Number((document.getElementById("admSyncLimitIn") && document.getElementById("admSyncLimitIn").value) || 24);
+      const autoSyncLineStore = Boolean(document.getElementById("admAutoDailySyncChk") && document.getElementById("admAutoDailySyncChk").checked);
+
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังดึงลายฮิต & มาใหม่จาก LINE Store ไทย..."; }
+      try {
+        const res = await apiFetch("/admin/sync-line-store", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...getAdminHeaders() },
+          body: JSON.stringify({ cat, mode, limit, autoSyncLineStore })
+        });
+        if (res.status === 401) return handleAdminUnauthorized();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (Array.isArray(data.items) && data.items.length) catalogItems = data.items;
+          shopConfig.autoSyncLineStore = autoSyncLineStore;
+          renderTopNewSlider();
+          renderCatalogTabs();
+          renderCatalogGrid();
+          renderAdminCatalogList();
+          renderAdminTopNewList();
+          playChime(true);
+          showNotice(`✅ ดึงลายจาก LINE Store สำเร็จ! เพิ่มใหม่ ${data.added || 0} ชุด (รวมในร้าน ${data.total || catalogItems.length} ชุด)`);
+        } else {
+          showNotice(`⚠️ ${data.error || "ดึงข้อมูลจาก LINE Store ไม่สำเร็จ"}`, true);
+        }
+      } catch (_) {
+        showNotice("⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "⚡ ดึงลายฮิต & มาใหม่จาก LINE Store ลงเว็บทันที"; }
+      }
+    }
+
     async function loadLiveCatalog() {
       try {
         const res = await apiFetch("/catalog");
@@ -6724,6 +7417,25 @@
           catalogItems = data.items;
         }
       } catch (_) {}
+
+      // หากในแคตตาล็อกร้านยังมีสินค้าน้อยกว่า 8 ชุด ระบบจะดึงลายฮิต+มาใหม่จาก LINE Store ไทยมาเติมหน้าร้านให้อัตโนมัติ!
+      if (catalogItems.length < 8) {
+        try {
+          const tRes = await apiFetch("/line-trending?cat=all&mode=both&limit=24");
+          const tData = await tRes.json().catch(() => null);
+          if (tRes.ok && tData && tData.ok && Array.isArray(tData.items) && tData.items.length > 0) {
+            const seen = new Set(catalogItems.map(x => `${normalizeItemCat(x.cat)}:${resolveProductIdFromItem(x)}`));
+            for (const it of tData.items) {
+              const k = `${normalizeItemCat(it.cat)}:${String(it.productId || "").trim()}`;
+              if (!seen.has(k)) {
+                seen.add(k);
+                catalogItems.push(it);
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
       if (!catalogItems.some(it => matchCatalogItem(it, catMain, catSub))) {
         const mainOrder = ["สติกเกอร์", "อิโมจิ", "ธีม"];
         outer: for (const m of mainOrder) {
