@@ -4994,7 +4994,7 @@
 
     function hydrateShelvesFromLocalCache() {
       try {
-        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v4") || "null");
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v5") || "null");
         if (!raw || typeof raw !== "object") return;
         const now = Date.now();
         for (const k of ["sticker", "emoji", "theme"]) {
@@ -5008,9 +5008,9 @@
 
     function persistShelfCache(k, shelves) {
       try {
-        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v4") || "{}") || {};
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v5") || "{}") || {};
         raw[k] = { shelves, at: Date.now() };
-        localStorage.setItem("ks_shelves_cache_v4", JSON.stringify(raw));
+        localStorage.setItem("ks_shelves_cache_v5", JSON.stringify(raw));
       } catch (_) {}
     }
 
@@ -5178,6 +5178,9 @@
           const showN = Boolean(item.isNewBadge || sh.isNew || item.badgeType === "new");
           const icoOverlay = isTheme ? "" : buildShelfIconOverlay(item);
 
+          const showStrike = Boolean(item.priceVerified && pr.thb > pr.p);
+          const priceHtml = `${showStrike ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}<span class="ls-scard-price">${pr.p}฿</span>`;
+
           if (sh.layout === "rec") {
             return `
               <div class="ls-rec-card" onclick="openShelfItemDetail('${escHtml(sh.key)}', ${iIdx})">
@@ -5189,10 +5192,7 @@
                 <div class="ls-rec-info">
                   <div class="ls-rec-name">${escHtml(cleanShelfTitle(item.name))}</div>
                   <div class="ls-scard-foot" style="padding:0;">
-                    <div>
-                      ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}
-                      <span class="ls-scard-price">${pr.p}฿</span>
-                    </div>
+                    <div>${priceHtml}</div>
                     <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
                   </div>
                 </div>
@@ -5209,10 +5209,7 @@
               </div>
               <div class="ls-scard-name">${escHtml(cleanShelfTitle(item.name))}</div>
               <div class="ls-scard-foot">
-                <div>
-                  ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}
-                  <span class="ls-scard-price">${pr.p}฿</span>
-                </div>
+                <div>${priceHtml}</div>
                 <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
               </div>
             </div>
@@ -9641,7 +9638,7 @@
       if (btn) { btn.disabled = true; btn.textContent = forceFresh ? "⏳ กำลังล้างแคช & ดึงราคาจริง..." : "⏳ กำลังโหลดครบ 3 หมวด..."; }
       try {
         if (forceFresh) {
-          try { localStorage.removeItem("ks_shelves_cache_v4"); } catch (_) {}
+          try { localStorage.removeItem("ks_shelves_cache_v5"); } catch (_) {}
           try {
             await apiFetch("/admin/clear-price-cache", {
               method: "POST",
