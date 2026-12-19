@@ -864,14 +864,156 @@
       padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
     .cat-main-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
     }
     .cat-main-btn {
       background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF; border-radius: 10px; padding: 8px 5px;
-      font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 700;
+      color: #FFFFFF; border-radius: 10px; padding: 8px 3px;
+      font-family: 'Prompt', sans-serif; font-size: 11.5px; font-weight: 700;
       cursor: pointer; text-align: center; white-space: nowrap;
       transition: transform 0.14s, background 0.15s;
+    }
+
+    /* กล่องวางลิงก์ LINE Store / แอป LINE / LINE Melody แล้วกดดูราคา */
+    .link-order-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+      border: 1.5px solid #D4AF37;
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 11px;
+      box-shadow: 0 6px 18px rgba(15, 56, 38, 0.08);
+    }
+    .link-order-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700;
+      color: #991B1B; background: #FEF2F2; border: 1px solid #FECACA;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .link-order-title {
+      font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 16px;
+      color: #0F291E; line-height: 1.3;
+    }
+    .link-order-sub {
+      font-size: 12px; color: #475569; margin-bottom: 9px;
+    }
+    .link-input-wrap {
+      display: flex; align-items: center; gap: 6px;
+      background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 12px;
+      padding: 4px 8px; margin-bottom: 8px;
+    }
+    .link-input-wrap:focus-within {
+      border-color: #14452F; box-shadow: 0 0 0 3px rgba(20, 69, 47, 0.12);
+    }
+    .link-input-wrap input {
+      border: none !important; box-shadow: none !important; padding: 6px 4px !important;
+      font-size: 13px !important; background: transparent !important;
+    }
+    .btn-check-link {
+      width: 100%; border: none; border-radius: 12px; padding: 11px 14px;
+      background: linear-gradient(135deg, #B91C1C 0%, #881337 100%);
+      color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 14px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(153, 27, 27, 0.24);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-check-link:disabled { opacity: 0.65; cursor: not-allowed; }
+    .link-help-toggle {
+      width: 100%; margin-top: 8px; background: #F8FAFC; border: 1px solid #CBD5E1;
+      color: #14452F; border-radius: 10px; padding: 7px 10px;
+      font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between;
+    }
+    .link-help-drop {
+      display: none; margin-top: 7px; background: #FFFFFF; border: 1px dashed #CBD5E1;
+      border-radius: 11px; padding: 9px 11px; font-size: 12px; color: #334155; line-height: 1.55;
+    }
+    .link-help-drop.open { display: block; }
+    .link-result-box {
+      display: none; margin-top: 10px; background: #FFFFFF;
+      border: 1.5px solid #86EFAC; border-radius: 14px; padding: 10px;
+      box-shadow: 0 4px 14px rgba(20, 69, 47, 0.08);
+    }
+    .link-result-box.show { display: block; }
+    .link-result-box.err { border-color: #FCA5A5; background: #FEF2F2; color: #991B1B; font-size: 12.5px; font-weight: 600; }
+
+    /* การ์ดเพลงไลน์ (LINE Melody) + ปุ่มฟังเสียงจริง */
+    .ls-scard.is-melody { flex: 0 0 124px; }
+    .ls-scard.is-melody .ls-scard-thumb {
+      width: 124px; height: 124px; border-radius: 14px;
+      background: linear-gradient(135deg, #1E1B4B 0%, #7C2D12 55%, #14452F 100%);
+      border: 1.5px solid #E2E8F0;
+    }
+    .ls-scard.is-melody .ls-scard-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .melody-cat-pill {
+      position: absolute; top: 5px; left: 5px; z-index: 3;
+      background: rgba(15, 23, 42, 0.78); color: #FEF08A;
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      border-radius: 999px; padding: 1px 7px;
+      font-family: 'Prompt', sans-serif; font-size: 9.5px; font-weight: 700;
+    }
+    .melody-play-fab {
+      position: absolute; bottom: 6px; right: 6px; z-index: 4;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1.5px solid #FEF08A;
+      background: rgba(185, 28, 28, 0.92); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.3);
+      transition: transform 0.14s, background 0.15s;
+    }
+    .melody-play-fab:active { transform: scale(0.9); }
+    .melody-play-fab.playing {
+      background: #16A34A; border-color: #FFFFFF;
+      animation: ledPulse 1.4s infinite;
+    }
+    .melody-artist-txt {
+      font-size: 10.5px; color: #64748B; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: -2px; margin-bottom: 4px;
+    }
+    .melody-cover-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: #FEF08A;
+      font-family: 'Prompt', sans-serif; font-size: 28px; font-weight: 800;
+      background: linear-gradient(135deg, #312E81 0%, #991B1B 60%, #14452F 100%);
+    }
+    .melody-stage-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #14452F 100%);
+      border: 1.5px solid #D4AF37; border-radius: 16px;
+      padding: 13px; margin-bottom: 12px; color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+    }
+    .melody-stage-top {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 11px;
+    }
+    .melody-stage-art {
+      width: 86px; height: 86px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+      border: 2px solid rgba(254, 240, 138, 0.72);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      background: #1E293B;
+    }
+    .melody-stage-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .melody-player-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .melody-play-btn {
+      flex: 1; min-width: 150px; border: none; border-radius: 999px;
+      padding: 10px 15px; font-family: 'Prompt', sans-serif;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #22C55E 0%, #15803D 100%);
+      color: #FFFFFF; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .melody-play-btn.playing {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+    }
+    .melody-open-line-btn {
+      border: 1px solid rgba(255, 255, 255, 0.38); background: rgba(255, 255, 255, 0.14);
+      color: #FEF08A; border-radius: 999px; padding: 9px 13px;
+      font-family: 'Prompt', sans-serif; font-size: 11.8px; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap;
     }
     .cat-main-btn:active { transform: scale(0.96); }
     .cat-main-btn.active {
@@ -2265,22 +2407,48 @@
       <div id="itemsListBox"></div>
     </section>
 
-    <!-- ค้นหาและเลือกชมสติกเกอร์ / อิโมจิ / ธีม แบบชั้นวางแยกหัวข้อ (แบบที่ 1) -->
+    <!-- กล่องวางลิงก์ LINE Store / แอป LINE / LINE Melody แล้วกดดูราคาทันที (แยกจากระบบสแกนรูปแคปเหรียญ 100%) -->
+    <section class="link-order-card" id="linkOrderCard">
+      <span class="link-order-badge">🔗 สั่งได้ทุกชิ้นจาก LINE STORE • แอป LINE • LINE MELODY</span>
+      <div class="link-order-title">วางลิงก์ แล้วกด “ดูราคา”</div>
+      <div class="link-order-sub">สติกเกอร์ อิโมจิ ธีม เมโลดี้ — เห็นราคาขายร้านและลองเล่น/ฟังเสียงได้ทันที</div>
+      <div class="link-input-wrap">
+        <span style="font-size:15px;color:#64748B;">🔗</span>
+        <input id="custLinkIn" type="text" placeholder="วางลิงก์จาก LINE Store, แอป LINE หรือ melody.line.me ที่นี่" onkeydown="if(event.key==='Enter')checkLineLinkPrice()" />
+        <button type="button" id="custLinkClearBtn" style="display:none;border:none;background:#F1F5F9;color:#475569;border-radius:50%;width:24px;height:24px;font-weight:700;cursor:pointer;flex-shrink:0;" onclick="clearCustomerLinkBox()">✕</button>
+      </div>
+      <button type="button" id="custLinkBtn" class="btn-check-link" onclick="checkLineLinkPrice()">🔎 ดูราคา &amp; ตัวอย่างสินค้า</button>
+      <div style="font-size:11px;color:#64748B;margin-top:6px;word-break:break-all;">
+        รองรับ: <b>store.line.me/...</b> • <b>line.me/S/...</b> • <b>lin.ee/...</b> • <b>melody.line.me/melody/...</b>
+      </div>
+      <button type="button" class="link-help-toggle" onclick="document.getElementById('linkHelpDrop').classList.toggle('open')">
+        <span>❓ หาลิงก์สินค้าได้จากไหน? (แตะดูวิธีคัดลอก 3 วินาที)</span>
+        <span>▾</span>
+      </button>
+      <div id="linkHelpDrop" class="link-help-drop">
+        1. <b>จากแอป LINE:</b> เข้าหน้า สติกเกอร์ / อิโมจิ / ธีม / เมโลดี้ ที่ชอบ → กดปุ่ม <b>แชร์ (มุมขวาบน)</b> → เลือก <b>คัดลอกลิงก์</b> แล้วมาวางช่องด้านบน<br/>
+        2. <b>จากเว็บ LINE Store / LINE Melody:</b> กดคัดลอก URL ด้านบนเบราว์เซอร์ (เช่น <code>store.line.me/...</code> หรือ <code>melody.line.me/melody/...</code>) แล้วมาวางได้เลยครับ<br/>
+        <span style="color:#047857;font-weight:600;">* ระบบแยกคิดราคาจากสโตร์ไทยโดยตรง ไม่สับสนกับระบบสแกนรูปแคปเหรียญครับ</span>
+      </div>
+      <div id="custLinkResultBox" class="link-result-box"></div>
+    </section>
+
+    <!-- ค้นหาและเลือกชมสติกเกอร์ / อิโมจิ / ธีม / เมโลดี้ แบบชั้นวางแยกหัวข้อ -->
     <section class="catalog-card-v2">
       <div class="catalog-banner-v2">
         <div class="catalog-banner-top">
           <div>
             <div class="catalog-banner-title">★ มีครบทุกลาย • อยากได้ชุดไหนค้นหาได้เลย!</div>
-            <div class="catalog-banner-sub">รวมสติกเกอร์ อิโมจิ และธีมครบทุกสไตล์ • แตะลองเล่นก่อนสั่งได้ทุกตัว</div>
+            <div class="catalog-banner-sub">รวมสติกเกอร์ อิโมจิ ธีม และเพลงไลน์ (เมโลดี้) • แตะลองเล่นและฟังเสียงได้ทุกชุด</div>
           </div>
-          <span id="catalogTotalCountBadge" class="catalog-banner-count">มีครบทุกแบบ</span>
+          <span id="catalogTotalCountBadge" class="catalog-banner-count">มีครบ 4 หมวด</span>
         </div>
         <div id="catTabsRow" class="cat-main-tabs"></div>
 
-        <!-- ช่องค้นหาทุกลายที่ต้องการ -->
+        <!-- ช่องค้นหาทุกลายและเพลงที่ต้องการ -->
         <div class="ls-search-wrap">
           <div class="ls-search-row">
-            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 พิมพ์ชื่อลายที่ต้องการค้นหาได้เลย เช่น หมีบราวน์, แมว, คาโย..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
+            <input id="liveSearchIn" class="ls-search-input" type="text" placeholder="🔍 พิมพ์ชื่อลายหรือชื่อเพลง เช่น หมีบราวน์, แมว, หวง, NONT TANONT..." onkeydown="if(event.key==='Enter')runLiveLineSearch()" />
             <button type="button" id="liveSearchBtn" class="ls-search-btn" onclick="runLiveLineSearch()">ค้นหา</button>
             <button type="button" id="liveSearchClearBtn" class="ls-search-clear-btn" style="display:none;" onclick="clearLiveLineSearch()">✕</button>
           </div>
@@ -2533,6 +2701,11 @@
         </div>
         <div id="pdThemeMainBox" class="theme-main-showcase"></div>
         <div id="pdThemeThumbs" class="theme-thumb-strip"></div>
+      </div>
+
+      <!-- เครื่องเล่นตัวอย่างเพลงไลน์ (LINE Melody) พร้อมปกและเสียงเพลงจริง -->
+      <div id="pdMelodyWrap" style="display:none;">
+        <div id="pdMelodyStage" class="melody-stage-card"></div>
       </div>
 
       <div class="pd-info-card">
@@ -4136,16 +4309,123 @@
       } catch (_) {}
     }
 
-    function playSoundUrl(url) {
-      if (activeAudio) { try { activeAudio.pause(); } catch (_) {} activeAudio = null; }
-      if (url && url.startsWith("https://")) {
+    let activeMelodyPlayKey = "";
+    let activeMelodyLoadingKey = "";
+
+    function updateMelodyPlayButtonsUI() {
+      document.querySelectorAll("[data-mel-key]").forEach(btn => {
+        const k = btn.getAttribute("data-mel-key") || "";
+        const isPlay = Boolean(activeMelodyPlayKey && k === activeMelodyPlayKey);
+        const isLoad = Boolean(activeMelodyLoadingKey && k === activeMelodyLoadingKey);
+        btn.classList.toggle("playing", isPlay);
+        if (btn.classList.contains("melody-play-fab")) {
+          btn.textContent = isLoad ? "…" : (isPlay ? "❚❚" : "▶");
+          btn.title = isPlay ? "หยุดฟัง" : "กดฟังเสียงเพลงจริง";
+        } else if (btn.classList.contains("melody-play-btn")) {
+          btn.innerHTML = isLoad
+            ? "⏳ กำลังโหลดเสียงเพลงจริง..."
+            : (isPlay ? "⏸ หยุดฟังชั่วคราว" : "▶ กดฟังเสียงตัวอย่างเพลงจริง");
+        }
+      });
+    }
+
+    function playSoundUrl(url, onEndCb = null, silentFallback = false) {
+      if (activeAudio) { try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {} activeAudio = null; }
+      const u = String(url || "").trim();
+      if (u && (u.startsWith("https://") || u.startsWith("http://") || u.startsWith("/"))) {
         try {
-          activeAudio = new Audio(url);
-          activeAudio.play().catch(() => playChime(true));
-          return;
+          const aud = new Audio(u);
+          activeAudio = aud;
+          aud.onended = () => {
+            if (activeAudio === aud) activeAudio = null;
+            if (typeof onEndCb === "function") onEndCb();
+          };
+          aud.onerror = () => {
+            if (activeAudio === aud) activeAudio = null;
+            if (typeof onEndCb === "function") onEndCb(true);
+            if (!silentFallback) playChime(true);
+          };
+          const pr = aud.play();
+          if (pr && typeof pr.catch === "function") {
+            pr.catch(() => {
+              if (activeAudio === aud) activeAudio = null;
+              if (typeof onEndCb === "function") onEndCb(true);
+              if (!silentFallback) playChime(true);
+            });
+          }
+          return true;
         } catch (_) {}
       }
-      playChime(true);
+      if (!silentFallback) playChime(true);
+      return false;
+    }
+
+    function getMelodyItemKey(it) {
+      if (!it) return "";
+      return `mel:${resolveProductIdFromItem(it) || it.name || ""}`;
+    }
+
+    async function ensureMelodyAudioForItem(it) {
+      if (!it) return "";
+      if (it.soundUrl && (it.soundUrl.startsWith("https://") || it.soundUrl.startsWith("/"))) {
+        return it.soundUrl;
+      }
+      const pid = resolveProductIdFromItem(it);
+      try {
+        const res = await apiFetch(`/melody-preview?id=${encodeURIComponent(pid)}&title=${encodeURIComponent(it.name || "")}&artist=${encodeURIComponent(it.artist || "")}`);
+        const data = await res.json().catch(() => null);
+        if (res.ok && data) {
+          if (data.imgUrl && !it.imgUrl) it.imgUrl = data.imgUrl;
+          if (data.artist && !it.artist) it.artist = data.artist;
+          if (data.storePriceThb) it.storePriceThb = Number(data.storePriceThb);
+          if (data.coins) it.c = Number(data.coins);
+          if (data.shopPrice) it.p = Number(data.shopPrice);
+          if (data.soundUrl) {
+            it.soundUrl = data.soundUrl;
+            it.soundSource = data.soundSource || "line";
+            return data.soundUrl;
+          }
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    async function togglePlayMelodyObj(it) {
+      if (!it) return;
+      const key = getMelodyItemKey(it);
+      if (activeMelodyPlayKey === key && activeAudio) {
+        stopAllAudio();
+        return;
+      }
+      stopAllAudio();
+      activeMelodyLoadingKey = key;
+      updateMelodyPlayButtonsUI();
+      const soundUrl = await ensureMelodyAudioForItem(it);
+      if (activeMelodyLoadingKey !== key) return;
+      activeMelodyLoadingKey = "";
+      if (!soundUrl) {
+        updateMelodyPlayButtonsUI();
+        showNotice("🎵 เพลง/เสียงพูดนี้ติดล็อกเสียงจาก LINE • กดดูรายละเอียดเพื่อเปิดฟังที่ LINE Melody ได้ครับ");
+        return;
+      }
+      activeMelodyPlayKey = key;
+      updateMelodyPlayButtonsUI();
+      playSoundUrl(soundUrl, (hadErr) => {
+        if (activeMelodyPlayKey === key) activeMelodyPlayKey = "";
+        updateMelodyPlayButtonsUI();
+        if (hadErr) showNotice("⚠️ เล่นเสียงตัวอย่างไม่สำเร็จ ลองกดฟังผ่านหน้า LINE Melody แทนครับ");
+      }, true);
+    }
+
+    function toggleShelfMelodyPlay(shelfKey, itemIdx) {
+      const sh = renderedShelvesMap[shelfKey];
+      const it = sh && sh.items && sh.items[itemIdx];
+      if (it) togglePlayMelodyObj(it);
+    }
+
+    function toggleSearchMelodyPlay(sIdx) {
+      const it = liveSearchResults[sIdx];
+      if (it) togglePlayMelodyObj(it);
     }
 
     function initSnow() {
@@ -4730,7 +5010,7 @@
       if (!liveSearchActive && defPanel) defPanel.style.display = "block";
       renderCatalogTabs();
       renderCatalogGrid();
-      const apiCat = mainCat === "อิโมจิ" ? "emoji" : (mainCat === "ธีม" ? "theme" : "sticker");
+      const apiCat = mainCat === "อิโมจิ" ? "emoji" : (mainCat === "ธีม" ? "theme" : (mainCat === "เพลงไลน์" ? "melody" : "sticker"));
       loadLiveShelvesForTab(apiCat);
     }
 
@@ -4753,6 +5033,9 @@
         try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
         activeAudio = null;
       }
+      activeMelodyPlayKey = "";
+      activeMelodyLoadingKey = "";
+      updateMelodyPlayButtonsUI();
     }
 
     /* =========================================================
@@ -4954,12 +5237,26 @@
             { name: "ธีมบราวน์ & โคนี่ คลาสสิก", c: 150, p: 60, storePriceThb: 99, priceVerified: true, cat: "ธีม", productId: "d93c073e-fcca-440b-93f6-e7e45a7645fa", isNewBadge: true, imgUrl: "https://shop.line-scdn.net/themeshop/v1/products/d9/3c/07/d93c073e-fcca-440b-93f6-e7e45a7645fa/1/ANDROID/th/preview_001_720x1232.png" }
           ]
         }
+      ],
+      melody: [
+        {
+          key: "melody_weekly_top",
+          title: "เมโลดี้ฮิต ประจำสัปดาห์",
+          cat: "เพลงไลน์",
+          items: [
+            { name: "หวง (Calling Version)", artist: "เอิ๊ต ภัทรวี", c: 85, p: 38, storePriceThb: 55, priceVerified: true, cat: "เพลงไลน์", productId: "32520", hasSound: true, lineUrl: "https://melody.line.me/melody/32520", imgUrl: "" },
+            { name: "ขึ้นใจ (Verse)", artist: "Mirrr", c: 85, p: 38, storePriceThb: 55, priceVerified: true, cat: "เพลงไลน์", productId: "83896", hasSound: true, lineUrl: "https://melody.line.me/melody/83896", imgUrl: "" },
+            { name: "ห้ามใจไม่อยู่ (Hook)", artist: "Season Five, BELL WARISARA", c: 85, p: 38, storePriceThb: 55, priceVerified: true, cat: "เพลงไลน์", productId: "56574", hasSound: true, lineUrl: "https://melody.line.me/melody/56574", imgUrl: "" },
+            { name: "ว่าไงว่าตาม", artist: "Bedroom Audio", c: 85, p: 38, storePriceThb: 55, priceVerified: true, cat: "เพลงไลน์", productId: "68961", hasSound: true, lineUrl: "https://melody.line.me/melody/68961", imgUrl: "" },
+            { name: "หัวใจมีสายเรียกซ้อน", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, priceVerified: true, cat: "เพลงไลน์", productId: "39448", hasSound: true, lineUrl: "https://melody.line.me/melody/39448", imgUrl: "" }
+          ]
+        }
       ]
     };
 
-    let liveShelvesData = { sticker: null, emoji: null, theme: null };
-    let liveShelvesLoading = { sticker: false, emoji: false, theme: false };
-    let liveShelvesFailed = { sticker: false, emoji: false, theme: false };
+    let liveShelvesData = { sticker: null, emoji: null, theme: null, melody: null };
+    let liveShelvesLoading = { sticker: false, emoji: false, theme: false, melody: false };
+    let liveShelvesFailed = { sticker: false, emoji: false, theme: false, melody: false };
     let shelfExtraState = {}; // { [shelfKey]: { items: [], page: 0, hasMore: true, loading: false } }
     let renderedShelvesMap = {};
     let activeShelfViewKey = "";
@@ -4989,15 +5286,16 @@
     const TAB_SHELF_KEYS = {
       sticker: ["sticker_official", "sticker_creators", "sticker_new"],
       emoji: ["emoji_official", "emoji_creators", "emoji_new"],
-      theme: ["theme_official_top", "theme_creators_top", "theme_official_new", "theme_creators_new"]
+      theme: ["theme_official_top", "theme_creators_top", "theme_official_new", "theme_creators_new"],
+      melody: ["melody_weekly_top", "melody_ost_top", "melody_inter_top"]
     };
 
     function hydrateShelvesFromLocalCache() {
       try {
-        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v5") || "null");
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v6") || "null");
         if (!raw || typeof raw !== "object") return;
         const now = Date.now();
-        for (const k of ["sticker", "emoji", "theme"]) {
+        for (const k of ["sticker", "emoji", "theme", "melody"]) {
           const entry = raw[k];
           if (entry && Array.isArray(entry.shelves) && entry.shelves.length && (now - Number(entry.at || 0) < 12 * 3600 * 1000)) {
             liveShelvesData[k] = entry.shelves;
@@ -5008,16 +5306,16 @@
 
     function persistShelfCache(k, shelves) {
       try {
-        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v5") || "{}") || {};
+        const raw = JSON.parse(localStorage.getItem("ks_shelves_cache_v6") || "{}") || {};
         raw[k] = { shelves, at: Date.now() };
-        localStorage.setItem("ks_shelves_cache_v5", JSON.stringify(raw));
+        localStorage.setItem("ks_shelves_cache_v6", JSON.stringify(raw));
       } catch (_) {}
     }
 
-    const liveShelvesFreshFetched = { sticker: false, emoji: false, theme: false };
+    const liveShelvesFreshFetched = { sticker: false, emoji: false, theme: false, melody: false };
 
     async function loadLiveShelvesForTab(apiCat, force = false) {
-      const k = (apiCat === "emoji" || apiCat === "theme") ? apiCat : "sticker";
+      const k = (apiCat === "emoji" || apiCat === "theme" || apiCat === "melody") ? apiCat : "sticker";
       if (!force && (liveShelvesFreshFetched[k] || liveShelvesLoading[k])) return;
       liveShelvesLoading[k] = true;
       liveShelvesFailed[k] = false;
@@ -5071,17 +5369,18 @@
       const mainTabs = [
         { k: "สติกเกอร์", label: "สติกเกอร์" },
         { k: "อิโมจิ", label: "อิโมจิ" },
-        { k: "ธีม", label: "ธีม LINE" }
+        { k: "ธีม", label: "ธีม LINE" },
+        { k: "เพลงไลน์", label: "🎵 เมโลดี้" }
       ];
       document.getElementById("catTabsRow").innerHTML = mainTabs.map(t =>
         `<button type="button" class="cat-main-btn ${catMain === t.k ? "active" : ""}" onclick="switchCatalogMain('${t.k}')">${t.label}</button>`
       ).join("");
       const totalBadge = document.getElementById("catalogTotalCountBadge");
-      if (totalBadge) totalBadge.textContent = "มีครบทุกแบบ";
+      if (totalBadge) totalBadge.textContent = "มีครบ 4 หมวด";
     }
 
     function getActiveTabShelvesList() {
-      const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : "sticker");
+      const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : (catMain === "เพลงไลน์" ? "melody" : "sticker"));
       const shopCatItems = catalogItems.filter(it => it && normalizeItemCat(it.cat) === catMain);
       const remoteShelves = Array.isArray(liveShelvesData[apiCat])
         ? liveShelvesData[apiCat]
@@ -5142,7 +5441,7 @@
     function renderCatalogGrid() {
       const host = document.getElementById("catalogShelvesHost");
       if (!host) return;
-      const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : "sticker");
+      const apiCat = catMain === "อิโมจิ" ? "emoji" : (catMain === "ธีม" ? "theme" : (catMain === "เพลงไลน์" ? "melody" : "sticker"));
       const shelves = getActiveTabShelvesList();
       renderedShelvesMap = {};
       for (const sh of shelves) renderedShelvesMap[sh.key] = sh;
@@ -5169,17 +5468,43 @@
       }
 
       const shelvesHtml = shelves.map(sh => {
-        const isTheme = normalizeItemCat(sh.cat) === "ธีม";
+        const normShCat = normalizeItemCat(sh.cat);
+        const isTheme = normShCat === "ธีม";
+        const isMelody = normShCat === "เพลงไลน์";
         const rowItems = sh.items.slice(0, 14);
         const cardsHtml = rowItems.map((item, iIdx) => {
           const pr = resolveItemCoinsAndPrice(item);
           const pid = resolveProductIdFromItem(item);
           const coverSrc = item.imgUrl || item.animUrl || "";
-          const showN = Boolean(item.isNewBadge || sh.isNew || item.badgeType === "new");
-          const icoOverlay = isTheme ? "" : buildShelfIconOverlay(item);
+          const showN = !isMelody && Boolean(item.isNewBadge || sh.isNew || item.badgeType === "new");
+          const icoOverlay = (isTheme || isMelody) ? "" : buildShelfIconOverlay(item);
 
           const showStrike = Boolean(item.priceVerified && pr.thb > pr.p);
           const priceHtml = `${showStrike ? `<span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">${pr.thb}฿</span>` : ""}<span class="ls-scard-price">${pr.p}฿</span>`;
+
+          if (isMelody) {
+            const mKey = getMelodyItemKey(item);
+            const isPlaying = activeMelodyPlayKey === mKey;
+            const isLoading = activeMelodyLoadingKey === mKey;
+            const coverHtml = coverSrc
+              ? `<img src="${coverSrc}" loading="lazy" onerror="this.outerHTML='<div class=\'melody-cover-fallback\'>🎵</div>'" alt="${escHtml(item.name)}" />`
+              : `<div class="melody-cover-fallback">🎵</div>`;
+            return `
+              <div class="ls-scard is-melody" onclick="openShelfItemDetail('${escHtml(sh.key)}', ${iIdx})">
+                <div class="ls-scard-thumb">
+                  <span class="melody-cat-pill">🎵 เมโลดี้</span>
+                  ${coverHtml}
+                  <button type="button" class="melody-play-fab ${isPlaying ? "playing" : ""}" data-mel-key="${escHtml(mKey)}" onclick="event.stopPropagation();toggleShelfMelodyPlay('${escHtml(sh.key)}', ${iIdx})" title="กดฟังเสียงเพลงจริง">${isLoading ? "…" : (isPlaying ? "❚❚" : "▶")}</button>
+                </div>
+                <div class="ls-scard-name">${escHtml(cleanShelfTitle(item.name))}</div>
+                <div class="melody-artist-txt">${escHtml(item.artist || "LINE MELODY")}</div>
+                <div class="ls-scard-foot">
+                  <div>${priceHtml}</div>
+                  <button type="button" class="ls-mini-add" onclick="event.stopPropagation();addShelfItemToCart('${escHtml(sh.key)}', ${iIdx})" title="ใส่ตะกร้า">+</button>
+                </div>
+              </div>
+            `;
+          }
 
           if (sh.layout === "rec") {
             return `
@@ -5392,6 +5717,7 @@
       items.push({
         draftId: "di_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
         name: cleanShelfTitle(it.name),
+        artist: String(it.artist || "").trim().slice(0, 60),
         c: pr.c,
         p: pr.p,
         storePriceThb: pr.thb,
@@ -5536,7 +5862,9 @@
       const mediaStage = document.getElementById("pdMediaStage");
       const packWrap = document.getElementById("pdPackWrap");
       const themeWrap = document.getElementById("pdThemeWrap");
+      const melodyWrap = document.getElementById("pdMelodyWrap");
       const packGrid = document.getElementById("pdPackGrid");
+      if (melodyWrap) melodyWrap.style.display = "none";
 
       const relRevs = allReviews.filter(r => r && r.productName && r.productName.includes(it.name.slice(0, 12)));
       document.getElementById("pdReviewsBox").innerHTML = relRevs.length
@@ -5545,6 +5873,56 @@
         : `<div style="font-size:12px;color:#64748B;text-align:center;">ลูกค้าที่สั่งซื้อและได้รับของขวัญแล้ว สามารถเขียนรีวิวได้ทันทีหลังจัดส่งสำเร็จ</div>`;
 
       openM("productDetailModal");
+
+      // โหมดเพลงไลน์ (LINE Melody): แสดงปกเพลง + ชื่อศิลปิน + เครื่องเล่นเสียงจริง + ปุ่มเปิดฟังที่ LINE Melody
+      if (normalizeItemCat(it.cat) === "เพลงไลน์") {
+        mediaStage.style.display = "none";
+        packWrap.style.display = "none";
+        themeWrap.style.display = "none";
+        if (melodyWrap) melodyWrap.style.display = "block";
+
+        const renderMelodyModalStage = () => {
+          const stEl = document.getElementById("pdMelodyStage");
+          if (!stEl) return;
+          const mKey = getMelodyItemKey(it);
+          const isPlaying = activeMelodyPlayKey === mKey;
+          const isLoading = activeMelodyLoadingKey === mKey;
+          const coverHtml = it.imgUrl
+            ? `<img src="${it.imgUrl}" onerror="this.outerHTML='<div class=\'melody-cover-fallback\'>🎵</div>'" alt="${escHtml(it.name)}" />`
+            : `<div class="melody-cover-fallback">🎵</div>`;
+          const lineHref = it.lineUrl || (resolvedPid && /^\d+$/.test(resolvedPid) ? `https://melody.line.me/melody/${resolvedPid}` : `https://melody.line.me/search?q=${encodeURIComponent(it.name || "")}`);
+          const srcNote = it.soundUrl
+            ? (it.soundSource === "itunes" ? "🎧 เสียงเพลงต้นฉบับตัวอย่างจริง 30 วินาที (iTunes TH)" : "🎧 เสียงตัวอย่างจริงจาก LINE Melody")
+            : "⏳ กดปุ่มฟังด้านล่างเพื่อโหลดตัวอย่างเสียงจริง หรือเปิดฟังที่หน้า LINE Melody";
+          stEl.innerHTML = `
+            <div class="melody-stage-top">
+              <div class="melody-stage-art">${coverHtml}</div>
+              <div style="flex:1;min-width:0;">
+                <span style="display:inline-block;background:rgba(254,240,138,0.2);border:1px solid rgba(254,240,138,0.5);color:#FEF08A;font-family:'Prompt',sans-serif;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:5px;">🎵 LINE MELODY • เสียงเรียกเข้า/รอสาย</span>
+                <div class="font-head" style="font-size:15.5px;font-weight:700;color:#FFFFFF;line-height:1.3;">${escHtml(it.name)}</div>
+                <div style="font-size:12.5px;color:#CBD5E1;margin-top:2px;">ศิลปิน: <b style="color:#FEF08A;">${escHtml(it.artist || "LINE MELODY")}</b></div>
+                <div style="font-size:11px;color:#A7F3D0;margin-top:4px;">${srcNote}</div>
+              </div>
+            </div>
+            <div class="melody-player-bar">
+              <button type="button" class="melody-play-btn ${isPlaying ? "playing" : ""}" data-mel-key="${escHtml(mKey)}" onclick="togglePlayMelodyObj(activeDetailItemObj)">${isLoading ? "⏳ กำลังโหลดเสียงเพลงจริง..." : (isPlaying ? "⏸ หยุดฟังชั่วคราว" : "▶ กดฟังเสียงตัวอย่างเพลงจริง")}</button>
+              <a class="melody-open-line-btn" href="${escHtml(lineHref)}" target="_blank" rel="noopener noreferrer">เปิดหน้า LINE Melody ↗</a>
+            </div>
+          `;
+        };
+
+        renderMelodyModalStage();
+        if (!it.soundUrl || !it.imgUrl) {
+          ensureMelodyAudioForItem(it).then(() => {
+            if (activeDetailItemObj === it) {
+              renderMelodyModalStage();
+              renderModalPriceUI();
+              renderCatalogGrid();
+            }
+          });
+        }
+        return;
+      }
 
       // โหมดธีม: แสดงภาพตัวอย่างธีมจริงครบ 5 หน้าจอจาก LINE CDN (ไม่ใช้ภาพปลอม SVG!)
       if (normalizeItemCat(it.cat) === "ธีม") {
@@ -7206,6 +7584,7 @@
 
       const serializeItem = (it) => ({
         name: it.name,
+        artist: it.artist || "",
         c: Number(it.c),
         cat: it.cat,
         free: Boolean(it.free),
@@ -8937,11 +9316,12 @@
     function buildProductCardHtml(item, onOpenExpr, onAddExpr, badgeOverride = "") {
       const normCat = normalizeItemCat(item.cat);
       const isTheme = normCat === "ธีม";
+      const isMelody = normCat === "เพลงไลน์";
       const _cpr = resolveItemCoinsAndPrice(item);
       const shopPrice = _cpr.p;
       const orig = _cpr.thb;
       const saved = Math.max(0, orig - shopPrice);
-      const hint = isTheme ? "ดูธีมครบ 5 หน้าจอ" : "แตะลองเล่นครบทุกตัว";
+      const hint = isTheme ? "ดูธีมครบ 5 หน้าจอ" : (isMelody ? "🎵 แตะฟังเสียงเพลงจริง" : "แตะลองเล่นครบทุกตัว");
       const coverSrc = item.animUrl || item.imgUrl || "";
       const fallbackSrc = item.imgUrl || "";
       const soundBadge = (item.hasSound || item.soundUrl)
@@ -8952,7 +9332,11 @@
         : "";
       const artContent = isTheme
         ? `<div class="theme-phone-frame"><img src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}" alt="${escHtml(item.name)}" /></div>`
-        : `<img src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`;
+        : (isMelody
+          ? (coverSrc
+            ? `<img src="${coverSrc}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" onerror="this.outerHTML='<div class=\'melody-cover-fallback\'>🎵</div>'" alt="${escHtml(item.name)}" />`
+            : `<div class="melody-cover-fallback">🎵</div>`)
+          : `<img src="${coverSrc}" loading="lazy" onerror="if(this.src!=='${fallbackSrc}'){this.src='${fallbackSrc}';}else{this.style.opacity=0.2;}" alt="${escHtml(item.name)}" />`);
       const badgeTxt = badgeOverride || `${item.badgeType === "hot" ? "ยอดฮิต" : "มาใหม่"} • ${normCat}`;
       return `
         <div class="quick-card">
@@ -9009,6 +9393,142 @@
       if (dp) dp.style.display = "block";
     }
 
+
+    // =========================================================
+    // CUSTOMER LINK CHECKER (วางลิงก์ LINE Store / แอป LINE / LINE Melody -> ดูราคา & สั่งซื้อ)
+    // =========================================================
+    let lastCheckedLinkItem = null;
+
+    function clearCustomerLinkBox() {
+      lastCheckedLinkItem = null;
+      const inp = document.getElementById("custLinkIn");
+      const clr = document.getElementById("custLinkClearBtn");
+      const box = document.getElementById("custLinkResultBox");
+      if (inp) inp.value = "";
+      if (clr) clr.style.display = "none";
+      if (box) { box.className = "link-result-box"; box.innerHTML = ""; }
+    }
+
+    async function checkLineLinkPrice() {
+      const inp = document.getElementById("custLinkIn");
+      const btn = document.getElementById("custLinkBtn");
+      const clr = document.getElementById("custLinkClearBtn");
+      const box = document.getElementById("custLinkResultBox");
+      const raw = (inp ? inp.value : "").trim();
+      if (!raw) {
+        return showNotice("⚠️ กรุณาวางลิงก์จาก LINE Store, แอป LINE หรือ LINE Melody ก่อนครับ", true);
+      }
+      if (!/(?:line\.me|lin\.ee)/i.test(raw)) {
+        if (box) {
+          box.className = "link-result-box show err";
+          box.innerHTML = "⚠️ รองรับเฉพาะลิงก์จาก <b>store.line.me</b>, <b>line.me</b>, <b>lin.ee</b> และ <b>melody.line.me</b> เท่านั้นครับ";
+        }
+        return;
+      }
+
+      if (clr) clr.style.display = "inline-block";
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังดึงข้อมูลและราคาจากสโตร์ไทย..."; }
+      if (box) {
+        box.className = "link-result-box show";
+        box.innerHTML = `<div style="text-align:center;padding:12px;font-size:12.5px;color:#14452F;font-weight:600;">⏳ กำลังตรวจสอบราคาจริงจากสโตร์ไทยให้ครับ...<div class="scan-progress-bar" style="max-width:210px;margin:7px auto 0;"></div></div>`;
+      }
+
+      try {
+        const res = await apiFetch("/line-meta", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: raw })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          if (box) {
+            box.className = "link-result-box show err";
+            box.innerHTML = `❌ ${escHtml((data && data.error) || "ไม่สามารถอ่านลิงก์นี้ได้ ลองคัดลอกลิงก์หน้าสินค้าจาก LINE อีกครั้งครับ")}`;
+          }
+          return;
+        }
+
+        const normCat = normalizeItemCat(data.cat || "สติกเกอร์");
+        const itemObj = {
+          name: cleanShelfTitle(data.title || data.name || "สินค้า LINE"),
+          artist: data.artist || "",
+          cat: normCat,
+          c: Number(data.coins || data.c || (normCat === "ธีม" ? 150 : (normCat === "เพลงไลน์" ? 85 : 50))),
+          p: Number(data.shopPrice || data.p || 0),
+          storePriceThb: Number(data.storePriceThb || 0),
+          rawPriceText: data.rawPriceText || "",
+          priceVerified: Boolean(data.priceVerified !== false),
+          priceIsThb: Boolean(data.priceIsThb !== false),
+          webPricing: true,
+          productId: String(data.productId || ""),
+          lineUrl: data.lineUrl || raw,
+          imgUrl: data.image || data.imgUrl || "",
+          animUrl: data.animUrl || "",
+          soundUrl: data.audioUrl || data.soundUrl || "",
+          soundSource: data.soundSource || "",
+          hasAnimation: Boolean(data.hasAnimation),
+          hasSound: Boolean(data.hasSound || normCat === "เพลงไลน์"),
+          stickers: Array.isArray(data.stickers) ? data.stickers : [],
+          themeScreens: Array.isArray(data.themeScreens) ? data.themeScreens : [],
+          desc: data.desc || (data.artist ? `${normCat} • ${data.artist}` : `${normCat} LINE แท้ 100%`)
+        };
+
+        const pr = resolveItemCoinsAndPrice(itemObj);
+        itemObj.c = pr.c;
+        itemObj.p = pr.p;
+        itemObj.storePriceThb = pr.thb;
+        lastCheckedLinkItem = itemObj;
+
+        const isTheme = normCat === "ธีม";
+        const isMelody = normCat === "เพลงไลน์";
+        const thumbHtml = itemObj.imgUrl
+          ? `<img src="${itemObj.imgUrl}" style="width:70px;height:${isTheme ? "96px" : "70px"};object-fit:${isTheme || isMelody ? "cover" : "contain"};border-radius:11px;border:1px solid #CBD5E1;background:#F8FAFC;flex-shrink:0;" onerror="this.style.opacity=0.25" alt="" />`
+          : `<div style="width:70px;height:70px;border-radius:11px;background:#14452F;color:#FEF08A;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">${isMelody ? "🎵" : "🎁"}</div>`;
+
+        const saved = Math.max(0, pr.thb - pr.p);
+        if (box) {
+          box.className = "link-result-box show";
+          box.innerHTML = `
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;">
+              ${thumbHtml}
+              <div style="flex:1;min-width:0;">
+                <span style="display:inline-block;font-family:'Prompt',sans-serif;font-size:10px;font-weight:700;background:#ECFDF5;color:#14452F;border:1px solid #A7F3D0;padding:1px 8px;border-radius:999px;margin-bottom:3px;">${escHtml(normCat)} • ${pr.c} เหรียญ</span>
+                <div class="font-head" style="font-size:13.5px;font-weight:700;color:#0F172A;line-height:1.3;">${escHtml(itemObj.name)}</div>
+                ${itemObj.artist ? `<div style="font-size:11.5px;color:#475569;margin-top:1px;">ศิลปิน: ${escHtml(itemObj.artist)}</div>` : ""}
+                <div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                  ${pr.thb > pr.p ? `<span class="rate-old-txt" style="font-size:11.5px;">เว็บ ${pr.thb}฿</span>` : ""}
+                  <b class="font-head" style="color:#B91C1C;font-size:18px;line-height:1;">${pr.p} บาท</b>
+                  ${saved > 0 ? `<span class="rate-save-pill">ประหยัด ${saved}฿</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;">
+              <button type="button" class="btn-outline" style="padding:8px 6px;font-size:11.5px;" onclick="openLinkPreviewDetail()">${isMelody ? "🎵 ฟังเสียง" : (isTheme ? "👁️ ดูธีม" : "👁️ ลองเล่น")}</button>
+              <button type="button" class="btn-outline" style="padding:8px 6px;font-size:11.5px;border-color:#14452F;" onclick="addLinkPreviewToCart(false)">+ ใส่ตะกร้า</button>
+              <button type="button" class="btn-pay" style="padding:8px 6px;font-size:11.8px;" onclick="addLinkPreviewToCart(true)">💳 สั่งซื้อเลย</button>
+            </div>
+          `;
+        }
+        playChime(true);
+      } catch (_) {
+        if (box) {
+          box.className = "link-result-box show err";
+          box.innerHTML = "⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ชั่วคราว กรุณาลองกดใหม่อีกครั้งครับ";
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "🔎 ดูราคา & ตัวอย่างสินค้า"; }
+      }
+    }
+
+    function openLinkPreviewDetail() {
+      if (lastCheckedLinkItem) openProductDetailObj(lastCheckedLinkItem);
+    }
+
+    function addLinkPreviewToCart(openPayAfter = false) {
+      if (!lastCheckedLinkItem) return;
+      addItemObjToCart(lastCheckedLinkItem, openPayAfter);
+    }
+
     function renderLiveSearchCatTabs() {
       const row = document.getElementById("liveSearchCatRow");
       if (!row) return;
@@ -9016,7 +9536,8 @@
         { k: "all", lbl: "ทั้งหมด" },
         { k: "sticker", lbl: "สติกเกอร์" },
         { k: "emoji", lbl: "อิโมจิ" },
-        { k: "theme", lbl: "ธีม LINE" }
+        { k: "theme", lbl: "ธีม LINE" },
+        { k: "melody", lbl: "🎵 เมโลดี้" }
       ];
       row.innerHTML = cats.map(c =>
         `<button type="button" class="ls-scat-btn ${liveSearchCat === c.k ? "active" : ""}" onclick="setLiveSearchCat('${c.k}')">${c.lbl}</button>`
@@ -9073,7 +9594,12 @@
       const q = (inp ? inp.value : "").trim();
       if (!q) return clearLiveLineSearch();
       if (/(?:https?:\/\/|line\.me|lin\.ee)/i.test(q)) {
-        return showNotice("⚠️ กรุณาพิมพ์ชื่อลายที่ต้องการค้นหาครับ (ไม่รองรับการวางลิงก์)", true);
+        const lIn = document.getElementById("custLinkIn");
+        if (lIn) lIn.value = q;
+        if (inp) inp.value = "";
+        const lCard = document.getElementById("linkOrderCard");
+        if (lCard) lCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        return checkLineLinkPrice();
       }
 
       liveSearchActive = true;
@@ -9091,7 +9617,7 @@
 
       // 1) แสดงผลที่ตรงในแคตตาล็อกร้านทันที (0ms)
       const qLow = q.toLowerCase();
-      const catFilterMap = { sticker: "สติกเกอร์", emoji: "อิโมจิ", theme: "ธีม" };
+      const catFilterMap = { sticker: "สติกเกอร์", emoji: "อิโมจิ", theme: "ธีม", melody: "เพลงไลน์" };
       const targetCat = catFilterMap[liveSearchCat] || "";
       const localHits = catalogItems
         .filter(it => {
@@ -9595,7 +10121,7 @@
       for (const it of catalogItems) {
         pushOne(it, "⭐ แนะนำสำหรับคุณ");
       }
-      for (const tabKey of ["sticker", "emoji", "theme"]) {
+      for (const tabKey of ["sticker", "emoji", "theme", "melody"]) {
         const shelves = Array.isArray(liveShelvesData[tabKey]) ? liveShelvesData[tabKey] : [];
         for (const sh of shelves) {
           for (const it of (sh && Array.isArray(sh.items) ? sh.items : [])) {
@@ -9635,10 +10161,10 @@
 
     async function loadAllShelvesForAdminPricing(forceFresh = false) {
       const btn = document.getElementById("admLoadAllShelvesPriceBtn");
-      if (btn) { btn.disabled = true; btn.textContent = forceFresh ? "⏳ กำลังล้างแคช & ดึงราคาจริง..." : "⏳ กำลังโหลดครบ 3 หมวด..."; }
+      if (btn) { btn.disabled = true; btn.textContent = forceFresh ? "⏳ กำลังล้างแคช & ดึงราคาจริง..." : "⏳ กำลังโหลดครบ 4 หมวด..."; }
       try {
         if (forceFresh) {
-          try { localStorage.removeItem("ks_shelves_cache_v5"); } catch (_) {}
+          try { localStorage.removeItem("ks_shelves_cache_v6"); } catch (_) {}
           try {
             await apiFetch("/admin/clear-price-cache", {
               method: "POST",
@@ -9648,6 +10174,7 @@
           liveShelvesFreshFetched.sticker = false;
           liveShelvesFreshFetched.emoji = false;
           liveShelvesFreshFetched.theme = false;
+          liveShelvesFreshFetched.melody = false;
         }
         if (forceFresh) {
           await runAdminRefreshShopPrices(true);
@@ -9655,11 +10182,12 @@
         await Promise.all([
           loadLiveShelvesForTab("sticker", forceFresh),
           loadLiveShelvesForTab("emoji", forceFresh),
-          loadLiveShelvesForTab("theme", forceFresh)
+          loadLiveShelvesForTab("theme", forceFresh),
+          loadLiveShelvesForTab("melody", forceFresh)
         ]);
         renderAdminWebPriceMapList();
         renderAdminPricingItemsList();
-        showNotice("✅ อัปเดตราคาจริงครบทุกโหมด (แนะนำสำหรับคุณ + สติกเกอร์ + อิโมจิ + ธีม) แล้วครับ!");
+        showNotice("✅ อัปเดตราคาจริงครบทุกโหมด (แนะนำ + สติกเกอร์ + อิโมจิ + ธีม + เพลงไลน์) แล้วครับ!");
       } catch (_) {}
       if (btn) { btn.disabled = false; btn.textContent = "🔄 ล้างแคช & ดึงราคาใหม่ครบทุกหมวด"; }
     }
@@ -9676,8 +10204,9 @@
 
       box.innerHTML = tiers.map(thb => {
         const k = String(thb);
-        const curVal = Number(admDraftWebMap[k] || resolveWebThbToShopPrice(thb, normCat) || 20);
-        const oldVal = Number(shopWebPriceMap[k] || resolveWebThbToShopPrice(thb, normCat) || 20);
+        const tierCatHint = thb === 55 ? "เพลงไลน์" : "สติกเกอร์";
+        const curVal = Number(admDraftWebMap[k] || resolveWebThbToShopPrice(thb, tierCatHint) || 20);
+        const oldVal = Number(shopWebPriceMap[k] || resolveWebThbToShopPrice(thb, tierCatHint) || 20);
         const count = allItems.filter(x => x.effThb === thb).length;
         const isChk = admCheckedTiers.has(k);
         return `
@@ -9794,7 +10323,7 @@
         if (admPriceThbFilter !== "all" && String(it.effThb) !== String(admPriceThbFilter)) return false;
         if (admPriceCatFilter === "rec" && !it.isRec) return false;
         if (admPriceCatFilter === "custom" && !it.isCustom) return false;
-        if (["สติกเกอร์", "อิโมจิ", "ธีม"].includes(admPriceCatFilter) && it.cat !== admPriceCatFilter) return false;
+        if (["สติกเกอร์", "อิโมจิ", "ธีม", "เพลงไลน์"].includes(admPriceCatFilter) && it.cat !== admPriceCatFilter) return false;
         if (q && !it.name.toLowerCase().includes(q) && !it.pid.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -9828,6 +10357,7 @@
           { k: "สติกเกอร์", lbl: "สติกเกอร์" },
           { k: "อิโมจิ", lbl: "อิโมจิ" },
           { k: "ธีม", lbl: "ธีม" },
+          { k: "เพลงไลน์", lbl: "🎵 เมโลดี้" },
           { k: "custom", lbl: `✏️ แก้เอง (${all.filter(x => x.isCustom).length})` }
         ];
         catRow.innerHTML = cTabs.map(c =>
@@ -10053,10 +10583,11 @@
       loadShopConfig();
       loadLiveCatalog();
       loadLiveShelvesForTab("sticker");
-      // โหลดแท็บอิโมจิ & ธีมรอไว้ในเบื้องหลังเงียบๆ เพื่อให้กดสลับแท็บเปิดขึ้นทันที!
+      // โหลดแท็บอิโมจิ ธีม และเมโลดี้รอไว้ในเบื้องหลังเงียบๆ เพื่อให้กดสลับแท็บเปิดขึ้นทันที!
       setTimeout(() => {
         loadLiveShelvesForTab("emoji");
         loadLiveShelvesForTab("theme");
+        loadLiveShelvesForTab("melody");
       }, 1200);
       loadReviews();
       pollActiveOrders();
