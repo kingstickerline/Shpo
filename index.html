@@ -2,6 +2,405 @@
 <html lang="th">
 <!-- Kingstickerline_sofast Latest Build (2026-12-19: No Auto-Promo, Lock-Amount QR, 2nd Slip Fix) -->
 <head>
+  <!-- ===== Kingsticker Telegram Admin Mini App (?admin=1) ===== -->
+<style id="kaGuardStyle">
+  html.ka-on { background: #0B2A1C !important; overflow: hidden !important; }
+  html.ka-on body { margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+  html.ka-on body > *:not(#kaRoot) { display: none !important; }
+  #kaRoot { position: fixed; inset: 0; z-index: 999999; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #F3F6F4; color: #0F172A; font-family: 'IBM Plex Sans Thai', -apple-system, sans-serif; font-size: 14px; padding-bottom: 84px; box-sizing: border-box; }
+  #kaRoot * { box-sizing: border-box; }
+  #kaRoot .ka-top { position: sticky; top: 0; z-index: 20; background: linear-gradient(135deg, #0B2A1C, #14452F 70%, #1C5A3D); color: #FFF; padding: 11px 14px; border-bottom: 1.5px solid rgba(212,175,55,.65); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #kaRoot .ka-wrap { max-width: 560px; margin: 0 auto; padding: 12px; }
+  #kaRoot .ka-card { background: #FFF; border: 1px solid #DCE7E0; border-radius: 15px; padding: 13px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+  #kaRoot .ka-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; color: #0F291E; margin-bottom: 8px; }
+  #kaRoot .ka-kpi-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  #kaRoot .ka-kpi { background: #FFF; border: 1px solid #DCE7E0; border-radius: 14px; padding: 10px 12px; }
+  #kaRoot .ka-kv { font-size: 18px; font-weight: 800; color: #14452F; }
+  #kaRoot .ka-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #kaRoot .ka-g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  #kaRoot .ka-g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  #kaRoot input, #kaRoot select, #kaRoot textarea { width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 13px; background: #FFF; color: #0F172A; }
+  #kaRoot .ka-btn { border: none; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  #kaRoot .ka-p { background: #14452F; color: #FFF; }
+  #kaRoot .ka-r { background: #B91C1C; color: #FFF; }
+  #kaRoot .ka-b { background: #1D4ED8; color: #FFF; }
+  #kaRoot .ka-o { background: #F8FAFC; color: #14452F; border: 1.5px solid #CBD5E1; }
+  #kaRoot .ka-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+  #kaRoot .ka-row { display: flex; align-items: center; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; padding: 8px; margin-bottom: 6px; }
+  #kaRoot .ka-img { width: 44px; height: 44px; border-radius: 8px; object-fit: contain; background: #FFF; border: 1px solid #E2E8F0; flex-shrink: 0; }
+  #kaRoot .ka-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #FFF; border-top: 1px solid #DCE7E0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  #kaRoot .ka-nb { border: none; background: none; color: #64748B; font: inherit; font-size: 10.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+  #kaRoot .ka-nb.on { color: #14452F; }
+  #kaRoot .ka-pane { display: none; }
+  #kaRoot .ka-pane.on { display: block; }
+  #kaRoot .ka-toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 99; background: #0B2A1C; color: #FFF; border: 1.5px solid #D4AF37; border-radius: 999px; padding: 8px 16px; font-size: 12.5px; font-weight: 700; display: none; max-width: 92vw; text-align: center; }
+</style>
+<script>
+(function () {
+  var sp = new URLSearchParams(window.location.search);
+  var hs = String(window.location.hash || "");
+  if (sp.get("admin") !== "1" && hs !== "#admin" && hs.indexOf("#admin&") !== 0) return;
+  window.__KS_ADMIN_MODE__ = true;
+  document.documentElement.classList.add("ka-on");
+  document.title = "Kingsticker Admin • Telegram Mini App";
+
+  var APIS = [
+    "https://kingsticker-api.rarkzaza12346.workers.dev",
+    "https://kingstickerline-sofast-api.rarkzaza12346.workers.dev",
+    "https://kingstickerline-api.rarkzaza12346.workers.dev"
+  ];
+  var apiUrl = APIS[0], tg = null, initData = "", st = { cfg: {}, cat: [], map: {}, lucky: {}, promos: [], pend: [], feed: [], feedSrc: "official", draft: null, rep: {} };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function toast(msg, err) {
+    var el = $("kaToast"); if (!el) return;
+    el.textContent = msg; el.style.background = err ? "#991B1B" : "#0B2A1C"; el.style.display = "block";
+    clearTimeout(window._kaT); window._kaT = setTimeout(function () { el.style.display = "none"; }, 2800);
+  }
+  async function api(path, opt) {
+    opt = opt || {};
+    var headers = Object.assign({}, opt.headers || {});
+    if (initData) headers["X-Telegram-Init-Data"] = initData;
+    var list = [apiUrl].concat(APIS.filter(function (u) { return u !== apiUrl; }));
+    var last = null;
+    for (var i = 0; i < list.length; i++) {
+      try {
+        var r = await fetch(list[i] + path, Object.assign({}, opt, { headers: headers }));
+        if (r.status === 404 || r.status >= 500) { last = r; continue; }
+        apiUrl = list[i]; return r;
+      } catch (e) {}
+    }
+    if (last) return last;
+    throw new Error("Network error");
+  }
+  function postJson(path, body) {
+    return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  }
+  function readInitData() {
+    if (window.Telegram && window.Telegram.WebApp) {
+      tg = window.Telegram.WebApp;
+      try { tg.ready(); tg.expand(); } catch (_) {}
+      if (tg.initData) return String(tg.initData);
+    }
+    try {
+      var h = String(window.location.hash || "").replace(/^#/, "");
+      if (h.indexOf("tgWebAppData=") >= 0) return String(new URLSearchParams(h).get("tgWebAppData") || "");
+      return String(new URLSearchParams(window.location.search || "").get("tgWebAppData") || "");
+    } catch (_) { return ""; }
+  }
+
+  function buildShell() {
+    var root = document.createElement("div");
+    root.id = "kaRoot";
+    root.innerHTML =
+      '<div id="kaToast" class="ka-toast"></div>' +
+      '<div id="kaLock" style="display:none;min-height:100vh;padding:28px 18px;text-align:center;background:linear-gradient(160deg,#0B2A1C,#14452F);color:#FFF;">' +
+        '<div style="max-width:360px;margin:18vh auto 0;background:rgba(255,255,255,.08);border:1.5px solid rgba(212,175,55,.6);border-radius:20px;padding:24px 18px;">' +
+          '<div style="font-size:40px;margin-bottom:8px;">🔐</div>' +
+          '<div style="font-size:17px;font-weight:800;color:#FEF08A;margin-bottom:6px;">หลังบ้าน Kingsticker</div>' +
+          '<div id="kaLockMsg" style="font-size:13px;color:#E2F5EC;margin-bottom:14px;">ต้องเปิดผ่านปุ่ม ⚙️ หลังบ้าน ในแอป Telegram เท่านั้นครับ</div>' +
+          '<button class="ka-btn ka-p" style="width:100%;" onclick="location.reload()">🔄 ลองเชื่อมต่อใหม่</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="kaApp" style="display:none;">' +
+        '<div class="ka-top"><div><div style="font-weight:800;font-size:15px;">🛡️ หลังบ้าน Kingsticker</div><div id="kaSub" style="font-size:11px;color:#FEF08A;">กำลังโหลด...</div></div><button class="ka-btn ka-sm" style="background:rgba(255,255,255,.16);color:#FFF;" onclick="KA.boot(true)">🔄 รีเฟรช</button></div>' +
+        '<div class="ka-wrap">' +
+          '<div id="ka_p_home" class="ka-pane on">' +
+            '<div class="ka-kpi-g">' +
+              '<div class="ka-kpi"><div style="font-size:11px;color:#64748B;">💰 ยอดขายวันนี้</div><div id="kaKpiRev" class="ka-kv">0.00฿</div><div id="kaKpiOrd" style="font-size:11px;color:#64748B;">0 ออเดอร์</div></div>' +
+              '<div class="ka-kpi"><div style="font-size:11px;color:#64748B;">⏳ ค้างจัดส่ง</div><div id="kaKpiPend" class="ka-kv" style="color:#B45309;">0 คิว</div><div id="kaKpiCat" style="font-size:11px;color:#64748B;">สินค้า 0 ชุด</div></div>' +
+            '</div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>🏪 สถานะหน้าร้าน</span></div><div class="ka-g3"><button id="kaSt_online" class="ka-btn ka-o" onclick="KA.setSt(\'online\')">🟢 เปิดร้าน</button><button id="kaSt_maintenance" class="ka-btn ka-o" onclick="KA.setSt(\'maintenance\')">🛠️ ปรับปรุง</button><button id="kaSt_closed" class="ka-btn ka-o" onclick="KA.setSt(\'closed\')">🔴 ปิดร้าน</button></div></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>⏳ คิวรอจัดส่ง (<span id="kaPendN">0</span>)</span><button class="ka-btn ka-o ka-sm" onclick="KA.sendSales()">📲 ส่งยอดเข้า TG</button></div><div id="kaPendList"></div></div>' +
+          '</div>' +
+          '<div id="ka_p_sync" class="ka-pane">' +
+            '<div class="ka-card"><div class="ka-hd"><span>🔗 วางลิงก์ LINE เพิ่มสินค้าทันที</span></div><div style="display:flex;gap:6px;margin-bottom:7px;"><input id="kaLinkIn" placeholder="วางลิงก์ store.line.me หรือ line.me/S/..." /><button class="ka-btn ka-p" onclick="KA.scanLink()">🔍 สแกน</button></div><div id="kaLinkPrev" style="display:none;"></div></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>🆕 มาใหม่จาก LINE Store</span><button class="ka-btn ka-o ka-sm" onclick="KA.loadFeed(true)">🔄 เช็กใหม่</button></div><div class="ka-g2" style="margin-bottom:7px;"><button id="kaFs_official" class="ka-btn ka-p ka-sm" onclick="KA.setFeedSrc(\'official\')">⭐ Official</button><button id="kaFs_creators" class="ka-btn ka-o ka-sm" onclick="KA.setFeedSrc(\'creators\')">🎨 Creators</button></div><div class="ka-g2" style="margin-bottom:7px;"><button class="ka-btn ka-p ka-sm" onclick="KA.addAllFeed()">⚡ ลงทั้งหมดที่ยังไม่มี</button><button class="ka-btn ka-o ka-sm" onclick="KA.sendFeedTg()">📲 แจ้งเข้า TG</button></div><div id="kaFeedBox" style="max-height:280px;overflow-y:auto;"></div></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>🤖 ซิงก์ &amp; บำรุงรักษา</span></div><button id="kaSyncBtn" class="ka-btn ka-b" style="width:100%;margin-bottom:7px;" onclick="KA.runSync()">⚡ ดึงลายฮิต+มาใหม่ลงเว็บ (ไทย/อังกฤษ)</button><div class="ka-g2" style="margin-bottom:6px;"><button id="kaRefPBtn" class="ka-btn ka-o ka-sm" onclick="KA.refPrices()">🔄 อัปเดตราคาทั้งร้าน</button><button class="ka-btn ka-o ka-sm" style="color:#B91C1C;" onclick="KA.cleanForeign()">🧹 ล้างภาษาต่างชาติ</button></div><button class="ka-btn ka-o ka-sm" style="width:100%;" onclick="KA.clearCache()">🗑️ ล้างแคชราคาและชั้นวาง</button></div>' +
+          '</div>' +
+          '<div id="ka_p_cat" class="ka-pane">' +
+            '<div class="ka-card"><div class="ka-hd"><span>📦 สินค้าในร้าน (<span id="kaCatN">0</span>)</span></div><input id="kaCatQ" placeholder="🔍 ค้นหาชื่อสินค้า..." oninput="KA.renderCat()" style="margin-bottom:8px;" /><div id="kaCatBox" style="max-height:62vh;overflow-y:auto;"></div></div>' +
+          '</div>' +
+          '<div id="ka_p_price" class="ka-pane">' +
+            '<div class="ka-card"><div class="ka-hd"><span>💰 ตารางราคาเว็บ LINE Store (บาท → ขาย)</span></div><div id="kaPMapBox"></div><button class="ka-btn ka-p" style="width:100%;margin-top:7px;" onclick="KA.savePMap()">💾 บันทึกตารางราคา</button></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>🎁 กล่องสุ่มของขวัญ (%)</span><label style="font-size:12px;"><input id="kaLkOn" type="checkbox" style="width:auto;" /> เปิด</label></div><div class="ka-g4" style="margin-bottom:6px;"><div><small>1฿</small><input id="kaW1" /></div><div><small>2฿</small><input id="kaW2" /></div><div><small>3฿</small><input id="kaW3" /></div><div><small>5฿</small><input id="kaW5" /></div></div><input id="kaLkEnd" placeholder="หมดเขต เช่น 2027-01-05" style="margin-bottom:7px;" /><button class="ka-btn ka-p ka-sm" style="width:100%;" onclick="KA.saveLucky()">💾 บันทึกกล่องสุ่ม</button></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>🎟️ โค้ดส่วนลด</span></div><div class="ka-g2" style="margin-bottom:6px;"><input id="kaPrC" placeholder="โค้ด เช่น HNY2027" /><input id="kaPrD" placeholder="ลดกี่บาท" /></div><div class="ka-g2" style="margin-bottom:7px;"><input id="kaPrM" value="40" placeholder="ขั้นต่ำ" /><input id="kaPrE" value="2027-01-05" placeholder="หมดเขต" /></div><button class="ka-btn ka-p ka-sm" style="width:100%;margin-bottom:8px;" onclick="KA.addPromo()">➕ เพิ่มโค้ดส่วนลด</button><div id="kaPrBox"></div></div>' +
+          '</div>' +
+          '<div id="ka_p_set" class="ka-pane">' +
+            '<div class="ka-card"><div class="ka-hd"><span>⚙️ ประกาศ &amp; ระบบอัตโนมัติ</span></div><input id="kaNotice" placeholder="ข้อความประกาศหน้าร้าน (เว้นว่างได้)" style="margin-bottom:7px;" /><label style="display:flex;justify-content:space-between;padding:5px 0;"><span>🔔 แจ้งเตือนมาใหม่เข้า TG</span><input id="kaNotiNew" type="checkbox" style="width:auto;" /></label><label style="display:flex;justify-content:space-between;padding:5px 0;"><span>🤖 ซิงก์อัตโนมัติทุกคืน</span><input id="kaAutoSy" type="checkbox" style="width:auto;" /></label><label style="display:flex;justify-content:space-between;padding:5px 0 8px;"><span>🎞️ ปักหมุดชุดใหม่ขึ้นสไลด์บน</span><input id="kaAutoPn" type="checkbox" style="width:auto;" /></label><button class="ka-btn ka-p" style="width:100%;" onclick="KA.saveSet()">💾 บันทึกการตั้งค่า</button></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>📢 แจ้งเตือนขึ้นหน้าเว็บลูกค้า</span></div><input id="kaAlOid" placeholder="เลขออเดอร์ เช่น KS123456" style="margin-bottom:6px;" /><textarea id="kaAlMsg" rows="2" placeholder="ข้อความแจ้งลูกค้า..." style="margin-bottom:7px;"></textarea><button class="ka-btn ka-r" style="width:100%;" onclick="KA.sendAlert()">📢 ส่งแจ้งเตือน</button></div>' +
+            '<div class="ka-card"><div class="ka-hd"><span>📊 สรุปยอดขาย</span><button class="ka-btn ka-o ka-sm" onclick="KA.testSys()">🔍 ทดสอบระบบ</button></div><div class="ka-g3" style="margin-bottom:7px;"><button class="ka-btn ka-o ka-sm" onclick="KA.showRep(\'today\')">วันนี้</button><button class="ka-btn ka-o ka-sm" onclick="KA.showRep(\'yesterday\')">เมื่อวาน</button><button class="ka-btn ka-o ka-sm" onclick="KA.showRep(\'month\')">เดือนนี้</button></div><pre id="kaRepPre" style="margin:0;white-space:pre-wrap;font-family:inherit;font-size:12px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px;"></pre><div id="kaHealth" style="margin-top:8px;font-size:12px;"></div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ka-nav">' +
+          '<button id="ka_n_home" class="ka-nb on" onclick="KA.tab(\'home\')"><span>🏠</span><span>หน้าแรก</span></button>' +
+          '<button id="ka_n_sync" class="ka-nb" onclick="KA.tab(\'sync\')"><span>⚡</span><span>ดึงสินค้า</span></button>' +
+          '<button id="ka_n_cat" class="ka-nb" onclick="KA.tab(\'cat\')"><span>📦</span><span>สินค้า</span></button>' +
+          '<button id="ka_n_price" class="ka-nb" onclick="KA.tab(\'price\')"><span>💰</span><span>ราคา/โปร</span></button>' +
+          '<button id="ka_n_set" class="ka-nb" onclick="KA.tab(\'set\')"><span>⚙️</span><span>ตั้งค่า</span></button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(root);
+  }
+
+  function showLock(msg) {
+    $("kaApp").style.display = "none";
+    $("kaLock").style.display = "block";
+    if (msg) $("kaLockMsg").textContent = msg;
+  }
+
+  function renderAll() {
+    var s = (st.cfg && st.cfg.shopStatus) || "online";
+    $("kaSub").textContent = (s === "online" ? "🟢 เปิดร้าน" : (s === "maintenance" ? "🛠️ ปรับปรุง" : "🔴 ปิดร้าน")) + " • " + st.cat.length + " ชุด";
+    ["online", "maintenance", "closed"].forEach(function (k) {
+      var b = $("kaSt_" + k); if (b) b.className = "ka-btn " + (k === s ? "ka-p" : "ka-o");
+    });
+    var ts = (st.rep.today && st.rep.today.stats) || {};
+    $("kaKpiRev").textContent = Number(ts.totalValidRevenue || 0).toFixed(2) + "฿";
+    $("kaKpiOrd").textContent = ((ts.approvedOrders || 0) + (ts.pendingOrders || 0)) + " ออเดอร์";
+    $("kaKpiPend").textContent = st.pend.length + " คิว";
+    $("kaKpiCat").textContent = "สินค้า " + st.cat.length + " ชุด";
+    $("kaPendN").textContent = st.pend.length;
+    $("kaCatN").textContent = st.cat.length;
+
+    $("kaPendList").innerHTML = !st.pend.length
+      ? '<div style="text-align:center;color:#15803D;font-weight:700;padding:8px;">✅ ไม่มีออเดอร์ค้างส่ง</div>'
+      : st.pend.map(function (o) {
+          return '<div class="ka-row" style="flex-direction:column;align-items:stretch;background:#FFFBEB;border-color:#FDE68A;">' +
+            '<div style="display:flex;justify-content:space-between;"><b>#' + esc(o.orderId) + ' • ' + Number(o.total || 0).toFixed(2) + '฿</b><small>' + esc(o.time || "-") + '</small></div>' +
+            '<div style="font-size:12px;">👤 ' + esc(o.lineId || "-") + ' (' + (o.itemCount || 0) + ' ชุด)</div>' +
+            '<div class="ka-g3"><button class="ka-btn ka-p ka-sm" onclick="KA.ordAct(\'' + esc(o.orderId) + '\',\'approve\')">✅ ปิดงาน</button><button class="ka-btn ka-o ka-sm" onclick="KA.ordAct(\'' + esc(o.orderId) + '\',\'friend_err\')">⚠️ เปิด ID</button><button class="ka-btn ka-r ka-sm" onclick="KA.ordAct(\'' + esc(o.orderId) + '\',\'reject\')">❌ ยกเลิก</button></div>' +
+          '</div>';
+        }).join("");
+
+    KA.renderCat();
+    var keys = Object.keys(st.map || {}).map(Number).filter(Number.isFinite).sort(function (a, b) { return a - b; });
+    $("kaPMapBox").innerHTML = keys.map(function (k) {
+      return '<div class="ka-row" style="justify-content:space-between;"><b>เว็บ ' + k + ' THB → ขาย</b><input style="width:82px;text-align:center;font-weight:700;color:#B91C1C;" value="' + esc(st.map[String(k)]) + '" oninput="KA.setMap(\'' + k + '\',this.value)" /></div>';
+    }).join("");
+
+    var w = (st.lucky && st.lucky.weights) || {};
+    $("kaLkOn").checked = st.lucky.enabled !== false;
+    $("kaW1").value = w.w1 != null ? w.w1 : 45; $("kaW2").value = w.w2 != null ? w.w2 : 35; $("kaW3").value = w.w3 != null ? w.w3 : 15; $("kaW5").value = w.w5 != null ? w.w5 : 5;
+    $("kaLkEnd").value = st.lucky.endDate || "2027-01-05";
+    $("kaPrBox").innerHTML = !st.promos.length ? '<div style="text-align:center;color:#64748B;">ยังไม่มีโค้ด</div>' : st.promos.map(function (p, i) {
+      return '<div class="ka-row"><div style="flex:1;"><b>' + esc(p.code) + '</b> ลด ' + p.discount + '฿ <small>(ขั้นต่ำ ' + (p.minOrder || 0) + '฿ • ' + (p.active === false ? "ปิด" : "เปิด") + ')</small></div><button class="ka-btn ka-o ka-sm" onclick="KA.togPr(' + i + ')">' + (p.active === false ? "เปิด" : "ปิด") + '</button><button class="ka-btn ka-r ka-sm" onclick="KA.delPr(' + i + ')">ลบ</button></div>';
+    }).join("");
+
+    $("kaNotice").value = st.cfg.shopNotice || "";
+    $("kaNotiNew").checked = st.cfg.notifyNewLineReleases !== false;
+    $("kaAutoSy").checked = Boolean(st.cfg.autoSyncLineStore);
+    $("kaAutoPn").checked = Boolean(st.cfg.autoPinNewSync);
+    KA.showRep("today");
+  }
+
+  window.KA = {
+    tab: function (t) {
+      ["home", "sync", "cat", "price", "set"].forEach(function (k) {
+        $("ka_p_" + k).classList.toggle("on", k === t);
+        $("ka_n_" + k).classList.toggle("on", k === t);
+      });
+      if (t === "sync" && !st.feed.length) KA.loadFeed(false);
+    },
+    boot: async function (notify) {
+      initData = readInitData();
+      if (!initData) return showLock("กรุณาเปิดหน้านี้ผ่านปุ่ม ⚙️ หลังบ้าน ในแอป Telegram เท่านั้นครับ");
+      try {
+        var r = await api("/admin/bootstrap");
+        var d = await r.json().catch(function () { return null; });
+        if (!r.ok || !d || !d.ok) return showLock((d && d.error) || "ยืนยันตัวตนจาก Telegram ไม่สำเร็จ");
+        st.cfg = d.shopConfig || {}; st.cat = d.catalog || []; st.map = d.webPriceMap || { "31": 20, "41": 35, "55": 38, "65": 40, "75": 50, "85": 55, "99": 60 };
+        st.lucky = d.luckyConfig || {}; st.promos = d.promos || []; st.pend = d.pendingOrders || [];
+        st.rep = { today: d.today, yesterday: d.yesterday, month: d.month };
+        $("kaLock").style.display = "none"; $("kaApp").style.display = "block";
+        renderAll();
+        if (notify) toast("✅ รีเฟรชข้อมูลล่าสุดแล้ว");
+      } catch (e) { showLock("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่"); }
+    },
+    setSt: async function (val) {
+      var r = await postJson("/admin/shop-settings", { shopStatus: val });
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { st.cfg.shopStatus = d.shopStatus; renderAll(); toast("✅ อัปเดตสถานะร้านแล้ว"); }
+    },
+    ordAct: async function (oid, action) {
+      if (action === "reject" && !confirm("ยืนยันยกเลิก #" + oid + "?")) return;
+      var r = await postJson("/admin/order-action", { orderId: oid, action: action });
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { toast("✅ ดำเนินการ #" + oid + " แล้ว"); KA.boot(false); }
+      else toast((d && d.error) || "ทำรายการไม่สำเร็จ", true);
+    },
+    sendSales: async function () {
+      var r = await postJson("/admin/send-daily-sales", {});
+      toast(r.ok ? "📲 ส่งสรุปยอดเข้า Telegram แล้ว" : "ส่งไม่สำเร็จ", !r.ok);
+    },
+    scanLink: async function () {
+      var u = ($("kaLinkIn").value || "").trim();
+      if (!u) return toast("กรุณาวางลิงก์ LINE ก่อน", true);
+      var r = await api("/line-meta?url=" + encodeURIComponent(u));
+      var d = await r.json().catch(function () { return null; });
+      if (!r.ok || !d || !d.ok) return toast((d && d.error) || "อ่านลิงก์ไม่ได้", true);
+      st.draft = { name: d.title, cat: d.cat, c: d.coins, p: d.shopPrice, storePriceThb: d.storePriceThb, productId: d.productId, lineUrl: d.lineUrl, imgUrl: d.image, animUrl: d.animUrl, soundUrl: d.audioUrl, hasAnimation: d.hasAnimation, hasSound: d.hasSound, priceVerified: d.priceVerified };
+      var box = $("kaLinkPrev");
+      box.style.display = "block";
+      box.innerHTML = '<div class="ka-row"><img class="ka-img" src="' + esc(d.image) + '" /><div style="flex:1;min-width:0;"><b>' + esc(d.title) + '</b><div style="font-size:11.5px;color:#64748B;">' + esc(d.cat) + ' • เว็บ ' + d.storePriceThb + '฿ → ขาย ' + d.shopPrice + '฿</div></div></div>' +
+        '<div class="ka-g2"><button class="ka-btn ka-p ka-sm" onclick="KA.addDraft(false)">➕ เพิ่มลงหน้าร้าน</button><button class="ka-btn ka-b ka-sm" onclick="KA.addDraft(true)">🎞️ เพิ่ม + สไลด์บน</button></div>';
+    },
+    addDraft: async function (pin) {
+      if (!st.draft) return;
+      var r = await postJson("/admin/catalog-add", { item: Object.assign({}, st.draft, { showOnTop: pin }), allowUpdate: true });
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { st.cat = d.items || st.cat; $("kaLinkIn").value = ""; $("kaLinkPrev").style.display = "none"; renderAll(); toast("✅ เพิ่มลงร้านเรียบร้อย"); }
+      else toast((d && d.error) || "เพิ่มไม่สำเร็จ", true);
+    },
+    setFeedSrc: function (s) {
+      st.feedSrc = s;
+      $("kaFs_official").className = "ka-btn ka-sm " + (s === "official" ? "ka-p" : "ka-o");
+      $("kaFs_creators").className = "ka-btn ka-sm " + (s === "creators" ? "ka-p" : "ka-o");
+      KA.loadFeed(false);
+    },
+    loadFeed: async function (force) {
+      $("kaFeedBox").innerHTML = '<div style="text-align:center;padding:10px;color:#64748B;">⏳ กำลังดึงรายการมาใหม่...</div>';
+      var r = await api("/admin/line-new-feed?source=" + st.feedSrc + "&cat=all&limit=30" + (force ? "&refresh=1" : ""));
+      var d = await r.json().catch(function () { return null; });
+      st.feed = (r.ok && d && d.items) ? d.items : [];
+      $("kaFeedBox").innerHTML = !st.feed.length ? '<div style="text-align:center;padding:10px;">ไม่พบรายการ</div>' : st.feed.map(function (it, i) {
+        return '<div class="ka-row"><img class="ka-img" src="' + esc(it.imgUrl) + '" /><div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(it.name) + '</div><small style="color:#64748B;">' + esc(it.cat) + ' • ' + it.p + '฿</small></div>' +
+          (it.inShop ? '<span style="font-size:11px;color:#15803D;font-weight:700;">มีแล้ว</span>' : '<button class="ka-btn ka-p ka-sm" onclick="KA.addFeedOne(' + i + ')">+ ลง</button>') + '</div>';
+      }).join("");
+    },
+    addFeedOne: async function (i) {
+      var it = st.feed[i]; if (!it) return;
+      var r = await postJson("/admin/add-from-feed", { item: it, pinToTop: false });
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { it.inShop = true; st.cat = d.items || st.cat; renderAll(); KA.loadFeed(false); toast("✅ เพิ่ม " + it.name + " แล้ว"); }
+    },
+    addAllFeed: async function () {
+      var arr = st.feed.filter(function (x) { return !x.inShop; });
+      if (!arr.length) return toast("ลงครบทุกชุดแล้วครับ");
+      var r = await postJson("/admin/add-from-feed", { items: arr, pinToTop: false });
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { st.cat = d.items || st.cat; renderAll(); KA.loadFeed(false); toast("⚡ เพิ่มลงร้าน " + d.added + " ชุดแล้ว"); }
+    },
+    sendFeedTg: async function () {
+      var r = await postJson("/admin/check-new-telegram", {});
+      toast(r.ok ? "📲 ส่งแจ้งเตือนมาใหม่เข้า TG แล้ว" : "ส่งไม่สำเร็จ", !r.ok);
+    },
+    runSync: async function () {
+      var b = $("kaSyncBtn"); b.disabled = true; b.textContent = "⏳ กำลังดึงสินค้า...";
+      try {
+        var r = await postJson("/admin/sync-line-store", { cat: "all", mode: "both", limit: 24, pinNewToTop: false });
+        var d = await r.json().catch(function () { return null; });
+        if (r.ok && d && d.ok) { st.cat = d.items || st.cat; renderAll(); toast("⚡ เพิ่มใหม่ " + d.added + " • อัปเดต " + (d.updated || 0) + " ชุด"); }
+        else toast((d && d.error) || "ซิงก์ไม่สำเร็จ", true);
+      } finally { b.disabled = false; b.textContent = "⚡ ดึงลายฮิต+มาใหม่ลงเว็บ (ไทย/อังกฤษ)"; }
+    },
+    refPrices: async function () {
+      var b = $("kaRefPBtn"); b.disabled = true; var off = 0, tot = 0;
+      try {
+        while (true) {
+          b.textContent = "⏳ เช็กแล้ว " + tot + "...";
+          var r = await postJson("/admin/refresh-prices", { offset: off, limit: 12 });
+          var d = await r.json().catch(function () { return null; });
+          if (!r.ok || !d || !d.ok) break;
+          st.cat = d.items || st.cat; tot += d.checked || 0;
+          if (!d.hasMore || !d.checked) break;
+          off = d.nextOffset;
+        }
+        renderAll(); toast("🔄 อัปเดตราคาครบ " + tot + " ชุดแล้ว");
+      } finally { b.disabled = false; b.textContent = "🔄 อัปเดตราคาทั้งร้าน"; }
+    },
+    cleanForeign: async function () {
+      if (!confirm("ล้างสินค้าภาษาต่างชาติออกจากร้าน?")) return;
+      var r = await postJson("/admin/catalog-clean-foreign", {});
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { st.cat = d.items || st.cat; renderAll(); toast("🧹 ลบออก " + (d.removedCount || 0) + " ชุด"); }
+    },
+    clearCache: async function () {
+      var r = await postJson("/admin/clear-price-cache", {});
+      toast(r.ok ? "🗑️ ล้างแคชเรียบร้อย" : "ล้างแคชไม่สำเร็จ", !r.ok);
+    },
+    renderCat: function () {
+      var q = ($("kaCatQ") && $("kaCatQ").value || "").trim().toLowerCase();
+      var list = st.cat.map(function (it, idx) { return { it: it, idx: idx }; }).filter(function (x) { return !q || String(x.it.name || "").toLowerCase().indexOf(q) >= 0; });
+      $("kaCatBox").innerHTML = list.slice(0, 100).map(function (x) {
+        var it = x.it;
+        return '<div class="ka-row"><img class="ka-img" src="' + esc(it.imgUrl) + '" /><div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (it.showOnTop ? "🎞️ " : "") + esc(it.name) + '</div><small style="color:#64748B;">' + esc(it.cat) + ' • ' + it.p + '฿</small></div>' +
+          '<button class="ka-btn ka-o ka-sm" onclick="KA.togTop(' + x.idx + ')">' + (it.showOnTop ? "ถอดสไลด์" : "ขึ้นสไลด์") + '</button><button class="ka-btn ka-r ka-sm" onclick="KA.delCat(' + x.idx + ')">ลบ</button></div>';
+      }).join("");
+    },
+    togTop: async function (i) {
+      st.cat[i].showOnTop = !st.cat[i].showOnTop;
+      var r = await postJson("/admin/catalog", { items: st.cat });
+      if (r.ok) { renderAll(); toast("✅ อัปเดตสไลด์บนแล้ว"); }
+    },
+    delCat: async function (i) {
+      if (!confirm("ลบ " + st.cat[i].name + " ?")) return;
+      st.cat.splice(i, 1);
+      var r = await postJson("/admin/catalog", { items: st.cat });
+      if (r.ok) { renderAll(); toast("🗑️ ลบสินค้าแล้ว"); }
+    },
+    setMap: function (k, v) { st.map[k] = Math.max(1, Number(v) || 1); },
+    savePMap: async function () {
+      var r = await postJson("/admin/pricing", { webPriceMap: st.map });
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.ok) { if (d.catalog) st.cat = d.catalog; renderAll(); toast("💾 บันทึกตารางราคาแล้ว"); }
+    },
+    saveLucky: async function () {
+      var luckyConfig = { enabled: $("kaLkOn").checked, endDate: ($("kaLkEnd").value || "2027-01-05").trim(), weights: { w1: Number($("kaW1").value) || 0, w2: Number($("kaW2").value) || 0, w3: Number($("kaW3").value) || 0, w5: Number($("kaW5").value) || 0 } };
+      var r = await postJson("/admin/promos", { luckyConfig: luckyConfig });
+      toast(r.ok ? "💾 บันทึกกล่องสุ่มแล้ว" : "บันทึกไม่สำเร็จ", !r.ok);
+    },
+    addPromo: async function () {
+      var code = ($("kaPrC").value || "").trim().toUpperCase(), disc = Number($("kaPrD").value) || 0;
+      if (code.length < 2 || disc < 1) return toast("กรอกโค้ดและส่วนลดให้ครบ", true);
+      st.promos.unshift({ code: code, discount: disc, minOrder: Number($("kaPrM").value) || 0, endDate: ($("kaPrE").value || "2027-01-05").trim(), maxUses: 0, usedCount: 0, active: true, label: "ส่วนลด " + disc + " บาท" });
+      var r = await postJson("/admin/promos", { promos: st.promos });
+      if (r.ok) { $("kaPrC").value = ""; $("kaPrD").value = ""; renderAll(); toast("➕ เพิ่มโค้ดแล้ว"); }
+    },
+    togPr: async function (i) { st.promos[i].active = st.promos[i].active === false; await postJson("/admin/promos", { promos: st.promos }); renderAll(); },
+    delPr: async function (i) { st.promos.splice(i, 1); await postJson("/admin/promos", { promos: st.promos }); renderAll(); },
+    saveSet: async function () {
+      var r = await postJson("/admin/shop-settings", { shopNotice: ($("kaNotice").value || "").trim(), notifyNewLineReleases: $("kaNotiNew").checked, autoSyncLineStore: $("kaAutoSy").checked, autoPinNewSync: $("kaAutoPn").checked });
+      toast(r.ok ? "💾 บันทึกการตั้งค่าแล้ว" : "บันทึกไม่สำเร็จ", !r.ok);
+    },
+    sendAlert: async function () {
+      var oid = ($("kaAlOid").value || "").trim().toUpperCase(), msg = ($("kaAlMsg").value || "").trim();
+      if (!oid || !msg) return toast("กรอกเลขออเดอร์และข้อความก่อน", true);
+      var r = await postJson("/admin/order-alert", { orderId: oid, message: msg });
+      if (r.ok) { $("kaAlMsg").value = ""; toast("📢 ส่งแจ้งเตือน #" + oid + " แล้ว"); } else toast("ไม่พบออเดอร์ #" + oid, true);
+    },
+    showRep: function (k) { $("kaRepPre").textContent = (st.rep[k] && st.rep[k].text) || "ยังไม่มีข้อมูลยอดขาย"; },
+    testSys: async function () {
+      var r = await postJson("/admin/test-system", {});
+      var d = await r.json().catch(function () { return null; });
+      if (r.ok && d && d.checks) {
+        var c = d.checks;
+        $("kaHealth").innerHTML = "KV: " + (c.kv ? "✅" : "❌") + " | TG Bot: " + (c.telegram ? "✅" : "❌") + " | Webhook: " + (c.webhook ? "✅" : "❌") + " | LINE Store: " + (c.lineStore ? "✅" : "❌");
+        toast("🩺 ทดสอบระบบเสร็จแล้ว");
+      }
+    }
+  };
+
+  function mount() {
+    if ($("kaRoot")) return;
+    buildShell();
+    var sc = document.createElement("script");
+    sc.src = "https://telegram.org/js/telegram-web-app.js";
+    sc.async = true;
+    var done = false;
+    function go() { if (done) return; done = true; KA.boot(false); }
+    sc.onload = go; sc.onerror = go;
+    document.head.appendChild(sc);
+    setTimeout(go, 2000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
+</script>
+<!-- ===== /Kingsticker Telegram Admin Mini App ===== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kingstickerline_sofast — รับส่งสติกเกอร์ไลน์ อิโมจิ ธีม เพลงไลน์ ราคาถูก เริ่ม 20 บาท ส่งไว 1-3 นาที</title>
