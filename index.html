@@ -11419,6 +11419,7 @@
 
 
 
+
 <!-- =========================================================================
      Kingstickerline_sofast — Festive Christmas Minimal Premium Production Upgrade
      ========================================================================= -->
@@ -11740,16 +11741,11 @@
   .ks-mel-mode-pill.active {
     background: #134E3A; color: #FEF08A; border-color: #134E3A;
   }
-  .ks-adm-mel-panel {
-    background: #F8FBF9; border: 1.5px solid #86EFAC; border-radius: 13px;
-    padding: 9px; margin-bottom: 8px;
-  }
   .ks-adm-mel-row {
     display: flex; align-items: center; gap: 8px; background: #FFFFFF;
     border: 1.5px solid #E2E8F0; border-radius: 11px; padding: 7px; margin-bottom: 6px;
   }
   .ks-adm-mel-row.unadded { border-color: #F59E0B; background: #FFFDF7; }
-  /* Telegram Mini App 6-Tab Nav Support (รวมแท็บหลัก เพลงไลน์) */
   #kaRoot .ka-nav.ka-nav-6 { grid-template-columns: repeat(6, 1fr) !important; }
   #kaRoot .ka-nav.ka-nav-6 .ka-nb { font-size: 9.8px !important; padding: 2px 0; }
   .ks-mel-audio-native {
@@ -11855,6 +11851,26 @@
 <script id="ksChristmasMinimalUpgradeJS">
 (function () {
   // =========================================================================
+  // 0. CORE STATE & HELPERS (ประกาศครบทุกตัวแปร ป้องกัน ReferenceError 100%)
+  // =========================================================================
+  let ksMelodyTabActive = false;
+  let ksPlayingMelodyId = "";
+  let ksActiveMelodyModeFilter = "all";
+  let ksJsonpSeq = 0;
+  const ksDynamicMelodyMap = {};
+  const ksMelodyModeLiveCache = {};
+  const ksMelodyLiveLoadedModes = {};
+
+  function escSafe(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // =========================================================================
   // 1. SHARED LINE MELODY ENGINE — Live LINE Melody Sync + Dec 2026 Charts + Dual JSONP
   // =========================================================================
   const KS_MELODY_MODES = [
@@ -11914,49 +11930,7 @@
     ]
   };
 
-  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v5";
-  // สแกนเพลงจริงแต่ละโหมด: 1) ดึงสดจาก Cloudflare Worker (/line-melody-feed) ถ้ามี -> 2) เติมปก HD & เสียง 30 วิ ให้รายการชาร์ต LINE ล่าสุด!
-  async function scanLineMelodyByMode(modeKey = "weekly_top", forceRefresh = false) {
-    const mode = KS_MELODY_MODES.find(m => m.key === modeKey) || KS_MELODY_MODES[0];
-    if (!forceRefresh && ksMelodyLiveLoadedModes[mode.key] && Array.isArray(ksMelodyModeLiveCache[mode.key]) && ksMelodyModeLiveCache[mode.key].length) {
-      return ksMelodyModeLiveCache[mode.key];
-    }
-
-    // ชั้นที่ 1: ดึงสดจาก Worker ของร้าน (ดึงตรงจาก melody.line.me แบบเรียลไทม์!)
-    if (typeof apiFetch === "function") {
-      try {
-        const res = await apiFetch("/line-melody-feed?mode=" + encodeURIComponent(mode.key) + (forceRefresh ? "&refresh=1" : ""));
-        const data = await res.json().catch(() => null);
-        if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
-          const liveList = data.items.map(x => registerMelodyObj({ ...x, modeKey: mode.key }));
-          ksMelodyModeLiveCache[mode.key] = liveList;
-          ksMelodyLiveLoadedModes[mode.key] = true;
-          saveMelodyLocalCache(mode.key, liveList);
-          return liveList;
-        }
-      } catch (_) {}
-    }
-
-    // ชั้นที่ 2: ใช้ชาร์ตล่าสุดจาก melody.line.me (ธ.ค. 2026) แล้วดึงปก HD + ไฟล์เสียง 30 วิ ให้ทีละเพลง (ไม่เอาเพลงเก่ามาทับ!)
-    const seedList = (ksMelodyModeLiveCache[mode.key] || []).slice();
-    if (mode.key !== "call_fun" && seedList.length) {
-      await Promise.all(seedList.slice(0, 6).map(async (item) => {
-        if (item.imgUrl && item.soundUrl) return;
-        const cleanTitle = String(item.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Ost\.?)\b/gi, "").trim();
-        const firstArtist = String(item.artist || "").split(/[,&]/)[0].trim();
-        const hits = await dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 2);
-        const hit = hits.find(x => x && (x.soundUrl || x.imgUrl));
-        if (hit) {
-          if (!item.imgUrl && hit.imgUrl) item.imgUrl = hit.imgUrl;
-          if (!item.soundUrl && hit.soundUrl) item.soundUrl = hit.soundUrl;
-          registerMelodyObj(item);
-        }
-      }));
-      ksMelodyLiveLoadedModes[mode.key] = true;
-      saveMelodyLocalCache(mode.key, seedList);
-    }
-    return seedList;
-  }
+  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v6";
 
   function makeSvgPlaceholder(lbl, paletteIdx) {
     const palettes = [
@@ -12002,7 +11976,6 @@
     return norm;
   }
 
-  // โหลดรายการตั้งต้นลงแคชทันที + ผสานแคชล่าสุดจาก localStorage (0ms)
   function initSeedAndCachedMelodies() {
     Object.keys(KS_MELODY_SEED_BY_MODE).forEach(mk => {
       ksMelodyModeLiveCache[mk] = KS_MELODY_SEED_BY_MODE[mk].map(x => registerMelodyObj(x));
@@ -12029,7 +12002,6 @@
     } catch (_) {}
   }
 
-  // Generic Fast JSONP Helper (hard timeout 4.2s — ไม่มีวันค้าง!)
   function runFastJsonp(urlBuilder, timeoutMs = 4200) {
     return new Promise(resolve => {
       const cbName = "__ksJp_" + (++ksJsonpSeq) + "_" + Math.floor(Math.random() * 100000);
@@ -12064,7 +12036,6 @@
     });
   }
 
-  // Provider 1: Deezer Public JSONP (ไวมาก ไม่ค่อยโดนบล็อกบนเน็ตมือถือไทย, ได้ปก + MP3 30 วิ ตรง!)
   async function deezerJsonpSearch(term, limit = 8) {
     const q = String(term || "").trim();
     if (!q) return [];
@@ -12083,7 +12054,6 @@
     }));
   }
 
-  // Provider 2: Apple iTunes Thailand JSONP (สำรองคู่ขนาน — อันไหนตอบไวกว่าชนะ!)
   async function itunesJsonpSearch(term, limit = 8) {
     const q = String(term || "").trim();
     if (!q) return [];
@@ -12102,7 +12072,6 @@
     }));
   }
 
-  // ดึงผลลัพธ์จาก Deezer + iTunes พร้อมกัน (ใช้ตัวที่มาก่อนและรวมไม่ซ้ำ)
   async function dualMusicSearch(term, limit = 8) {
     const [dz, it] = await Promise.all([
       deezerJsonpSearch(term, limit),
@@ -12133,7 +12102,6 @@
     return null;
   }
 
-  // ค้นหาเพลงไลน์สดผ่าน Dual JSONP (Deezer + iTunes)
   async function searchMelodiesLiveAll(query, limit = 14) {
     const q = String(query || "").trim();
     if (!q) return [];
@@ -12141,10 +12109,7 @@
     const seen = new Set();
     const pushOne = (tr) => {
       if (!tr || !tr.name) return;
-      const norm = registerMelodyObj({
-        ...tr,
-        c: 85, p: 38, storePriceThb: 55
-      });
+      const norm = registerMelodyObj({ ...tr, c: 85, p: 38, storePriceThb: 55 });
       const k = norm.name.toLowerCase() + "|" + norm.artist.toLowerCase();
       if (!seen.has(k)) { seen.add(k); results.push(norm); }
     };
@@ -12160,32 +12125,47 @@
     return results.slice(0, limit);
   }
 
-  // สแกนเพลงจริงแต่ละโหมด (ยิงแค่ 1 คำค้นแบบ Dual JSONP — ไว ~0.8 วิ และผสานกับเพลงตั้งต้นเสมอ!)
+  // สแกนเพลงจริงแต่ละโหมด: 1) ดึงสดจาก Cloudflare Worker (/line-melody-feed) ถ้ามี -> 2) เติมปก HD & เสียง 30 วิ ให้ชาร์ต LINE ล่าสุด ธ.ค. 2026
   async function scanLineMelodyByMode(modeKey = "weekly_top", forceRefresh = false) {
     const mode = KS_MELODY_MODES.find(m => m.key === modeKey) || KS_MELODY_MODES[0];
     if (!forceRefresh && ksMelodyLiveLoadedModes[mode.key] && Array.isArray(ksMelodyModeLiveCache[mode.key]) && ksMelodyModeLiveCache[mode.key].length) {
       return ksMelodyModeLiveCache[mode.key];
     }
 
-    const liveTracks = await dualMusicSearch(mode.query, 8);
-    if (liveTracks.length) {
-      const merged = liveTracks.map(tr => registerMelodyObj({
-        ...tr,
-        c: 85, p: 38, storePriceThb: 55,
-        isNewBadge: Boolean(mode.isNew),
-        modeKey: mode.key
-      }));
-      ksMelodyModeLiveCache[mode.key] = merged;
-      ksMelodyLiveLoadedModes[mode.key] = true;
-      saveMelodyLocalCache(mode.key, merged);
-      return merged;
+    if (typeof apiFetch === "function") {
+      try {
+        const res = await apiFetch("/line-melody-feed?mode=" + encodeURIComponent(mode.key) + (forceRefresh ? "&refresh=1" : ""));
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          const liveList = data.items.map(x => registerMelodyObj({ ...x, modeKey: mode.key }));
+          ksMelodyModeLiveCache[mode.key] = liveList;
+          ksMelodyLiveLoadedModes[mode.key] = true;
+          saveMelodyLocalCache(mode.key, liveList);
+          return liveList;
+        }
+      } catch (_) {}
     }
 
-    // ถ้าเน็ตช้าหรือโดนบล็อก คืนรายการตั้งต้นให้แสดงและกดฟังได้ทันที
-    return ksMelodyModeLiveCache[mode.key] || [];
+    const seedList = (ksMelodyModeLiveCache[mode.key] || []).slice();
+    if (mode.key !== "call_fun" && seedList.length) {
+      await Promise.all(seedList.slice(0, 6).map(async (item) => {
+        if (item.imgUrl && item.soundUrl) return;
+        const cleanTitle = String(item.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Ost\.?)\b/gi, "").trim();
+        const firstArtist = String(item.artist || "").split(/[,&]/)[0].trim();
+        const hits = await dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 2);
+        const hit = hits.find(x => x && (x.soundUrl || x.imgUrl));
+        if (hit) {
+          if (!item.imgUrl && hit.imgUrl) item.imgUrl = hit.imgUrl;
+          if (!item.soundUrl && hit.soundUrl) item.soundUrl = hit.soundUrl;
+          registerMelodyObj(item);
+        }
+      }));
+      ksMelodyLiveLoadedModes[mode.key] = true;
+      saveMelodyLocalCache(mode.key, seedList);
+    }
+    return seedList;
   }
 
-  // สแกนลิงก์ melody.line.me/melody/{id} สำหรับหลังบ้าน
   async function scanMelodyLinkMeta(rawUrl) {
     const u = String(rawUrl || "").trim();
     const m = u.match(/melody\.line\.me\/melody\/(\d+)|\/melody\/(\d+)/i);
@@ -12237,7 +12217,6 @@
     return null;
   }
 
-  // Shared Single HTMLAudioElement — รองรับ iOS/Android/LINE/Telegram 100%
   function getSharedMelodyAudio() {
     let el = document.getElementById("ksSharedMelodyAudio");
     if (!el) {
@@ -12318,7 +12297,7 @@
 
     const startPlayback = (url) => {
       if (!url) {
-        setPlayerStatus("เพลงไลน์: " + it.name, "ไม่พบไฟล์เสียงตัวอย่าง — กดใส่ตะกร้า 38฿ ได้เลยครับ");
+        setPlayerStatus("เพลงไลน์: " + it.name, "ไม่พบไฟล์เสียงตัวอย่าง — กดใส่ตะกร้า " + it.p + "฿ ได้เลยครับ");
         if (typeof showNotice === "function") showNotice("ยังไม่มีไฟล์เสียงตัวอย่างสำหรับเพลงนี้ครับ", true);
         return;
       }
@@ -12352,10 +12331,11 @@
       return;
     }
 
-    // ดึงเสียงเฉพาะ 1 เพลงนี้แบบเร็ว (Deezer + iTunes วิ่งแข่งกัน)
     setPlayerStatus("⏳ กำลังโหลดเสียง: " + it.name, (it.artist || "LINE Melody") + " • รอ 1-2 วินาที...");
     refreshAllMelodyPlayUI();
-    dualMusicSearch((it.name + " " + (it.artist || "")).trim(), 3).then(hits => {
+    const cleanTitle = String(it.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Ost\.?)\b/gi, "").trim();
+    const firstArtist = String(it.artist || "").split(/[,&]/)[0].trim();
+    dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 3).then(hits => {
       if (ksPlayingMelodyId !== String(mid)) return;
       const hit = hits.find(x => x && x.soundUrl);
       if (hit) {
@@ -12479,7 +12459,6 @@
     async function kaLoadMelodies(modeKey, force = false) {
       kaMelMode = modeKey || kaMelMode;
       const existKeys = await kaFetchExistingMelodyKeys();
-      // โชว์รายการตั้งต้นทันที 0ms ก่อนอัปเดตสด
       const seed = ksMelodyModeLiveCache[kaMelMode] || [];
       if (seed.length && !force) {
         kaMelItems = seed.map(it => ({
@@ -12537,7 +12516,7 @@
         const playing = ksPlayingMelodyId === mid;
         return `
           <div class="ka-row" style="${it.inShop ? "" : "border-color:#F59E0B;background:#FFFDF7;"}">
-            <img class="ka-img" style="object-fit:cover;" src="${escSafe(it.imgUrl || makeSvgPlaceholder("เพลงไลน์"))}" alt="" />
+            <img class="ka-img" style="object-fit:cover;" src="${escSafe(it.imgUrl || makeSvgPlaceholder("เพลงไลน์", idx))}" alt="" />
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escSafe(it.name)}</div>
               <small style="color:#64748B;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escSafe(it.artist || "LINE MELODY")} • ${it.c} เหรียญ → <b style="color:#B91C1C;">${it.p}฿</b></small>
@@ -12590,7 +12569,7 @@
         if (r.ok && d && d.ok) {
           it.inShop = true;
           kaRenderMelodyList();
-          kaMelToast(pin ? ("🎞️ เพิ่มเพลง \"" + it.name + "\" + สไลด์บนแล้ว!") : ("✅ เพิ่มเพลง \"" + it.name + "\" ลงร้านแล้ว!"));
+          kaMelToast(pin ? ('🎞️ เพิ่มเพลง "' + it.name + '" + สไลด์บนแล้ว!') : ('✅ เพิ่มเพลง "' + it.name + '" ลงร้านแล้ว!'));
         } else {
           kaMelToast((d && d.error) || "เพิ่มเพลงไม่สำเร็จ", true);
         }
@@ -12620,13 +12599,11 @@
       const syncPane = document.getElementById("ka_p_sync");
       if (!root || !wrap || !nav || document.getElementById("ka_p_melody")) return false;
 
-      // ติดป้ายเวอร์ชันให้รู้ทันทีว่า Telegram โหลดไฟล์ใหม่แล้ว
       const topTitle = root.querySelector(".ka-top div div");
       if (topTitle && !topTitle.textContent.includes("เพลงไลน์")) {
         topTitle.textContent = "🛡️ หลังบ้าน Kingsticker • +เพลงไลน์";
       }
 
-      // 1. สร้างหน้าแท็บหลัก "🎵 เพลงไลน์" (#ka_p_melody)
       const pane = document.createElement("div");
       pane.id = "ka_p_melody";
       pane.className = "ka-pane";
@@ -12647,7 +12624,6 @@
         '</div>';
       wrap.appendChild(pane);
 
-      // 2. เพิ่มปุ่มแท็บหลัก "🎵 เพลงไลน์" ลงแถบเมนูด้านล่าง (บังคับ 6 คอลัมน์ด้วย inline style)
       nav.classList.add("ka-nav-6");
       nav.style.gridTemplateColumns = "repeat(6, 1fr)";
       const melNavBtn = document.createElement("button");
@@ -12660,7 +12636,6 @@
       if (syncNavBtn && syncNavBtn.nextSibling) nav.insertBefore(melNavBtn, syncNavBtn.nextSibling);
       else nav.appendChild(melNavBtn);
 
-      // 3. เพิ่มปุ่มลัดเด่นชัดไว้บนสุดของ "🏠 หน้าแรก" และบนสุดของ "⚡ ดึงสินค้า"
       if (homePane && !document.getElementById("kaHomeMelShortcut")) {
         const scCard = document.createElement("div");
         scCard.id = "kaHomeMelShortcut";
@@ -12683,7 +12658,6 @@
         syncPane.insertBefore(sCard, syncPane.firstChild);
       }
 
-      // 4. ครอบ KA.tab ให้รองรับแท็บ "melody" สมบูรณ์
       if (window.KA && typeof window.KA.tab === "function" && !window.KA.__melTabWrapped) {
         const origKaTab = window.KA.tab;
         window.KA.tab = function (t) {
@@ -12720,9 +12694,7 @@
   }
 
   // =========================================================================
-  // 3. STOREFRONT MELODY SHELVES (แสดงทันที 0ms + โหลดปก HD/เสียงเฉพาะตอนเปิดแท็บ!)
-  // =========================================================================
-  // 3. STOREFRONT MELODY SHELVES (โหลดรูปปก HD + ฟังเสียง 30 วิ ครบทุกโหมด)
+  // 3. STOREFRONT MELODY SHELVES (แสดงทันที 0ms + โหลดปก HD & เสียง 30 วิ)
   // =========================================================================
   function getStorefrontMelodyShelves() {
     const shelves = [];
@@ -12786,7 +12758,7 @@
   function buildMelodyGridCardHtml(it) {
     const mid = String(it.productId || it.id);
     const playing = ksPlayingMelodyId === mid;
-    const img = it.imgUrl || makeSvgPlaceholder("เพลงไลน์");
+    const img = it.imgUrl || makeSvgPlaceholder(it.artist || it.name, 0);
     const save = Math.max(0, Number(it.storePriceThb || 55) - Number(it.p || 38));
     return `
       <div class="quick-card">
@@ -12851,7 +12823,7 @@
 
     const banner = `
       <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:14px;padding:9px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#0E3524;">
-        <div><b class="font-head" style="color:#134E3A;">เพลงไลน์ 85 เหรียญ 38฿</b> — แตะปุ่มลำโพงฟังเสียงจริง 30 วิ หรือค้นหาชื่อเพลงด้านบนได้เลย</div>
+        <div><b class="font-head" style="color:#134E3A;">เพลงไลน์ 85 เหรียญ 38฿ • เสียงโทร 20฿</b> — แตะปุ่มลำโพงฟังเสียงจริง 30 วิ หรือค้นหาชื่อเพลงด้านบนได้เลย</div>
         <button type="button" onclick="document.getElementById('linkOrderCard').scrollIntoView({behavior:'smooth'})" style="border:none;background:#134E3A;color:#FEF08A;border-radius:999px;padding:5px 11px;font-family:'Prompt',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">แคปรูปสแกน AI</button>
       </div>`;
 
@@ -12912,9 +12884,7 @@
   }
 
   // =========================================================================
-  // 4. SECRET OWNER ADMIN MODAL (5-TAP) — แท็บหลัก "🎵 เพลงไลน์" ตำแหน่งที่ 2 เห็นทันที!
-  // =========================================================================
-  // 4. SECRET OWNER ADMIN MODAL (5-TAP) — แท็บหลัก "🎵 เพลงไลน์" + ปุ่มลัดหน้าแรก
+  // 4. SECRET OWNER ADMIN MODAL (5-TAP) — แท็บหลัก "🎵 เพลงไลน์" ตำแหน่งที่ 2
   // =========================================================================
   let admMelModeKey = "weekly_top";
   let admMelFeedItems = [];
@@ -12934,7 +12904,6 @@
     admMelModeKey = modeKey || admMelModeKey;
     const sumEl = document.getElementById("admMelSummary");
     const modeObj = KS_MELODY_MODES.find(m => m.key === admMelModeKey) || KS_MELODY_MODES[0];
-    // แสดงรายการตั้งต้นทันที 0ms ก่อนดึงอัปเดตสด
     const seed = ksMelodyModeLiveCache[admMelModeKey] || [];
     if (seed.length && !forceRefresh) {
       admMelFeedItems = seed;
@@ -12999,7 +12968,7 @@
       const playing = ksPlayingMelodyId === mid;
       return `
         <div class="ks-adm-mel-row ${inShop ? "" : "unadded"}">
-          <img src="${escSafe(it.imgUrl || makeSvgPlaceholder("เพลงไลน์"))}" style="width:44px;height:44px;border-radius:8px;object-fit:cover;background:#F1F5F9;flex-shrink:0;" alt="" />
+          <img src="${escSafe(it.imgUrl || makeSvgPlaceholder("เพลงไลน์", idx))}" style="width:44px;height:44px;border-radius:8px;object-fit:cover;background:#F1F5F9;flex-shrink:0;" alt="" />
           <div style="flex:1;min-width:0;">
             <div style="font-weight:700;font-size:12.5px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escSafe(it.name)}</div>
             <div style="font-size:11px;color:#475569;margin-top:2px;">
@@ -13108,7 +13077,6 @@
   }
 
   function enhanceSecretAdminModalForMelody() {
-    // 1. เพิ่มตัวเลือก "เพลงไลน์" ในช่องเลือกหมวดหมู่หลังบ้านทุกช่อง
     ["admCatIn", "admSyncCatIn", "admTopCatIn"].forEach(id => {
       const sel = document.getElementById(id);
       if (sel && !Array.from(sel.options).some(o => o.value === "เพลงไลน์")) {
@@ -13119,7 +13087,6 @@
       }
     });
 
-    // 2. เพิ่มแท็บหลัก "🎵 เพลงไลน์" ไว้ตำแหน่งที่ 2 ต่อจาก "📊 ภาพรวม" (ไม่ต้องเลื่อนหาก็เห็นทันที!)
     const navStrip = document.getElementById("admNavStrip");
     const dashBtn = document.getElementById("admTabBtn_dashboard");
     if (navStrip && !document.getElementById("admTabBtn_melody")) {
@@ -13133,7 +13100,6 @@
       else navStrip.appendChild(tabBtn);
     }
 
-    // 3. เพิ่มหน้าแท็บ "#admTabMelody" ลงในตัวหลังบ้าน
     const shellBody = document.querySelector("#adminModal .adm-shell-body");
     if (shellBody && !document.getElementById("admTabMelody")) {
       const melPane = document.createElement("div");
@@ -13161,7 +13127,6 @@
       shellBody.appendChild(melPane);
     }
 
-    // 4. เพิ่มปุ่มลัด "🎵 สแกนเพลงไลน์ใหม่" บนหน้าแรกของหลังบ้าน (#admTabDashboard)
     const quickGrid = document.querySelector("#admTabDashboard .adm-quick-grid");
     if (quickGrid && !document.getElementById("admQuickMelBtn")) {
       const qBtn = document.createElement("button");
@@ -13173,7 +13138,6 @@
       quickGrid.insertBefore(qBtn, quickGrid.firstChild);
     }
 
-    // 5. ครอบ switchAdmTab ให้เปิด/ปิดหน้าแท็บ "melody" ได้สมบูรณ์
     const _origSwitchAdmTab = window.switchAdmTab;
     if (typeof _origSwitchAdmTab === "function") {
       window.switchAdmTab = function (tab, btn) {
@@ -13199,7 +13163,6 @@
       };
     }
 
-    // 6. เพิ่มปุ่มกรอง "🎵 เพลงไลน์" ในรายการสินค้าในร้าน (renderAdminCatalogList)
     const _origRenderAdmCat = window.renderAdminCatalogList;
     if (typeof _origRenderAdmCat === "function") {
       window.renderAdminCatalogList = function () {
@@ -13218,7 +13181,6 @@
       };
     }
 
-    // 7. ปลดล็อก scanLineLinkNow & scanTopLinkNow ให้สแกนลิงก์ melody.line.me ในหลังบ้านได้
     const _origScanLine = window.scanLineLinkNow;
     if (typeof _origScanLine === "function") {
       window.scanLineLinkNow = async function () {
@@ -13562,7 +13524,6 @@
       if (typeof _origRenderGrid === "function") _origRenderGrid();
     };
 
-    // เพิ่มปุ่ม "เพลงไลน์" ในแถบกรองผลการค้นหา + ค้นหาเพลงสดได้ทันที!
     if (typeof _origRenderSearchCatTabs === "function") {
       window.renderLiveSearchCatTabs = function () {
         _origRenderSearchCatTabs();
