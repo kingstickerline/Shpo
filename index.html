@@ -11422,6 +11422,7 @@
 
 
 
+
 <!-- =========================================================================
      Kingstickerline_sofast — Festive Christmas Minimal Premium Production Upgrade
      ========================================================================= -->
@@ -11915,24 +11916,25 @@
       { id: "lm_c7", name: "โทรมาทำไมครับ โทรมาทำไมครับ", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: false, modeKey: "call_fun" }
     ],
     ost_kpop: [
-      { id: "lm_k1", name: "ตลอดกาล (Eternally Yours) Ost.", artist: "KENG HARIT, Namping", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
-      { id: "lm_k2", name: "Dream", artist: "LISA", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
-      { id: "lm_k3", name: "Less than a Lover", artist: "JENNIE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
-      { id: "lm_k4", name: "น่ารักเกินกำหนด (OST.)", artist: "PiXXiE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
-      { id: "lm_k5", name: "แฟนครับ (Fan Krub) Ost.", artist: "THAI OF BUS", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
-      { id: "lm_k6", name: "ระบบขัดข้อง (SOS) - Hook 1", artist: "BILLKIN", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" }
+      { id: "lm_o1", name: "Dream", artist: "LISA", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_o2", name: "Less than a Lover", artist: "JENNIE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_o3", name: "LIKE THAT (Hook 1)", artist: "BABYMONSTER", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
+      { id: "lm_o4", name: "What about you?", artist: "MeloMance", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" }
     ],
     inter_new: [
       { id: "lm_i1", name: "santa doesn't know you like i do", artist: "Sabrina Carpenter", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
       { id: "lm_i2", name: "hate that i made you love me", artist: "Ariana Grande", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "lm_i3", name: "Butter Love (ละลายใจ)", artist: "Butterbear", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "lm_i4", name: "ธันวาคม", artist: "STAMP", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "lm_i5", name: "ดอกไม้ที่รอฝน (Chorus1)", artist: "THE TOYS, NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" },
-      { id: "lm_i6", name: "Last Christmas", artist: "Wham!", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" }
+      { id: "lm_i3", name: "Espresso", artist: "Sabrina Carpenter", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" },
+      { id: "lm_i4", name: "Too Sweet", artist: "Hozier", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" }
     ]
   };
 
-  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v7";
+  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v8";
+
+  function isExternalNonLineMelodyId(id) {
+    const s = String(id || "").trim().toLowerCase();
+    return s.startsWith("itunes_") || s.startsWith("dz_") || s.startsWith("ml_it_") || s.startsWith("ml_dz_");
+  }
 
   function makeSvgPlaceholder(lbl, paletteIdx) {
     const palettes = [
@@ -11948,13 +11950,19 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
+  window.__ksMelImgErr = function (imgEl, lbl, idx) {
+    if (!imgEl) return;
+    imgEl.onerror = null;
+    imgEl.src = makeSvgPlaceholder(lbl || "เพลงไลน์", idx || 0);
+  };
+
   function registerMelodyObj(it) {
     if (!it) return null;
     const mid = String(it.productId || it.id || "").trim() || ("ml_" + Math.random().toString(36).slice(2, 9));
     const storeThb = Number(it.storePriceThb || (Number(it.c) === 50 ? 31 : 55));
     const coins = storeThb <= 36 ? 50 : 85;
     const price = storeThb <= 36 ? 20 : 38;
-    const art = String(it.imgUrl || it.image || it.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb");
+    const art = String(it.imgUrl || it.image || "").trim();
     const prev = ksDynamicMelodyMap[mid] || {};
     const norm = {
       id: mid,
@@ -11972,6 +11980,7 @@
       isNewBadge: Boolean(it.isNewBadge !== undefined ? it.isNewBadge : prev.isNewBadge),
       modeKey: it.modeKey || prev.modeKey || "weekly_top",
       imgUrl: art || prev.imgUrl || "",
+      coverSource: it.coverSource || prev.coverSource || (art ? "line" : ""),
       soundUrl: String(it.soundUrl || it.audioUrl || it.previewUrl || prev.soundUrl || "").trim(),
       lineUrl: it.lineUrl || prev.lineUrl || (/^\d+$/.test(mid) ? ("https://melody.line.me/melody/" + mid) : "")
     };
@@ -11980,6 +11989,8 @@
   }
 
   function initSeedAndCachedMelodies() {
+    // ล้างแคชเก่า v7 ที่มีเพลงนอก LINE ค้างอยู่
+    try { localStorage.removeItem("ks_melody_live_cache_v7"); } catch (_) {}
     Object.keys(KS_MELODY_SEED_BY_MODE).forEach(mk => {
       ksMelodyModeLiveCache[mk] = KS_MELODY_SEED_BY_MODE[mk].map(x => registerMelodyObj(x));
     });
@@ -11990,8 +12001,13 @@
       Object.keys(raw).forEach(mk => {
         const entry = raw[mk];
         if (entry && Array.isArray(entry.items) && entry.items.length && (now - Number(entry.at || 0) < 15 * 60 * 1000)) {
-          ksMelodyModeLiveCache[mk] = entry.items.map(x => registerMelodyObj({ ...x, modeKey: mk }));
-          ksMelodyLiveLoadedModes[mk] = true;
+          const validLineOnly = entry.items.filter(x => x && !isExternalNonLineMelodyId(x.productId || x.id));
+          if (validLineOnly.length) {
+            ksMelodyModeLiveCache[mk] = validLineOnly.map(x => registerMelodyObj({ ...x, modeKey: mk }));
+            if (validLineOnly.some(x => /^\d+$/.test(String(x.productId || x.id || "")))) {
+              ksMelodyLiveLoadedModes[mk] = true;
+            }
+          }
         }
       });
     } catch (_) {}
@@ -12120,6 +12136,9 @@
     let hasMore = false;
     const pushOne = (tr) => {
       if (!tr || !tr.name) return;
+      const rawPid = String(tr.productId || tr.id || "").trim();
+      // กรองเพลงนอก LINE ออก 100% — ยอมรับเฉพาะเพลงที่มีขายจริงบน LINE Melody เท่านั้น
+      if (isExternalNonLineMelodyId(rawPid)) return;
       const thb = Number(tr.storePriceThb || (Number(tr.c) === 50 ? 31 : 55));
       const coins = thb <= 36 ? 50 : 85;
       const shopP = Number(tr.p || (thb <= 36 ? 20 : 38));
@@ -12130,7 +12149,7 @@
       if (!seen.has(k)) { seen.add(k); results.push(norm); }
     };
 
-    // 1) ดึงผลค้นหาเพลงทั้งหมดจาก Cloudflare Worker (LINE Melody + iTunes TH + Deezer)
+    // 1) ค้นหาตรงจาก Cloudflare Worker v2.7 (melody.line.me + ชื่อท่อนแท้ + ปกแท้จาก LINE)
     if (typeof apiFetch === "function") {
       try {
         const r = await apiFetch("/line-search?cat=melody&limit=" + encodeURIComponent(limit) + "&offset=" + encodeURIComponent(offset) + "&q=" + encodeURIComponent(q));
@@ -12142,24 +12161,24 @@
       } catch (_) {}
     }
 
-    // 2) เสริมจาก Dual JSONP (Deezer + iTunes) กรณีหน้าแรกยังได้น้อย
-    if (offset === 0 && results.length < 12) {
-      const tracks = await dualMusicSearch(q, limit);
-      tracks.forEach(pushOne);
+    // 2) เสริมเฉพาะจากรายการ LINE Melody แท้ที่อยู่ในแคชหน้าร้าน (ไม่ดึงเพลงนอก LINE จาก iTunes/Deezer)
+    if (offset === 0) {
       const qLow = q.toLowerCase();
       Object.values(ksDynamicMelodyMap).forEach(it => {
-        if (!it) return;
+        if (!it || isExternalNonLineMelodyId(it.productId || it.id)) return;
         if ((it.name + " " + it.artist).toLowerCase().includes(qLow)) pushOne(it);
       });
     }
     return { items: results.slice(0, limit), hasMore };
   }
 
-  // สแกนเพลงจริงแต่ละโหมด: 1) ดึงสดจาก Cloudflare Worker (/line-melody-feed) -> 2) เติมปก HD & เสียง 30 วิ
+  // สแกนเพลงจริงแต่ละโหมด: ดึงสดจาก Cloudflare Worker (/line-melody-feed v2.7 ได้ปกแท้+ชื่อท่อนแท้จาก LINE 100%)
   async function scanLineMelodyByMode(modeKey = "weekly_top", forceRefresh = false) {
     const mode = KS_MELODY_MODES.find(m => m.key === modeKey) || KS_MELODY_MODES[0];
-    if (!forceRefresh && ksMelodyLiveLoadedModes[mode.key] && Array.isArray(ksMelodyModeLiveCache[mode.key]) && ksMelodyModeLiveCache[mode.key].length) {
-      return ksMelodyModeLiveCache[mode.key];
+    const cachedList = ksMelodyModeLiveCache[mode.key] || [];
+    const hasRealLineIds = cachedList.some(x => x && /^\d+$/.test(String(x.productId || x.id || "")));
+    if (!forceRefresh && ksMelodyLiveLoadedModes[mode.key] && hasRealLineIds) {
+      return cachedList;
     }
 
     if (typeof apiFetch === "function") {
@@ -12167,33 +12186,21 @@
         const res = await apiFetch("/line-melody-feed?mode=" + encodeURIComponent(mode.key) + "&page=1" + (forceRefresh ? "&refresh=1" : ""));
         const data = await res.json().catch(() => null);
         if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
-          const liveList = data.items.map(x => registerMelodyObj({ ...x, modeKey: mode.key }));
-          ksMelodyModeLiveCache[mode.key] = liveList;
-          ksMelodyLiveLoadedModes[mode.key] = true;
-          saveMelodyLocalCache(mode.key, liveList);
-          return liveList;
+          const liveList = data.items
+            .filter(x => x && !isExternalNonLineMelodyId(x.productId || x.id))
+            .map(x => registerMelodyObj({ ...x, modeKey: mode.key }));
+          if (liveList.length) {
+            ksMelodyModeLiveCache[mode.key] = liveList;
+            ksMelodyLiveLoadedModes[mode.key] = true;
+            saveMelodyLocalCache(mode.key, liveList);
+            return liveList;
+          }
         }
       } catch (_) {}
     }
 
-    const seedList = (ksMelodyModeLiveCache[mode.key] || []).slice();
-    if (mode.key !== "call_fun" && seedList.length) {
-      await Promise.all(seedList.slice(0, 6).map(async (item) => {
-        if (item.imgUrl && item.soundUrl) return;
-        const cleanTitle = String(item.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Ost\.?)\b/gi, "").trim();
-        const firstArtist = String(item.artist || "").split(/[,&]/)[0].trim();
-        const hits = await dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 2);
-        const hit = hits.find(x => x && (x.soundUrl || x.imgUrl));
-        if (hit) {
-          if (!item.imgUrl && hit.imgUrl) item.imgUrl = hit.imgUrl;
-          if (!item.soundUrl && hit.soundUrl) item.soundUrl = hit.soundUrl;
-          registerMelodyObj(item);
-        }
-      }));
-      ksMelodyLiveLoadedModes[mode.key] = true;
-      saveMelodyLocalCache(mode.key, seedList);
-    }
-    return seedList;
+    // กรณีเชื่อมต่อ Worker ไม่ได้ชั่วคราว คงรายการชาร์ต LINE ตั้งต้นไว้โดยไม่เอาปกจาก iTunes/Deezer มาทับ
+    return cachedList;
   }
 
   async function scanMelodyLinkMeta(rawUrl) {
@@ -12203,18 +12210,16 @@
 
     if (typeof apiFetch === "function") {
       try {
-        const r = await apiFetch("/line-meta?url=" + encodeURIComponent(u));
+        const r = await apiFetch("/line-meta?allowMelody=1&url=" + encodeURIComponent(u));
         const d = await r.json().catch(() => null);
         if (r.ok && d && d.ok && d.title) {
-          let img = d.image || "";
-          let audio = d.audioUrl || "";
-          if (!img || !audio) {
+          const img = d.image || d.imgUrl || "";
+          let audio = d.audioUrl || d.soundUrl || "";
+          // ใช้เสียงสำรองอย่างเดียวหากหน้า LINE ไม่เปิดไฟล์เสียงตรง (ห้ามแตะต้องปกแท้ของ LINE!)
+          if (!audio) {
             const hits = await dualMusicSearch(d.title + " " + (d.artist || ""), 3);
             const first = hits.find(x => x && x.soundUrl);
-            if (first) {
-              if (!img) img = first.imgUrl || "";
-              if (!audio) audio = first.soundUrl || "";
-            }
+            if (first) audio = first.soundUrl || "";
           }
           return registerMelodyObj({
             id: d.productId || pid,
@@ -12225,6 +12230,7 @@
             p: d.shopPrice || 38,
             storePriceThb: d.storePriceThb || 55,
             imgUrl: img,
+            coverSource: img ? "line" : "",
             soundUrl: audio,
             lineUrl: u
           });
@@ -12363,19 +12369,37 @@
 
     setPlayerStatus("⏳ กำลังโหลดเสียง: " + it.name, (it.artist || "LINE Melody") + " • รอ 1-2 วินาที...");
     refreshAllMelodyPlayUI();
-    const cleanTitle = String(it.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Ost\.?)\b/gi, "").trim();
-    const firstArtist = String(it.artist || "").split(/[,&]/)[0].trim();
-    dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 3).then(hits => {
+
+    (async () => {
+      // 1) ลองดึงเสียง (และปกแท้จาก LINE) ผ่าน Worker /melody-preview ก่อน
+      if (typeof apiFetch === "function" && /^\d+$/.test(String(it.productId || it.id || ""))) {
+        try {
+          const r = await apiFetch("/melody-preview?id=" + encodeURIComponent(it.productId || it.id) + "&title=" + encodeURIComponent(it.name || "") + "&artist=" + encodeURIComponent(it.artist || ""));
+          const d = await r.json().catch(() => null);
+          if (ksPlayingMelodyId !== String(mid)) return;
+          if (r.ok && d) {
+            if (d.imgUrl && !it.imgUrl) { it.imgUrl = d.imgUrl; it.coverSource = "line"; }
+            if (d.soundUrl) {
+              it.soundUrl = d.soundUrl;
+              startPlayback(it.soundUrl);
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+      // 2) สำรองเฉพาะไฟล์เสียงตัวอย่าง (ห้ามแตะต้อง imgUrl ของ LINE เด็ดขาด!)
+      const cleanTitle = String(it.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Verse\d*|Ost\.?)\b/gi, "").trim();
+      const firstArtist = String(it.artist || "").split(/[,&]/)[0].trim();
+      const hits = await dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 3);
       if (ksPlayingMelodyId !== String(mid)) return;
       const hit = hits.find(x => x && x.soundUrl);
       if (hit) {
         it.soundUrl = hit.soundUrl;
-        if (!it.imgUrl && hit.imgUrl) it.imgUrl = hit.imgUrl;
         startPlayback(it.soundUrl);
       } else {
         startPlayback("");
       }
-    });
+    })();
   };
 
   window.__ksAddMelody = function (mid, openPayAfter) {
@@ -12853,7 +12877,7 @@
         <div>
           <div class="quick-art" onclick="window.__ksOpenMelodyDetail('${escSafe(mid)}')">
             <span class="art-badge ${it.isNewBadge ? "hot" : ""}">${it.isNewBadge ? "มาใหม่" : "ฮิต"} • เพลงไลน์</span>
-            <img src="${escSafe(img)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" alt="${escSafe(it.name)}" />
+            <img src="${escSafe(img)}" onerror="window.__ksMelImgErr(this,'เพลงไลน์',0)" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" alt="${escSafe(it.name)}" />
             <button type="button" class="ks-mel-play-btn ${playing ? "playing" : ""}" style="width:30px;height:30px;bottom:8px;right:8px;" onclick="event.stopPropagation();window.__ksToggleMelody('${escSafe(mid)}')" title="${playing ? "หยุดเสียง" : "กดฟังเสียง"}">${playing ? "■" : "▶"}</button>
           </div>
           <div class="quick-name" onclick="window.__ksOpenMelodyDetail('${escSafe(mid)}')">${escSafe(it.name)}</div>
@@ -12885,7 +12909,9 @@
         ? KS_MELODY_MODES
         : KS_MELODY_MODES.filter(m => m.key === ksActiveMelodyModeFilter);
       for (const m of listModes) {
-        if (!ksMelodyLiveLoadedModes[m.key]) {
+        const cur = ksMelodyModeLiveCache[m.key] || [];
+        const hasRealLineIds = cur.some(x => x && /^\d+$/.test(String(x.productId || x.id || "")));
+        if (!ksMelodyLiveLoadedModes[m.key] || !hasRealLineIds) {
           await scanLineMelodyByMode(m.key, false);
           if (ksMelodyTabActive) renderMelodyShelves();
         }
@@ -12928,7 +12954,7 @@
             <div class="ls-rec-card" onclick="window.__ksOpenMelodyDetail('${escSafe(mid)}')">
               <div class="ls-rec-thumb">
                 ${it.isNewBadge ? '<span class="ls-badge-n">N</span>' : ''}
-                <img src="${escSafe(img)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="${escSafe(it.name)}" />
+                <img src="${escSafe(img)}" onerror="window.__ksMelImgErr(this,'เพลงไลน์',${sIdx + cIdx})" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="${escSafe(it.name)}" />
                 ${playBtn}
               </div>
               <div class="ls-rec-info">
@@ -12946,7 +12972,7 @@
           <div class="ls-scard is-melody" onclick="window.__ksOpenMelodyDetail('${escSafe(mid)}')">
             <div class="ls-scard-thumb">
               ${it.isNewBadge ? '<span class="ls-badge-n">N</span>' : ''}
-              <img src="${escSafe(img)}" loading="lazy" alt="${escSafe(it.name)}" />
+              <img src="${escSafe(img)}" onerror="window.__ksMelImgErr(this,'เพลงไลน์',${sIdx + cIdx})" loading="lazy" alt="${escSafe(it.name)}" />
               ${playBtn}
             </div>
             <div class="ls-scard-name">${escSafe(it.name)}</div>
@@ -13700,17 +13726,17 @@
           if (dp) dp.style.display = "none";
           if (moreBtn) moreBtn.style.display = "none";
           window.renderLiveSearchCatTabs();
-          if (titleEl) titleEl.textContent = `⏳ กำลังค้นหาเพลงไลน์ "${q}" ทั้งหมดที่มีขายใน LINE...`;
-          if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:#134E3A;font-size:13px;font-weight:600;">⏳ กำลังค้นหาเพลง ปก HD และไฟล์เสียงตัวอย่าง...</div>';
+          if (titleEl) titleEl.textContent = `⏳ กำลังค้นหาเพลงที่มีขายจริงใน LINE Melody สำหรับ "${q}"...`;
+          if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:#134E3A;font-size:13px;font-weight:600;">⏳ กำลังค้นหาเฉพาะเพลงแท้ ปกแท้ และท่อนตรงจาก melody.line.me...</div>';
           const res = await searchMelodiesLiveAll(q, 30, 0);
           ksMelSearchItems = res.items || [];
           ksMelSearchOffset = ksMelSearchItems.length;
           ksMelSearchHasMore = Boolean(res.hasMore);
-          if (titleEl) titleEl.textContent = `🎵 พบ ${ksMelSearchItems.length} เพลงไลน์ สำหรับ "${q}"`;
+          if (titleEl) titleEl.textContent = `🎵 พบ ${ksMelSearchItems.length} เพลงไลน์แท้ สำหรับ "${q}"`;
           if (grid) {
             grid.innerHTML = ksMelSearchItems.length
               ? ksMelSearchItems.map(buildMelodyGridCardHtml).join("")
-              : `<div style="grid-column:1/-1;text-align:center;padding:18px;color:#475569;font-size:13px;">ไม่พบเพลง "${escSafe(q)}" ลองพิมพ์ชื่อเพลงหรือชื่อศิลปินสั้นลง หรือแคปรูปส่งให้ AI สแกนด้านล่างครับ</div>`;
+              : `<div style="grid-column:1/-1;text-align:center;padding:18px;color:#475569;font-size:13px;">ไม่พบเพลง "${escSafe(q)}" ที่มีขายใน LINE Melody ลองพิมพ์ชื่อเพลงหรือศิลปินสั้นลง หรือแคปรูปส่งให้ AI สแกนด้านล่างครับ</div>`;
           }
           if (moreBtn) {
             moreBtn.style.display = ksMelSearchHasMore ? "block" : "none";
