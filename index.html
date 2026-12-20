@@ -11016,10 +11016,10 @@
     });
   </script>
 
-<!-- ===== Kingsticker Christmas Minimal v3.1 Upgrade ===== -->
+
+<!-- ===== Kingsticker Christmas Minimal v3.2 Upgrade ===== -->
 <style id="ksChristmasMinimalUpgradeCSS">
-/* ทำงานเฉพาะหน้าร้าน (ไม่แตะต้องโหมดหลังบ้าน Telegram Mini App ?admin=1) */
-  html:not(.ka-on) {
+html:not(.ka-on) {
     --bg: #FAF8F3;
     --card: #FFFFFF;
     --green-dark: #0E3524;
@@ -11033,7 +11033,6 @@
     --muted: #64748B;
     --border: #E5E0D5;
   }
-
   html:not(.ka-on) body {
     background-color: #FAF8F3 !important;
     background-image:
@@ -11043,14 +11042,12 @@
     padding-bottom: 142px !important;
     overflow-x: hidden;
   }
-
   html:not(.ka-on) .topbar-inner,
   html:not(.ka-on) .wrap,
   html:not(.ka-on) .bottom-inner { max-width: 1080px !important; }
   html:not(.ka-on) .wrap { padding: 12px 14px 20px !important; }
-  html:not(.ka-on) .flake { color: #FFFFFF !important; opacity: 0.52; text-shadow: 0 0 6px rgba(212, 175, 55, 0.4) !important; }
+  html:not(.ka-on) .flake { color: #FFFFFF !important; opacity: 0.55; text-shadow: 0 0 6px rgba(212, 175, 55, 0.4) !important; }
 
-  /* 1. Sticky Minimal Header */
   html:not(.ka-on) .topbar {
     background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(14px);
@@ -11061,21 +11058,23 @@
     padding: 10px 14px !important;
   }
   html:not(.ka-on) .topbar::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
     background: linear-gradient(90deg, #134E3A 0%, #D4AF37 52%, #C81E1E 100%);
   }
   html:not(.ka-on) .topbar-inner {
-    display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important;
-    align-items: center; column-gap: 8px !important; row-gap: 8px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center;
+    column-gap: 8px !important;
+    row-gap: 8px !important;
   }
   html:not(.ka-on) .brand { min-width: 0; }
-  html:not(.ka-on) .brand-logo-box {
-    width: 40px !important; height: 40px !important; border-radius: 12px !important;
-    border: 1.5px solid #D4AF37 !important; box-shadow: 0 2px 8px rgba(19, 78, 58, 0.18) !important;
-  }
+  html:not(.ka-on) .brand-logo-box { width: 40px !important; height: 40px !important; border-radius: 12px !important; border: 1.5px solid #D4AF37 !important; }
   html:not(.ka-on) .brand-name { color: #0F172A !important; font-size: 14px !important; font-weight: 800 !important; }
   html:not(.ka-on) .brand-sub { color: #134E3A !important; font-weight: 600 !important; font-size: 11px !important; }
   html:not(.ka-on) .top-actions { justify-self: end !important; display: flex !important; align-items: center !important; gap: 5px !important; flex-shrink: 0; }
+
   .ks-hdr-cart-btn {
     background: #ECFDF5; color: #134E3A; border: 1px solid rgba(19, 78, 58, 0.25);
     border-radius: 999px; padding: 6px 10px; font-family: 'Prompt', sans-serif;
@@ -11085,87 +11084,51 @@
     background: #C81E1E; color: #FFFFFF; border-radius: 999px; min-width: 17px; height: 17px;
     font-size: 10px; font-weight: 800; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center;
   }
-  html:not(.ka-on) .chat-top-btn, html:not(.ka-on) .pill-btn {
-    background: #FFFFFF !important; color: #334155 !important; border: 1px solid #CBD5E1 !important;
-    box-shadow: none !important; padding: 6px 9px !important;
-  }
+  html:not(.ka-on) .chat-top-btn { background: #FFFFFF !important; color: #334155 !important; border: 1px solid #CBD5E1 !important; box-shadow: none !important; padding: 6px 10px !important; }
   html:not(.ka-on) .chat-top-btn svg { stroke: #C81E1E !important; }
+  html:not(.ka-on) .pill-btn { background: #FFFFFF !important; color: #334155 !important; border: 1px solid #CBD5E1 !important; padding: 6px 9px !important; }
+
   .ks-hdr-search {
     grid-column: 1 / -1; display: flex; align-items: center; gap: 6px;
-    background: #F5F2EB; border: 1.5px solid transparent; border-radius: 999px;
-    padding: 3px 5px 3px 12px; transition: all 0.18s ease;
+    background: #F5F2EB; border: 1.5px solid transparent; border-radius: 999px; padding: 3px 5px 3px 12px;
   }
-  .ks-hdr-search:focus-within { background: #FFFFFF; border-color: #134E3A; box-shadow: 0 0 0 3px rgba(19, 78, 58, 0.1); }
+  .ks-hdr-search:focus-within { background: #FFFFFF; border-color: #134E3A; }
   .ks-hdr-search input { border: none !important; background: transparent !important; box-shadow: none !important; padding: 5px 4px !important; font-size: 13px !important; color: #0F172A !important; width: 100%; }
-  .ks-hdr-search button {
-    border: none; border-radius: 999px; padding: 6px 14px;
-    background: linear-gradient(135deg, #134E3A 0%, #0E3524 100%);
-    color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  }
+  .ks-hdr-search button { border: none; border-radius: 999px; padding: 6px 14px; background: linear-gradient(135deg, #134E3A 0%, #0E3524 100%); color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
 
-  /* 2. Top Slider & Christmas Lucky Box */
   html:not(.ka-on) .ls-hero-wrap { border-radius: 20px !important; border: 1.5px solid rgba(212, 175, 55, 0.78) !important; margin-bottom: 12px !important; }
   html:not(.ka-on) .ls-slide { min-height: 152px !important; padding: 14px 14px 26px 16px !important; }
   html:not(.ka-on) .ls-slide-right { width: 108px !important; height: 108px !important; }
   html:not(.ka-on) .ls-slide-art { max-width: 104px !important; max-height: 104px !important; }
   html:not(.ka-on) .ls-slide-title { font-size: 17.5px !important; }
-  html:not(.ka-on) .lucky-banner {
-    background: linear-gradient(135deg, #991B1B 0%, #B91C1C 48%, #134E3A 100%) !important;
-    border: 2px solid rgba(212, 175, 55, 0.85) !important; border-radius: 20px !important;
-    padding: 13px 15px !important; margin-bottom: 12px !important; box-shadow: 0 8px 20px rgba(153, 27, 27, 0.16) !important;
-  }
-  .ks-lucky-svg-box {
-    width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(254, 240, 138, 0.6); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
+  html:not(.ka-on) .lucky-banner { background: linear-gradient(135deg, #991B1B 0%, #B91C1C 48%, #134E3A 100%) !important; border: 2px solid rgba(212, 175, 55, 0.85) !important; border-radius: 20px !important; padding: 13px 15px !important; margin-bottom: 12px !important; }
+  .ks-lucky-svg-box { width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(254, 240, 138, 0.6); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-  /* 3. Minimal Hero + Trust Bar */
-  .ks-mini-hero {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F6FBF8 55%, #FEF8F5 100%);
-    border: 1px solid #E5E0D5; border-radius: 22px; padding: 18px 16px; margin-bottom: 12px;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.035);
-  }
-  .ks-hero-pill {
-    display: inline-flex; align-items: center; gap: 5px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
-    border-radius: 999px; padding: 3px 11px; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700; margin-bottom: 8px;
-  }
+  .ks-mini-hero { background: linear-gradient(135deg, #FFFFFF 0%, #F6FBF8 55%, #FEF8F5 100%); border: 1px solid #E5E0D5; border-radius: 22px; padding: 18px 16px; margin-bottom: 12px; }
+  .ks-hero-pill { display: inline-flex; align-items: center; gap: 5px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; border-radius: 999px; padding: 3px 11px; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
   .ks-hero-h1 { margin: 0 0 6px; font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.3; color: #0F172A; }
   .ks-hero-p { font-size: 13px; color: #475569; margin: 0 0 13px; line-height: 1.55; }
   .ks-hero-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ks-btn-main {
-    border: none; border-radius: 999px; padding: 10px 22px; background: linear-gradient(135deg, #134E3A 0%, #0E3524 100%);
-    color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  }
-  .ks-btn-sec {
-    border: 1.5px solid #CBD5E1; border-radius: 999px; padding: 9px 16px;
-    background: #FFFFFF; color: #1E293B; font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
+  .ks-btn-main { border: none; border-radius: 999px; padding: 10px 22px; background: linear-gradient(135deg, #134E3A 0%, #0E3524 100%); color: #FFFFFF; font-family: 'Prompt', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .ks-btn-sec { border: 1.5px solid #CBD5E1; border-radius: 999px; padding: 9px 16px; background: #FFFFFF; color: #1E293B; font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+
   html:not(.ka-on) .trust-strip-card { background: #FFFFFF !important; border: 1px solid #E5E0D5 !important; border-radius: 18px !important; padding: 11px 12px !important; margin-bottom: 12px !important; }
   html:not(.ka-on) .trust-3grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
   html:not(.ka-on) .trust-box { justify-content: flex-start !important; padding: 8px 10px !important; background: #FAF8F3 !important; border: 1px solid #ECE7DC !important; border-radius: 12px !important; color: #1E293B !important; font-size: 12px !important; }
 
-  /* 4. Coin Rate Strip */
-  .ks-rate-scroll { display: flex !important; gap: 9px !important; overflow-x: auto !important; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ks-rate-scroll { display: flex !important; gap: 9px !important; overflow-x: auto !important; padding-bottom: 4px; scrollbar-width: none; }
   .ks-rate-scroll::-webkit-scrollbar { display: none; }
   .ks-rate-pill-card { flex: 0 0 124px; background: #FAF8F3; border: 1px solid #E5E0D5; border-radius: 15px; padding: 9px 11px; text-align: left; cursor: pointer; }
   .ks-rate-pill-card.pop { background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%); border-color: rgba(19, 78, 58, 0.45); }
   .ks-rate-pill-card.mel { background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%); border-color: #F59E0B; }
 
-  /* 5. Catalog Card (ซ่อนหัวข้อซ้ำซ้อน + การ์ดมือถือเล็กลงเห็น ~4 ชุด/แถว!) */
-  html:not(.ka-on) .catalog-card-v2 { border: 1.5px solid rgba(212, 175, 55, 0.78) !important; border-radius: 22px !important; box-shadow: 0 6px 22px rgba(14, 53, 36, 0.08) !important; margin-bottom: 13px !important; }
+  html:not(.ka-on) .catalog-card-v2 { border: 1.5px solid rgba(212, 175, 55, 0.78) !important; border-radius: 22px !important; margin-bottom: 13px !important; }
   html:not(.ka-on) .catalog-banner-v2 { background: linear-gradient(135deg, #0E3524 0%, #134E3A 56%, #991B1B 100%) !important; padding: 12px 12px 11px !important; }
   html:not(.ka-on) .catalog-banner-top { display: none !important; }
   html:not(.ka-on) .cat-main-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 7px !important; }
-  .ks-cat-icon-tab {
-    border-radius: 15px; padding: 8px 4px; text-align: center;
-    background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.24);
-    color: #FFFFFF; cursor: pointer; transition: all 0.16s ease; display: flex; flex-direction: column; align-items: center;
-  }
-  .ks-cat-ico-wrap {
-    width: 34px; height: 34px; border-radius: 10px; margin-bottom: 4px;
-    background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.24);
-    color: #FEF08A; display: flex; align-items: center; justify-content: center;
-  }
+
+  .ks-cat-icon-tab { border-radius: 15px; padding: 8px 4px; text-align: center; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .ks-cat-ico-wrap { width: 34px; height: 34px; border-radius: 10px; margin-bottom: 4px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.24); color: #FEF08A; display: flex; align-items: center; justify-content: center; }
   .ks-cat-t1 { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 11.5px; line-height: 1.2; color: #FFFFFF; }
   .ks-cat-t2 { font-size: 9.8px; color: rgba(255, 255, 255, 0.8); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .ks-cat-icon-tab.active { background: #FFFFFF !important; border-color: #FEF08A !important; box-shadow: 0 5px 14px rgba(14, 53, 36, 0.28); }
@@ -11173,65 +11136,50 @@
   .ks-cat-icon-tab.active .ks-cat-t1 { color: #0E3524; }
   .ks-cat-icon-tab.active .ks-cat-t2 { color: #C81E1E; font-weight: 700; }
 
-  /* Compact Mobile Cards (~4 items/row) */
-  html:not(.ka-on) .ls-shelf-track { gap: 8px !important; }
+  html:not(.ka-on) .ls-shelf-track { gap: 9px !important; }
   html:not(.ka-on) .ls-scard { flex: 0 0 84px !important; }
-  html:not(.ka-on) .ls-scard-thumb { width: 84px !important; height: 84px !important; border-radius: 13px !important; background: #FAF8F3 !important; border-color: #E5E0D5 !important; margin-bottom: 4px !important; overflow: hidden; }
-  html:not(.ka-on) .ls-scard-thumb img { width: 66px !important; height: 66px !important; }
-  html:not(.ka-on) .ls-scard.is-theme { flex: 0 0 82px !important; }
-  html:not(.ka-on) .ls-scard.is-theme .ls-scard-thumb { width: 82px !important; height: 114px !important; }
+  html:not(.ka-on) .ls-scard-thumb { width: 84px !important; height: 84px !important; border-radius: 13px !important; background: #FAF8F3 !important; border-color: #E5E0D5 !important; margin-bottom: 4px !important; }
+  html:not(.ka-on) .ls-scard-thumb img { width: 68px !important; height: 68px !important; }
+  html:not(.ka-on) .ls-scard.is-theme { flex: 0 0 84px !important; }
+  html:not(.ka-on) .ls-scard.is-theme .ls-scard-thumb { width: 84px !important; height: 118px !important; }
   html:not(.ka-on) .ls-scard.is-melody .ls-scard-thumb img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
-  html:not(.ka-on) .ls-scard-name { font-size: 10.6px !important; min-height: 26px !important; line-height: 1.24 !important; margin-bottom: 3px !important; }
+  html:not(.ka-on) .ls-scard-name { font-size: 10.8px !important; min-height: 27px !important; line-height: 1.25 !important; margin-bottom: 3px !important; }
   html:not(.ka-on) .ls-scard-price { font-size: 12px !important; color: #C81E1E !important; }
   html:not(.ka-on) .ls-mini-add { width: 22px !important; height: 20px !important; font-size: 13px !important; border-radius: 6px !important; background: #134E3A !important; color: #FEF08A !important; }
   html:not(.ka-on) .ls-badge-n { width: 17px !important; height: 17px !important; font-size: 9px !important; top: 4px !important; right: 4px !important; }
-  html:not(.ka-on) .ls-ico-circle { width: 18px !important; height: 18px !important; bottom: 4px !important; right: 4px !important; }
   html:not(.ka-on) .ls-rec-card { flex: 0 0 202px !important; background: #FAF8F3 !important; border-color: #E5E0D5 !important; padding: 7px !important; }
-  html:not(.ka-on) .ls-rec-thumb { width: 56px !important; height: 56px !important; overflow: hidden; }
-  html:not(.ka-on) .ls-rec-thumb img { width: 48px !important; height: 48px !important; }
+  html:not(.ka-on) .ls-rec-thumb { width: 56px !important; height: 56px !important; }
   html:not(.ka-on) .ls-rec-name { font-size: 11.5px !important; }
-  html:not(.ka-on) .ls-scard-more { flex: 0 0 80px !important; min-height: 116px !important; font-size: 10.5px !important; }
 
-  /* Melody Mode Pills & Mini Player */
-  .ks-mel-mode-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-  .ks-mel-mode-bar::-webkit-scrollbar { display: none; }
-  .ks-mel-mode-pill {
-    flex: 0 0 auto; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
-    border-radius: 999px; padding: 5px 12px; font-family: 'Prompt', sans-serif;
-    font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
-  }
-  .ks-mel-mode-pill.active { background: #134E3A; color: #FEF08A; border-color: #134E3A; }
   .ks-mel-play-btn {
     position: absolute; bottom: 4px; right: 4px; z-index: 4;
     width: 24px; height: 24px; border-radius: 999px;
     border: 1.5px solid #FFFFFF; background: #134E3A; color: #FEF08A;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
   .ks-mel-play-btn.playing { background: #C81E1E; color: #FFFFFF; }
   .ks-mel-mini-player {
-    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     background: linear-gradient(135deg, #0E3524 0%, #134E3A 100%);
     border: 1.5px solid #D4AF37; border-radius: 15px;
     padding: 9px 12px; margin-bottom: 12px; color: #FFFFFF;
-    box-shadow: 0 4px 14px rgba(14, 53, 36, 0.2);
   }
-  .ks-mel-mini-player.show { display: flex; flex-wrap: wrap; }
-  .ks-mel-audio-native { width: 100%; height: 32px; margin-top: 6px; border-radius: 999px; }
+  .ks-mel-mini-player.show { display: flex; }
+  .ks-mel-mode-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+  .ks-mel-mode-pills::-webkit-scrollbar { display: none; }
+  .ks-mel-pill { flex-shrink: 0; border-radius: 999px; padding: 6px 13px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-family: 'Prompt', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .ks-mel-pill.active { background: #134E3A; color: #FEF08A; border-color: #134E3A; }
 
-  /* Grid & Cards */
-  html:not(.ka-on) .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  html:not(.ka-on) .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; }
   html:not(.ka-on) .quick-card { border: 1px solid #E5E0D5 !important; border-radius: 18px !important; background: #FFFFFF !important; }
   .ks-card-actions-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5px; margin-top: 7px; }
   .ks-btn-detail-card { border: 1px solid #E5E0D5; background: #FAF8F3; color: #334155; border-radius: 9px; padding: 6px 4px; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 
-  html:not(.ka-on) .card, html:not(.ka-on) .signature-card { border-radius: 20px !important; border-color: #E5E0D5 !important; }
-  html:not(.ka-on) #linkOrderCard, html:not(.ka-on) #checkoutSectionCard { border: 1.5px solid rgba(212, 175, 55, 0.78) !important; background: #FFFFFF !important; }
   html:not(.ka-on) #friendCardBox { display: none !important; }
   html:not(.ka-on) .stamps-box { background: linear-gradient(135deg, #FFFDF7 0%, #FFFFFF 55%, #ECFDF5 100%) !important; border: 1.5px solid #D4AF37 !important; border-radius: 18px !important; }
   html:not(.ka-on) .stamp.active { background: linear-gradient(135deg, #134E3A 0%, #0E3524 100%) !important; border-color: #D4AF37 !important; color: #FEF08A !important; }
 
-  /* Mobile Bottom Nav */
   html:not(.ka-on) .bottom-bar { background: rgba(255, 255, 255, 0.96) !important; border-top: 1px solid #E5E0D5 !important; padding: 8px 12px calc(7px + env(safe-area-inset-bottom)) !important; }
   .ks-mob-nav { max-width: 540px; margin: 7px auto 0; padding-top: 6px; border-top: 1px solid #F1F5F9; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
   .ks-mob-nav-btn { border: none; background: transparent; color: #64748B; font-family: 'Prompt', sans-serif; font-size: 10px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 2px 0; position: relative; }
@@ -11269,10 +11217,8 @@
 <script id="ksChristmasMinimalUpgradeJS">
 (function () {
   "use strict";
+  if (window.__KS_ADMIN_MODE__) return;
 
-  // =========================================================================
-  // 0. CORE STATE & HELPERS (v3.1 • 100% LINE MELODY ONLY — 2 REAL MODES)
-  // =========================================================================
   let ksMelodyTabActive = false;
   let ksPlayingMelodyId = "";
   let ksActiveMelodyModeFilter = "all";
@@ -11285,53 +11231,47 @@
   const ksMelodyModePage = { bestseller: 1, recommended: 1 };
   const ksMelodyModeHasMore = { bestseller: false, recommended: false };
   const ksMelodyLiveLoadedModes = {};
-  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v11";
+  const ksMelodyFetchDone = { bestseller: false, recommended: false };
+  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v12";
 
-  // 2 โหมดหลักดึงสดจากชาร์ตจริงบน melody.line.me เท่านั้น
   const KS_MELODY_MODES = [
-    { key: "bestseller",  title: "🔥 เพลงขายดี LINE (ฮิตประจำสัปดาห์)", chip: "🔥 เพลงขายดี LINE" },
-    { key: "recommended", title: "🆕 เพลงแนะนำ & ใหม่ล่าสุด LINE",      chip: "🆕 แนะนำ & ใหม่ล่าสุด" }
+    { key: "bestseller",  label: "🔥 เพลงขายดี LINE", title: "🔥 เพลงขายดี LINE (ฮิตประจำสัปดาห์)", layout: "shelf" },
+    { key: "recommended", label: "🆕 แนะนำ & ใหม่ล่าสุด", title: "🆕 เพลงแนะนำ & ใหม่ล่าสุด LINE", layout: "shelf" }
   ];
 
   function escSafe(s) {
-    if (typeof escHtml === "function") return escHtml(s);
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  function isExternalNonLineMelodyId(pid) {
-    const s = String(pid || "").trim().toLowerCase();
-    return !/^\d{4,10}$/.test(s);
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   }
 
   function makeSvgPlaceholder(lbl) {
-    const safe = String(lbl || "LINE MELODY").replace(/[<>&"']/g, "").slice(0, 12);
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><rect width="140" height="140" rx="20" fill="#134E3A"/><circle cx="70" cy="56" r="24" fill="#FEF08A" fill-opacity="0.16"/><path d="M62 66V48l16-3v18" stroke="#FEF08A" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="58" cy="67" r="4" fill="#FEF08A"/><circle cx="74" cy="64" r="4" fill="#FEF08A"/><text x="70" y="108" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">' + safe + '</text></svg>';
+    const safe = String(lbl || "LINE MELODY").slice(0, 16).replace(/[<>&"']/g, "");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><rect width="140" height="140" rx="20" fill="#ECFDF5"/><circle cx="70" cy="54" r="24" fill="#134E3A" fill-opacity="0.14"/><path d="M62 64V46l16-3v18" stroke="#134E3A" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="58" cy="65" r="4" fill="#134E3A"/><circle cx="74" cy="62" r="4" fill="#134E3A"/><text x="70" y="106" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#134E3A">' + safe + '</text></svg>';
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
   function registerMelodyObj(raw) {
     if (!raw) return null;
     const pid = String(raw.productId || raw.id || "").trim();
-    if (!/^\d{4,10}$/.test(pid)) return null;
-    const thb = Number(raw.storePriceThb || (Number(raw.c) === 50 ? 31 : 55));
-    const coins = thb <= 36 ? 50 : 85;
-    const shopP = Number(raw.p || (thb <= 36 ? 20 : 38));
+    if (!pid) return null;
     const prev = ksDynamicMelodyMap[pid] || {};
+    const c = Number(raw.c || prev.c || 85);
+    const p = Number(raw.p || prev.p || (c <= 50 ? 20 : 38));
+    const storeThb = Number(raw.storePriceThb || prev.storePriceThb || (c <= 50 ? 31 : 55));
     const obj = {
       id: pid,
       productId: pid,
       name: String(raw.name || prev.name || ("LINE Melody #" + pid)).trim(),
       artist: String(raw.artist || prev.artist || "").trim(),
       cat: "เพลงไลน์",
-      c: coins,
-      p: shopP,
-      storePriceThb: thb,
-      priceVerified: true,
-      webPricing: true,
+      c: c,
+      p: p,
+      storePriceThb: storeThb,
       isNewBadge: Boolean(raw.isNewBadge || prev.isNewBadge || raw.modeKey === "recommended"),
       modeKey: raw.modeKey || prev.modeKey || "bestseller",
       imgUrl: raw.imgUrl || prev.imgUrl || "",
+      rawImgUrl: raw.rawImgUrl || prev.rawImgUrl || "",
       soundUrl: raw.soundUrl || prev.soundUrl || "",
+      rawSoundUrl: raw.rawSoundUrl || prev.rawSoundUrl || "",
       lineUrl: raw.lineUrl || prev.lineUrl || ("https://melody.line.me/melody/" + pid),
       hasSound: true
     };
@@ -11339,131 +11279,82 @@
     return obj;
   }
 
-  function findMelodyItemById(mid) {
-    const k = String(mid || "").trim();
-    if (!k) return null;
-    if (ksDynamicMelodyMap[k]) return ksDynamicMelodyMap[k];
-    if (typeof catalog !== "undefined" && Array.isArray(catalog)) {
-      const hit = catalog.find(x => x && (String(x.productId || "") === k || String(x.id || "") === k));
-      if (hit) return registerMelodyObj(hit);
-    }
-    return null;
-  }
-
   function saveMelodyLocalCache(modeKey, items) {
     try {
-      const raw = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "{}") || {};
-      raw[modeKey] = { at: Date.now(), items: items.slice(0, 40) };
-      localStorage.setItem(KS_MEL_CACHE_STORAGE, JSON.stringify(raw));
+      const cur = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "{}");
+      cur[modeKey] = { at: Date.now(), items: (items || []).slice(0, 60) };
+      localStorage.setItem(KS_MEL_CACHE_STORAGE, JSON.stringify(cur));
     } catch (_) {}
   }
 
   function initSeedAndCachedMelodies() {
-    // ล้างแคชรุ่นเก่าที่มีไอคอนเขียว/เพลงนอก LINE ทิ้งทั้งหมด
     try {
-      ["ks_melody_live_cache_v7", "ks_melody_live_cache_v8", "ks_melody_live_cache_v9", "ks_melody_live_cache_v10"].forEach(k => localStorage.removeItem(k));
-    } catch (_) {}
-    ksMelodyModeLiveCache.bestseller = [];
-    ksMelodyModeLiveCache.recommended = [];
-    try {
-      const cached = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "{}") || {};
-      ["bestseller", "recommended"].forEach(mk => {
+      ["ks_melody_live_cache_v7", "ks_melody_live_cache_v8", "ks_melody_live_cache_v9", "ks_melody_live_cache_v10", "ks_melody_live_cache_v11"].forEach(k => localStorage.removeItem(k));
+      const cached = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "{}");
+      for (const mk of ["bestseller", "recommended"]) {
         const entry = cached[mk];
-        if (entry && Array.isArray(entry.items) && entry.items.length && (Date.now() - Number(entry.at || 0) < 15 * 60 * 1000)) {
-          const valid = entry.items.map(x => registerMelodyObj({ ...x, modeKey: mk })).filter(Boolean);
-          if (valid.length) ksMelodyModeLiveCache[mk] = valid;
+        if (entry && Array.isArray(entry.items) && entry.items.length > 0 && (Date.now() - Number(entry.at || 0) < 20 * 60 * 1000)) {
+          ksMelodyModeLiveCache[mk] = entry.items.map(x => registerMelodyObj({ ...x, modeKey: mk })).filter(Boolean);
         }
-      });
+      }
     } catch (_) {}
   }
 
-  // ค้นหาเพลงไลน์แท้ 100% จาก Worker v3.1 -> melody.line.me เท่านั้น
-  async function searchMelodiesLiveAll(query, limit = 40, offset = 0) {
-    const q = String(query || "").trim();
-    if (!q) return { items: [], hasMore: false };
-    const results = [];
-    const seen = new Set();
-    let hasMore = false;
-    const pushOne = (tr) => {
-      const norm = registerMelodyObj(tr);
-      if (!norm) return;
-      if (!seen.has(norm.productId)) { seen.add(norm.productId); results.push(norm); }
-    };
-
-    if (typeof apiFetch === "function") {
-      try {
-        const r = await apiFetch("/line-search?cat=melody&limit=" + encodeURIComponent(limit) + "&offset=" + encodeURIComponent(offset) + "&q=" + encodeURIComponent(q));
-        const d = await r.json().catch(() => null);
-        if (r.ok && d && d.ok && Array.isArray(d.items)) {
-          d.items.forEach(pushOne);
-          hasMore = Boolean(d.hasMore);
-        }
-      } catch (_) {}
-    }
-
-    if (offset === 0) {
-      const qLow = q.toLowerCase();
-      Object.values(ksDynamicMelodyMap).forEach(it => {
-        if (!it) return;
-        if ((it.name + " " + it.artist).toLowerCase().includes(qLow)) pushOne(it);
-      });
-    }
-    return { items: results.slice(0, limit), hasMore };
+  async function ksCallWorkerApi(pathAndQuery) {
+    if (typeof apiFetch === "function") return await apiFetch(pathAndQuery);
+    const base = (typeof API_BASE !== "undefined" && API_BASE) ? API_BASE : "https://kingsticker-api.rarkzaza12346.workers.dev";
+    return await fetch(String(base).replace(/\/+$/, "") + pathAndQuery);
   }
 
-  // ดึงชาร์ตจริง 2 โหมดตรงจาก Worker v3.1 (/line-melody-feed -> melody.line.me 100%)
-  async function scanLineMelodyByMode(modeKey = "bestseller", forceRefresh = false, page = 1) {
+  async function scanLineMelodyByMode(modeKey, forceRefresh, page) {
     const mode = KS_MELODY_MODES.find(m => m.key === modeKey) || KS_MELODY_MODES[0];
+    const pg = Math.max(1, Number(page || 1));
     const cachedList = ksMelodyModeLiveCache[mode.key] || [];
-    if (!forceRefresh && page === 1 && ksMelodyLiveLoadedModes[mode.key] && cachedList.length > 0) {
+    if (!forceRefresh && pg === 1 && ksMelodyLiveLoadedModes[mode.key] && cachedList.length > 0) {
+      ksMelodyFetchDone[mode.key] = true;
       return cachedList;
     }
-    if (typeof apiFetch === "function") {
-      try {
-        const res = await apiFetch("/line-melody-feed?mode=" + encodeURIComponent(mode.key) + "&page=" + encodeURIComponent(page) + "&limit=40" + (forceRefresh ? "&refresh=1" : ""));
-        const data = await res.json().catch(() => null);
-        if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
-          const liveList = data.items
-            .map(x => registerMelodyObj({ ...x, modeKey: mode.key }))
-            .filter(Boolean);
-          if (liveList.length) {
-            if (page === 1) {
-              ksMelodyModeLiveCache[mode.key] = liveList;
-            } else {
-              const seen = new Set((ksMelodyModeLiveCache[mode.key] || []).map(x => x.productId));
-              liveList.forEach(x => { if (!seen.has(x.productId)) { seen.add(x.productId); ksMelodyModeLiveCache[mode.key].push(x); } });
-            }
-            ksMelodyModePage[mode.key] = page;
-            ksMelodyModeHasMore[mode.key] = Boolean(data.hasMore);
-            ksMelodyLiveLoadedModes[mode.key] = true;
-            saveMelodyLocalCache(mode.key, ksMelodyModeLiveCache[mode.key]);
-            return ksMelodyModeLiveCache[mode.key];
+    try {
+      const res = await ksCallWorkerApi("/line-melody-feed?mode=" + encodeURIComponent(mode.key) + "&page=" + encodeURIComponent(pg) + "&limit=40" + (forceRefresh ? "&refresh=1" : ""));
+      const data = await res.json().catch(() => null);
+      ksMelodyFetchDone[mode.key] = true;
+      if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+        const liveList = data.items.map(x => registerMelodyObj({ ...x, modeKey: mode.key })).filter(Boolean);
+        if (liveList.length) {
+          if (pg === 1) {
+            ksMelodyModeLiveCache[mode.key] = liveList;
+          } else {
+            const seen = new Set((ksMelodyModeLiveCache[mode.key] || []).map(x => x.productId));
+            liveList.forEach(x => { if (!seen.has(x.productId)) { seen.add(x.productId); ksMelodyModeLiveCache[mode.key].push(x); } });
           }
+          ksMelodyModePage[mode.key] = pg;
+          ksMelodyModeHasMore[mode.key] = Boolean(data.hasMore);
+          ksMelodyLiveLoadedModes[mode.key] = true;
+          saveMelodyLocalCache(mode.key, ksMelodyModeLiveCache[mode.key]);
+          return ksMelodyModeLiveCache[mode.key];
         }
-      } catch (_) {}
+      }
+    } catch (_) {
+      ksMelodyFetchDone[mode.key] = true;
     }
     return cachedList;
   }
 
-  // =========================================================================
-  // 1. AUDIO PLAYBACK ENGINE (LINE MELODY AUDIO ONLY)
-  // =========================================================================
-  function getSharedAudio() {
+  function ensureSharedAudio() {
     if (!ksSharedAudioEl) {
       ksSharedAudioEl = new Audio();
-      ksSharedAudioEl.preload = "none";
-      ksSharedAudioEl.onended = function () { window.__ksStopMelody(); };
+      ksSharedAudioEl.onended = () => window.__ksStopMelody();
     }
     return ksSharedAudioEl;
   }
 
-  function setPlayerStatus(titleTxt, subTxt) {
+  function setPlayerStatus(title, sub) {
     const bar = document.getElementById("ksMelodyMiniPlayer");
     const tEl = document.getElementById("ksMelPlayerTitle");
     const sEl = document.getElementById("ksMelPlayerSub");
     if (bar) bar.classList.add("show");
-    if (tEl) tEl.textContent = titleTxt;
-    if (sEl) sEl.textContent = subTxt;
+    if (tEl) tEl.textContent = title;
+    if (sEl) sEl.textContent = sub;
   }
 
   function refreshAllMelodyPlayUI() {
@@ -11478,16 +11369,16 @@
     const bar = document.getElementById("ksMelodyMiniPlayer");
     if (bar) {
       bar.classList.remove("show");
-      const nat = bar.querySelector("audio.ks-mel-audio-native");
-      if (nat) { try { nat.pause(); } catch (_) {} nat.remove(); }
-      const extA = bar.querySelector("a.ks-mel-line-open");
-      if (extA) extA.remove();
+      const oldExt = bar.querySelector("a.ks-mel-line-open");
+      if (oldExt) oldExt.remove();
+      const oldNat = bar.querySelector("audio.ks-mel-audio-native");
+      if (oldNat) oldNat.remove();
     }
     refreshAllMelodyPlayUI();
   };
 
   window.__ksToggleMelody = function (mid) {
-    const it = findMelodyItemById(mid);
+    const it = ksDynamicMelodyMap[String(mid)];
     if (!it) return;
     if (ksPlayingMelodyId === String(mid)) return window.__ksStopMelody();
     window.__ksStopMelody();
@@ -11496,15 +11387,15 @@
     const aBtn = document.getElementById("ksMelPlayerAdd");
     if (aBtn) {
       aBtn.textContent = "+ ใส่ตะกร้า " + it.p + "฿";
-      aBtn.onclick = function () { window.__ksAddMelody(mid, false); };
+      aBtn.onclick = () => window.__ksAddMelody(mid, false);
     }
 
-    const audio = getSharedAudio();
-    const startPlayback = (url) => {
+    const audio = ensureSharedAudio();
+    const startPlayback = (url, fallbackDirectUrl) => {
       const bar = document.getElementById("ksMelodyMiniPlayer");
-      if (!url) {
+      if (!url && !fallbackDirectUrl) {
         const lineHref = it.lineUrl || (/^\d+$/.test(String(it.productId || it.id || "")) ? ("https://melody.line.me/melody/" + (it.productId || it.id)) : "");
-        setPlayerStatus("🎵 " + it.name, "LINE ล็อกสตรีมเสียงบนเว็บนี้ — แตะปุ่มเพื่อฟังบน LINE หรือใส่ตะกร้า " + it.p + "฿");
+        setPlayerStatus("🎵 " + it.name, "แตะปุ่มเพื่อฟังบน LINE หรือใส่ตะกร้า " + it.p + "฿");
         if (bar && lineHref) {
           let extA = bar.querySelector("a.ks-mel-line-open");
           if (!extA) {
@@ -11524,29 +11415,36 @@
         const oldExt = bar.querySelector("a.ks-mel-line-open");
         if (oldExt) oldExt.remove();
       }
+      const playUrl = url || fallbackDirectUrl;
       setPlayerStatus("🎵 เสียงจาก LINE: " + it.name, (it.artist || "LINE MELODY") + " • ตัวอย่างเสียงแท้จาก LINE");
-      audio.src = url;
+      audio.src = playUrl;
       audio.currentTime = 0;
       const p = audio.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => {
+          if (fallbackDirectUrl && fallbackDirectUrl !== playUrl) {
+            audio.src = fallbackDirectUrl;
+            audio.play().catch(() => {});
+            return;
+          }
           if (bar) {
             let nat = bar.querySelector("audio.ks-mel-audio-native");
             if (!nat) {
               nat = document.createElement("audio");
               nat.controls = true;
               nat.className = "ks-mel-audio-native";
+              nat.style.cssText = "width:100%;margin-top:6px;height:34px;";
               bar.appendChild(nat);
             }
-            nat.src = url;
+            nat.src = playUrl;
           }
         });
       }
       refreshAllMelodyPlayUI();
     };
 
-    if (it.soundUrl) {
-      startPlayback(it.soundUrl);
+    if (it.soundUrl || it.rawSoundUrl) {
+      startPlayback(it.soundUrl, it.rawSoundUrl);
       return;
     }
 
@@ -11554,75 +11452,78 @@
     refreshAllMelodyPlayUI();
 
     (async () => {
-      if (typeof apiFetch === "function" && /^\d+$/.test(String(it.productId || it.id || ""))) {
+      if (/^\d+$/.test(String(it.productId || it.id || ""))) {
         try {
-          const r = await apiFetch("/melody-preview?id=" + encodeURIComponent(it.productId || it.id) + "&title=" + encodeURIComponent(it.name || "") + "&artist=" + encodeURIComponent(it.artist || ""));
+          const r = await ksCallWorkerApi("/melody-preview?id=" + encodeURIComponent(it.productId || it.id));
           const d = await r.json().catch(() => null);
           if (ksPlayingMelodyId !== String(mid)) return;
           if (r.ok && d) {
             if (d.imgUrl && !it.imgUrl) it.imgUrl = d.imgUrl;
-            if (d.soundUrl) {
-              it.soundUrl = d.soundUrl;
-              startPlayback(it.soundUrl);
+            if (d.rawImgUrl && !it.rawImgUrl) it.rawImgUrl = d.rawImgUrl;
+            if (d.soundUrl || d.rawSoundUrl) {
+              it.soundUrl = d.soundUrl || "";
+              it.rawSoundUrl = d.rawSoundUrl || "";
+              startPlayback(it.soundUrl, it.rawSoundUrl);
               return;
             }
           }
         } catch (_) {}
       }
       if (ksPlayingMelodyId !== String(mid)) return;
-      startPlayback("");
+      startPlayback("", "");
     })();
   };
 
-  // =========================================================================
-  // 2. MELODY STOREFRONT RENDERING & CART / DETAIL (PRICE-LOCKED!)
-  // =========================================================================
   window.__ksAddMelody = function (mid, openPayAfter) {
-    const it = findMelodyItemById(mid);
+    const it = ksDynamicMelodyMap[String(mid)];
     if (!it || typeof addItemObjToCart !== "function") return;
     addItemObjToCart({
       name: it.name,
       artist: it.artist || "",
       cat: "เพลงไลน์",
-      c: it.c,
-      p: it.p,
-      storePriceThb: it.storePriceThb,
+      c: it.c || 85,
+      p: it.p || 38,
+      storePriceThb: it.storePriceThb || 55,
       priceVerified: true,
       webPricing: true,
       productId: String(it.productId || it.id || ""),
+      imgUrl: it.imgUrl || it.rawImgUrl || "",
+      soundUrl: it.soundUrl || it.rawSoundUrl || "",
       lineUrl: it.lineUrl || "",
-      imgUrl: it.imgUrl || "",
-      soundUrl: it.soundUrl || "",
       hasSound: true,
-      desc: "เพลงไลน์แท้ (LINE Melody) " + (it.artist ? "• " + it.artist + " " : "") + "• " + it.c + " เหรียญ " + it.p + "฿"
+      desc: "เพลงไลน์แท้ 100% (LINE Melody) " + (it.artist ? "• " + it.artist + " " : "") + "• " + (it.c || 85) + " เหรียญ " + (it.p || 38) + "฿"
     }, Boolean(openPayAfter));
   };
 
   window.__ksOpenMelodyDetail = function (mid) {
-    const it = findMelodyItemById(mid);
+    const it = ksDynamicMelodyMap[String(mid)];
     if (!it || typeof openProductDetailObj !== "function") return;
     openProductDetailObj({
       name: it.name + (it.artist ? " — " + it.artist : ""),
       artist: it.artist || "",
       cat: "เพลงไลน์",
-      c: it.c,
-      p: it.p,
-      storePriceThb: it.storePriceThb,
+      c: it.c || 85,
+      p: it.p || 38,
+      storePriceThb: it.storePriceThb || 55,
       priceVerified: true,
       webPricing: true,
       productId: String(it.productId || it.id || ""),
+      imgUrl: it.imgUrl || it.rawImgUrl || makeSvgPlaceholder(it.artist || "LINE MELODY"),
+      soundUrl: it.soundUrl || it.rawSoundUrl || "",
       lineUrl: it.lineUrl || "",
-      imgUrl: it.imgUrl || makeSvgPlaceholder(it.artist || "LINE MELODY"),
-      soundUrl: it.soundUrl || "",
       hasSound: true,
-      desc: "เพลงไลน์แท้ 100% (LINE Melody) " + (it.artist ? "โดย " + it.artist + " " : "") + "• " + it.c + " เหรียญ ราคาพิเศษ " + it.p + " บาท (เว็บ " + it.storePriceThb + "฿)"
+      desc: "เพลงไลน์แท้ 100% (LINE Melody) " + (it.artist ? "โดย " + it.artist + " " : "") + "• " + (it.c || 85) + " เหรียญ ราคาพิเศษ " + (it.p || 38) + " บาท • แอดมินส่งไว ไม่ต้องแอดเพื่อน"
     });
   };
 
   window.__ksSetMelodyModeFilter = function (mk) {
     ksActiveMelodyModeFilter = mk || "all";
     renderMelodyShelves();
-    if (mk && mk !== "all") {
+    if (mk === "all") {
+      Promise.all([scanLineMelodyByMode("bestseller", false, 1), scanLineMelodyByMode("recommended", false, 1)]).then(() => {
+        if (ksMelodyTabActive) renderMelodyShelves();
+      });
+    } else {
       scanLineMelodyByMode(mk, false, 1).then(() => {
         if (ksMelodyTabActive) renderMelodyShelves();
       });
@@ -11636,32 +11537,13 @@
     });
   };
 
-  function getStorefrontMelodyShelves() {
-    const shelves = [];
-    // แถวที่ 1: เพลงไลน์ที่แอดมินลงเองในร้าน (เฉพาะรหัสแท้ของ LINE)
-    if (typeof catalog !== "undefined" && Array.isArray(catalog)) {
-      const shopMels = catalog
-        .filter(x => x && String(x.cat || "").includes("เพลง") && !isExternalNonLineMelodyId(x.productId || x.id))
-        .map(x => registerMelodyObj(x))
-        .filter(Boolean);
-      if (shopMels.length && ksActiveMelodyModeFilter === "all") {
-        shelves.push({ key: "mel_shop_rec", title: "⭐ เพลงแนะนำจากทางร้าน", layout: "rec", items: shopMels.slice(0, 20) });
-      }
-    }
-    KS_MELODY_MODES.forEach(m => {
-      if (ksActiveMelodyModeFilter !== "all" && ksActiveMelodyModeFilter !== m.key) return;
-      const list = ksMelodyModeLiveCache[m.key] || [];
-      shelves.push({
-        key: "mel_" + m.key,
-        modeKey: m.key,
-        title: m.title,
-        layout: "shelf",
-        items: list,
-        hasMore: Boolean(ksMelodyModeHasMore[m.key])
-      });
+  window.__ksRetryMelodyMode = function (mk) {
+    ksMelodyFetchDone[mk] = false;
+    renderMelodyShelves();
+    scanLineMelodyByMode(mk, true, 1).then(() => {
+      if (ksMelodyTabActive) renderMelodyShelves();
     });
-    return shelves;
-  }
+  };
 
   function renderMelodyShelves() {
     const host = document.getElementById("catalogShelvesHost");
@@ -11669,44 +11551,48 @@
     const spkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
     const stopSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 
-    const modeChips =
-      '<div class="ks-mel-mode-bar">' +
-        '<button type="button" class="ks-mel-mode-pill ' + (ksActiveMelodyModeFilter === "all" ? "active" : "") + '" onclick="window.__ksSetMelodyModeFilter(\'all\')">🎵 ทั้ง 2 โหมด (LINE แท้)</button>' +
-        KS_MELODY_MODES.map(m =>
-          '<button type="button" class="ks-mel-mode-pill ' + (ksActiveMelodyModeFilter === m.key ? "active" : "") + '" onclick="window.__ksSetMelodyModeFilter(\'' + m.key + '\')">' + m.chip + '</button>'
-        ).join("") +
-      '</div>';
+    const pillsHtml = '<div class="ks-mel-mode-pills">' +
+      '<button type="button" class="ks-mel-pill ' + (ksActiveMelodyModeFilter === "all" ? "active" : "") + '" onclick="window.__ksSetMelodyModeFilter(\'all\')">🎵 ทั้ง 2 โหมด (LINE แท้)</button>' +
+      KS_MELODY_MODES.map(m =>
+        '<button type="button" class="ks-mel-pill ' + (ksActiveMelodyModeFilter === m.key ? "active" : "") + '" onclick="window.__ksSetMelodyModeFilter(\'' + m.key + '\')">' + m.label + '</button>'
+      ).join("") + '</div>';
 
-    const shelves = getStorefrontMelodyShelves();
+    const targetModes = ksActiveMelodyModeFilter === "all"
+      ? KS_MELODY_MODES
+      : KS_MELODY_MODES.filter(m => m.key === ksActiveMelodyModeFilter);
+
+    const shelves = targetModes.map(m => ({
+      modeKey: m.key,
+      title: m.title,
+      layout: m.layout,
+      items: ksMelodyModeLiveCache[m.key] || [],
+      hasMore: Boolean(ksMelodyModeHasMore[m.key])
+    }));
+
     const shelvesHtml = shelves.map(sh => {
       if (!sh.items || !sh.items.length) {
+        const done = Boolean(sh.modeKey && ksMelodyFetchDone[sh.modeKey]);
         return '<div class="ls-shelf-block">' +
           '<div class="ls-shelf-head"><div class="ls-shelf-title">' + escSafe(sh.title) + '</div></div>' +
-          '<div style="padding:18px;text-align:center;color:#64748B;font-size:12px;background:#FAF8F3;border-radius:14px;border:1px dashed #CBD5E1;">⏳ กำลังดึงชาร์ตเพลงแท้พร้อมรูปปกจาก melody.line.me...</div>' +
+          (done
+            ? '<div style="padding:18px;text-align:center;color:#475569;font-size:12.5px;background:#FEF2F2;border-radius:14px;border:1px dashed #FCA5A5;">ยังไม่พบเพลงจาก API ในรอบนี้ครับ <button type="button" onclick="window.__ksRetryMelodyMode(\'' + escSafe(sh.modeKey) + '\')" style="margin-left:6px;border:none;background:#134E3A;color:#FEF08A;border-radius:999px;padding:4px 12px;font-family:\'Prompt\',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;">🔄 ลองดึงใหม่</button></div>'
+            : '<div style="padding:18px;text-align:center;color:#64748B;font-size:12px;background:#FAF8F3;border-radius:14px;border:1px dashed #CBD5E1;">⏳ กำลังดึงชาร์ตเพลงแท้พร้อมรูปปกและเสียง .m4a จาก melody.line.me/api/...</div>') +
         '</div>';
       }
       const cards = sh.items.map(it => {
         const mid = String(it.productId || it.id || "");
         const playing = ksPlayingMelodyId === mid;
         const fb = makeSvgPlaceholder(it.artist || "LINE MELODY").replace(/'/g, "%27");
-        const img = it.imgUrl || fb;
+        const directImg = (it.rawImgUrl || "").replace(/'/g, "%27");
+        const img = it.imgUrl || it.rawImgUrl || fb;
+        const onErrAttr = directImg && directImg !== img
+          ? 'this.onerror=function(){this.onerror=null;this.src=\'' + fb + '\'};this.src=\'' + directImg + '\''
+          : 'this.onerror=null;this.src=\'' + fb + '\'';
         const playBtn = '<button type="button" class="ks-mel-play-btn ' + (playing ? "playing" : "") + '" onclick="event.stopPropagation();window.__ksToggleMelody(\'' + escSafe(mid) + '\')" title="' + (playing ? "หยุดฟัง" : "กดฟังเสียง") + '">' + (playing ? stopSvg : spkSvg) + '</button>';
 
-        if (sh.layout === "rec") {
-          return '<div class="ls-rec-card" onclick="window.__ksOpenMelodyDetail(\'' + escSafe(mid) + '\')">' +
-            '<div class="ls-rec-thumb">' + (it.isNewBadge ? '<span class="ls-badge-n">N</span>' : '') +
-              '<img src="' + escSafe(img) + '" onerror="this.onerror=null;this.src=\'' + fb + '\'" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="' + escSafe(it.name) + '" />' + playBtn +
-            '</div>' +
-            '<div class="ls-rec-info">' +
-              '<div class="ls-rec-name">' + escSafe(it.name) + '</div>' +
-              (it.artist ? '<div style="font-size:10px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escSafe(it.artist) + '</div>' : '') +
-              '<div class="ls-scard-foot" style="padding:0;"><div><span class="rate-old-txt" style="font-size:9.5px;margin-right:2px;">' + it.storePriceThb + '฿</span><span class="ls-scard-price">' + it.p + '฿</span></div>' +
-              '<button type="button" class="ls-mini-add" onclick="event.stopPropagation();window.__ksAddMelody(\'' + escSafe(mid) + '\',false)">+</button></div>' +
-            '</div></div>';
-        }
         return '<div class="ls-scard is-melody" onclick="window.__ksOpenMelodyDetail(\'' + escSafe(mid) + '\')">' +
           '<div class="ls-scard-thumb">' + (it.isNewBadge ? '<span class="ls-badge-n">N</span>' : '') +
-            '<img src="' + escSafe(img) + '" onerror="this.onerror=null;this.src=\'' + fb + '\'" loading="lazy" alt="' + escSafe(it.name) + '" />' + playBtn +
+            '<img src="' + escSafe(img) + '" onerror="' + onErrAttr + '" loading="lazy" alt="' + escSafe(it.name) + '" />' + playBtn +
           '</div>' +
           '<div class="ls-scard-name">' + escSafe(it.name) + '</div>' +
           (it.artist ? '<div style="font-size:9.5px;color:#64748B;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;">' + escSafe(it.artist) + '</div>' : '') +
@@ -11715,33 +11601,93 @@
         '</div>';
       }).join("");
 
-      const moreCard = (sh.modeKey && sh.hasMore)
-        ? '<button type="button" class="ls-scard-more" onclick="window.__ksLoadMoreMelodyMode(\'' + sh.modeKey + '\')">➕<br/>โหลดเพิ่ม</button>'
+      const moreCard = sh.hasMore
+        ? '<button type="button" class="ls-scard-more" onclick="window.__ksLoadMoreMelodyMode(\'' + escSafe(sh.modeKey) + '\')" style="border:1.5px dashed #134E3A;background:#ECFDF5;color:#134E3A;border-radius:14px;padding:8px;font-family:\'Prompt\',sans-serif;font-weight:700;cursor:pointer;flex:0 0 84px;">➕ โหลดเพิ่ม</button>'
         : '';
 
       return '<div class="ls-shelf-block">' +
-        '<div class="ls-shelf-head"><div class="ls-shelf-title">' + escSafe(sh.title) + ' (' + sh.items.length + ')</div></div>' +
+        '<div class="ls-shelf-head"><div class="ls-shelf-title">' + escSafe(sh.title) + '</div></div>' +
         '<div class="ls-shelf-track">' + cards + moreCard + '</div>' +
       '</div>';
     }).join("");
 
-    host.innerHTML = modeChips + shelvesHtml;
+    host.innerHTML = pillsHtml + shelvesHtml;
   }
 
-  function loadAllMelodyModesLive() {
-    const targets = ksActiveMelodyModeFilter === "all"
-      ? KS_MELODY_MODES.map(m => m.key)
-      : [ksActiveMelodyModeFilter];
-    targets.forEach((mk, i) => {
-      setTimeout(() => {
-        scanLineMelodyByMode(mk, false, 1).then(() => {
-          if (ksMelodyTabActive) renderMelodyShelves();
-        });
-      }, i * 120);
-    });
+  async function runLineMelodySearchLive(query, append) {
+    const q = String(query || "").trim();
+    if (!q) return;
+    if (!append) {
+      ksSearchMelQuery = q;
+      ksSearchMelOffset = 0;
+      ksSearchMelList = [];
+    }
+    const sp = document.getElementById("liveSearchPanel");
+    const dp = document.getElementById("defaultCatalogPanel");
+    const ap = document.getElementById("shelfAllPanel");
+    if (dp) dp.style.display = "none";
+    if (ap) ap.style.display = "none";
+    if (sp) {
+      sp.style.display = "block";
+      if (!append) sp.innerHTML = '<div style="padding:20px;text-align:center;color:#64748B;font-size:13px;">⏳ กำลังค้นหา "' + escSafe(q) + '" จาก LINE Melody API...</div>';
+    }
+    try {
+      const r = await ksCallWorkerApi("/line-search?cat=melody&q=" + encodeURIComponent(q) + "&limit=40&offset=" + ksSearchMelOffset);
+      const d = await r.json().catch(() => null);
+      const incoming = (r.ok && d && Array.isArray(d.items)) ? d.items.map(x => registerMelodyObj(x)).filter(Boolean) : [];
+      const seen = new Set(ksSearchMelList.map(x => x.productId));
+      incoming.forEach(x => { if (!seen.has(x.productId)) { seen.add(x.productId); ksSearchMelList.push(x); } });
+      ksSearchMelOffset += 40;
+      renderMelodySearchResults(ksSearchMelList, Boolean(d && d.hasMore));
+    } catch (_) {
+      if (sp && !append) sp.innerHTML = '<div style="padding:20px;text-align:center;color:#991B1B;font-size:13px;">ค้นหาไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ</div>';
+    }
   }
 
-  // Full Coin Rate Modal
+  window.__ksLoadMoreMelodySearch = function () {
+    runLineMelodySearchLive(ksSearchMelQuery, true);
+  };
+
+  function renderMelodySearchResults(list, hasMore) {
+    const sp = document.getElementById("liveSearchPanel");
+    if (!sp) return;
+    const spkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+    const header = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:8px 12px;">' +
+      '<b style="font-size:12.5px;color:#0E3524;">🎵 ผลค้นหาเพลงไลน์แท้ "' + escSafe(ksSearchMelQuery) + '" (' + list.length + ' เพลง)</b>' +
+      '<button type="button" onclick="window.switchCatalogMain(\'เพลงไลน์\')" style="border:1px solid #134E3A;background:#FFF;color:#134E3A;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">← กลับชาร์ตเพลง</button>' +
+    '</div>';
+
+    const cardsHtml = list.length ? list.map(it => {
+      const mid = String(it.productId || it.id || "");
+      const fb = makeSvgPlaceholder(it.artist || "LINE MELODY").replace(/'/g, "%27");
+      const directImg = (it.rawImgUrl || "").replace(/'/g, "%27");
+      const img = it.imgUrl || it.rawImgUrl || fb;
+      const onErrAttr = directImg && directImg !== img
+        ? 'this.onerror=function(){this.onerror=null;this.src=\'' + fb + '\'};this.src=\'' + directImg + '\''
+        : 'this.onerror=null;this.src=\'' + fb + '\'';
+      return '<div class="quick-card" style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;">' +
+        '<div onclick="window.__ksOpenMelodyDetail(\'' + escSafe(mid) + '\')" style="cursor:pointer;">' +
+          '<div style="position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#FAF8F3;margin-bottom:7px;">' +
+            '<img src="' + escSafe(img) + '" onerror="' + onErrAttr + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="' + escSafe(it.name) + '" />' +
+            '<button type="button" class="ks-mel-play-btn" style="width:30px;height:30px;bottom:6px;right:6px;" onclick="event.stopPropagation();window.__ksToggleMelody(\'' + escSafe(mid) + '\')">' + spkSvg + '</button>' +
+          '</div>' +
+          '<div style="font-weight:700;font-size:12.5px;line-height:1.3;margin-bottom:2px;">' + escSafe(it.name) + '</div>' +
+          '<div style="font-size:11px;color:#64748B;margin-bottom:6px;">' + escSafe(it.artist || "LINE MELODY") + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;"><span class="rate-old-txt">' + it.storePriceThb + '฿</span><b style="color:#C81E1E;font-size:16px;">' + it.p + '฿</b></div>' +
+          '<div class="ks-card-actions-2"><button type="button" class="ks-btn-detail-card" onclick="window.__ksToggleMelody(\'' + escSafe(mid) + '\')">ฟังเสียง</button><button type="button" class="btn-add-sm" onclick="window.__ksAddMelody(\'' + escSafe(mid) + '\',false)">+ ใส่ตะกร้า</button></div>' +
+        '</div>' +
+      '</div>';
+    }).join("") : '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748B;font-size:13px;">ไม่พบเพลงใน LINE Melody สำหรับคำนี้ ลองพิมพ์คำสั้นลงหรือวางลิงก์ melody.line.me/melody/... ได้เลยครับ</div>';
+
+    const moreBtn = hasMore
+      ? '<div style="text-align:center;margin-top:12px;"><button type="button" onclick="window.__ksLoadMoreMelodySearch()" style="border:none;background:#134E3A;color:#FEF08A;border-radius:999px;padding:9px 22px;font-family:\'Prompt\',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">➕ โหลดเพลงเพิ่มเติม</button></div>'
+      : '';
+
+    sp.innerHTML = header + '<div class="quick-grid">' + cardsHtml + '</div>' + moreBtn;
+  }
+
   window.__ksOpenFullRateModal = function (focusCoin) {
     let modal = document.getElementById("ksFullRateModal");
     if (!modal) {
@@ -11749,45 +11695,32 @@
       modal.id = "ksFullRateModal";
       modal.className = "modal";
       modal.onclick = function (e) { if (e.target === modal) modal.classList.remove("open"); };
-      modal.innerHTML =
-        '<div class="modal-box">' +
-          '<div class="modal-head"><span>ตารางเรทเหรียญฉบับเต็ม (ราคาพิเศษ)</span><button type="button" class="close-x" onclick="document.getElementById(\'ksFullRateModal\').classList.remove(\'open\')">✕</button></div>' +
-          '<div id="ksFullRateFocus" style="display:none;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:14px;padding:11px 12px;margin-bottom:10px;font-size:12.5px;color:#0E3524;"></div>' +
-          '<div id="ksFullRateBody" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>' +
-          '<button type="button" class="btn-pay" style="width:100%;" onclick="document.getElementById(\'ksFullRateModal\').classList.remove(\'open\');document.querySelector(\'.catalog-card-v2\').scrollIntoView({behavior:\'smooth\'});">เลือกซื้อสินค้าเลย</button>' +
-        '</div>';
+      modal.innerHTML = '<div class="modal-box"><div class="modal-head"><span>ตารางเรทเหรียญฉบับเต็ม (ราคาพิเศษ)</span><button type="button" class="close-x" onclick="document.getElementById(\'ksFullRateModal\').classList.remove(\'open\')">✕</button></div><div id="ksFullRateFocus" style="display:none;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:14px;padding:11px 12px;margin-bottom:10px;font-size:12.5px;color:#0E3524;"></div><div id="ksFullRateBody" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div><button type="button" class="btn-pay" style="width:100%;" onclick="document.getElementById(\'ksFullRateModal\').classList.remove(\'open\');">เลือกซื้อสินค้าเลย</button></div>';
       document.body.appendChild(modal);
     }
     const ratesList = (typeof RATES !== "undefined" && Array.isArray(RATES)) ? RATES : [];
     const thbMap = (typeof COINS_TO_LINE_THB !== "undefined") ? COINS_TO_LINE_THB : { 50: 31, 70: 41, 85: 55, 100: 65, 120: 75, 130: 85, 150: 99 };
     const focusEl = document.getElementById("ksFullRateFocus");
     const bodyEl = document.getElementById("ksFullRateBody");
-    if (focusCoin) {
+    if (focusCoin && focusEl) {
       const f = ratesList.find(r => Number(r.c) === Number(focusCoin));
-      if (f && focusEl) {
+      if (f) {
         focusEl.style.display = "block";
-        focusEl.innerHTML = '<div class="font-head" style="font-weight:800;font-size:14.5px;margin-bottom:4px;">เรท ' + f.c + ' เหรียญ — ราคาขาย ' + f.p + ' บาท (ประหยัด ' + Math.max(0, Number(f.orig || 0) - Number(f.p || 0)) + '฿)</div>' +
-          '<div>• ราคาเต็มในแอป LINE: <s>' + f.orig + '฿</s> (เว็บ LINE Store ' + (thbMap[f.c] || f.orig) + '฿)<br/>• รองรับ: ' + escSafe(f.note) + '</div>';
+        focusEl.innerHTML = '<b>เรท ' + f.c + ' เหรียญ — ราคาขาย ' + f.p + ' บาท (ประหยัด ' + Math.max(0, Number(f.orig || 0) - Number(f.p || 0)) + '฿)</b><br/>รองรับ: ' + escSafe(f.note);
       }
-    } else if (focusEl) { focusEl.style.display = "none"; }
+    } else if (focusEl) {
+      focusEl.style.display = "none";
+    }
     if (bodyEl) {
       bodyEl.innerHTML = ratesList.map(r => {
         const save = Math.max(0, Number(r.orig || 0) - Number(r.p || 0));
-        const active = Number(focusCoin) === Number(r.c);
-        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid ' + (active ? "#134E3A" : "#E5E0D5") + ';background:' + (active ? "#ECFDF5" : "#FAF8F3") + ';">' +
-          '<div style="min-width:0;"><div class="font-head" style="font-weight:700;font-size:13px;color:#0F172A;">' + r.c + ' เหรียญ <span style="font-weight:500;font-size:11px;color:#64748B;">(เว็บ ' + (thbMap[r.c] || r.orig) + '฿ / แอป ' + r.orig + '฿)</span></div><div style="font-size:11.5px;color:#475569;">' + escSafe(r.note) + '</div></div>' +
-          '<div style="text-align:right;flex-shrink:0;"><b class="font-head" style="font-size:16.5px;color:#C81E1E;">' + r.p + '฿</b><div style="font-size:10.5px;font-weight:700;color:#134E3A;">ลด ' + save + '฿</div></div>' +
-        '</div>';
+        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid #E5E0D5;background:#FAF8F3;"><div><b style="font-size:13px;">' + r.c + ' เหรียญ</b> <span style="font-size:11px;color:#64748B;">(เว็บ ' + (thbMap[r.c] || r.orig) + '฿)</span><div style="font-size:11px;color:#475569;">' + escSafe(r.note) + '</div></div><div style="text-align:right;"><b style="font-size:16px;color:#C81E1E;">' + r.p + '฿</b><div style="font-size:10px;color:#134E3A;font-weight:700;">ลด ' + save + '฿</div></div></div>';
       }).join("");
     }
     modal.classList.add("open");
   };
 
-  // =========================================================================
-  // 3. APPLY STOREFRONT UPGRADE (ONLY ON STOREFRONT, NEVER BREAKS ?admin=1)
-  // =========================================================================
   function applyProductionUpgrade() {
-    if (window.__KS_ADMIN_MODE__) return;
     if (document.getElementById("ksUpgradedMarker")) return;
     const marker = document.createElement("span");
     marker.id = "ksUpgradedMarker";
@@ -11796,7 +11729,6 @@
 
     initSeedAndCachedMelodies();
 
-    // 1) Header upgrades
     const brandSub = document.querySelector(".brand-sub");
     if (brandSub) brandSub.innerHTML = '<span class="led-dot" style="width:7px;height:7px;"></span><span>เปิดร้านส่งไว</span>';
 
@@ -11806,14 +11738,13 @@
       const cartBtn = document.createElement("button");
       cartBtn.type = "button";
       cartBtn.className = "ks-hdr-cart-btn";
-      cartBtn.setAttribute("aria-label", "ตะกร้าสินค้า");
       cartBtn.onclick = function () { if (typeof openCartModal === "function") openCartModal(); };
-      cartBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span id="ksHdrCartCnt" class="ks-hdr-cart-pill">0</span>';
+      cartBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span id="ksHdrCartCnt" class="ks-hdr-cart-pill">0</span>';
       topActions.insertBefore(cartBtn, topActions.firstChild);
 
       const searchBox = document.createElement("div");
       searchBox.className = "ks-hdr-search";
-      searchBox.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ksHdrSearchIn" type="text" placeholder="ค้นหาสติกเกอร์ อิโมจิ ธีมไลน์ เพลงไลน์..." /><button type="button" id="ksHdrSearchBtn">ค้นหา</button>';
+      searchBox.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ksHdrSearchIn" type="text" placeholder="ค้นหาสติกเกอร์ อิโมจิ ธีมไลน์ เพลงไลน์..." /><button type="button" id="ksHdrSearchBtn">ค้นหา</button>';
       topInner.appendChild(searchBox);
 
       const triggerHdrSearch = function () {
@@ -11822,104 +11753,33 @@
         if (mainIn) mainIn.value = val;
         const catSec = document.querySelector(".catalog-card-v2");
         if (catSec) catSec.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (typeof runLiveLineSearch === "function") runLiveLineSearch();
+        if (ksMelodyTabActive) runLineMelodySearchLive(val, false);
+        else if (typeof runLiveLineSearch === "function") runLiveLineSearch();
       };
       document.getElementById("ksHdrSearchBtn").onclick = triggerHdrSearch;
       document.getElementById("ksHdrSearchIn").addEventListener("keydown", function (e) { if (e.key === "Enter") triggerHdrSearch(); });
     }
 
-    // 2) Layout Ordering
-    const wrap = document.querySelector("main.wrap");
-    const lsHero = document.getElementById("lsHeroSection");
-    const luckyBox = document.getElementById("luckyBannerBox");
-    const trustCard = document.querySelector(".trust-strip-card");
-    const howToCard = document.getElementById("howToOrderCard");
-    const rateCard = document.getElementById("rateBox") && document.getElementById("rateBox").closest("section");
-    const linkCard = document.getElementById("linkOrderCard");
-    const catalogCard = document.querySelector(".catalog-card-v2");
-    const checkoutCard = document.getElementById("checkoutSectionCard");
-
-    if (wrap && lsHero && luckyBox) {
-      lsHero.insertAdjacentElement("afterend", luckyBox);
-      const giftSpan = luckyBox.querySelector(".anim-gift");
-      if (giftSpan) {
-        giftSpan.className = "ks-lucky-svg-box";
-        giftSpan.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="4" rx="1.5" fill="#FDE047" fill-opacity="0.3" stroke="#FEF08A" stroke-width="1.8"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13" stroke="#FEF08A" stroke-width="1.8"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C10.8 3.6 12 8 12 8ZM12 8h3.5a2.2 2.2 0 1 0 0-4.4C13.2 3.6 12 8 12 8Z" stroke="#FEF08A" stroke-width="1.8"/></svg>';
-      }
-    }
-
-    if (wrap && luckyBox && !document.getElementById("ksMiniHeroSec")) {
-      const heroSec = document.createElement("section");
-      heroSec.id = "ksMiniHeroSec";
-      heroSec.className = "ks-mini-hero";
-      heroSec.innerHTML =
-        '<div class="ks-hero-pill">โปรโมชั่นคริสต์มาส • ถูกกว่าซื้อเองสูงสุด 45%</div>' +
-        '<h1 class="ks-hero-h1">สติกเกอร์ อิโมจิ ธีมไลน์ &amp; เพลงไลน์<br/>เหรียญแท้ 100% <span style="color:#C81E1E;">เริ่มต้น 20฿</span></h1>' +
-        '<p class="ks-hero-p">เลือกชมและแตะลองเล่นลายได้ครบทุกตัว หรือวางลิงก์ / แคปรูปให้ AI สแกนคิดราคาได้ทันที แอดมินส่งไว ไม่ต้องแอดเพื่อน</p>' +
-        '<div class="ks-hero-btns">' +
-          '<button type="button" class="ks-btn-main" onclick="document.querySelector(\'.catalog-card-v2\').scrollIntoView({behavior:\'smooth\'})">เลือกซื้อเลย</button>' +
-          '<button type="button" class="ks-btn-sec" onclick="document.getElementById(\'linkOrderCard\').scrollIntoView({behavior:\'smooth\'})">สแกนรูป / วางลิงก์</button>' +
-        '</div>';
-      luckyBox.insertAdjacentElement("afterend", heroSec);
-      if (trustCard) heroSec.insertAdjacentElement("afterend", trustCard);
-    }
-
-    if (trustCard) {
-      const tGrid = trustCard.querySelector(".trust-3grid");
-      if (tGrid) {
-        tGrid.innerHTML =
-          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#134E3A" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>เหรียญแท้ 100%</span></div>' +
-          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#C81E1E" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>แอดมินส่งไว</span></div>' +
-          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg><span>ไม่ต้องแอดเพื่อน</span></div>' +
-          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#134E3A" stroke-width="2.2"><path d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3z"/><path d="M4 20h16"/></svg><span>สะสมแต้มแลกฟรี</span></div>';
-      }
-    }
-
-    if (trustCard && rateCard) trustCard.insertAdjacentElement("afterend", rateCard);
-    if (rateCard && catalogCard) rateCard.insertAdjacentElement("afterend", catalogCard);
-    if (catalogCard && linkCard) catalogCard.insertAdjacentElement("afterend", linkCard);
-    if (linkCard && checkoutCard) linkCard.insertAdjacentElement("afterend", checkoutCard);
-    if (checkoutCard && howToCard) checkoutCard.insertAdjacentElement("afterend", howToCard);
-
-    if (rateCard) {
-      const rateBadge = rateCard.querySelector(".badge-xmas");
-      if (rateBadge) {
-        rateBadge.textContent = "ดูราคาเต็มทั้งหมด ›";
-        rateBadge.style.cursor = "pointer";
-        rateBadge.onclick = function () { window.__ksOpenFullRateModal(null); };
-      }
-    }
-    if (howToCard) {
-      const b = howToCard.querySelector(".badge-green");
-      if (b) b.textContent = "แอดมินส่งไว";
-    }
-    const forFriendBtn = document.getElementById("forFriendBtn");
-    if (forFriendBtn) forFriendBtn.textContent = "ส่งให้เพื่อน";
-
-    // Mini Player inside Catalog Body
     const catBody = document.querySelector(".catalog-body-v2");
     if (catBody && !document.getElementById("ksMelodyMiniPlayer")) {
       const mp = document.createElement("div");
       mp.id = "ksMelodyMiniPlayer";
       mp.className = "ks-mel-mini-player";
-      mp.innerHTML =
-        '<div style="min-width:0;flex:1;"><div id="ksMelPlayerTitle" class="font-head" style="font-weight:700;font-size:12.5px;color:#FEF08A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">กำลังเล่นเพลงไลน์...</div><div id="ksMelPlayerSub" style="font-size:11px;color:#DCFCE7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ตัวอย่างเสียงแท้จาก LINE Melody</div></div>' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><button type="button" id="ksMelPlayerAdd" style="border:none;border-radius:999px;background:linear-gradient(180deg,#FEF08A,#F59E0B);color:#451A03;padding:5px 11px;font-family:\'Prompt\',sans-serif;font-size:11px;font-weight:800;cursor:pointer;">+ ใส่ตะกร้า 38฿</button><button type="button" onclick="window.__ksStopMelody()" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);color:#FFF;cursor:pointer;font-weight:700;">■</button></div>';
+      mp.innerHTML = '<div style="min-width:0;flex:1;"><div id="ksMelPlayerTitle" style="font-weight:700;font-size:12.5px;color:#FEF08A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">กำลังเล่นเพลงไลน์...</div><div id="ksMelPlayerSub" style="font-size:11px;color:#DCFCE7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ตัวอย่างเสียงแท้จาก LINE</div></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><button type="button" id="ksMelPlayerAdd" style="border:none;border-radius:999px;background:linear-gradient(180deg,#FEF08A,#F59E0B);color:#451A03;padding:5px 11px;font-family:\'Prompt\',sans-serif;font-size:11px;font-weight:800;cursor:pointer;">+ ใส่ตะกร้า 38฿</button><button type="button" onclick="window.__ksStopMelody()" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);color:#FFF;cursor:pointer;font-weight:700;">■</button></div>';
       catBody.insertBefore(mp, catBody.firstChild);
     }
 
-    // One-hand Mobile Bottom Nav
     const botBar = document.querySelector(".bottom-bar");
     if (botBar && !document.getElementById("ksMobNav")) {
       const nav = document.createElement("nav");
       nav.id = "ksMobNav";
       nav.className = "ks-mob-nav";
       nav.innerHTML =
-        '<button type="button" class="ks-mob-nav-btn active" onclick="window.scrollTo({top:0,behavior:\'smooth\'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>หน้าแรก</span></button>' +
-        '<button type="button" class="ks-mob-nav-btn" onclick="document.querySelector(\'.catalog-card-v2\').scrollIntoView({behavior:\'smooth\'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>สินค้า</span></button>' +
-        '<button type="button" class="ks-mob-nav-btn" onclick="document.getElementById(\'linkOrderCard\').scrollIntoView({behavior:\'smooth\'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span>สแกน AI</span></button>' +
-        '<button type="button" class="ks-mob-nav-btn" onclick="openChatModal()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>แชท</span></button>' +
-        '<button type="button" class="ks-mob-nav-btn" onclick="openCartModal()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>ตะกร้า</span><span id="ksMobCartBadge" class="ks-mob-badge">0</span></button>';
+        '<button type="button" class="ks-mob-nav-btn active" onclick="window.scrollTo({top:0,behavior:\'smooth\'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>หน้าแรก</span></button>' +
+        '<button type="button" class="ks-mob-nav-btn" onclick="document.querySelector(\'.catalog-card-v2\').scrollIntoView({behavior:\'smooth\'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>สินค้า</span></button>' +
+        '<button type="button" class="ks-mob-nav-btn" onclick="document.getElementById(\'linkOrderCard\').scrollIntoView({behavior:\'smooth\'})"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg><span>สแกน AI</span></button>' +
+        '<button type="button" class="ks-mob-nav-btn" onclick="openChatModal()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>แชท</span></button>' +
+        '<button type="button" class="ks-mob-nav-btn" onclick="openCartModal()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>ตะกร้า</span><span id="ksMobCartBadge" class="ks-mob-badge">0</span></button>';
       botBar.appendChild(nav);
     }
 
@@ -11934,7 +11794,6 @@
     syncCartCounts();
     if (botCnt) new MutationObserver(syncCartCounts).observe(botCnt, { childList: true, characterData: true, subtree: true });
 
-    // 3) Enhance Core Storefront Functions
     if (typeof window.renderRates === "function") {
       window.renderRates = function () {
         const box = document.getElementById("rateBox");
@@ -11943,11 +11802,7 @@
         box.innerHTML = RATES.map(r => {
           const save = Math.max(0, Number(r.orig || 0) - Number(r.p || 0));
           const cls = r.hl ? "mel" : ((r.c === 50 || r.c === 100) ? "pop" : "");
-          return '<button type="button" class="ks-rate-pill-card ' + cls + '" onclick="window.__ksOpenFullRateModal(' + r.c + ')">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px;"><span class="font-head" style="font-weight:700;font-size:12px;color:#0E3524;">' + r.c + ' เหรียญ</span>' +
-            (r.hl ? '<span style="font-size:9px;font-weight:700;background:#FEF3C7;color:#92400E;padding:1px 6px;border-radius:999px;">เพลง</span>' : (r.c === 50 ? '<span style="font-size:9px;font-weight:700;background:#C81E1E;color:#FFF;padding:1px 6px;border-radius:999px;">ฮิต</span>' : '')) + '</div>' +
-            '<div style="display:flex;align-items:baseline;gap:5px;"><b class="font-head" style="font-size:17.5px;font-weight:800;color:#C81E1E;line-height:1;">' + r.p + '฿</b><span class="rate-old-txt">' + r.orig + '฿</span></div>' +
-            '<div style="font-size:10px;font-weight:600;color:#134E3A;margin-top:3px;">ประหยัด ' + save + '฿ • แตะดู ›</div></button>';
+          return '<button type="button" class="ks-rate-pill-card ' + cls + '" onclick="window.__ksOpenFullRateModal(' + r.c + ')"><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px;"><span style="font-weight:700;font-size:12px;color:#0E3524;">' + r.c + ' เหรียญ</span></div><div style="display:flex;align-items:baseline;gap:5px;"><b style="font-size:17.5px;font-weight:800;color:#C81E1E;line-height:1;">' + r.p + '฿</b><span class="rate-old-txt">' + r.orig + '฿</span></div><div style="font-size:10px;font-weight:600;color:#134E3A;margin-top:3px;">ประหยัด ' + save + '฿ • แตะดู ›</div></button>';
         }).join("");
       };
       window.renderRates();
@@ -11955,24 +11810,29 @@
 
     const _origSwitchCat = window.switchCatalogMain;
     const _origRenderGrid = window.renderCatalogGrid;
-    const _origRunLiveSearch = window.runLiveLineSearch;
+    const _origLiveSearch = window.runLiveLineSearch;
+
+    window.runLiveLineSearch = function () {
+      const q = (document.getElementById("liveSearchIn") && document.getElementById("liveSearchIn").value || "").trim();
+      if (ksMelodyTabActive && q) {
+        runLineMelodySearchLive(q, false);
+        return;
+      }
+      if (typeof _origLiveSearch === "function") _origLiveSearch();
+    };
 
     window.renderCatalogTabs = function () {
       const row = document.getElementById("catTabsRow");
       if (!row) return;
       const cur = ksMelodyTabActive ? "เพลงไลน์" : (typeof catMain !== "undefined" ? catMain : "สติกเกอร์");
       const tabs = [
-        { k: "สติกเกอร์", lbl: "สติกเกอร์", sub: "เริ่ม 20฿", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/><path d="M9 14c.8 1 2 1.5 3 1.5s2.2-.5 3-1.5"/><circle cx="9.5" cy="10.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="10.5" r="0.8" fill="currentColor"/></svg>' },
-        { k: "อิโมจิ", lbl: "อิโมจิ", sub: "แต่งแชทน่ารัก", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.2 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r="0.9" fill="currentColor"/><circle cx="15" cy="10" r="0.9" fill="currentColor"/></svg>' },
-        { k: "ธีม", lbl: "ธีมไลน์", sub: "ดูครบทุกหน้า", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 7h12"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>' },
-        { k: "เพลงไลน์", lbl: "เพลงไลน์", sub: "85 เหรียญ 38฿", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>' }
+        { k: "สติกเกอร์", lbl: "สติกเกอร์", sub: "เริ่ม 20฿", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>' },
+        { k: "อิโมจิ", lbl: "อิโมจิ", sub: "แต่งแชทน่ารัก", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.2 2 3.5 2s2.6-.7 3.5-2"/></svg>' },
+        { k: "ธีม", lbl: "ธีมไลน์", sub: "ดูครบทุกหน้า", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 7h12"/></svg>' },
+        { k: "เพลงไลน์", lbl: "เพลงไลน์", sub: "85 เหรียญ 38฿", ico: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>' }
       ];
       row.innerHTML = tabs.map(t =>
-        '<button type="button" class="ks-cat-icon-tab ' + (cur === t.k ? "active" : "") + '" onclick="switchCatalogMain(\'' + t.k + '\')">' +
-          '<div class="ks-cat-ico-wrap">' + t.ico + '</div>' +
-          '<div class="ks-cat-t1">' + t.lbl + '</div>' +
-          '<div class="ks-cat-t2">' + t.sub + '</div>' +
-        '</button>'
+        '<button type="button" class="ks-cat-icon-tab ' + (cur === t.k ? "active" : "") + '" onclick="switchCatalogMain(\'' + t.k + '\')"><div class="ks-cat-ico-wrap">' + t.ico + '</div><div class="ks-cat-t1">' + t.lbl + '</div><div class="ks-cat-t2">' + t.sub + '</div></button>'
       ).join("");
     };
 
@@ -11987,7 +11847,9 @@
         if (dp) dp.style.display = "block";
         window.renderCatalogTabs();
         renderMelodyShelves();
-        loadAllMelodyModesLive();
+        Promise.all([scanLineMelodyByMode("bestseller", false, 1), scanLineMelodyByMode("recommended", false, 1)]).then(() => {
+          if (ksMelodyTabActive) renderMelodyShelves();
+        });
         return;
       }
       ksMelodyTabActive = false;
@@ -11996,113 +11858,9 @@
     };
 
     window.renderCatalogGrid = function () {
-      if (ksMelodyTabActive) {
-        renderMelodyShelves();
-        return;
-      }
+      if (ksMelodyTabActive) { renderMelodyShelves(); return; }
       if (typeof _origRenderGrid === "function") _origRenderGrid();
     };
-
-    // ค้นหาสดในโหมดเพลงไลน์ -> ดึงจาก Worker v3.0 /line-search?cat=melody (LINE Melody แท้ 100% + โหลดเพิ่มเติมได้)
-    function renderMelodySearchGrid(list, hasMore) {
-      const grid = document.getElementById("liveSearchGrid");
-      const stat = document.getElementById("liveSearchStatus");
-      if (stat) {
-        stat.textContent = list.length
-          ? ('🎵 พบ ' + list.length + ' เพลงแท้ใน LINE Melody สำหรับ "' + ksSearchMelQuery + '"')
-          : ('ไม่พบเพลง "' + ksSearchMelQuery + '" ใน LINE Melody ลองพิมพ์คำสั้นลงครับ');
-      }
-      if (!grid) return;
-      const spkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
-      const cardsHtml = list.length ? list.map(it => {
-        const mid = String(it.productId || it.id || "");
-        const fb = makeSvgPlaceholder(it.artist || "LINE MELODY").replace(/'/g, "%27");
-        return '<div class="quick-card" style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;">' +
-          '<div onclick="window.__ksOpenMelodyDetail(\'' + escSafe(mid) + '\')" style="cursor:pointer;">' +
-            '<div style="position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#FAF8F3;margin-bottom:7px;">' +
-              '<img src="' + escSafe(it.imgUrl || fb) + '" onerror="this.onerror=null;this.src=\'' + fb + '\'" loading="lazy" style="width:100%;height:100%;object-fit:cover;" alt="' + escSafe(it.name) + '" />' +
-              '<button type="button" class="ks-mel-play-btn" style="width:30px;height:30px;bottom:6px;right:6px;" onclick="event.stopPropagation();window.__ksToggleMelody(\'' + escSafe(mid) + '\')">' + spkSvg + '</button>' +
-            '</div>' +
-            '<div class="font-head" style="font-weight:700;font-size:12.5px;color:#0F172A;line-height:1.3;margin-bottom:2px;">' + escSafe(it.name) + '</div>' +
-            '<div style="font-size:11px;color:#64748B;margin-bottom:5px;">' + escSafe(it.artist || "LINE MELODY") + ' • ' + it.c + ' เหรียญ</div>' +
-          '</div>' +
-          '<div><div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;"><span class="rate-old-txt">เว็บ ' + it.storePriceThb + '฿</span><b class="font-head" style="font-size:16.5px;color:#C81E1E;">' + it.p + '฿</b></div>' +
-          '<div class="ks-card-actions-2"><button type="button" class="ks-btn-detail-card" onclick="window.__ksToggleMelody(\'' + escSafe(mid) + '\')">▶ ฟังเสียง</button><button type="button" class="btn-add-sm" onclick="window.__ksAddMelody(\'' + escSafe(mid) + '\',false)">+ ใส่ตะกร้า</button></div></div>' +
-        '</div>';
-      }).join("") : '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748B;">ไม่พบเพลงที่ตรงกับคำค้นใน LINE Melody ครับ</div>';
-
-      const moreHtml = hasMore
-        ? '<div style="grid-column:1/-1;text-align:center;padding-top:6px;"><button type="button" id="ksMelSearchMoreBtn" onclick="window.__ksLoadMoreMelodySearch()" style="border:1.5px solid #134E3A;background:#ECFDF5;color:#0E3524;border-radius:999px;padding:8px 20px;font-family:\'Prompt\',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;">➕ โหลดเพลงเพิ่มเติม →</button></div>'
-        : '';
-      grid.innerHTML = cardsHtml + moreHtml;
-    }
-
-    window.__ksLoadMoreMelodySearch = async function () {
-      const btn = document.getElementById("ksMelSearchMoreBtn");
-      if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังโหลดเพลงเพิ่มเติม..."; }
-      const res = await searchMelodiesLiveAll(ksSearchMelQuery, 40, ksSearchMelOffset);
-      const nextItems = res.items || [];
-      const seen = new Set(ksSearchMelList.map(x => String(x.productId || x.id)));
-      nextItems.forEach(it => {
-        const k = String(it.productId || it.id);
-        if (!seen.has(k)) { seen.add(k); ksSearchMelList.push(it); }
-      });
-      ksSearchMelOffset += nextItems.length;
-      renderMelodySearchGrid(ksSearchMelList, Boolean(res.hasMore && nextItems.length > 0));
-    };
-
-    if (typeof _origRunLiveSearch === "function") {
-      window.runLiveLineSearch = async function () {
-        const inp = document.getElementById("liveSearchIn");
-        const q = (inp ? inp.value : "").trim();
-        if (ksMelodyTabActive && q) {
-          const sp = document.getElementById("liveSearchPanel");
-          const dp = document.getElementById("defaultCatalogPanel");
-          const ap = document.getElementById("shelfAllPanel");
-          const grid = document.getElementById("liveSearchGrid");
-          const stat = document.getElementById("liveSearchStatus");
-          if (dp) dp.style.display = "none";
-          if (ap) ap.style.display = "none";
-          if (sp) sp.style.display = "block";
-          if (stat) stat.textContent = '⏳ กำลังค้นหาเพลงแท้ใน LINE Melody สำหรับ "' + q + '"...';
-          if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#64748B;">⏳ กำลังค้นหาตรงจาก melody.line.me...</div>';
-          ksSearchMelQuery = q;
-          ksSearchMelOffset = 0;
-          const res = await searchMelodiesLiveAll(q, 40, 0);
-          ksSearchMelList = res.items || [];
-          ksSearchMelOffset = ksSearchMelList.length;
-          renderMelodySearchGrid(ksSearchMelList, Boolean(res.hasMore));
-          return;
-        }
-        return _origRunLiveSearch.apply(this, arguments);
-      };
-    }
-
-    // ป้องกันการเขียนทับราคาเพลงไลน์ที่ถูกต้องอยู่แล้ว
-    if (typeof window.buildProductCardHtml === "function") {
-      const _origBuildCard = window.buildProductCardHtml;
-      window.buildProductCardHtml = function (item, onOpenExpr, onAddExpr, badgeOverride) {
-        const html = _origBuildCard(item, onOpenExpr, onAddExpr, badgeOverride);
-        return html.replace(
-          /<button type="button" class="btn-add-sm" onclick="([^"]+)">\+ ใส่ตะกร้า<\/button>/,
-          '<div class="ks-card-actions-2" style="width:100%;"><button type="button" class="ks-btn-detail-card" onclick="' + onOpenExpr + '">ดูรายละเอียด</button><button type="button" class="btn-add-sm" onclick="$1">+ ใส่ตะกร้า</button></div>'
-        );
-      };
-    }
-
-    if (typeof window.renderStamps === "function") {
-      const _origRenderStamps = window.renderStamps;
-      window.renderStamps = function () {
-        _origRenderStamps();
-        const g = document.getElementById("stampsGrid");
-        if (g) {
-          g.querySelectorAll(".stamp.active").forEach(el => {
-            el.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3zm1 3h16v-1.5H4V20z"/></svg>';
-          });
-        }
-      };
-      window.renderStamps();
-    }
 
     window.renderCatalogTabs();
   }
@@ -12114,6 +11872,6 @@
   }
 })();
 </script>
-<!-- ===== /Kingsticker Christmas Minimal v3.1 Upgrade ===== -->
+<!-- ===== /Kingsticker Christmas Minimal v3.2 Upgrade ===== -->
 </body>
 </html>
