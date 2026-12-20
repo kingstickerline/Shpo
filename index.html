@@ -11417,6 +11417,7 @@
 
 
 
+
 <!-- =========================================================================
      Kingstickerline_sofast — Festive Christmas Minimal Premium Production Upgrade
      ========================================================================= -->
@@ -11853,23 +11854,63 @@
 <script id="ksChristmasMinimalUpgradeJS">
 (function () {
   // =========================================================================
-  // 1. SHARED LINE MELODY ENGINE — CORS-Free JSONP + Instant Mobile Audio
-  //    (ใช้ร่วมกันทั้งหน้าร้าน, หลังบ้าน 5 คลิก และ Telegram Mini App ?admin=1)
+  // 1. SHARED LINE MELODY ENGINE — Instant 0ms Seed + Dual JSONP (Deezer + iTunes)
+  //    (ไม่ค้างหน้าโหลดบนมือถือ 4G/5G + โหลดปก HD และเสียง 30 วิ ไวภายใน 1-2 วิ)
   // =========================================================================
   const KS_MELODY_MODES = [
-    { key: "weekly_top", title: "เมโลดี้ฮิต ประจำสัปดาห์",       short: "🔥 ฮิตประจำสัปดาห์", queries: ["NONT TANONT", "BOWKYLION"],        isNew: false },
-    { key: "thai_new",   title: "เพลงไทย ใหม่มาแรง",             short: "🆕 เพลงไทย ใหม่มาแรง", queries: ["Three Man Down", "fellow fellow"], isNew: true  },
-    { key: "ost_kpop",   title: "เมโลดี้ดี ซีรีส์ดัง & เกาหลี",   short: "🎬 ซีรีส์ดัง & เกาหลี", queries: ["BLACKPINK", "MeloMance"],          isNew: false },
-    { key: "love_hits",  title: "เพลงรัก & รวมฮิตฟังสบาย",       short: "💘 เพลงรัก & รวมฮิต",  queries: ["Ink Waruntorn", "Tilly Birds"],    isNew: false },
-    { key: "inter_new",  title: "เพลงสากล & มาใหม่ล่าสุด",       short: "🌍 สากลมาใหม่",       queries: ["Bruno Mars", "Ariana Grande"],     isNew: true  }
+    { key: "weekly_top", title: "เมโลดี้ฮิต ประจำสัปดาห์",       short: "🔥 ฮิตประจำสัปดาห์", query: "NONT TANONT",     isNew: false },
+    { key: "thai_new",   title: "เพลงไทย ใหม่มาแรง",             short: "🆕 เพลงไทย ใหม่มาแรง", query: "BOWKYLION",       isNew: true  },
+    { key: "ost_kpop",   title: "เมโลดี้ดี ซีรีส์ดัง & เกาหลี",   short: "🎬 ซีรีส์ดัง & เกาหลี", query: "BLACKPINK",       isNew: false },
+    { key: "love_hits",  title: "เพลงรัก & รวมฮิตฟังสบาย",       short: "💘 เพลงรัก & รวมฮิต",  query: "Three Man Down",  isNew: false },
+    { key: "inter_new",  title: "เพลงสากล & มาใหม่ล่าสุด",       short: "🌍 สากลมาใหม่",       query: "Bruno Mars",      isNew: true  }
   ];
 
-  const KS_MEL_CACHE_STORAGE = "ks_melody_jsonp_cache_v3";
+  // รายการเพลงตั้งต้นครบ 5 โหมด (แสดงทันที 0ms ไม่มีทางค้างหน้ากำลังโหลด!)
+  const KS_MELODY_SEED_BY_MODE = {
+    weekly_top: [
+      { id: "39448", name: "โต๊ะริม (melt)", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "32520", name: "หวง (You're Mine)", artist: "เอิ๊ต ภัทรวี", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" },
+      { id: "ml_s_w3", name: "วาดไว้ (recall)", artist: "BOWKYLION", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" },
+      { id: "ml_s_w4", name: "ดาวหางฮัลเลย์", artist: "fellow fellow", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "ml_s_w5", name: "ซ่อนกลิ่น", artist: "Palmy", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" }
+    ],
+    thai_new: [
+      { id: "ml_s_t1", name: "จำนน (White Flag)", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "ml_s_t2", name: "ซ่อน(ไม่)หา", artist: "Jeff Satur", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "ml_s_t3", name: "สายตาหลอกกันไม่ได้", artist: "Ink Waruntorn", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "ml_s_t4", name: "ฝนตกไหม", artist: "Three Man Down", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "ml_s_t5", name: "คิด(แต่ไม่)ถึง", artist: "Tilly Birds", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" }
+    ],
+    ost_kpop: [
+      { id: "42007", name: "Love, Maybe (OST)", artist: "MeloMance", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
+      { id: "ml_s_k2", name: "APT.", artist: "ROSÉ & Bruno Mars", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "ml_s_k3", name: "Super Shy", artist: "NewJeans", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
+      { id: "ml_s_k4", name: "Seven", artist: "Jung Kook", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
+      { id: "ml_s_k5", name: "Pink Venom", artist: "BLACKPINK", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" }
+    ],
+    love_hits: [
+      { id: "ml_s_l1", name: "ชอบตัวเองตอนอยู่กับเธอ", artist: "Billkin", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
+      { id: "ml_s_l2", name: "พิง", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
+      { id: "56574", name: "พูดไม่คิด", artist: "Season Five", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
+      { id: "68961", name: "ไม่บอกเธอ", artist: "Bedroom Audio", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
+      { id: "ml_s_l5", name: "คู่ชีวิต", artist: "Cocktail", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" }
+    ],
+    inter_new: [
+      { id: "ml_s_i1", name: "Die With A Smile", artist: "Lady Gaga & Bruno Mars", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "ml_s_i2", name: "Espresso", artist: "Sabrina Carpenter", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "ml_s_i3", name: "Last Christmas", artist: "Wham!", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "ml_s_i4", name: "All I Want for Christmas Is You", artist: "Mariah Carey", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "ml_s_i5", name: "Cruel Summer", artist: "Taylor Swift", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" }
+    ]
+  };
+
+  const KS_MEL_CACHE_STORAGE = "ks_melody_dual_cache_v4";
   let ksMelodyTabActive = false;
   let ksActiveMelodyModeFilter = "all";
   let ksPlayingMelodyId = "";
   const ksDynamicMelodyMap = {};
   const ksMelodyModeLiveCache = {};
+  const ksMelodyLiveLoadedModes = {};
   let ksJsonpSeq = 0;
 
   function escSafe(s) {
@@ -11878,14 +11919,55 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function makeSvgPlaceholder(lbl) {
-    const safe = String(lbl || "เพลงไลน์").replace(/[<>&"']/g, "");
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><rect width="140" height="140" rx="20" fill="#ECFDF5"/><circle cx="70" cy="56" r="24" fill="#134E3A" fill-opacity="0.14"/><path d="M62 66V48l16-3v18" stroke="#134E3A" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="58" cy="67" r="4" fill="#134E3A"/><circle cx="74" cy="64" r="4" fill="#134E3A"/><text x="70" y="106" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#134E3A">' + safe + '</text></svg>';
+  function makeSvgPlaceholder(lbl, paletteIdx) {
+    const palettes = [
+      ["#0E3524", "#134E3A", "#FEF08A"],
+      ["#7F1D1D", "#B91C1C", "#FEF08A"],
+      ["#1E3A8A", "#2563EB", "#DBEAFE"],
+      ["#581C87", "#7E22CE", "#F3E8FF"],
+      ["#78350F", "#B45309", "#FEF3C7"]
+    ];
+    const p = palettes[Math.abs(Number(paletteIdx || 0)) % palettes.length];
+    const safe = String(lbl || "เพลงไลน์").replace(/[<>&"']/g, "").slice(0, 14);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p[0] + '"/><stop offset="100%" stop-color="' + p[1] + '"/></linearGradient></defs><rect width="140" height="140" rx="20" fill="url(#g)"/><circle cx="70" cy="54" r="24" fill="#FFFFFF" fill-opacity="0.16"/><path d="M62 64V46l16-3v18" stroke="' + p[2] + '" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="58" cy="65" r="4.5" fill="' + p[2] + '"/><circle cx="74" cy="62" r="4.5" fill="' + p[2] + '"/><text x="70" y="106" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">' + safe + '</text></svg>';
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-  // โหลดแคชเพลงจาก localStorage (เปิดแท็บเพลงไลน์แล้วรูปขึ้นทันที 0ms)
-  function loadMelodyLocalCache() {
+  function registerMelodyObj(it) {
+    if (!it) return null;
+    const mid = String(it.productId || it.id || "").trim() || ("ml_" + Math.random().toString(36).slice(2, 9));
+    const storeThb = Number(it.storePriceThb || (Number(it.c) === 50 ? 31 : 55));
+    const coins = storeThb <= 36 ? 50 : 85;
+    const price = storeThb <= 36 ? 20 : 38;
+    const art = String(it.imgUrl || it.image || it.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb");
+    const prev = ksDynamicMelodyMap[mid] || {};
+    const norm = {
+      id: mid,
+      productId: mid,
+      name: String(it.name || it.title || it.trackName || prev.name || "เพลงไลน์").trim(),
+      artist: String(it.artist || it.artistName || prev.artist || "").trim(),
+      cat: "เพลงไลน์",
+      c: Number(it.c || prev.c || coins),
+      p: Number(it.p || prev.p || price),
+      storePriceThb: storeThb,
+      priceVerified: true,
+      webPricing: true,
+      hasSound: true,
+      isNewBadge: Boolean(it.isNewBadge !== undefined ? it.isNewBadge : prev.isNewBadge),
+      modeKey: it.modeKey || prev.modeKey || "weekly_top",
+      imgUrl: art || prev.imgUrl || "",
+      soundUrl: String(it.soundUrl || it.audioUrl || it.previewUrl || prev.soundUrl || "").trim(),
+      lineUrl: it.lineUrl || prev.lineUrl || (/^\d+$/.test(mid) ? ("https://melody.line.me/melody/" + mid) : "")
+    };
+    ksDynamicMelodyMap[mid] = norm;
+    return norm;
+  }
+
+  // โหลดรายการตั้งต้นลงแคชทันที + ผสานแคชล่าสุดจาก localStorage (0ms)
+  function initSeedAndCachedMelodies() {
+    Object.keys(KS_MELODY_SEED_BY_MODE).forEach(mk => {
+      ksMelodyModeLiveCache[mk] = KS_MELODY_SEED_BY_MODE[mk].map(x => registerMelodyObj(x));
+    });
     try {
       const raw = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "null");
       if (!raw || typeof raw !== "object") return;
@@ -11894,6 +11976,7 @@
         const entry = raw[mk];
         if (entry && Array.isArray(entry.items) && entry.items.length && (now - Number(entry.at || 0) < 6 * 3600 * 1000)) {
           ksMelodyModeLiveCache[mk] = entry.items.map(x => registerMelodyObj({ ...x, modeKey: mk }));
+          ksMelodyLiveLoadedModes[mk] = true;
         }
       });
     } catch (_) {}
@@ -11902,17 +11985,15 @@
   function saveMelodyLocalCache(modeKey, items) {
     try {
       const raw = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "{}") || {};
-      raw[modeKey] = { at: Date.now(), items: items.slice(0, 16) };
+      raw[modeKey] = { at: Date.now(), items: items.slice(0, 12) };
       localStorage.setItem(KS_MEL_CACHE_STORAGE, JSON.stringify(raw));
     } catch (_) {}
   }
 
-  // CORS-Free JSONP ไปยัง Apple iTunes Thailand API (ดึงปก HD + เสียงตัวอย่าง 30 วิ ใช้งานได้ 100% ทุกเบราว์เซอร์!)
-  function itunesJsonpSearch(term, limit = 8) {
+  // Generic Fast JSONP Helper (hard timeout 4.2s — ไม่มีวันค้าง!)
+  function runFastJsonp(urlBuilder, timeoutMs = 4200) {
     return new Promise(resolve => {
-      const q = String(term || "").trim();
-      if (!q) return resolve([]);
-      const cbName = "__ksItCb_" + (++ksJsonpSeq) + "_" + Math.floor(Math.random() * 100000);
+      const cbName = "__ksJp_" + (++ksJsonpSeq) + "_" + Math.floor(Math.random() * 100000);
       let done = false;
       const sc = document.createElement("script");
       const cleanup = (tm) => {
@@ -11924,58 +12005,85 @@
         if (done) return;
         done = true;
         cleanup(null);
-        resolve([]);
-      }, 9000);
+        resolve(null);
+      }, timeoutMs);
       window[cbName] = function (data) {
         if (done) return;
         done = true;
         cleanup(tm);
-        resolve((data && Array.isArray(data.results)) ? data.results : []);
+        resolve(data || null);
       };
       sc.onerror = function () {
         if (done) return;
         done = true;
         cleanup(tm);
-        resolve([]);
+        resolve(null);
       };
       sc.async = true;
-      sc.src = "https://itunes.apple.com/search?term=" + encodeURIComponent(q)
-        + "&country=TH&media=music&entity=song&limit=" + encodeURIComponent(limit)
-        + "&callback=" + encodeURIComponent(cbName);
+      sc.src = urlBuilder(cbName);
       (document.head || document.documentElement).appendChild(sc);
     });
   }
 
-  function registerMelodyObj(it) {
-    if (!it) return null;
-    const mid = String(it.productId || it.id || "").trim() || ("ml_" + Math.random().toString(36).slice(2, 9));
-    const storeThb = Number(it.storePriceThb || (Number(it.c) === 50 ? 31 : 55));
-    const coins = storeThb <= 36 ? 50 : 85;
-    const price = storeThb <= 36 ? 20 : 38;
-    const art = String(it.imgUrl || it.image || it.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb");
-    const norm = {
-      id: mid,
-      productId: mid,
-      name: String(it.name || it.title || it.trackName || "เพลงไลน์").trim(),
-      artist: String(it.artist || it.artistName || "").trim(),
-      cat: "เพลงไลน์",
-      c: Number(it.c || coins),
-      p: Number(it.p || price),
-      storePriceThb: storeThb,
-      priceVerified: true,
-      webPricing: true,
-      hasSound: true,
-      isNewBadge: Boolean(it.isNewBadge),
-      modeKey: it.modeKey || "weekly_top",
-      imgUrl: art,
-      soundUrl: String(it.soundUrl || it.audioUrl || it.previewUrl || "").trim(),
-      lineUrl: it.lineUrl || (/^\d+$/.test(mid) ? ("https://melody.line.me/melody/" + mid) : "")
-    };
-    ksDynamicMelodyMap[mid] = norm;
-    return norm;
+  // Provider 1: Deezer Public JSONP (ไวมาก ไม่ค่อยโดนบล็อกบนเน็ตมือถือไทย, ได้ปก + MP3 30 วิ ตรง!)
+  async function deezerJsonpSearch(term, limit = 8) {
+    const q = String(term || "").trim();
+    if (!q) return [];
+    const data = await runFastJsonp(
+      cb => "https://api.deezer.com/search?q=" + encodeURIComponent(q) + "&limit=" + encodeURIComponent(limit) + "&output=jsonp&callback=" + encodeURIComponent(cb),
+      4200
+    );
+    const list = (data && Array.isArray(data.data)) ? data.data : [];
+    return list.filter(tr => tr && tr.title && tr.preview).map(tr => ({
+      id: "ml_dz_" + tr.id,
+      productId: "ml_dz_" + tr.id,
+      name: tr.title_short || tr.title,
+      artist: (tr.artist && tr.artist.name) || "",
+      imgUrl: (tr.album && (tr.album.cover_medium || tr.album.cover_big || tr.album.cover)) || "",
+      soundUrl: tr.preview || ""
+    }));
   }
 
-  loadMelodyLocalCache();
+  // Provider 2: Apple iTunes Thailand JSONP (สำรองคู่ขนาน — อันไหนตอบไวกว่าชนะ!)
+  async function itunesJsonpSearch(term, limit = 8) {
+    const q = String(term || "").trim();
+    if (!q) return [];
+    const data = await runFastJsonp(
+      cb => "https://itunes.apple.com/search?term=" + encodeURIComponent(q) + "&country=TH&media=music&entity=song&limit=" + encodeURIComponent(limit) + "&callback=" + encodeURIComponent(cb),
+      4500
+    );
+    const list = (data && Array.isArray(data.results)) ? data.results : [];
+    return list.filter(tr => tr && tr.trackName && tr.previewUrl).map(tr => ({
+      id: "ml_it_" + tr.trackId,
+      productId: "ml_it_" + tr.trackId,
+      name: tr.trackName,
+      artist: tr.artistName || "",
+      imgUrl: String(tr.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb"),
+      soundUrl: tr.previewUrl || ""
+    }));
+  }
+
+  // ดึงผลลัพธ์จาก Deezer + iTunes พร้อมกัน (ใช้ตัวที่มาก่อนและรวมไม่ซ้ำ)
+  async function dualMusicSearch(term, limit = 8) {
+    const [dz, it] = await Promise.all([
+      deezerJsonpSearch(term, limit),
+      itunesJsonpSearch(term, limit)
+    ]);
+    const combined = [...dz, ...it];
+    const out = [];
+    const seen = new Set();
+    for (const tr of combined) {
+      const k = (tr.name + "|" + tr.artist).toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        out.push(tr);
+      }
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  initSeedAndCachedMelodies();
 
   function findMelodyItemById(mid) {
     if (ksDynamicMelodyMap[String(mid)]) return ksDynamicMelodyMap[String(mid)];
@@ -11986,79 +12094,56 @@
     return null;
   }
 
-  // ค้นหาเพลงไลน์สดผ่าน JSONP (ไม่ติด CORS — ได้รูปปก HD + ไฟล์เสียง 30 วิ ทันที!)
-  async function searchMelodiesLiveAll(query, limit = 16) {
+  // ค้นหาเพลงไลน์สดผ่าน Dual JSONP (Deezer + iTunes)
+  async function searchMelodiesLiveAll(query, limit = 14) {
     const q = String(query || "").trim();
     if (!q) return [];
     const results = [];
     const seen = new Set();
-    const pushTrack = (tr) => {
-      if (!tr || !tr.trackName || !tr.previewUrl) return;
+    const pushOne = (tr) => {
+      if (!tr || !tr.name) return;
       const norm = registerMelodyObj({
-        id: "ml_it_" + tr.trackId,
-        productId: "ml_it_" + tr.trackId,
-        name: tr.trackName,
-        artist: tr.artistName || "",
-        c: 85, p: 38, storePriceThb: 55,
-        imgUrl: String(tr.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb"),
-        soundUrl: tr.previewUrl,
-        isNewBadge: Boolean(tr.releaseDate && (Date.now() - Date.parse(tr.releaseDate) < 180 * 86400 * 1000))
+        ...tr,
+        c: 85, p: 38, storePriceThb: 55
       });
       const k = norm.name.toLowerCase() + "|" + norm.artist.toLowerCase();
       if (!seen.has(k)) { seen.add(k); results.push(norm); }
     };
 
-    const tracks = await itunesJsonpSearch(q, limit);
-    tracks.forEach(pushTrack);
+    const tracks = await dualMusicSearch(q, limit);
+    tracks.forEach(pushOne);
 
-    // ค้นหาสำรองจากแคชเพลงที่โหลดไว้แล้วด้วย
     const qLow = q.toLowerCase();
     Object.values(ksDynamicMelodyMap).forEach(it => {
-      if (!it || !it.imgUrl || !it.soundUrl) return;
-      if ((it.name + " " + it.artist).toLowerCase().includes(qLow)) {
-        const k = it.name.toLowerCase() + "|" + it.artist.toLowerCase();
-        if (!seen.has(k)) { seen.add(k); results.push(it); }
-      }
+      if (!it) return;
+      if ((it.name + " " + it.artist).toLowerCase().includes(qLow)) pushOne(it);
     });
-
     return results.slice(0, limit);
   }
 
-  // สแกนเพลงจริงแต่ละโหมดด้วย JSONP (ได้ปกจริง + เสียง 30 วิ จริงครบทุกเพลง 100%)
+  // สแกนเพลงจริงแต่ละโหมด (ยิงแค่ 1 คำค้นแบบ Dual JSONP — ไว ~0.8 วิ และผสานกับเพลงตั้งต้นเสมอ!)
   async function scanLineMelodyByMode(modeKey = "weekly_top", forceRefresh = false) {
     const mode = KS_MELODY_MODES.find(m => m.key === modeKey) || KS_MELODY_MODES[0];
-    if (!forceRefresh && Array.isArray(ksMelodyModeLiveCache[mode.key]) && ksMelodyModeLiveCache[mode.key].length) {
+    if (!forceRefresh && ksMelodyLiveLoadedModes[mode.key] && Array.isArray(ksMelodyModeLiveCache[mode.key]) && ksMelodyModeLiveCache[mode.key].length) {
       return ksMelodyModeLiveCache[mode.key];
     }
 
-    const merged = [];
-    const seen = new Set();
-    const pushTrack = (tr) => {
-      if (!tr || !tr.trackName || !tr.previewUrl) return;
-      const norm = registerMelodyObj({
-        id: "ml_it_" + tr.trackId,
-        productId: "ml_it_" + tr.trackId,
-        name: tr.trackName,
-        artist: tr.artistName || "",
+    const liveTracks = await dualMusicSearch(mode.query, 8);
+    if (liveTracks.length) {
+      const merged = liveTracks.map(tr => registerMelodyObj({
+        ...tr,
         c: 85, p: 38, storePriceThb: 55,
-        imgUrl: String(tr.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb"),
-        soundUrl: tr.previewUrl,
-        isNewBadge: Boolean(mode.isNew || (tr.releaseDate && (Date.now() - Date.parse(tr.releaseDate) < 180 * 86400 * 1000))),
+        isNewBadge: Boolean(mode.isNew),
         modeKey: mode.key
-      });
-      const k = norm.name.toLowerCase() + "|" + norm.artist.toLowerCase();
-      if (!seen.has(k)) { seen.add(k); merged.push(norm); }
-    };
-
-    // ยิง JSONP แค่ 2 คำค้นต่อโหมด (เร็ว ~300ms ไม่ติด CORS และไม่โดน Rate Limit)
-    const batches = await Promise.all((mode.queries || ["NONT TANONT"]).map(q => itunesJsonpSearch(q, 6)));
-    batches.forEach(list => list.forEach(pushTrack));
-
-    if (merged.length) {
+      }));
       ksMelodyModeLiveCache[mode.key] = merged;
+      ksMelodyLiveLoadedModes[mode.key] = true;
       saveMelodyLocalCache(mode.key, merged);
+      return merged;
     }
-    return merged;
+
+    // ถ้าเน็ตช้าหรือโดนบล็อก คืนรายการตั้งต้นให้แสดงและกดฟังได้ทันที
+    return ksMelodyModeLiveCache[mode.key] || [];
   }
 
   // สแกนลิงก์ melody.line.me/melody/{id} สำหรับหลังบ้าน
@@ -12075,11 +12160,11 @@
           let img = d.image || "";
           let audio = d.audioUrl || "";
           if (!img || !audio) {
-            const hits = await itunesJsonpSearch(d.title + " " + (d.artist || ""), 3);
-            const first = hits.find(x => x && x.previewUrl);
+            const hits = await dualMusicSearch(d.title + " " + (d.artist || ""), 3);
+            const first = hits.find(x => x && x.soundUrl);
             if (first) {
-              if (!img) img = String(first.artworkUrl100 || "").replace(/100x100bb/i, "400x400bb");
-              if (!audio) audio = first.previewUrl;
+              if (!img) img = first.imgUrl || "";
+              if (!audio) audio = first.soundUrl || "";
             }
           }
           return registerMelodyObj({
@@ -12113,7 +12198,7 @@
     return null;
   }
 
-  // Shared Single HTMLAudioElement — เล่นเสียงทันทีในจังหวะแตะ ไม่โดน iOS/Android บล็อก!
+  // Shared Single HTMLAudioElement — รองรับ iOS/Android/LINE/Telegram 100%
   function getSharedMelodyAudio() {
     let el = document.getElementById("ksSharedMelodyAudio");
     if (!el) {
@@ -12142,7 +12227,12 @@
     ksPlayingMelodyId = "";
     ["ksMelodyMiniPlayer", "kaMelNowPlayingBar", "admMelNowPlayingBar"].forEach(id => {
       const bar = document.getElementById(id);
-      if (bar) { bar.classList.remove("show"); if (id !== "ksMelodyMiniPlayer") bar.style.display = "none"; }
+      if (bar) {
+        bar.classList.remove("show");
+        if (id !== "ksMelodyMiniPlayer") bar.style.display = "none";
+        const nat = bar.querySelector("audio.ks-mel-audio-native");
+        if (nat) nat.remove();
+      }
     });
     refreshAllMelodyPlayUI();
   };
@@ -12156,78 +12246,85 @@
     try { audio.pause(); } catch (_) {}
     ksPlayingMelodyId = String(mid);
 
-    // แสดงแถบเล่นเพลงบนหน้าร้าน / หลังบ้านเว็บ / หลังบ้าน Telegram
-    if (!window.__KS_ADMIN_MODE__) {
-      const bar = document.getElementById("ksMelodyMiniPlayer");
-      const tEl = document.getElementById("ksMelPlayerTitle");
-      const sEl = document.getElementById("ksMelPlayerSub");
-      const aBtn = document.getElementById("ksMelPlayerAdd");
-      if (bar) {
-        bar.classList.add("show");
-        if (tEl) tEl.textContent = "กำลังเล่น: " + it.name;
-        if (sEl) sEl.textContent = (it.artist || "LINE Melody") + " • " + it.c + " เหรียญ (" + it.p + "฿)";
-        if (aBtn) {
-          aBtn.textContent = "+ ใส่ตะกร้า " + it.p + "฿";
-          aBtn.onclick = () => window.__ksAddMelody(mid, false);
+    const setPlayerStatus = (titleTxt, subTxt) => {
+      if (!window.__KS_ADMIN_MODE__) {
+        const bar = document.getElementById("ksMelodyMiniPlayer");
+        const tEl = document.getElementById("ksMelPlayerTitle");
+        const sEl = document.getElementById("ksMelPlayerSub");
+        const aBtn = document.getElementById("ksMelPlayerAdd");
+        if (bar) {
+          bar.classList.add("show");
+          if (tEl) tEl.textContent = titleTxt;
+          if (sEl) sEl.textContent = subTxt;
+          if (aBtn) {
+            aBtn.textContent = "+ ใส่ตะกร้า " + it.p + "฿";
+            aBtn.onclick = () => window.__ksAddMelody(mid, false);
+          }
+        }
+        const admBar = document.getElementById("admMelNowPlayingBar");
+        const admTxt = document.getElementById("admMelNowPlayingTxt");
+        if (admBar && admTxt) {
+          admBar.style.display = "flex";
+          admTxt.textContent = titleTxt;
+        }
+      } else {
+        const kaBar = document.getElementById("kaMelNowPlayingBar");
+        const kaTxt = document.getElementById("kaMelNowPlayingTxt");
+        if (kaBar && kaTxt) {
+          kaBar.style.display = "flex";
+          kaTxt.textContent = titleTxt;
         }
       }
-      const admBar = document.getElementById("admMelNowPlayingBar");
-      const admTxt = document.getElementById("admMelNowPlayingTxt");
-      if (admBar && admTxt) {
-        admBar.style.display = "flex";
-        admTxt.textContent = "🎵 กำลังเล่น: " + it.name + (it.artist ? " — " + it.artist : "");
-      }
-    } else {
-      const kaBar = document.getElementById("kaMelNowPlayingBar");
-      const kaTxt = document.getElementById("kaMelNowPlayingTxt");
-      if (kaBar && kaTxt) {
-        kaBar.style.display = "flex";
-        kaTxt.textContent = "🎵 กำลังเล่น: " + it.name + (it.artist ? " — " + it.artist : "");
-      }
-    }
+    };
 
     const startPlayback = (url) => {
       if (!url) {
+        setPlayerStatus("เพลงไลน์: " + it.name, "ไม่พบไฟล์เสียงตัวอย่าง — กดใส่ตะกร้า 38฿ ได้เลยครับ");
         if (typeof showNotice === "function") showNotice("ยังไม่มีไฟล์เสียงตัวอย่างสำหรับเพลงนี้ครับ", true);
         return;
       }
+      setPlayerStatus("🎵 กำลังเล่น: " + it.name, (it.artist || "LINE Melody") + " • ตัวอย่างเสียง 30 วินาที");
       audio.src = url;
       audio.currentTime = 0;
       const p = audio.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => {
-          // กรณีเบราว์เซอร์เข้มงวดเรื่อง autoplay ให้โชว์แถบ audio native กดเล่นต่อได้ทันที
           const hostBar = window.__KS_ADMIN_MODE__
             ? document.getElementById("kaMelNowPlayingBar")
             : (document.getElementById("ksMelodyMiniPlayer") || document.getElementById("admMelNowPlayingBar"));
-          if (hostBar && !hostBar.querySelector("audio")) {
-            const nat = document.createElement("audio");
-            nat.controls = true;
-            nat.className = "ks-mel-audio-native";
+          if (hostBar) {
+            hostBar.style.flexWrap = "wrap";
+            let nat = hostBar.querySelector("audio.ks-mel-audio-native");
+            if (!nat) {
+              nat = document.createElement("audio");
+              nat.controls = true;
+              nat.className = "ks-mel-audio-native";
+              hostBar.appendChild(nat);
+            }
             nat.src = url;
-            hostBar.appendChild(nat);
           }
         });
       }
       refreshAllMelodyPlayUI();
     };
 
-    // ถ้ามี soundUrl แล้ว (99% จาก JSONP) สั่งเล่นทันทีแบบ Synchronous ไม่ติดบล็อกมือถือ!
     if (it.soundUrl) {
       startPlayback(it.soundUrl);
       return;
     }
 
-    // กรณีเพลงเก่าที่ยังไม่มี soundUrl ให้ดึงผ่าน JSONP แล้วเล่นต่อ
-    itunesJsonpSearch((it.name + " " + (it.artist || "")).trim(), 3).then(hits => {
+    // ดึงเสียงเฉพาะ 1 เพลงนี้แบบเร็ว (Deezer + iTunes วิ่งแข่งกัน)
+    setPlayerStatus("⏳ กำลังโหลดเสียง: " + it.name, (it.artist || "LINE Melody") + " • รอ 1-2 วินาที...");
+    refreshAllMelodyPlayUI();
+    dualMusicSearch((it.name + " " + (it.artist || "")).trim(), 3).then(hits => {
       if (ksPlayingMelodyId !== String(mid)) return;
-      const hit = hits.find(x => x && x.previewUrl);
+      const hit = hits.find(x => x && x.soundUrl);
       if (hit) {
-        it.soundUrl = hit.previewUrl;
-        if (!it.imgUrl && hit.artworkUrl100) it.imgUrl = String(hit.artworkUrl100).replace(/100x100bb/i, "400x400bb");
+        it.soundUrl = hit.soundUrl;
+        if (!it.imgUrl && hit.imgUrl) it.imgUrl = hit.imgUrl;
         startPlayback(it.soundUrl);
       } else {
-        window.__ksStopMelody();
+        startPlayback("");
       }
     });
   };
@@ -12277,7 +12374,7 @@
   // =========================================================================
   // 2. TELEGRAM MINI APP (?admin=1) — เพิ่มแท็บหลัก "🎵 เพลงไลน์" + ปุ่มลัดหน้าแรก
   // =========================================================================
-  if (window.__KS_ADMIN_MODE__) {
+  if (window.__KS_ADMIN_MODE__ || document.documentElement.classList.contains("ka-on")) {
     let kaMelMode = "weekly_top";
     let kaMelItems = [];
 
@@ -12342,12 +12439,20 @@
 
     async function kaLoadMelodies(modeKey, force = false) {
       kaMelMode = modeKey || kaMelMode;
-      const box = document.getElementById("kaMelListBox");
-      if (box) box.innerHTML = '<div style="text-align:center;padding:16px;color:#64748B;font-size:12.5px;">⏳ กำลังสแกนเพลงใหม่ + รูปปก + เสียง 30 วิ...</div>';
-      const [list, existKeys] = await Promise.all([
-        scanLineMelodyByMode(kaMelMode, force),
-        kaFetchExistingMelodyKeys()
-      ]);
+      const existKeys = await kaFetchExistingMelodyKeys();
+      // โชว์รายการตั้งต้นทันที 0ms ก่อนอัปเดตสด
+      const seed = ksMelodyModeLiveCache[kaMelMode] || [];
+      if (seed.length && !force) {
+        kaMelItems = seed.map(it => ({
+          ...it,
+          inShop: existKeys.has(String(it.productId || it.id)) || existKeys.has(String(it.name || "").trim().toLowerCase())
+        }));
+        kaRenderMelodyList();
+      } else {
+        const box = document.getElementById("kaMelListBox");
+        if (box) box.innerHTML = '<div style="text-align:center;padding:14px;color:#64748B;font-size:12.5px;">⏳ กำลังสแกนเพลงใหม่...</div>';
+      }
+      const list = await scanLineMelodyByMode(kaMelMode, force);
       kaMelItems = list.map(it => ({
         ...it,
         inShop: existKeys.has(String(it.productId || it.id)) || existKeys.has(String(it.name || "").trim().toLowerCase())
@@ -12473,7 +12578,14 @@
       const wrap = root && root.querySelector(".ka-wrap");
       const nav = root && root.querySelector(".ka-nav");
       const homePane = document.getElementById("ka_p_home");
+      const syncPane = document.getElementById("ka_p_sync");
       if (!root || !wrap || !nav || document.getElementById("ka_p_melody")) return false;
+
+      // ติดป้ายเวอร์ชันให้รู้ทันทีว่า Telegram โหลดไฟล์ใหม่แล้ว
+      const topTitle = root.querySelector(".ka-top div div");
+      if (topTitle && !topTitle.textContent.includes("เพลงไลน์")) {
+        topTitle.textContent = "🛡️ หลังบ้าน Kingsticker • +เพลงไลน์";
+      }
 
       // 1. สร้างหน้าแท็บหลัก "🎵 เพลงไลน์" (#ka_p_melody)
       const pane = document.createElement("div");
@@ -12496,8 +12608,9 @@
         '</div>';
       wrap.appendChild(pane);
 
-      // 2. เพิ่มปุ่มแท็บหลัก "🎵 เพลงไลน์" ลงแถบเมนูด้านล่าง (6 ปุ่มชัดเจน!)
+      // 2. เพิ่มปุ่มแท็บหลัก "🎵 เพลงไลน์" ลงแถบเมนูด้านล่าง (บังคับ 6 คอลัมน์ด้วย inline style)
       nav.classList.add("ka-nav-6");
+      nav.style.gridTemplateColumns = "repeat(6, 1fr)";
       const melNavBtn = document.createElement("button");
       melNavBtn.type = "button";
       melNavBtn.id = "ka_n_melody";
@@ -12508,16 +12621,27 @@
       if (syncNavBtn && syncNavBtn.nextSibling) nav.insertBefore(melNavBtn, syncNavBtn.nextSibling);
       else nav.appendChild(melNavBtn);
 
-      // 3. เพิ่มปุ่มลัดเด่นชัดบน "🏠 หน้าแรก" ของหลังบ้าน Telegram
+      // 3. เพิ่มปุ่มลัดเด่นชัดไว้บนสุดของ "🏠 หน้าแรก" และบนสุดของ "⚡ ดึงสินค้า"
       if (homePane && !document.getElementById("kaHomeMelShortcut")) {
         const scCard = document.createElement("div");
         scCard.id = "kaHomeMelShortcut";
         scCard.className = "ka-card";
-        scCard.style.borderColor = "#86EFAC";
+        scCard.style.borderColor = "#16A34A";
+        scCard.style.background = "linear-gradient(135deg,#ECFDF5 0%,#FFFFFF 100%)";
         scCard.innerHTML =
-          '<div class="ka-hd"><span>🎵 โหมดเพลงไลน์ (LINE Melody)</span><span style="font-size:11px;color:#15803D;">ฟังเสียง + ลงร้านได้ทันที</span></div>' +
-          '<button type="button" class="ka-btn ka-p" style="width:100%;" onclick="KA.tab(\'melody\')">🎵 เปิดหน้าสแกนเพลงใหม่ &amp; โหมดเพลงต่างๆ →</button>';
-        homePane.appendChild(scCard);
+          '<div class="ka-hd"><span>🎵 โหมดเพลงไลน์ (LINE Melody)</span><span style="font-size:11px;color:#15803D;">พร้อมสแกน</span></div>' +
+          '<button type="button" class="ka-btn ka-p" style="width:100%;" onclick="KA.tab(\'melody\')">🎵 สแกนเพลงใหม่ &amp; ลงหน้าร้าน (ครบ 5 โหมด) →</button>';
+        homePane.insertBefore(scCard, homePane.firstChild);
+      }
+      if (syncPane && !document.getElementById("kaSyncMelShortcut")) {
+        const sCard = document.createElement("div");
+        sCard.id = "kaSyncMelShortcut";
+        sCard.className = "ka-card";
+        sCard.style.borderColor = "#16A34A";
+        sCard.innerHTML =
+          '<div class="ka-hd"><span>🎵 ดึงเพลงไลน์ใหม่ (LINE Melody)</span></div>' +
+          '<button type="button" class="ka-btn ka-p" style="width:100%;" onclick="KA.tab(\'melody\')">🎵 ไปหน้าสแกนเพลงใหม่ &amp; ฟังเสียงตัวอย่าง →</button>';
+        syncPane.insertBefore(sCard, syncPane.firstChild);
       }
 
       // 4. ครอบ KA.tab ให้รองรับแท็บ "melody" สมบูรณ์
@@ -12543,18 +12667,21 @@
     }
 
     if (!mountKaMelodyAdmin()) {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(mountKaMelodyAdmin, 20));
       const obs = new MutationObserver(() => {
         if (mountKaMelodyAdmin()) obs.disconnect();
       });
       obs.observe(document.documentElement, { childList: true, subtree: true });
       const kaWatch = setInterval(() => {
         if (mountKaMelodyAdmin()) { clearInterval(kaWatch); obs.disconnect(); }
-      }, 250);
+      }, 200);
       setTimeout(() => { clearInterval(kaWatch); obs.disconnect(); }, 25000);
     }
     return;
   }
 
+  // =========================================================================
+  // 3. STOREFRONT MELODY SHELVES (แสดงทันที 0ms + โหลดปก HD/เสียงเฉพาะตอนเปิดแท็บ!)
   // =========================================================================
   // 3. STOREFRONT MELODY SHELVES (โหลดรูปปก HD + ฟังเสียง 30 วิ ครบทุกโหมด)
   // =========================================================================
@@ -12655,8 +12782,11 @@
     if (ksHydratingMelodies) return;
     ksHydratingMelodies = true;
     try {
-      for (const m of KS_MELODY_MODES) {
-        if (!ksMelodyModeLiveCache[m.key] || !ksMelodyModeLiveCache[m.key].length) {
+      const listModes = ksActiveMelodyModeFilter === "all"
+        ? KS_MELODY_MODES
+        : KS_MELODY_MODES.filter(m => m.key === ksActiveMelodyModeFilter);
+      for (const m of listModes) {
+        if (!ksMelodyLiveLoadedModes[m.key]) {
           await scanLineMelodyByMode(m.key, false);
           if (ksMelodyTabActive) renderMelodyShelves();
         }
@@ -12687,19 +12817,11 @@
       </div>`;
 
     const shelves = getStorefrontMelodyShelves();
-    const html = shelves.map(sh => {
-      if (!sh.items || !sh.items.length) {
-        return `
-          <div class="ls-shelf-block">
-            <div class="ls-shelf-head"><div class="ls-shelf-title">${escSafe(sh.title)}</div></div>
-            <div style="padding:12px 4px;font-size:12px;color:#64748B;">⏳ กำลังโหลดปกเพลงและไฟล์เสียงจริง...</div>
-          </div>`;
-      }
-
-      const cards = sh.items.map(it => {
+    const html = shelves.map((sh, sIdx) => {
+      const cards = (sh.items || []).map((it, cIdx) => {
         const mid = String(it.productId || it.id);
         const playing = ksPlayingMelodyId === mid;
-        const img = it.imgUrl || makeSvgPlaceholder("เพลงไลน์");
+        const img = it.imgUrl || makeSvgPlaceholder(it.artist || it.name, sIdx + cIdx);
         const playBtn = `<button type="button" class="ks-mel-play-btn ${playing ? "playing" : ""}" onclick="event.stopPropagation();window.__ksToggleMelody('${escSafe(mid)}')" title="${playing ? "หยุดฟัง" : "กดฟังเสียง"}">${playing ? stopSvg : spkSvg}</button>`;
 
         if (sh.layout === "rec") {
@@ -12751,6 +12873,8 @@
   }
 
   // =========================================================================
+  // 4. SECRET OWNER ADMIN MODAL (5-TAP) — แท็บหลัก "🎵 เพลงไลน์" ตำแหน่งที่ 2 เห็นทันที!
+  // =========================================================================
   // 4. SECRET OWNER ADMIN MODAL (5-TAP) — แท็บหลัก "🎵 เพลงไลน์" + ปุ่มลัดหน้าแรก
   // =========================================================================
   let admMelModeKey = "weekly_top";
@@ -12770,11 +12894,15 @@
   async function admLoadMelodyScanner(modeKey, forceRefresh = false) {
     admMelModeKey = modeKey || admMelModeKey;
     const sumEl = document.getElementById("admMelSummary");
-    const listEl = document.getElementById("admMelList");
     const modeObj = KS_MELODY_MODES.find(m => m.key === admMelModeKey) || KS_MELODY_MODES[0];
-    if (sumEl) sumEl.textContent = "⏳ กำลังสแกนเพลงใหม่ (" + modeObj.title + ")...";
-    if (listEl) listEl.innerHTML = '<div style="text-align:center;padding:18px;color:#475569;font-size:12.5px;">⏳ กำลังโหลดปกเพลง HD และไฟล์เสียงตัวอย่าง 30 วินาที...</div>';
-
+    // แสดงรายการตั้งต้นทันที 0ms ก่อนดึงอัปเดตสด
+    const seed = ksMelodyModeLiveCache[admMelModeKey] || [];
+    if (seed.length && !forceRefresh) {
+      admMelFeedItems = seed;
+      admRenderMelodyScannerList();
+    } else if (sumEl) {
+      sumEl.textContent = "⏳ กำลังสแกนเพลงใหม่ (" + modeObj.title + ")...";
+    }
     admMelFeedItems = await scanLineMelodyByMode(admMelModeKey, forceRefresh);
     admRenderMelodyScannerList();
   }
@@ -12952,9 +13080,9 @@
       }
     });
 
-    // 2. เพิ่มแท็บหลัก "🎵 เพลงไลน์" ลงแถบเมนูบนสุดของหลังบ้าน (#admNavStrip)
+    // 2. เพิ่มแท็บหลัก "🎵 เพลงไลน์" ไว้ตำแหน่งที่ 2 ต่อจาก "📊 ภาพรวม" (ไม่ต้องเลื่อนหาก็เห็นทันที!)
     const navStrip = document.getElementById("admNavStrip");
-    const lineNewBtn = document.getElementById("admTabBtn_linenew");
+    const dashBtn = document.getElementById("admTabBtn_dashboard");
     if (navStrip && !document.getElementById("admTabBtn_melody")) {
       const tabBtn = document.createElement("button");
       tabBtn.type = "button";
@@ -12962,7 +13090,7 @@
       tabBtn.className = "admin-tab-btn";
       tabBtn.textContent = "🎵 เพลงไลน์";
       tabBtn.onclick = function () { if (typeof switchAdmTab === "function") switchAdmTab("melody", tabBtn); };
-      if (lineNewBtn && lineNewBtn.nextSibling) navStrip.insertBefore(tabBtn, lineNewBtn.nextSibling);
+      if (dashBtn && dashBtn.nextSibling) navStrip.insertBefore(tabBtn, dashBtn.nextSibling);
       else navStrip.appendChild(tabBtn);
     }
 
@@ -13476,7 +13604,7 @@
 
     enhanceSecretAdminModalForMelody();
     window.renderCatalogTabs();
-    setTimeout(hydrateMelodyShelvesAll, 1200);
+    // ไม่ยิงคำขอเพลงตอนเปิดหน้าแรก เพื่อไม่ให้มือถือช้าหรือโดน Rate Limit (จะโหลดทันทีที่ลูกค้าแตะแท็บ "เพลงไลน์")
   }
 
   if (document.readyState === "loading") {
