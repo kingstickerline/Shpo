@@ -11017,7 +11017,8 @@
   </script>
 
 
-<!-- ===== Kingsticker Christmas Minimal v3.2 Upgrade ===== -->
+
+<!-- ===== Kingsticker Christmas Minimal v3.2.1 Upgrade ===== -->
 <style id="ksChristmasMinimalUpgradeCSS">
 html:not(.ka-on) {
     --bg: #FAF8F3;
@@ -11116,11 +11117,14 @@ html:not(.ka-on) {
   html:not(.ka-on) .trust-3grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
   html:not(.ka-on) .trust-box { justify-content: flex-start !important; padding: 8px 10px !important; background: #FAF8F3 !important; border: 1px solid #ECE7DC !important; border-radius: 12px !important; color: #1E293B !important; font-size: 12px !important; }
 
-  .ks-rate-scroll { display: flex !important; gap: 9px !important; overflow-x: auto !important; padding-bottom: 4px; scrollbar-width: none; }
-  .ks-rate-scroll::-webkit-scrollbar { display: none; }
-  .ks-rate-pill-card { flex: 0 0 124px; background: #FAF8F3; border: 1px solid #E5E0D5; border-radius: 15px; padding: 9px 11px; text-align: left; cursor: pointer; }
-  .ks-rate-pill-card.pop { background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%); border-color: rgba(19, 78, 58, 0.45); }
-  .ks-rate-pill-card.mel { background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%); border-color: #F59E0B; }
+  .ks-rate-full-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid #134E3A; background: #ECFDF5; color: #134E3A;
+    border-radius: 999px; padding: 8px 14px; font-family: 'Prompt', sans-serif;
+    font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.15s ease;
+  }
+  .ks-rate-full-btn:hover { background: #D1FAE5; }
+  .ks-rate-full-wrap { margin-top: 10px; text-align: center; }
 
   html:not(.ka-on) .catalog-card-v2 { border: 1.5px solid rgba(212, 175, 55, 0.78) !important; border-radius: 22px !important; margin-bottom: 13px !important; }
   html:not(.ka-on) .catalog-banner-v2 { background: linear-gradient(135deg, #0E3524 0%, #134E3A 56%, #991B1B 100%) !important; padding: 12px 12px 11px !important; }
@@ -11176,6 +11180,14 @@ html:not(.ka-on) {
   .ks-card-actions-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5px; margin-top: 7px; }
   .ks-btn-detail-card { border: 1px solid #E5E0D5; background: #FAF8F3; color: #334155; border-radius: 9px; padding: 6px 4px; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 
+  html:not(.ka-on) .card,
+  html:not(.ka-on) .signature-card { border-radius: 20px !important; border-color: #E5E0D5 !important; }
+  html:not(.ka-on) #linkOrderCard,
+  html:not(.ka-on) #checkoutSectionCard {
+    border: 1.5px solid rgba(212, 175, 55, 0.78) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 6px 20px rgba(14, 53, 36, 0.07) !important;
+  }
   html:not(.ka-on) #friendCardBox { display: none !important; }
   html:not(.ka-on) .stamps-box { background: linear-gradient(135deg, #FFFDF7 0%, #FFFFFF 55%, #ECFDF5 100%) !important; border: 1.5px solid #D4AF37 !important; border-radius: 18px !important; }
   html:not(.ka-on) .stamp.active { background: linear-gradient(135deg, #134E3A 0%, #0E3524 100%) !important; border-color: #D4AF37 !important; color: #FEF08A !important; }
@@ -11714,7 +11726,8 @@ html:not(.ka-on) {
     if (bodyEl) {
       bodyEl.innerHTML = ratesList.map(r => {
         const save = Math.max(0, Number(r.orig || 0) - Number(r.p || 0));
-        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid #E5E0D5;background:#FAF8F3;"><div><b style="font-size:13px;">' + r.c + ' เหรียญ</b> <span style="font-size:11px;color:#64748B;">(เว็บ ' + (thbMap[r.c] || r.orig) + '฿)</span><div style="font-size:11px;color:#475569;">' + escSafe(r.note) + '</div></div><div style="text-align:right;"><b style="font-size:16px;color:#C81E1E;">' + r.p + '฿</b><div style="font-size:10px;color:#134E3A;font-weight:700;">ลด ' + save + '฿</div></div></div>';
+        const active = Number(focusCoin) === Number(r.c);
+        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid ' + (active ? "#134E3A" : "#E5E0D5") + ';background:' + (active ? "#ECFDF5" : "#FAF8F3") + ';"><div style="min-width:0;"><b style="font-size:13px;">' + r.c + ' เหรียญ</b> <span style="font-size:11px;color:#64748B;">(เว็บ ' + (thbMap[r.c] || r.orig) + '฿ / แอป ' + r.orig + '฿)</span><div style="font-size:11px;color:#475569;">' + escSafe(r.note || "") + '</div></div><div style="text-align:right;flex-shrink:0;"><b style="font-size:16px;color:#C81E1E;">' + r.p + '฿</b><div style="font-size:10px;color:#134E3A;font-weight:700;">ลด ' + save + '฿</div></div></div>';
       }).join("");
     }
     modal.classList.add("open");
@@ -11760,6 +11773,112 @@ html:not(.ka-on) {
       document.getElementById("ksHdrSearchIn").addEventListener("keydown", function (e) { if (e.key === "Enter") triggerHdrSearch(); });
     }
 
+    // จัดเรียงลำดับหน้าเว็บให้ถูกต้อง: สไลด์บน -> กล่องสุ่ม -> Hero -> Trust 4 ข้อ -> ตารางเรทเหรียญเต็ม -> แคตตาล็อก -> 1. สั่งซื้อด่วน (อยู่ใต้แคตตาล็อก!) -> ข้อมูลผู้รับ/สะสมแต้ม -> วิธีสั่งซื้อ
+    const placeAfter = function (anchor, node) {
+      if (!anchor || !node || anchor === node || node.contains(anchor)) return anchor;
+      try {
+        anchor.insertAdjacentElement("afterend", node);
+        return node;
+      } catch (_) {
+        return anchor;
+      }
+    };
+
+    const wrap = document.querySelector("main.wrap") || document.querySelector("main");
+    const lsHero = document.getElementById("lsHeroSection");
+    const luckyBox = document.getElementById("luckyBannerBox");
+    const trustCard = document.querySelector(".trust-strip-card");
+    const howToCard = document.getElementById("howToOrderCard");
+    const rateBoxEl = document.getElementById("rateBox");
+    const rateCard = rateBoxEl
+      ? (rateBoxEl.closest("section") || rateBoxEl.closest(".card") || rateBoxEl.closest(".signature-card") || rateBoxEl.parentElement)
+      : null;
+    const validRateCard = (rateCard && rateCard !== wrap) ? rateCard : null;
+    const linkCard = document.getElementById("linkOrderCard");
+    const catalogCard = document.querySelector(".catalog-card-v2");
+    const checkoutCard = document.getElementById("checkoutSectionCard");
+
+    let curAnchor = lsHero || null;
+    if (luckyBox) {
+      curAnchor = curAnchor ? placeAfter(curAnchor, luckyBox) : luckyBox;
+      const giftSpan = luckyBox.querySelector(".anim-gift");
+      if (giftSpan) {
+        giftSpan.className = "ks-lucky-svg-box";
+        giftSpan.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="4" rx="1.5" fill="#FDE047" fill-opacity="0.3" stroke="#FEF08A" stroke-width="1.8"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13" stroke="#FEF08A" stroke-width="1.8"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C10.8 3.6 12 8 12 8ZM12 8h3.5a2.2 2.2 0 1 0 0-4.4C13.2 3.6 12 8 12 8Z" stroke="#FEF08A" stroke-width="1.8"/></svg>';
+      }
+    }
+
+    if (wrap && !document.getElementById("ksMiniHeroSec")) {
+      const heroSec = document.createElement("section");
+      heroSec.id = "ksMiniHeroSec";
+      heroSec.className = "ks-mini-hero";
+      heroSec.innerHTML =
+        '<div class="ks-hero-pill">โปรโมชั่นคริสต์มาส • ถูกกว่าซื้อเองสูงสุด 45%</div>' +
+        '<h1 class="ks-hero-h1">สติกเกอร์ อิโมจิ ธีมไลน์ &amp; เพลงไลน์<br/>เหรียญแท้ 100% <span style="color:#C81E1E;">เริ่มต้น 20฿</span></h1>' +
+        '<p class="ks-hero-p">เลือกชมและแตะลองเล่นลายได้ครบทุกตัว หรือวางลิงก์ / แคปรูปให้ AI สแกนคิดราคาได้ทันที แอดมินส่งไว ไม่ต้องแอดเพื่อน</p>' +
+        '<div class="ks-hero-btns">' +
+          '<button type="button" class="ks-btn-main" onclick="document.querySelector(\'.catalog-card-v2\').scrollIntoView({behavior:\'smooth\'})">เลือกซื้อเลย</button>' +
+          '<button type="button" class="ks-btn-sec" onclick="document.getElementById(\'linkOrderCard\').scrollIntoView({behavior:\'smooth\'})">สแกนรูป / วางลิงก์</button>' +
+        '</div>';
+      if (curAnchor) {
+        curAnchor = placeAfter(curAnchor, heroSec);
+      } else {
+        wrap.insertBefore(heroSec, wrap.firstChild);
+        curAnchor = heroSec;
+      }
+    } else if (document.getElementById("ksMiniHeroSec")) {
+      curAnchor = document.getElementById("ksMiniHeroSec");
+    }
+
+    if (trustCard) {
+      curAnchor = placeAfter(curAnchor, trustCard);
+      const tGrid = trustCard.querySelector(".trust-3grid");
+      if (tGrid) {
+        tGrid.innerHTML =
+          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#134E3A" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>เหรียญแท้ 100%</span></div>' +
+          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#C81E1E" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>แอดมินส่งไว</span></div>' +
+          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg><span>ไม่ต้องแอดเพื่อน</span></div>' +
+          '<div class="trust-box"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="#134E3A" stroke-width="2.2"><path d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3z"/><path d="M4 20h16"/></svg><span>สะสมแต้มแลกฟรี</span></div>';
+      }
+    }
+
+    if (validRateCard) {
+      curAnchor = placeAfter(curAnchor, validRateCard);
+      // คงตารางเรทเหรียญแบบเดิม (ไม่ทับเป็นแถบเลื่อนขวา) และเพิ่มปุ่มกดดูตารางราคาเต็มทั้งหมด
+      const rateBadge = validRateCard.querySelector(".badge-xmas");
+      if (rateBadge) {
+        rateBadge.textContent = "ดูราคาเต็มทั้งหมด ›";
+        rateBadge.style.cursor = "pointer";
+        rateBadge.style.padding = "5px 10px";
+        rateBadge.setAttribute("role", "button");
+        rateBadge.onclick = function () { window.__ksOpenFullRateModal(null); };
+      } else if (rateBoxEl && !document.getElementById("ksRateFullBtnWrap")) {
+        const btnWrap = document.createElement("div");
+        btnWrap.id = "ksRateFullBtnWrap";
+        btnWrap.className = "ks-rate-full-wrap";
+        btnWrap.innerHTML = '<button type="button" class="ks-rate-full-btn" onclick="window.__ksOpenFullRateModal(null)">ดูตารางเรทเหรียญราคาเต็มทั้งหมด ›</button>';
+        rateBoxEl.insertAdjacentElement("afterend", btnWrap);
+      }
+    }
+
+    if (catalogCard) {
+      curAnchor = placeAfter(curAnchor, catalogCard);
+    }
+    if (linkCard) {
+      curAnchor = placeAfter(catalogCard || curAnchor, linkCard);
+    }
+    if (checkoutCard) {
+      curAnchor = placeAfter(curAnchor, checkoutCard);
+    }
+    if (howToCard) {
+      curAnchor = placeAfter(curAnchor, howToCard);
+      const b = howToCard.querySelector(".badge-green");
+      if (b) b.textContent = "แอดมินส่งไว";
+    }
+
+    const forFriendBtn = document.getElementById("forFriendBtn");
+    if (forFriendBtn) forFriendBtn.textContent = "ส่งให้เพื่อน";
+
     const catBody = document.querySelector(".catalog-body-v2");
     if (catBody && !document.getElementById("ksMelodyMiniPlayer")) {
       const mp = document.createElement("div");
@@ -11793,20 +11912,6 @@ html:not(.ka-on) {
     };
     syncCartCounts();
     if (botCnt) new MutationObserver(syncCartCounts).observe(botCnt, { childList: true, characterData: true, subtree: true });
-
-    if (typeof window.renderRates === "function") {
-      window.renderRates = function () {
-        const box = document.getElementById("rateBox");
-        if (!box || typeof RATES === "undefined") return;
-        box.className = "ks-rate-scroll";
-        box.innerHTML = RATES.map(r => {
-          const save = Math.max(0, Number(r.orig || 0) - Number(r.p || 0));
-          const cls = r.hl ? "mel" : ((r.c === 50 || r.c === 100) ? "pop" : "");
-          return '<button type="button" class="ks-rate-pill-card ' + cls + '" onclick="window.__ksOpenFullRateModal(' + r.c + ')"><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px;"><span style="font-weight:700;font-size:12px;color:#0E3524;">' + r.c + ' เหรียญ</span></div><div style="display:flex;align-items:baseline;gap:5px;"><b style="font-size:17.5px;font-weight:800;color:#C81E1E;line-height:1;">' + r.p + '฿</b><span class="rate-old-txt">' + r.orig + '฿</span></div><div style="font-size:10px;font-weight:600;color:#134E3A;margin-top:3px;">ประหยัด ' + save + '฿ • แตะดู ›</div></button>';
-        }).join("");
-      };
-      window.renderRates();
-    }
 
     const _origSwitchCat = window.switchCatalogMain;
     const _origRenderGrid = window.renderCatalogGrid;
@@ -11862,6 +11967,33 @@ html:not(.ka-on) {
       if (typeof _origRenderGrid === "function") _origRenderGrid();
     };
 
+    // เพิ่มปุ่ม "ดูรายละเอียด" คู่กับ "+ ใส่ตะกร้า" ในการ์ดค้นหา & ดูทั้งหมด
+    if (typeof window.buildProductCardHtml === "function") {
+      const _origBuildCard = window.buildProductCardHtml;
+      window.buildProductCardHtml = function (item, onOpenExpr, onAddExpr, badgeOverride) {
+        const html = _origBuildCard(item, onOpenExpr, onAddExpr, badgeOverride);
+        return html.replace(
+          /<button type="button" class="btn-add-sm" onclick="([^"]+)">\+ ใส่ตะกร้า<\/button>/,
+          '<div class="ks-card-actions-2" style="width:100%;"><button type="button" class="ks-btn-detail-card" onclick="' + onOpenExpr + '">ดูรายละเอียด</button><button type="button" class="btn-add-sm" onclick="$1">+ ใส่ตะกร้า</button></div>'
+        );
+      };
+    }
+
+    // แทนที่ไอคอนสแตมป์สะสมแต้มด้วยมงกุฎ SVG
+    if (typeof window.renderStamps === "function") {
+      const _origRenderStamps = window.renderStamps;
+      window.renderStamps = function () {
+        _origRenderStamps();
+        const g = document.getElementById("stampsGrid");
+        if (g) {
+          g.querySelectorAll(".stamp.active").forEach(el => {
+            el.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3zm1 3h16v-1.5H4V20z"/></svg>';
+          });
+        }
+      };
+      window.renderStamps();
+    }
+
     window.renderCatalogTabs();
   }
 
@@ -11872,6 +12004,6 @@ html:not(.ka-on) {
   }
 })();
 </script>
-<!-- ===== /Kingsticker Christmas Minimal v3.2 Upgrade ===== -->
+<!-- ===== /Kingsticker Christmas Minimal v3.2.1 Upgrade ===== -->
 </body>
 </html>
