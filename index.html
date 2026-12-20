@@ -11418,6 +11418,7 @@
 
 
 
+
 <!-- =========================================================================
      Kingstickerline_sofast — Festive Christmas Minimal Premium Production Upgrade
      ========================================================================= -->
@@ -11854,69 +11855,107 @@
 <script id="ksChristmasMinimalUpgradeJS">
 (function () {
   // =========================================================================
-  // 1. SHARED LINE MELODY ENGINE — Instant 0ms Seed + Dual JSONP (Deezer + iTunes)
-  //    (ไม่ค้างหน้าโหลดบนมือถือ 4G/5G + โหลดปก HD และเสียง 30 วิ ไวภายใน 1-2 วิ)
+  // 1. SHARED LINE MELODY ENGINE — Live LINE Melody Sync + Dec 2026 Charts + Dual JSONP
   // =========================================================================
   const KS_MELODY_MODES = [
-    { key: "weekly_top", title: "เมโลดี้ฮิต ประจำสัปดาห์",       short: "🔥 ฮิตประจำสัปดาห์", query: "NONT TANONT",     isNew: false },
-    { key: "thai_new",   title: "เพลงไทย ใหม่มาแรง",             short: "🆕 เพลงไทย ใหม่มาแรง", query: "BOWKYLION",       isNew: true  },
-    { key: "ost_kpop",   title: "เมโลดี้ดี ซีรีส์ดัง & เกาหลี",   short: "🎬 ซีรีส์ดัง & เกาหลี", query: "BLACKPINK",       isNew: false },
-    { key: "love_hits",  title: "เพลงรัก & รวมฮิตฟังสบาย",       short: "💘 เพลงรัก & รวมฮิต",  query: "Three Man Down",  isNew: false },
-    { key: "inter_new",  title: "เพลงสากล & มาใหม่ล่าสุด",       short: "🌍 สากลมาใหม่",       query: "Bruno Mars",      isNew: true  }
+    { key: "weekly_top", title: "เมโลดี้ฮิต ประจำสัปดาห์",       short: "🔥 ฮิตประจำสัปดาห์", playlistId: "1028", query: "แกล้งเข้าใจ TLE MATIMUN", isNew: false },
+    { key: "thai_new",   title: "เพลงไทย ใหม่มาแรง",             short: "🆕 เพลงไทย ใหม่มาแรง", playlistId: "1382", query: "OSMOSIS TIGGER",         isNew: true  },
+    { key: "call_fun",   title: "เสียงโทรฮิต & คำกวนๆ (20฿)",    short: "📞 เสียงโทร 20฿",     playlistId: "1028", query: "LINE MELODY",            isNew: true  },
+    { key: "ost_kpop",   title: "ซีรีส์ดัง & เกาหลีมาแรง",       short: "🎬 ซีรีส์ & เกาหลี",   playlistId: "1488", query: "LISA Dream",             isNew: false },
+    { key: "inter_new",  title: "เพลงฮิตมาแรง & สากลล่าสุด",     short: "🌍 มาแรง & สากล",     playlistId: "1728", query: "Sabrina Carpenter",      isNew: true  }
   ];
 
-  // รายการเพลงตั้งต้นครบ 5 โหมด (แสดงทันที 0ms ไม่มีทางค้างหน้ากำลังโหลด!)
+  // รายการเพลงล่าสุดอ้างอิงตรงจากชาร์ตจริง melody.line.me/playlist/1028 & 1382 (ธ.ค. 2026)
   const KS_MELODY_SEED_BY_MODE = {
     weekly_top: [
-      { id: "39448", name: "โต๊ะริม (melt)", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
-      { id: "32520", name: "หวง (You're Mine)", artist: "เอิ๊ต ภัทรวี", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" },
-      { id: "ml_s_w3", name: "วาดไว้ (recall)", artist: "BOWKYLION", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" },
-      { id: "ml_s_w4", name: "ดาวหางฮัลเลย์", artist: "fellow fellow", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
-      { id: "ml_s_w5", name: "ซ่อนกลิ่น", artist: "Palmy", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" }
+      { id: "lm_w1", name: "แกล้งเข้าใจ (Pretend)", artist: "TLE MATIMUN", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "lm_w2", name: "Love is Blind (Feat. Jung Kook of BTS)", artist: "CODE KUNST", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "lm_w3", name: "ไปต่อไหว ไปต่อไหม (GO ON)", artist: "BENZKHAOKHWAN, HYE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "lm_w4", name: "เด๋อ", artist: "JOEY PHUWASIT", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "lm_w5", name: "เผื่อเราไม่ต้องลาจากกัน (Crossroads)", artist: "SERIOUS BACON, PURPEECH", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" },
+      { id: "lm_w6", name: "เขียว เหลือง แดง (Get high)", artist: "PUN, THE TOYS", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" },
+      { id: "lm_w7", name: "ใจลอย", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "weekly_top" },
+      { id: "lm_w8", name: "ดีใจที่ตรงนั้นไม่ใช่เรา Hook", artist: "Only Monday", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "weekly_top" }
     ],
     thai_new: [
-      { id: "ml_s_t1", name: "จำนน (White Flag)", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
-      { id: "ml_s_t2", name: "ซ่อน(ไม่)หา", artist: "Jeff Satur", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
-      { id: "ml_s_t3", name: "สายตาหลอกกันไม่ได้", artist: "Ink Waruntorn", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
-      { id: "ml_s_t4", name: "ฝนตกไหม", artist: "Three Man Down", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
-      { id: "ml_s_t5", name: "คิด(แต่ไม่)ถึง", artist: "Tilly Birds", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" }
+      { id: "lm_t1", name: "OSMOSIS", artist: "TIGGER (ทิกเกอร์)", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t2", name: "Love Me Back", artist: "Phuwin", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t3", name: "Homesick - Hook 1", artist: "BILLKIN", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t4", name: "สุขสันต์ปีเก่า (Hook1)", artist: "BOWKYLION", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t5", name: "SMOOSH (บดส์)", artist: "PERSES", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t6", name: "HPNY - Hook", artist: "PUN", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t7", name: "รักครึ่งนึง อดทนครึ่งนึง", artist: "bodyslam", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" },
+      { id: "lm_t8", name: "ติ๊ดติด (T_T)", artist: "Bonnadol, Hannah 4EVE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "thai_new" }
+    ],
+    call_fun: [
+      { id: "lm_c1", name: "บ้างาน", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: true, modeKey: "call_fun" },
+      { id: "lm_c2", name: "รอเดี๋ยวต๊ะรับไม่ทัน", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: true, modeKey: "call_fun" },
+      { id: "lm_c3", name: "ด่วนไหม หรือ ด่วนมากก", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: true, modeKey: "call_fun" },
+      { id: "lm_c4", name: "ติดภารกิจอยู่ที่จักรวาล", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: false, modeKey: "call_fun" },
+      { id: "lm_c5", name: "ชีวิตกำลังสู้กลับ", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: false, modeKey: "call_fun" },
+      { id: "lm_c6", name: "แก๊งคอลเซ็นเตอร์หรือเปล่าคะ", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: true, modeKey: "call_fun" },
+      { id: "lm_c7", name: "โทรมาทำไมครับ โทรมาทำไมครับ", artist: "LINE MELODY", c: 50, p: 20, storePriceThb: 31, isNewBadge: false, modeKey: "call_fun" }
     ],
     ost_kpop: [
-      { id: "42007", name: "Love, Maybe (OST)", artist: "MeloMance", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
-      { id: "ml_s_k2", name: "APT.", artist: "ROSÉ & Bruno Mars", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
-      { id: "ml_s_k3", name: "Super Shy", artist: "NewJeans", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
-      { id: "ml_s_k4", name: "Seven", artist: "Jung Kook", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" },
-      { id: "ml_s_k5", name: "Pink Venom", artist: "BLACKPINK", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "ost_kpop" }
-    ],
-    love_hits: [
-      { id: "ml_s_l1", name: "ชอบตัวเองตอนอยู่กับเธอ", artist: "Billkin", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
-      { id: "ml_s_l2", name: "พิง", artist: "NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
-      { id: "56574", name: "พูดไม่คิด", artist: "Season Five", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
-      { id: "68961", name: "ไม่บอกเธอ", artist: "Bedroom Audio", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" },
-      { id: "ml_s_l5", name: "คู่ชีวิต", artist: "Cocktail", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "love_hits" }
+      { id: "lm_k1", name: "ตลอดกาล (Eternally Yours) Ost.", artist: "KENG HARIT, Namping", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_k2", name: "Dream", artist: "LISA", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_k3", name: "Less than a Lover", artist: "JENNIE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_k4", name: "น่ารักเกินกำหนด (OST.)", artist: "PiXXiE", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_k5", name: "แฟนครับ (Fan Krub) Ost.", artist: "THAI OF BUS", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" },
+      { id: "lm_k6", name: "ระบบขัดข้อง (SOS) - Hook 1", artist: "BILLKIN", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "ost_kpop" }
     ],
     inter_new: [
-      { id: "ml_s_i1", name: "Die With A Smile", artist: "Lady Gaga & Bruno Mars", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "ml_s_i2", name: "Espresso", artist: "Sabrina Carpenter", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "ml_s_i3", name: "Last Christmas", artist: "Wham!", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "ml_s_i4", name: "All I Want for Christmas Is You", artist: "Mariah Carey", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
-      { id: "ml_s_i5", name: "Cruel Summer", artist: "Taylor Swift", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" }
+      { id: "lm_i1", name: "santa doesn't know you like i do", artist: "Sabrina Carpenter", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "lm_i2", name: "hate that i made you love me", artist: "Ariana Grande", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "lm_i3", name: "Butter Love (ละลายใจ)", artist: "Butterbear", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "lm_i4", name: "ธันวาคม", artist: "STAMP", c: 85, p: 38, storePriceThb: 55, isNewBadge: true, modeKey: "inter_new" },
+      { id: "lm_i5", name: "ดอกไม้ที่รอฝน (Chorus1)", artist: "THE TOYS, NONT TANONT", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" },
+      { id: "lm_i6", name: "Last Christmas", artist: "Wham!", c: 85, p: 38, storePriceThb: 55, isNewBadge: false, modeKey: "inter_new" }
     ]
   };
 
-  const KS_MEL_CACHE_STORAGE = "ks_melody_dual_cache_v4";
-  let ksMelodyTabActive = false;
-  let ksActiveMelodyModeFilter = "all";
-  let ksPlayingMelodyId = "";
-  const ksDynamicMelodyMap = {};
-  const ksMelodyModeLiveCache = {};
-  const ksMelodyLiveLoadedModes = {};
-  let ksJsonpSeq = 0;
+  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v5";
+  // สแกนเพลงจริงแต่ละโหมด: 1) ดึงสดจาก Cloudflare Worker (/line-melody-feed) ถ้ามี -> 2) เติมปก HD & เสียง 30 วิ ให้รายการชาร์ต LINE ล่าสุด!
+  async function scanLineMelodyByMode(modeKey = "weekly_top", forceRefresh = false) {
+    const mode = KS_MELODY_MODES.find(m => m.key === modeKey) || KS_MELODY_MODES[0];
+    if (!forceRefresh && ksMelodyLiveLoadedModes[mode.key] && Array.isArray(ksMelodyModeLiveCache[mode.key]) && ksMelodyModeLiveCache[mode.key].length) {
+      return ksMelodyModeLiveCache[mode.key];
+    }
 
-  function escSafe(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    // ชั้นที่ 1: ดึงสดจาก Worker ของร้าน (ดึงตรงจาก melody.line.me แบบเรียลไทม์!)
+    if (typeof apiFetch === "function") {
+      try {
+        const res = await apiFetch("/line-melody-feed?mode=" + encodeURIComponent(mode.key) + (forceRefresh ? "&refresh=1" : ""));
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          const liveList = data.items.map(x => registerMelodyObj({ ...x, modeKey: mode.key }));
+          ksMelodyModeLiveCache[mode.key] = liveList;
+          ksMelodyLiveLoadedModes[mode.key] = true;
+          saveMelodyLocalCache(mode.key, liveList);
+          return liveList;
+        }
+      } catch (_) {}
+    }
+
+    // ชั้นที่ 2: ใช้ชาร์ตล่าสุดจาก melody.line.me (ธ.ค. 2026) แล้วดึงปก HD + ไฟล์เสียง 30 วิ ให้ทีละเพลง (ไม่เอาเพลงเก่ามาทับ!)
+    const seedList = (ksMelodyModeLiveCache[mode.key] || []).slice();
+    if (mode.key !== "call_fun" && seedList.length) {
+      await Promise.all(seedList.slice(0, 6).map(async (item) => {
+        if (item.imgUrl && item.soundUrl) return;
+        const cleanTitle = String(item.name || "").replace(/\s*[\(\[].*?[\)\]]\s*/g, " ").replace(/\b(?:Hook\d*|Chorus\d*|Ost\.?)\b/gi, "").trim();
+        const firstArtist = String(item.artist || "").split(/[,&]/)[0].trim();
+        const hits = await dualMusicSearch((cleanTitle + " " + firstArtist).trim(), 2);
+        const hit = hits.find(x => x && (x.soundUrl || x.imgUrl));
+        if (hit) {
+          if (!item.imgUrl && hit.imgUrl) item.imgUrl = hit.imgUrl;
+          if (!item.soundUrl && hit.soundUrl) item.soundUrl = hit.soundUrl;
+          registerMelodyObj(item);
+        }
+      }));
+      ksMelodyLiveLoadedModes[mode.key] = true;
+      saveMelodyLocalCache(mode.key, seedList);
+    }
+    return seedList;
   }
 
   function makeSvgPlaceholder(lbl, paletteIdx) {
@@ -13604,7 +13643,21 @@
 
     enhanceSecretAdminModalForMelody();
     window.renderCatalogTabs();
-    // ไม่ยิงคำขอเพลงตอนเปิดหน้าแรก เพื่อไม่ให้มือถือช้าหรือโดน Rate Limit (จะโหลดทันทีที่ลูกค้าแตะแท็บ "เพลงไลน์")
+
+    // บังคับล้างแคชชั้นวางเก่า (เกิน 15 นาที) แล้วดึงสติกเกอร์/อิโมจิ/ธีมล่าสุดจากเซิร์ฟเวอร์ทันที!
+    try {
+      const rawCache = JSON.parse(localStorage.getItem("ks_shelves_cache_v7") || "null");
+      const nowMs = Date.now();
+      const oldest = rawCache && rawCache.sticker ? Number(rawCache.sticker.at || 0) : 0;
+      if (!oldest || (nowMs - oldest > 15 * 60 * 1000)) {
+        localStorage.removeItem("ks_shelves_cache_v7");
+        if (typeof loadLiveShelvesForTab === "function") {
+          setTimeout(() => loadLiveShelvesForTab("sticker", true), 250);
+          setTimeout(() => loadLiveShelvesForTab("emoji", true), 900);
+          setTimeout(() => loadLiveShelvesForTab("theme", true), 1500);
+        }
+      }
+    } catch (_) {}
   }
 
   if (document.readyState === "loading") {
