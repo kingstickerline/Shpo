@@ -6176,7 +6176,7 @@
 
       const shelvesHtml = shelves.map(sh => {
         const isTheme = normalizeItemCat(sh.cat) === "ธีม";
-        const rowItems = sh.items.slice(0, 14);
+        const rowItems = sh.items.slice(0, 20);
         const cardsHtml = rowItems.map((item, iIdx) => {
           const pr = resolveItemCoinsAndPrice(item);
           const pid = resolveProductIdFromItem(item);
@@ -11421,6 +11421,7 @@
 
 
 
+
 <!-- =========================================================================
      Kingstickerline_sofast — Festive Christmas Minimal Premium Production Upgrade
      ========================================================================= -->
@@ -11931,7 +11932,7 @@
     ]
   };
 
-  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v6";
+  const KS_MEL_CACHE_STORAGE = "ks_melody_live_cache_v7";
 
   function makeSvgPlaceholder(lbl, paletteIdx) {
     const palettes = [
@@ -11988,7 +11989,7 @@
       const now = Date.now();
       Object.keys(raw).forEach(mk => {
         const entry = raw[mk];
-        if (entry && Array.isArray(entry.items) && entry.items.length && (now - Number(entry.at || 0) < 6 * 3600 * 1000)) {
+        if (entry && Array.isArray(entry.items) && entry.items.length && (now - Number(entry.at || 0) < 15 * 60 * 1000)) {
           ksMelodyModeLiveCache[mk] = entry.items.map(x => registerMelodyObj({ ...x, modeKey: mk }));
           ksMelodyLiveLoadedModes[mk] = true;
         }
@@ -12016,7 +12017,7 @@
   function saveMelodyLocalCache(modeKey, items) {
     try {
       const raw = JSON.parse(localStorage.getItem(KS_MEL_CACHE_STORAGE) || "{}") || {};
-      raw[modeKey] = { at: Date.now(), items: items.slice(0, 12) };
+      raw[modeKey] = { at: Date.now(), items: items.slice(0, 24) };
       localStorage.setItem(KS_MEL_CACHE_STORAGE, JSON.stringify(raw));
     } catch (_) {}
   }
@@ -12714,56 +12715,97 @@
     }
 
     if (!mountKaMelodyAdmin()) {
-      document.addEventListener("DOMContentLoaded", () => setTimeout(mountKaMelodyAdmin, 20));
       const obs = new MutationObserver(() => {
         if (mountKaMelodyAdmin()) obs.disconnect();
       });
       obs.observe(document.documentElement, { childList: true, subtree: true });
-      const kaWatch = setInterval(() => {
-        if (mountKaMelodyAdmin()) { clearInterval(kaWatch); obs.disconnect(); }
-      }, 200);
-      setTimeout(() => { clearInterval(kaWatch); obs.disconnect(); }, 25000);
+      setTimeout(() => { mountKaMelodyAdmin(); }, 500);
+      setTimeout(() => { mountKaMelodyAdmin(); }, 1400);
     }
     return;
   }
 
   // =========================================================================
-  // 3. STOREFRONT MELODY SHELVES (แสดงทันที 0ms + โหลดปก HD & เสียง 30 วิ)
+  // 3. STOREFRONT LINE MELODY SHELVES & VIEW-ALL (ครบทุกโหมด + ปุ่มโหลดเพิ่ม)
   // =========================================================================
-  function getStorefrontMelodyShelves() {
-    const shelves = [];
-    const adminMelodies = (typeof catalogItems !== "undefined" && Array.isArray(catalogItems))
-      ? catalogItems.filter(it => it && typeof normalizeItemCat === "function" && normalizeItemCat(it.cat) === "เพลงไลน์").map(it => registerMelodyObj(it))
-      : [];
-    const firstWeekly = ksMelodyModeLiveCache.weekly_top || [];
-    const firstNew = ksMelodyModeLiveCache.thai_new || [];
-    const recItems = adminMelodies.length
-      ? adminMelodies
-      : [...firstWeekly.slice(0, 3), ...firstNew.slice(0, 2)];
+  window.__ksSetMelodyModeFilter = function (mk) {
+    ksActiveMelodyModeFilter = mk || "all";
+    renderMelodyShelves();
+    hydrateMelodyShelvesAll();
+  };
 
-    if (recItems.length) {
-      shelves.push({ key: "mel_rec", title: "แนะนำสำหรับคุณ", layout: "rec", items: recItems });
+  function getStorefrontMelodyShelves() {
+    const out = [];
+    const shopMelodies = (typeof catalogItems !== "undefined" && Array.isArray(catalogItems))
+      ? catalogItems
+          .filter(x => x && typeof normalizeItemCat === "function" && normalizeItemCat(x.cat) === "เพลงไลน์")
+          .map(x => registerMelodyObj(x))
+          .filter(Boolean)
+      : [];
+
+    if (ksActiveMelodyModeFilter === "all") {
+      const recItems = shopMelodies.length
+        ? shopMelodies.slice(0, 10)
+        : (ksMelodyModeLiveCache.weekly_top || []).slice(0, 6);
+      if (recItems.length) {
+        out.push({ key: "mel_rec", modeKey: "", title: "แนะนำสำหรับคุณ", layout: "rec", items: recItems });
+      }
     }
 
-    const modesToShow = ksActiveMelodyModeFilter === "all"
+    const modes = ksActiveMelodyModeFilter === "all"
       ? KS_MELODY_MODES
       : KS_MELODY_MODES.filter(m => m.key === ksActiveMelodyModeFilter);
 
-    for (const m of modesToShow) {
-      const list = ksMelodyModeLiveCache[m.key] || [];
-      shelves.push({ key: "mel_" + m.key, modeKey: m.key, title: m.title, layout: "shelf", items: list });
+    for (const m of modes) {
+      out.push({
+        key: "mel_" + m.key,
+        modeKey: m.key,
+        title: m.title,
+        layout: "shelf",
+        items: ksMelodyModeLiveCache[m.key] || []
+      });
     }
-    return shelves;
+    return out;
   }
 
-  window.__ksSetMelodyModeFilter = async function (modeKey) {
-    ksActiveMelodyModeFilter = modeKey || "all";
-    renderMelodyShelves();
-    if (modeKey && modeKey !== "all") {
-      await scanLineMelodyByMode(modeKey, false);
-      if (ksMelodyTabActive) renderMelodyShelves();
-    } else {
-      await hydrateMelodyShelvesAll();
+  let ksActiveMelAllState = { modeKey: "", title: "", page: 1, hasMore: false, items: [] };
+
+  window.__ksLoadMoreMelodyShelfAll = async function () {
+    if (!ksActiveMelAllState.modeKey || !ksActiveMelAllState.hasMore) return;
+    const moreBtn = document.getElementById("shelfAllMoreBtn");
+    const titleEl = document.getElementById("shelfAllTitle");
+    const gridEl = document.getElementById("shelfAllGrid");
+    if (moreBtn) { moreBtn.disabled = true; moreBtn.textContent = "⏳ กำลังโหลดเพลงเพิ่มเติม..."; }
+    try {
+      const nextPage = (ksActiveMelAllState.page || 1) + 1;
+      if (typeof apiFetch === "function") {
+        const r = await apiFetch("/line-melody-feed?mode=" + encodeURIComponent(ksActiveMelAllState.modeKey) + "&page=" + nextPage);
+        const d = await r.json().catch(() => null);
+        if (r.ok && d && d.ok && Array.isArray(d.items) && d.items.length) {
+          const seen = new Set(ksActiveMelAllState.items.map(x => String(x.productId || x.id || x.name)));
+          for (const raw of d.items) {
+            const norm = registerMelodyObj({ ...raw, modeKey: ksActiveMelAllState.modeKey });
+            const k = String(norm.productId || norm.id || norm.name);
+            if (!seen.has(k)) { seen.add(k); ksActiveMelAllState.items.push(norm); }
+          }
+          ksActiveMelAllState.page = nextPage;
+          ksActiveMelAllState.hasMore = Boolean(d.hasMore);
+        } else {
+          ksActiveMelAllState.hasMore = false;
+        }
+      } else {
+        ksActiveMelAllState.hasMore = false;
+      }
+      if (titleEl) titleEl.textContent = ksActiveMelAllState.title + " (" + ksActiveMelAllState.items.length + " เพลง)";
+      if (gridEl) gridEl.innerHTML = ksActiveMelAllState.items.map(it => buildMelodyGridCardHtml(it)).join("");
+    } catch (_) {
+      ksActiveMelAllState.hasMore = false;
+    } finally {
+      if (moreBtn) {
+        moreBtn.disabled = false;
+        moreBtn.style.display = ksActiveMelAllState.hasMore ? "block" : "none";
+        moreBtn.textContent = "➕ โหลดเพลงเพิ่มเติมในหมวดนี้ →";
+      }
     }
   };
 
@@ -12772,15 +12814,27 @@
     if (!sh) return;
     if (sh.modeKey) await scanLineMelodyByMode(sh.modeKey, false);
     const freshSh = getStorefrontMelodyShelves().find(s => s.key === shelfKey) || sh;
+    ksActiveMelAllState = {
+      modeKey: freshSh.modeKey || "",
+      title: freshSh.title,
+      page: 1,
+      hasMore: Boolean(freshSh.modeKey),
+      items: (freshSh.items || []).slice()
+    };
     const allPanel = document.getElementById("shelfAllPanel");
     const defPanel = document.getElementById("defaultCatalogPanel");
     const titleEl = document.getElementById("shelfAllTitle");
     const gridEl = document.getElementById("shelfAllGrid");
     const moreBtn = document.getElementById("shelfAllMoreBtn");
-    if (titleEl) titleEl.textContent = freshSh.title + " (" + freshSh.items.length + " เพลง)";
-    if (moreBtn) moreBtn.style.display = "none";
+    if (titleEl) titleEl.textContent = ksActiveMelAllState.title + " (" + ksActiveMelAllState.items.length + " เพลง)";
+    if (moreBtn) {
+      moreBtn.style.display = ksActiveMelAllState.hasMore ? "block" : "none";
+      moreBtn.disabled = false;
+      moreBtn.textContent = "➕ โหลดเพลงเพิ่มเติมในหมวดนี้ →";
+      moreBtn.onclick = function () { window.__ksLoadMoreMelodyShelfAll(); };
+    }
     if (gridEl) {
-      gridEl.innerHTML = freshSh.items.map(it => buildMelodyGridCardHtml(it)).join("");
+      gridEl.innerHTML = ksActiveMelAllState.items.map(it => buildMelodyGridCardHtml(it)).join("");
     }
     if (defPanel) defPanel.style.display = "none";
     if (allPanel) {
@@ -12863,7 +12917,7 @@
 
     const shelves = getStorefrontMelodyShelves();
     const html = shelves.map((sh, sIdx) => {
-      const cards = (sh.items || []).map((it, cIdx) => {
+      const cards = (sh.items || []).slice(0, 20).map((it, cIdx) => {
         const mid = String(it.productId || it.id);
         const playing = ksPlayingMelodyId === mid;
         const img = it.imgUrl || makeSvgPlaceholder(it.artist || it.name, sIdx + cIdx);
@@ -12904,13 +12958,19 @@
           </div>`;
       }).join("");
 
+      const moreTile = sh.layout === "rec" ? "" : `
+        <div class="ls-scard-more" onclick="window.__ksOpenMelodyShelfAll('${escSafe(sh.key)}')">
+          <span class="ls-scard-more-ico">›</span>
+          <span>ดูทั้งหมด<br/>โหลดเพิ่ม</span>
+        </div>`;
+
       return `
         <div class="ls-shelf-block">
           <div class="ls-shelf-head" onclick="window.__ksOpenMelodyShelfAll('${escSafe(sh.key)}')">
             <div class="ls-shelf-title">${escSafe(sh.title)}</div>
             <span class="ls-shelf-chevron" title="ดูทั้งหมด">›</span>
           </div>
-          <div class="ls-shelf-track">${cards}</div>
+          <div class="ls-shelf-track">${cards}${moreTile}</div>
         </div>`;
     }).join("");
 
@@ -13721,12 +13781,12 @@
     enhanceSecretAdminModalForMelody();
     window.renderCatalogTabs();
 
-    // บังคับล้างแคชชั้นวางเก่า (เกิน 15 นาที) แล้วดึงสติกเกอร์/อิโมจิ/ธีมล่าสุดจากเซิร์ฟเวอร์ทันที!
+    // บังคับล้างแคชชั้นวางเก่า (เกิน 10 นาที) แล้วดึงสติกเกอร์/อิโมจิ/ธีมล่าสุดจากเซิร์ฟเวอร์ทันที!
     try {
       const rawCache = JSON.parse(localStorage.getItem("ks_shelves_cache_v7") || "null");
       const nowMs = Date.now();
       const oldest = rawCache && rawCache.sticker ? Number(rawCache.sticker.at || 0) : 0;
-      if (!oldest || (nowMs - oldest > 15 * 60 * 1000)) {
+      if (!oldest || (nowMs - oldest > 10 * 60 * 1000)) {
         localStorage.removeItem("ks_shelves_cache_v7");
         if (typeof loadLiveShelvesForTab === "function") {
           setTimeout(() => loadLiveShelvesForTab("sticker", true), 250);
