@@ -11043,10 +11043,12 @@
 
 
 
-<!-- ===== Kingsticker Christmas Minimal v5.4 Upgrade ===== -->
+
+
+<!-- ===== Kingsticker Christmas Minimal v5.5 Upgrade ===== -->
 <style id="ksChristmasMinimalUpgradeCSS">
 /* ==========================================================================
-     Kingstickerline_sofast — Frontend Upgrade v5.4 (PC Full + Mobile + Melody Fix)
+     Kingstickerline_sofast — Frontend Upgrade v5.5 (Unified Melody Inside Catalog)
      ========================================================================== */
 
   /* 1. โหมด PC เต็มจอ (Desktop >= 900px) */
@@ -11268,6 +11270,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 8px !important;
     width: 100% !important;
+    align-items: stretch !important;
+  }
+  html:not(.ka-on) .ks-cat-tabs-4 > * {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-column: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
   }
   @media (max-width: 899px) {
     html:not(.ka-on) .ks-cat-tabs-4 {
@@ -11280,17 +11291,79 @@
     border-color: #FEF08A !important;
     box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35) !important;
   }
+  /* รวมหมวดเพลงไว้ในกล่องแคตตาล็อกเดียวกับหมวดอื่นแบบไร้กรอบซ้อน */
   #ksMelodyFeedHost {
     display: none;
-    margin: 12px 0 16px;
-    background: #FFFFFF;
-    border: 1.5px solid #EAE3D2;
-    border-radius: 20px;
-    padding: 12px;
-    box-shadow: 0 4px 16px rgba(14, 53, 36, 0.06);
+    margin: 10px 0 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    box-sizing: border-box;
   }
   #ksMelodyFeedHost.is-open {
     display: block !important;
+  }
+  .ks-mel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #F4F9F6;
+    border: 1px solid #DFECE4;
+    border-radius: 14px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+  }
+  .ks-mel-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .ks-mel-bar-title {
+    font-family: 'Prompt', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0E3524;
+  }
+  .ks-mel-bar-price {
+    font-family: 'Prompt', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #991B1B;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .ks-mel-bar-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .ks-mel-pill {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0E3524;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ks-mel-pill.is-active {
+    border-color: #134E3A;
+    background: #134E3A;
+    color: #FEF08A;
   }
   .ks-mel-grid,
   .ks-search-grid {
@@ -11767,768 +11840,405 @@
     }
 
     // ------------------------------------------------------------------------
-    // 1. กันสลิปหลุด 0 byte บน Android & iPhone (ล็อก Base64 ทันที + แปลงส่ง /order)
+    // 1. เล่นเสียงตัวอย่าง (Android & iPhone), เพิ่มลงตะกร้า, และหน้ารายละเอียดสินค้า
     // ------------------------------------------------------------------------
-    function compressImageToDataUrl(file, maxDim, quality) {
-      return new Promise(function (resolve, reject) {
-        if (!file) { reject(new Error("No file")); return; }
-        const fr = new FileReader();
-        fr.onerror = function () { reject(new Error("Read error")); };
-        fr.onload = function () {
-          const rawDataUrl = String(fr.result || "");
-          if (!rawDataUrl.startsWith("data:image/")) { resolve(rawDataUrl); return; }
-          const img = new Image();
-          img.onerror = function () { resolve(rawDataUrl); };
-          img.onload = function () {
-            try {
-              const lim = maxDim || 1280;
-              let w = img.naturalWidth || img.width || lim;
-              let h = img.naturalHeight || img.height || lim;
-              if (w > lim || h > lim) {
-                if (w >= h) { h = Math.round(h * lim / w); w = lim; }
-                else { w = Math.round(w * lim / h); h = lim; }
-              }
-              const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext("2d");
-              ctx.fillStyle = "#FFFFFF";
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              const out = canvas.toDataURL("image/jpeg", quality || 0.82);
-              resolve(out && out.length > 64 ? out : rawDataUrl);
-            } catch (_) {
-              resolve(rawDataUrl);
-            }
-          };
-          img.src = rawDataUrl;
-        };
-        fr.readAsDataURL(file);
-      });
-    }
-
-    function installSlipGuard() {
-      if (window.__ksSlipGuardInstalled) return;
-      window.__ksSlipGuardInstalled = true;
-
-      document.addEventListener("change", function (ev) {
-        const inp = ev.target;
-        if (!inp || inp.tagName !== "INPUT" || inp.type !== "file") return;
-        const meta = (String(inp.id || "") + " " + String(inp.name || "") + " " + String(inp.className || "")).toLowerCase();
-        const isSlip = meta.indexOf("slip") >= 0 || meta.indexOf("pay") >= 0 || Boolean(inp.closest("#checkoutModal, #payModal, .checkout-modal, .payment-modal, .slip-upload"));
-        if (!isSlip) return;
-
-        const file = inp.files && inp.files[0];
-        if (!file) {
-          ksSlipGuardMap.delete(inp);
-          ksLastSlipPayload = null;
-          return;
-        }
-        compressImageToDataUrl(file, 1280, 0.82).then(function (dataUrl) {
-          const payload = {
-            field: inp.name || "slip",
-            name: (file.name || "slip.jpg").replace(/\.\w+$/, ".jpg"),
-            type: "image/jpeg",
-            dataUrl: dataUrl,
-            at: Date.now()
-          };
-          ksSlipGuardMap.set(inp, payload);
-          ksLastSlipPayload = payload;
-        }).catch(function () {});
-      }, true);
-
-      document.addEventListener("click", function (ev) {
-        const btn = ev.target && ev.target.closest ? ev.target.closest("button, a") : null;
-        if (!btn) return;
-        const txt = String(btn.textContent || "");
-        if (/ลบสลิป|ล้างสลิป|เปลี่ยนสลิป|ลบรูป/.test(txt)) {
-          ksLastSlipPayload = null;
-        }
-      }, true);
-
-      const origFetch = window.fetch.bind(window);
-      window.fetch = async function (input, init) {
-        const urlStr = typeof input === "string" ? input : String((input && input.url) || "");
-        const method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
-        const isOrderPost = method === "POST" && /\/order(?:$|\?)/i.test(urlStr);
-
-        if (isOrderPost && init && init.body instanceof FormData) {
-          try {
-            const fd = init.body;
-            const fields = {};
-            const files = [];
-            let hasSlipFile = false;
-            const entries = Array.from(fd.entries());
-
-            for (let i = 0; i < entries.length; i++) {
-              const k = entries[i][0];
-              const v = entries[i][1];
-              if (v instanceof Blob) {
-                if (v.size > 0) {
-                  const dataUrl = await compressImageToDataUrl(v, 1280, 0.82);
-                  files.push({
-                    field: k,
-                    name: (v.name || "slip.jpg").replace(/\.\w+$/, ".jpg"),
-                    type: "image/jpeg",
-                    dataUrl: dataUrl
-                  });
-                  if (/slip|file|image|photo/i.test(k)) hasSlipFile = true;
-                } else if (ksLastSlipPayload && ksLastSlipPayload.dataUrl && (Date.now() - ksLastSlipPayload.at < 20 * 60 * 1000)) {
-                  files.push({
-                    field: k,
-                    name: ksLastSlipPayload.name,
-                    type: "image/jpeg",
-                    dataUrl: ksLastSlipPayload.dataUrl
-                  });
-                  hasSlipFile = true;
-                }
-              } else {
-                if (k in fields) {
-                  if (!Array.isArray(fields[k])) fields[k] = [fields[k]];
-                  fields[k].push(String(v ?? ""));
-                } else {
-                  fields[k] = String(v ?? "");
-                }
-              }
-            }
-
-            if (!hasSlipFile && ksLastSlipPayload && ksLastSlipPayload.dataUrl && (Date.now() - ksLastSlipPayload.at < 20 * 60 * 1000)) {
-              const slipInputs = document.querySelectorAll("input[type='file']");
-              let activeSlipExists = false;
-              for (let s = 0; s < slipInputs.length; s++) {
-                if (slipInputs[s].files && slipInputs[s].files.length > 0) { activeSlipExists = true; break; }
-              }
-              if (activeSlipExists) {
-                files.push({
-                  field: ksLastSlipPayload.field || "slip",
-                  name: ksLastSlipPayload.name,
-                  type: "image/jpeg",
-                  dataUrl: ksLastSlipPayload.dataUrl
-                });
-              }
-            }
-
-            const nextHdrs = new Headers(init.headers || {});
-            nextHdrs.delete("content-type");
-            nextHdrs.delete("Content-Type");
-            nextHdrs.set("Content-Type", "application/json");
-
-            const res = await origFetch(input, {
-              ...init,
-              headers: nextHdrs,
-              body: JSON.stringify({ __ksJsonFormData: true, fields: fields, files: files })
-            });
-
-            if (res && res.ok) {
-              try {
-                const cloneData = await res.clone().json().catch(function () { return null; });
-                const ordId = String((cloneData && (cloneData.orderId || cloneData.id || (cloneData.order && cloneData.order.id))) || fields.orderId || "").trim();
-                const lid = String(fields.lineId || fields.recipient || fields.rec || fields.customerLineId || fields.targetLineId || "").trim();
-                if (ordId || lid) {
-                  startTrackingDelivery(ordId, lid);
-                  if (lid) setTimeout(function () { checkCustomerLoyaltyPoints(lid, true); }, 1800);
-                }
-                ksLastSlipPayload = null;
-              } catch (_) {}
-            }
-            return res;
-          } catch (_) {
-            return origFetch(input, init);
-          }
-        }
-
-        const resp = await origFetch(input, init);
-        if (isOrderPost && resp && resp.ok) {
-          try {
-            const d = await resp.clone().json().catch(function () { return null; });
-            const oid = String((d && (d.orderId || d.id || (d.order && d.order.id))) || "").trim();
-            const lid = String((d && (d.lineId || d.recipient || (d.order && (d.order.lineId || d.order.recipient)))) || "").trim();
-            if (oid || lid) {
-              startTrackingDelivery(oid, lid);
-              if (lid) setTimeout(function () { checkCustomerLoyaltyPoints(lid, true); }, 1800);
-            }
-          } catch (_) {}
-        }
-        return resp;
-      };
-    }
-
-    // ------------------------------------------------------------------------
-    // 2. ตัวเล่นเสียงตัวอย่าง (Android & iPhone) + ปุ่มเพิ่มลงตะกร้า
-    // ------------------------------------------------------------------------
-    function stopGlobalAudio() {
+    function stopAllPreviewAudio() {
       if (ksGlobalAudio) {
-        try { ksGlobalAudio.pause(); ksGlobalAudio.src = ""; } catch (_) {}
+        try { ksGlobalAudio.pause(); } catch (_) {}
         ksGlobalAudio = null;
       }
-      if (window.__ksActivePlayBtn) {
-        try { window.__ksActivePlayBtn.textContent = "▶ ฟัง"; } catch (_) {}
-        window.__ksActivePlayBtn = null;
-      }
       ksPlayingKey = "";
+      const activeBtns = document.querySelectorAll("[data-ks-audio-playing='1']");
+      for (let i = 0; i < activeBtns.length; i++) {
+        activeBtns[i].dataset.ksAudioPlaying = "0";
+        activeBtns[i].textContent = activeBtns[i].dataset.ksAudioIdle || "▶ ฟัง";
+      }
     }
 
     window.__ksPlayPreviewAudio = function (primaryUrl, fallbackUrl, key, btnEl) {
-      const u1 = String(primaryUrl || "").trim();
-      const u2 = String(fallbackUrl || "").trim();
-      const playKey = String(key || u1 || u2);
-      if (ksPlayingKey && ksPlayingKey === playKey && ksGlobalAudio && !ksGlobalAudio.paused) {
-        stopGlobalAudio();
+      const k = String(key || primaryUrl || "");
+      if (ksPlayingKey && ksPlayingKey === k && ksGlobalAudio && !ksGlobalAudio.paused) {
+        stopAllPreviewAudio();
         return;
       }
-      stopGlobalAudio();
-      const targetUrl = u1 || u2;
-      if (!targetUrl) {
+      stopAllPreviewAudio();
+
+      const u1 = String(primaryUrl || "").trim();
+      const u2 = String(fallbackUrl || "").trim();
+      if (!u1 && !u2) {
         showMiniToast("⚠️ รายการนี้ยังไม่มีไฟล์เสียงตัวอย่างครับ");
         return;
       }
-      const audio = new Audio();
-      audio.preload = "auto";
-      audio.playsInline = true;
-      audio.crossOrigin = "anonymous";
-      audio.src = targetUrl;
-      ksGlobalAudio = audio;
-      ksPlayingKey = playKey;
+
       if (btnEl) {
-        window.__ksActivePlayBtn = btnEl;
+        if (!btnEl.dataset.ksAudioIdle) btnEl.dataset.ksAudioIdle = btnEl.textContent || "▶ ฟัง";
+        btnEl.dataset.ksAudioPlaying = "1";
         btnEl.textContent = "⏹ หยุด";
       }
-      audio.onended = function () { stopGlobalAudio(); };
+
+      const audio = new Audio();
+      audio.preload = "auto";
+      audio.setAttribute("playsinline", "true");
+      audio.src = u1 || u2;
+      ksGlobalAudio = audio;
+      ksPlayingKey = k;
+
+      let triedFallback = false;
+      audio.onended = function () { stopAllPreviewAudio(); };
       audio.onerror = function () {
-        if (u2 && u2 !== targetUrl && ksGlobalAudio === audio) {
+        if (!triedFallback && u2 && u2 !== audio.src) {
+          triedFallback = true;
           audio.src = u2;
           audio.play().catch(function () {
-            stopGlobalAudio();
-            showMiniToast("⚠️ แตะปุ่มฟังอีกครั้งเพื่อเล่นเสียงตัวอย่าง");
+            stopAllPreviewAudio();
+            showMiniToast("⚠️ แตะปุ่มอีกครั้งเพื่อเล่นเสียงตัวอย่าง");
           });
-        } else {
-          stopGlobalAudio();
-          showMiniToast("⚠️ แตะปุ่มฟังอีกครั้งเพื่อเล่นเสียงตัวอย่าง");
+          return;
         }
+        stopAllPreviewAudio();
+        showMiniToast("⚠️ ไม่สามารถเล่นเสียงตัวอย่างได้ในขณะนี้");
       };
+
       const p = audio.play();
       if (p && typeof p.catch === "function") {
         p.catch(function () {
-          if (u2 && u2 !== targetUrl) {
+          if (!triedFallback && u2 && u2 !== audio.src) {
+            triedFallback = true;
             audio.src = u2;
             audio.play().catch(function () {
-              stopGlobalAudio();
+              stopAllPreviewAudio();
               showMiniToast("⚠️ แตะอีกครั้งเพื่อเล่นเสียงตัวอย่าง");
             });
           } else {
-            stopGlobalAudio();
+            stopAllPreviewAudio();
             showMiniToast("⚠️ แตะอีกครั้งเพื่อเล่นเสียงตัวอย่าง");
           }
         });
       }
     };
 
-    window.__ksAddItemToCart = function (item) {
-      if (!item) return;
-      const price = Number(item.salePrice ?? item.p ?? 20);
-      const coins = Number(item.c || 50);
-      const cartItem = {
-        id: String(item.productId || item.id || ("ks_" + Date.now())),
-        productId: String(item.productId || item.id || ""),
-        name: String(item.name || "สินค้า LINE"),
-        artist: String(item.artist || ""),
-        cat: String(item.cat || "สติกเกอร์"),
+    window.__ksAddItemToCart = function (rawItem) {
+      if (!rawItem || typeof rawItem !== "object") return;
+      const cat = String(rawItem.cat || "สติกเกอร์");
+      const price = Number(rawItem.salePrice !== undefined ? rawItem.salePrice : (rawItem.p || 20));
+      const coins = Number(rawItem.c || (cat.indexOf("เพลง") >= 0 ? 85 : 50));
+      const itemObj = {
+        id: String(rawItem.productId || rawItem.id || ("ks_" + Date.now())),
+        productId: String(rawItem.productId || rawItem.id || ""),
+        name: String(rawItem.name || "สินค้า LINE"),
+        artist: String(rawItem.artist || ""),
+        cat: cat,
         c: coins,
         coins: coins,
         p: price,
         price: price,
-        imgUrl: String(item.imgUrl || item.rawImgUrl || ""),
-        lineUrl: String(item.lineUrl || ""),
+        img: String(rawItem.imgUrl || rawItem.rawImgUrl || ""),
+        imgUrl: String(rawItem.imgUrl || rawItem.rawImgUrl || ""),
+        lineUrl: String(rawItem.lineUrl || ""),
         qty: 1
       };
+
+      if (typeof window.addToCart === "function") {
+        try {
+          window.addToCart(itemObj);
+          showMiniToast("✅ เพิ่ม \"" + itemObj.name + "\" ลงตะกร้าแล้ว!");
+          return;
+        } catch (_) {}
+      }
+
+      if (!Array.isArray(window.cart)) window.cart = [];
+      const found = window.cart.find(function (x) {
+        return x && String(x.id || x.productId || x.name) === String(itemObj.id) && Number(x.p || x.price || 0) === price;
+      });
+      if (found) found.qty = Number(found.qty || 1) + 1;
+      else window.cart.push(itemObj);
+
+      try { localStorage.setItem("ks_cart", JSON.stringify(window.cart)); } catch (_) {}
+      if (typeof window.updateCartUI === "function") {
+        try { window.updateCartUI(); } catch (_) {}
+      } else if (typeof window.renderCart === "function") {
+        try { window.renderCart(); } catch (_) {}
+      }
+      const pill = document.getElementById("ksHdrCartPill");
+      if (pill) {
+        pill.textContent = String(window.cart.reduce(function (s, x) { return s + Number(x.qty || 1); }, 0));
+      }
+      showMiniToast("✅ เพิ่ม \"" + itemObj.name + "\" (" + price + "฿) ลงตะกร้าแล้ว!");
+    };
+
+    window.__ksOpenProductDetail = async function (item) {
+      if (!item || typeof item !== "object") return;
+      const old = document.getElementById("ksDetailModalV5");
+      if (old) old.remove();
+
+      const cat = String(item.cat || "สติกเกอร์");
+      const isMel = cat.indexOf("เพลง") >= 0;
+      const price = Number(item.salePrice !== undefined ? item.salePrice : (item.p || 20));
+      const coins = Number(item.c || (isMel ? 85 : 50));
+      window.__ksDetailActiveItem = item;
+
+      const bg = document.createElement("div");
+      bg.id = "ksDetailModalV5";
+      bg.className = "ks-modal-bg";
+      bg.onclick = function (e) { if (e.target === bg) { stopAllPreviewAudio(); bg.remove(); } };
+      bg.innerHTML =
+        '<div class="ks-modal-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px;">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:15.5px;color:#0E3524;line-height:1.3;">' + escHtml(item.name) + '</div>' +
+              '<div style="font-size:12px;color:#64748B;">' + escHtml(cat + (item.artist ? (" • " + item.artist) : "")) + '</div>' +
+            '</div>' +
+            '<button type="button" onclick="document.getElementById(\'ksDetailModalV5\').remove()" style="border:none;background:#F1F5F9;color:#334155;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;flex-shrink:0;">✕</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:11px;align-items:center;background:#FAF8F3;border:1px solid #E5E0D5;border-radius:14px;padding:10px;margin-bottom:10px;">' +
+            '<img src="' + escHtml(item.imgUrl || item.rawImgUrl || "") + '" onerror="this.style.opacity=\'0.2\'" style="width:76px;height:76px;border-radius:12px;object-fit:' + (isMel ? "cover" : "contain") + ';background:#FFF;flex-shrink:0;" />' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div style="font-size:12px;color:#475569;">เรทเหรียญแท้: <b>' + coins + ' เหรียญ</b></div>' +
+              '<div style="font-family:Prompt,sans-serif;font-size:20px;font-weight:800;color:#C81E1E;">' + price + '฿</div>' +
+              '<div style="display:flex;gap:6px;margin-top:6px;">' +
+                (isMel ? '<button type="button" onclick="window.__ksPlayPreviewAudio(\'' + escHtml(item.soundUrl || item.rawSoundUrl || "") + '\',\'' + escHtml(item.rawSoundUrl || "") + '\',\'det_mel\',this)" style="border:1px solid #CBD5E1;background:#FFF;color:#0E3524;border-radius:9px;padding:6px 10px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">▶ ฟังเสียง</button>' : '') +
+                '<button type="button" onclick="window.__ksAddItemToCart(window.__ksDetailActiveItem);document.getElementById(\'ksDetailModalV5\').remove();" style="flex:1;border:none;background:#134E3A;color:#FEF08A;border-radius:9px;padding:7px 10px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;">+ เพิ่มลงตะกร้า</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div id="ksDetailSubArea" style="font-size:12px;color:#64748B;">' + (isMel ? '🎵 แตะปุ่ม "▶ ฟังเสียง" ด้านบนเพื่อฟังตัวอย่างเพลงแท้จาก LINE ได้เลยครับ' : '⏳ กำลังโหลดลายย่อยตัวอย่าง...') + '</div>' +
+        '</div>';
+      document.body.appendChild(bg);
+
+      if (isMel || !item.productId) return;
       try {
-        if (typeof window.addToCart === "function") {
-          window.addToCart(cartItem);
-          showMiniToast("✅ เพิ่ม \"" + cartItem.name + "\" ลงตะกร้าแล้ว (" + price + "฿)");
+        const catSlug = cat.indexOf("อิโมจิ") >= 0 ? "emoji" : (cat.indexOf("ธีม") >= 0 ? "theme" : "sticker");
+        const r = await fetch(API_BASE + "/line-product-detail?cat=" + encodeURIComponent(catSlug) + "&id=" + encodeURIComponent(item.productId));
+        const d = await r.json().catch(function () { return null; });
+        const subArea = document.getElementById("ksDetailSubArea");
+        if (!subArea) return;
+        const list = (d && Array.isArray(d.items)) ? d.items : [];
+        if (!list.length) {
+          subArea.innerHTML = '<div style="text-align:center;padding:8px;color:#64748B;">พร้อมจัดส่งทันที 1–3 นาที กด "+ เพิ่มลงตะกร้า" ได้เลยครับ</div>';
           return;
         }
+        subArea.innerHTML =
+          '<div style="font-family:Prompt,sans-serif;font-weight:700;font-size:12px;color:#0E3524;margin-bottom:6px;">ตัวอย่างลายในชุด (' + list.length + ' ลาย' + (d.hasSound ? ' • แตะเพื่อฟังเสียง' : '') + ')</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">' +
+          list.slice(0, 24).map(function (st, i) {
+            const clickAttr = st.soundUrl
+              ? (' onclick="window.__ksPlayPreviewAudio(\'' + escHtml(st.soundUrl) + '\',\'' + escHtml(st.rawSoundUrl || "") + '\',\'st_' + i + '\',null)" style="cursor:pointer;background:#FAF8F3;border:1px solid #E5E0D5;border-radius:10px;padding:4px;text-align:center;"')
+              : ' style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:10px;padding:4px;text-align:center;"';
+            return '<div' + clickAttr + '>' +
+              '<img src="' + escHtml(st.animUrl || st.imgUrl || "") + '" onerror="this.src=\'' + escHtml(st.imgUrl || "") + '\'" style="width:100%;aspect-ratio:1/1;object-fit:contain;display:block;" />' +
+              (st.soundUrl ? '<div style="font-size:9px;color:#134E3A;font-weight:700;">🔊 ฟัง</div>' : '') +
+            '</div>';
+          }).join("") + '</div>';
       } catch (_) {}
-      if (!Array.isArray(window.cart)) window.cart = [];
-      const exist = window.cart.find(function (x) { return String(x.id || x.productId) === cartItem.id && String(x.cat || "") === cartItem.cat; });
-      if (exist) exist.qty = Number(exist.qty || 1) + 1;
-      else window.cart.push(cartItem);
-      try {
-        if (typeof window.updateCartUI === "function") window.updateCartUI();
-        else if (typeof window.renderCart === "function") window.renderCart();
-        else if (typeof window.saveCart === "function") window.saveCart();
-      } catch (_) {}
-      showMiniToast("✅ เพิ่ม \"" + cartItem.name + "\" ลงตะกร้าแล้ว (" + price + "฿)");
     };
 
     // ------------------------------------------------------------------------
-    // 3. แถบกำลังจัดส่ง + เด้ง Pop-up จัดส่งสำเร็จพร้อมรูปหลักฐานและคำขอบคุณ
+    // 2. ล็อกสลิป Base64 กัน Error 500 ไฟล์ 0 byte บน Android & iPhone + แนบสลิปซ้ำท้ายเว็บ
     // ------------------------------------------------------------------------
-    function renderPendingDeliveryBanner(orderId, lineId) {
-      let ban = document.getElementById("ksDelivBanner");
-      if (!ban) {
-        ban = document.createElement("div");
-        ban.id = "ksDelivBanner";
-        ban.className = "ks-deliv-banner";
-        document.body.appendChild(ban);
-      }
-      const refTxt = orderId ? (" #" + escHtml(orderId)) : (lineId ? (" (" + escHtml(lineId) + ")") : "");
-      ban.innerHTML =
-        '<div style="font-size:18px;flex-shrink:0;">⏳</div>' +
-        '<div style="flex:1;min-width:0;line-height:1.3;">' +
-          '<b>ได้รับสลิปแล้ว' + refTxt + '</b> • ทางร้านกำลังดำเนินการจัดส่งให้สักครู่นะครับ' +
-        '</div>' +
-        '<button type="button" onclick="var b=document.getElementById(\'ksDelivBanner\');if(b)b.remove();" style="border:none;background:rgba(255,255,255,0.18);color:#FEF08A;border-radius:999px;width:24px;height:24px;cursor:pointer;font-weight:800;flex-shrink:0;">✕</button>';
-    }
-
-    function showDeliveredPopup(rec) {
-      if (!rec) return;
-      const ban = document.getElementById("ksDelivBanner");
-      if (ban) ban.remove();
-      const old = document.getElementById("ksDeliveredModal");
-      if (old) old.remove();
-
-      const bg = document.createElement("div");
-      bg.id = "ksDeliveredModal";
-      bg.className = "ks-modal-bg";
-      bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
-      bg.innerHTML =
-        '<div class="ks-modal-card" style="text-align:center;">' +
-          '<div style="font-size:38px;line-height:1;">🎉</div>' +
-          '<h3 style="font-family:Prompt,sans-serif;font-size:18px;font-weight:800;color:#0E3524;margin:6px 0 4px;">จัดส่งเรียบร้อยแล้วครับ!</h3>' +
-          (rec.orderId ? ('<div style="font-size:12px;color:#64748B;margin-bottom:8px;">ออเดอร์ #' + escHtml(rec.orderId) + (rec.lineId ? (' • ' + escHtml(rec.lineId)) : '') + '</div>') : '') +
-          (rec.proofImgUrl ? ('<div style="margin:8px 0 10px;border-radius:14px;overflow:hidden;border:1.5px solid #D4AF37;background:#FAF8F3;"><img src="' + escHtml(rec.proofImgUrl) + '" alt="หลักฐานการจัดส่ง" style="width:100%;max-height:340px;object-fit:contain;display:block;" /></div>') : '') +
-          '<p style="font-size:13.5px;color:#0F172A;line-height:1.5;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:10px 12px;margin:0 0 12px;">' + escHtml(rec.thankYouMsg || "ขอบคุณที่อุดหนุนร้าน Kingstickerline_sofast นะครับ 💚 ตรวจสอบของขวัญในแชท LINE ได้เลย!") + '</p>' +
-          '<button type="button" onclick="document.getElementById(\'ksDeliveredModal\').remove()" style="width:100%;border:none;background:linear-gradient(135deg,#0E3524,#134E3A);color:#FEF08A;border-radius:12px;padding:11px;font-family:Prompt,sans-serif;font-size:14px;font-weight:800;cursor:pointer;">💚 รับทราบ ขอบคุณครับ</button>' +
-        '</div>';
-      document.body.appendChild(bg);
-    }
-
-    function startTrackingDelivery(orderId, lineId) {
-      const payload = { orderId: String(orderId || "").trim(), lineId: String(lineId || "").trim(), since: Date.now() };
-      if (!payload.orderId && !payload.lineId) return;
-      try { localStorage.setItem(LS_SLIP_PENDING_KEY, JSON.stringify(payload)); } catch (_) {}
-      renderPendingDeliveryBanner(payload.orderId, payload.lineId);
-      if (ksDelivPollTimer) clearInterval(ksDelivPollTimer);
-      ksDelivPollTimer = setInterval(pollDeliveryStatusOnce, 6500);
-    }
-
-    async function pollDeliveryStatusOnce() {
-      let pend = null;
-      try { pend = JSON.parse(localStorage.getItem(LS_SLIP_PENDING_KEY) || "null"); } catch (_) {}
-      if (!pend || (!pend.orderId && !pend.lineId)) return;
-      if (Date.now() - Number(pend.since || 0) > 6 * 3600 * 1000) {
-        try { localStorage.removeItem(LS_SLIP_PENDING_KEY); } catch (_) {}
-        if (ksDelivPollTimer) { clearInterval(ksDelivPollTimer); ksDelivPollTimer = null; }
-        return;
-      }
-      renderPendingDeliveryBanner(pend.orderId, pend.lineId);
-      try {
-        const q = API_BASE + "/order-delivery-status?orderId=" + encodeURIComponent(pend.orderId || "") + "&lineId=" + encodeURIComponent(pend.lineId || "") + "&since=" + encodeURIComponent(String(pend.since || 0));
-        const r = await fetch(q);
-        const d = await r.json().catch(function () { return null; });
-        if (d && d.ok && d.status === "delivered") {
-          const sig = String(d.orderId || "") + "_" + String(d.deliveredAt || "");
-          if (localStorage.getItem(LS_SHOWN_DELIV_KEY) !== sig) {
-            localStorage.setItem(LS_SHOWN_DELIV_KEY, sig);
-            showDeliveredPopup(d);
-          }
-          localStorage.removeItem(LS_SLIP_PENDING_KEY);
-          if (ksDelivPollTimer) { clearInterval(ksDelivPollTimer); ksDelivPollTimer = null; }
-        }
-      } catch (_) {}
-    }
-
-    // ------------------------------------------------------------------------
-    // 4. ตารางเรทเหรียญแนวนอนแถวเดียวเลื่อนขวา (ครบ 50–150 + 120/130 เหรียญ + เพลง 85) + ปุ่มดูเรททั้งหมด
-    // ------------------------------------------------------------------------
-    const KS_SHOP_RATES_LIST = [
-      { coin: "50 เหรียญ", sub: "", orig: "35฿", shop: "20฿", save: "ประหยัด 15฿", tag: "ยอดนิยม", kind: "hot" },
-      { coin: "70 เหรียญ", sub: "", orig: "49฿", shop: "35฿", save: "ประหยัด 14฿", tag: "", kind: "" },
-      { coin: "100 เหรียญ", sub: "", orig: "69฿", shop: "40฿", save: "ประหยัด 29฿", tag: "สุดคุ้ม", kind: "hot" },
-      { coin: "120 เหรียญ", sub: "", orig: "85฿", shop: "50฿", save: "ประหยัด 35฿", tag: "", kind: "" },
-      { coin: "130 เหรียญ", sub: "", orig: "90฿", shop: "55฿", save: "ประหยัด 35฿", tag: "", kind: "" },
-      { coin: "150 เหรียญ", sub: "ธีม/สติกเกอร์", orig: "105฿", shop: "60฿", save: "ประหยัด 45฿", tag: "ประหยัดสุด", kind: "" },
-      { coin: "85 เหรียญ", sub: "🎵 เพลงไลน์", orig: "59฿", shop: "38฿", save: "ประหยัด 21฿", tag: "🎵 เพลง", kind: "melody" }
-    ];
-
-    function openAllRatesModal() {
-      const old = document.getElementById("ksAllRatesModal");
-      if (old) old.remove();
-      const bg = document.createElement("div");
-      bg.id = "ksAllRatesModal";
-      bg.className = "ks-modal-bg";
-      bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
-      bg.innerHTML =
-        '<div class="ks-modal-card">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-            '<h3 style="font-family:Prompt,sans-serif;font-size:15.5px;font-weight:800;color:#0E3524;margin:0;">📋 เรทเหรียญทั้งหมด (เหรียญแท้ 100%)</h3>' +
-            '<button type="button" onclick="document.getElementById(\'ksAllRatesModal\').remove()" style="border:none;background:#F1F5F9;border-radius:999px;width:28px;height:28px;cursor:pointer;font-weight:800;">✕</button>' +
-          '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:6px;">' +
-            KS_SHOP_RATES_LIST.map(function (r) {
-              return '<div style="display:flex;align-items:center;justify-content:space-between;background:#FAF8F3;border:1px solid #E5E0D5;border-radius:12px;padding:8px 11px;">' +
-                '<div><b style="font-family:Prompt,sans-serif;font-size:13.5px;color:#0E3524;">' + r.coin + (r.sub ? (' (' + r.sub + ')') : '') + '</b>' +
-                (r.tag ? (' <span style="background:#FEE2E2;color:#991B1B;border-radius:999px;padding:1px 6px;font-size:10px;font-weight:700;">' + r.tag + '</span>') : '') +
-                '<div style="font-size:11px;color:#15803D;font-weight:700;">' + r.save + '</div></div>' +
-                '<div style="text-align:right;"><s style="color:#94A3B8;font-size:11.5px;">' + r.orig + '</s> <b style="color:#C81E1E;font-family:Prompt,sans-serif;font-size:16px;">' + r.shop + '</b></div>' +
-              '</div>';
-            }).join("") +
-          '</div>' +
-          '<button type="button" onclick="document.getElementById(\'ksAllRatesModal\').remove()" style="margin-top:11px;width:100%;border:none;background:#134E3A;color:#FEF08A;border-radius:12px;padding:9px;font-family:Prompt,sans-serif;font-size:13px;font-weight:800;cursor:pointer;">ปิดหน้าต่าง</button>' +
-        '</div>';
-      document.body.appendChild(bg);
-    }
-    window.__ksOpenAllRatesModal = openAllRatesModal;
-
-    function findOriginalCoinRatesCard() {
-      const all = document.querySelectorAll("h1, h2, h3, h4, div, span, p, section");
-      let titleNode = null;
-      for (let i = 0; i < all.length; i++) {
-        const el = all[i];
-        if (!el || el.closest("#ksCustomRatesCard, #ksAllRatesModal, #ksMiniHeroSec")) continue;
-        const t = String(el.textContent || "").replace(/\s+/g, " ").trim();
-        if (t.indexOf("ตารางเรทเหรียญ") >= 0 && t.length < 90) {
-          if (!titleNode || t.length < String(titleNode.textContent || "").length) titleNode = el;
-        }
-      }
-      if (!titleNode) return null;
-
-      let cur = titleNode;
-      let matchedCard = null;
-      for (let step = 0; step < 8 && cur && cur !== document.body; step++) {
-        const txt = String(cur.textContent || "").replace(/\s+/g, " ").trim();
-        const hasOtherSec = txt.indexOf("กล่องสุ่ม") >= 0 || txt.indexOf("สติกเกอร์ทางการ") >= 0 || txt.indexOf("แตะดู & สั่งซื้อ") >= 0 || Boolean(cur.querySelector(".catalog-card-v2, #ksMiniHeroSec"));
-        if (hasOtherSec) break;
-        if (txt.indexOf("ตารางเรทเหรียญ") >= 0 && txt.indexOf("50 เหรียญ") >= 0 && txt.indexOf("150 เหรียญ") >= 0) {
-          matchedCard = cur;
-        }
-        cur = cur.parentElement;
-      }
-      return matchedCard;
-    }
-
-    function ksSetupCoinRatesScroll() {
-      const origCard = findOriginalCoinRatesCard();
-      if (!origCard) return;
-
-      if (!document.getElementById("ksCustomRatesCard")) {
-        const sec = document.createElement("section");
-        sec.id = "ksCustomRatesCard";
-        sec.className = "ks-rates-compact-sec";
-        sec.innerHTML =
-          '<div class="ks-rates-compact-head">' +
-            '<div class="ks-rates-compact-title">' +
-              '<span>🪙 ตารางเรทเหรียญ</span>' +
-              '<span class="ks-rates-swipe-hint">เลื่อนขวา →</span>' +
-            '</div>' +
-            '<button type="button" class="ks-rates-all-btn" onclick="window.__ksOpenAllRatesModal()">ดูเรททั้งหมด</button>' +
-          '</div>' +
-          '<div class="ks-rates-compact-track">' +
-            KS_SHOP_RATES_LIST.map(function (r) {
-              const cls = r.kind === "hot" ? " is-hot" : (r.kind === "melody" ? " is-melody" : "");
-              return '<div class="ks-rate-pill-card' + cls + '">' +
-                '<div class="ks-rate-pill-coin">' + (r.kind === "melody" ? "🎵 เพลง 85" : r.coin) + '</div>' +
-                '<div class="ks-rate-pill-price"><s>' + r.orig + '</s><b>' + r.shop + '</b></div>' +
-                '<div class="ks-rate-pill-save">' + r.save + '</div>' +
-              '</div>';
-            }).join("") +
-          '</div>';
-        origCard.insertAdjacentElement("beforebegin", sec);
-      }
-
-      origCard.classList.add("ks-rates-orig-hidden");
-    }
-
-    // ------------------------------------------------------------------------
-    // 5. ลบกรอบ "วิธีสั่งซื้อง่ายๆ / 1 แคปรูป / 2 AI สแกน / 3 ใส่ผู้รับ" ออกทั้งกล่อง 100%
-    // ------------------------------------------------------------------------
-    function findPromoBannerCard() {
-      const sel = document.querySelector(".promo-slider-card, .hero-slider, .banner-slider, .promo-banner, .carousel-wrap, .swiper");
-      if (sel) return sel.closest("section, .card") || sel;
-      const nodes = document.querySelectorAll("section, .card, div");
-      for (let i = 0; i < nodes.length; i++) {
-        const el = nodes[i];
-        const t = String(el.textContent || "");
-        if (t.indexOf("แตะดู & สั่งซื้อ") >= 0 && t.length < 1800) return el;
-      }
-      return null;
-    }
-
-    function findHowToStepsCard() {
-      const all = document.querySelectorAll("section, .card, div");
-      let seed = null;
-      for (let i = 0; i < all.length; i++) {
-        const el = all[i];
-        if (!el || el.id === "ksMiniHeroSec" || el.closest("#ksMiniHeroSec, #ksCustomRatesCard")) continue;
-        const txt = String(el.textContent || "").replace(/\s+/g, " ").trim();
-        const hasSteps = (txt.indexOf("แคปรูปชุดที่ชอบ") >= 0 || txt.indexOf("AI สแกน") >= 0) && txt.indexOf("ใส่ผู้รับ") >= 0;
-        const hasOther = txt.indexOf("กล่องสุ่ม") >= 0 || txt.indexOf("ตารางเรทเหรียญ") >= 0 || txt.indexOf("แตะดู & สั่งซื้อ") >= 0 || Boolean(el.querySelector(".catalog-card-v2, #ksMiniHeroSec"));
-        if (hasSteps && !hasOther && txt.length < 950) {
-          if (!seed || txt.length < String(seed.textContent || "").replace(/\s+/g, " ").trim().length) seed = el;
-        }
-      }
-      if (!seed) return null;
-
-      let outer = seed;
-      while (outer && outer.parentElement && outer.parentElement !== document.body && outer.parentElement.tagName !== "MAIN") {
-        const p = outer.parentElement;
-        const pTxt = String(p.textContent || "").replace(/\s+/g, " ").trim();
-        const pHasOther = pTxt.indexOf("กล่องสุ่ม") >= 0 || pTxt.indexOf("ตารางเรทเหรียญ") >= 0 || pTxt.indexOf("แตะดู & สั่งซื้อ") >= 0 || pTxt.indexOf("เริ่มต้น 20฿") >= 0 || Boolean(p.querySelector(".catalog-card-v2, #ksMiniHeroSec, #ksCustomRatesCard"));
-        if (pHasOther || pTxt.length > 950) break;
-        outer = p;
-      }
-      return outer;
-    }
-
-    function ksHideHowToAndPlaceHero() {
-      const howToCard = findHowToStepsCard();
-      const heroSec = document.getElementById("ksMiniHeroSec");
-      const bannerCard = findPromoBannerCard();
-
-      const allHeads = document.querySelectorAll("section, .card, div");
-      for (let i = 0; i < allHeads.length; i++) {
-        const el = allHeads[i];
-        if (!el || el.id === "ksMiniHeroSec" || el.closest("#ksMiniHeroSec")) continue;
-        const t = String(el.textContent || "").replace(/\s+/g, " ").trim();
-        if (t.indexOf("วิธีสั่งซื้อง่ายๆ") >= 0 && t.length < 180 && t.indexOf("กล่องสุ่ม") < 0 && t.indexOf("ตารางเรทเหรียญ") < 0) {
-          el.classList.add("ks-howto-hidden");
-        }
-      }
-
-      if (howToCard) {
-        if (heroSec && heroSec.dataset.ksPlacedTop !== "1") {
-          howToCard.insertAdjacentElement("beforebegin", heroSec);
-          heroSec.dataset.ksPlacedTop = "1";
-        }
-        howToCard.classList.add("ks-howto-hidden");
-      } else if (heroSec && bannerCard && heroSec.dataset.ksPlacedTop !== "1") {
-        bannerCard.insertAdjacentElement("afterend", heroSec);
-        heroSec.dataset.ksPlacedTop = "1";
-      }
-    }
-
-    // ------------------------------------------------------------------------
-    // 6. กล่องสั่งซื้อด่วน (วางลิงก์สติกเกอร์ อิโมจิ ธีม เพลงไลน์ + สแกนรูปอ่านง่าย ลบคำเมโลดี้แคปภาพ)
-    // ------------------------------------------------------------------------
-    async function lookupAndRenderLineLink(rawUrl, resultHost) {
-      const u = String(rawUrl || "").trim();
-      if (!/(?:melody\.line\.me|store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)/i.test(u)) return;
-      if (!resultHost) return;
-      resultHost.innerHTML = '<div style="margin-top:8px;font-size:12.5px;color:#134E3A;font-weight:700;">⏳ กำลังดึงข้อมูลและคิดราคาเรทตรงร้านจาก LINE...</div>';
-      try {
-        const r = await fetch(API_BASE + "/line-lookup?url=" + encodeURIComponent(u));
-        const d = await r.json().catch(function () { return null; });
-        if (!d || !d.ok || !d.item) {
-          resultHost.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#991B1B;font-weight:700;">⚠️ ดึงข้อมูลจากลิงก์นี้ไม่สำเร็จ ลองวางลิงก์เต็มจากแอป LINE หรือใช้ปุ่มสแกนภาพด้านล่างครับ</div>';
-          return;
-        }
-        const it = d.item;
-        window.__ksLastLookupItem = it;
-        const isMel = String(it.cat || "").indexOf("เพลง") >= 0;
-        const sndBtn = (it.soundUrl || it.rawSoundUrl)
-          ? '<button type="button" onclick="window.__ksPlayPreviewAudio(\'' + escHtml(it.soundUrl || it.rawSoundUrl) + '\',\'' + escHtml(it.rawSoundUrl || "") + '\',\'lookup_' + escHtml(it.productId) + '\',this)" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0E3524;border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:700;cursor:pointer;">▶ ฟัง</button>'
-          : "";
-        resultHost.innerHTML =
-          '<div class="ks-link-result-box">' +
-            '<img src="' + escHtml(it.imgUrl || it.rawImgUrl || "") + '" onerror="this.style.opacity=\'0.25\'" style="width:54px;height:54px;border-radius:11px;object-fit:' + (isMel ? 'cover' : 'contain') + ';background:#FAF8F3;flex-shrink:0;" />' +
-            '<div style="flex:1;min-width:0;">' +
-              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:13px;color:#0E3524;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(it.name) + '</div>' +
-              '<div style="font-size:11.5px;color:#475569;">' + escHtml(it.cat || "LINE") + ' • ' + Number(it.c || 50) + ' เหรียญ • <b style="color:#C81E1E;font-size:14px;">' + Number(it.p || 20) + '฿</b></div>' +
-            '</div>' +
-            '<div style="display:flex;gap:5px;flex-shrink:0;">' +
-              sndBtn +
-              '<button type="button" onclick="window.__ksAddItemToCart(window.__ksLastLookupItem)" style="border:none;background:#134E3A;color:#FEF08A;border-radius:9px;padding:7px 11px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer;">+ ตะกร้า</button>' +
-            '</div>' +
-          '</div>';
-      } catch (_) {
-        resultHost.innerHTML = '<div style="margin-top:8px;font-size:12px;color:#991B1B;font-weight:700;">⚠️ เชื่อมต่อระบบดึงลิงก์ไม่สำเร็จ ลองใหม่อีกครั้งครับ</div>';
-      }
-    }
-
-    function ksSetupQuickOrderCompact() {
-      let card = document.getElementById("linkOrderCard") || document.getElementById("quickOrderCard") || document.querySelector(".quick-order-card, .link-order-card");
-      if (!card) {
-        const secs = document.querySelectorAll("section, .card");
-        for (let i = 0; i < secs.length; i++) {
-          const el = secs[i];
-          const t = String(el.textContent || "");
-          if ((t.indexOf("สั่งซื้อด่วน") >= 0 || t.indexOf("วางลิงก์") >= 0) && el.querySelector("input[type='text'], input[type='url'], textarea") && t.length < 2200) {
-            card = el;
-            break;
-          }
-        }
-      }
-      if (!card || card.dataset.ksQuickV51 === "1") return;
-      card.dataset.ksQuickV51 = "1";
-
-      const txtNodes = card.querySelectorAll("p, span, div, small, label, button");
-      for (let i = 0; i < txtNodes.length; i++) {
-        const el = txtNodes[i];
-        if (!el || el.children.length > 0 || el.id === "ksQuickLinkNote") continue;
-        const rawT = String(el.textContent || "");
-        if (/(เมโลดี้.*แคป|แคป.*เมโลดี้|melody.*แคป|แคป.*melody|แคปภาพเพลง|เพลง.*แคป)/i.test(rawT)) {
-          const cleaned = rawT
-            .replace(/[^\n•|]*?(?:เมโลดี้[^\n•|]*?แคป|แคป[^\n•|]*?เมโลดี้|melody[^\n•|]*?แคป|แคป[^\n•|]*?melody|แคปภาพเพลง|เพลง[^\n•|]*?แคป)[^\n•|]*/gi, "")
-            .replace(/^\s*[•|/\-]\s*|\s*[•|/\-]\s*$/g, "")
-            .trim();
-          if (cleaned) el.textContent = cleaned;
-          else el.style.display = "none";
-        }
-      }
-
-      const linkIn = card.querySelector("input[type='text'], input[type='url'], textarea");
-      if (linkIn) {
-        linkIn.placeholder = "วางลิงก์เพื่อดูราคา สติกเกอร์ อิโมจิ ธีม และเพลงไลน์...";
-
-        if (!card.querySelector("#ksQuickLinkNote")) {
-          const noteEl = document.createElement("div");
-          noteEl.id = "ksQuickLinkNote";
-          noteEl.className = "ks-quick-link-note";
-          noteEl.textContent = "🔗 วางลิงก์เพื่อดูราคา ของสติกเกอร์ อิโมจิ ธีม และเพลงไลน์";
-          const linkWrap = linkIn.parentElement;
-          if (linkWrap && linkWrap.insertAdjacentElement) linkWrap.insertAdjacentElement("beforebegin", noteEl);
-          else linkIn.insertAdjacentElement("beforebegin", noteEl);
-        }
-
-        let resHost = card.querySelector("#ksQuickLookupHost");
-        if (!resHost) {
-          resHost = document.createElement("div");
-          resHost.id = "ksQuickLookupHost";
-          const lw = linkIn.parentElement;
-          if (lw && lw.insertAdjacentElement) lw.insertAdjacentElement("afterend", resHost);
-          else linkIn.insertAdjacentElement("afterend", resHost);
-        }
-
-        const runLookup = function () {
-          const val = String(linkIn.value || "").trim();
-          if (/(?:melody\.line\.me|store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)/i.test(val)) {
-            lookupAndRenderLineLink(val, resHost);
+    function compressImageToDataUrl(file, maxDim, quality, cb) {
+      if (!file) { cb(""); return; }
+      const fr = new FileReader();
+      fr.onload = function () {
+        const rawData = String(fr.result || "");
+        if (!/^data:image\//i.test(rawData)) { cb(rawData); return; }
+        const img = new Image();
+        img.onload = function () {
+          try {
+            let w = img.width || 800;
+            let h = img.height || 800;
+            const lim = maxDim || 1280;
+            if (w > lim || h > lim) {
+              if (w >= h) { h = Math.round(h * lim / w); w = lim; }
+              else { w = Math.round(w * lim / h); h = lim; }
+            }
+            const c = document.createElement("canvas");
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            cb(c.toDataURL("image/jpeg", quality || 0.84));
+          } catch (_) {
+            cb(rawData);
           }
         };
-        linkIn.addEventListener("paste", function () { setTimeout(runLookup, 80); });
-        linkIn.addEventListener("change", runLookup);
-        linkIn.addEventListener("keydown", function (e) { if (e.key === "Enter") setTimeout(runLookup, 40); });
-
-        const btns = card.querySelectorAll("button");
-        for (let b = 0; b < btns.length; b++) {
-          const bt = String(btns[b].textContent || "");
-          if (/ดึง|ค้นหา|เช็ก|ตรวจสอบ|ดูราคา/.test(bt)) {
-            btns[b].addEventListener("click", function () { setTimeout(runLookup, 30); });
-          }
-        }
-      }
-
-      const fileIn = card.querySelector("input[type='file']");
-      if (fileIn) {
-        let scanBlock = fileIn.closest(".scan-box, .ai-scan-box, .upload-zone, .drop-zone, .scan-panel, .tab-panel, label, div");
-        while (scanBlock && scanBlock.parentElement && scanBlock.parentElement !== card) {
-          if (scanBlock.parentElement.querySelector("input[type='text'], input[type='url'], textarea")) break;
-          scanBlock = scanBlock.parentElement;
-        }
-        if (scanBlock && scanBlock !== card) {
-          scanBlock.classList.add("ks-scan-hidden");
-          const wrap = document.createElement("div");
-          wrap.className = "ks-scan-toggle-box";
-          wrap.innerHTML =
-            '<button type="button" id="ksQuickScanToggleBtn" class="ks-scan-toggle-btn">' +
-              '<span>📸 สแกนรูปจากภาพแคปหน้าจอ (AI คิดราคาอัตโนมัติ)</span>' +
-              '<span id="ksQuickScanArrow" style="font-size:12.5px;color:#134E3A;">▼ เปิด</span>' +
-            '</button>' +
-            '<div class="ks-scan-toggle-sub">ไม่มีลิงก์? อัปโหลดภาพแคปหน้าจอจากแอป LINE ได้เลย ระบบอ่านเหรียญและคิดราคาให้ทันทีครับ</div>';
-
-          const toggleScan = function (forceOpen) {
-            const isHidden = scanBlock.classList.contains("ks-scan-hidden");
-            const nextOpen = (typeof forceOpen === "boolean") ? forceOpen : isHidden;
-            scanBlock.classList.toggle("ks-scan-hidden", !nextOpen);
-            const arrow = document.getElementById("ksQuickScanArrow");
-            if (arrow) arrow.textContent = nextOpen ? "▲ ซ่อน" : "▼ เปิด";
-          };
-          scanBlock.insertAdjacentElement("beforebegin", wrap);
-          const tBtn = document.getElementById("ksQuickScanToggleBtn");
-          if (tBtn) tBtn.onclick = function () { toggleScan(); };
-          window.__ksOpenQuickScanPanel = function (openScan) {
-            card.scrollIntoView({ behavior: "smooth", block: "center" });
-            if (openScan) toggleScan(true);
-            else if (linkIn) setTimeout(function () { linkIn.focus(); }, 350);
-          };
-        }
-      }
+        img.onerror = function () { cb(rawData); };
+        img.src = rawData;
+      };
+      fr.onerror = function () { cb(""); };
+      fr.readAsDataURL(file);
     }
 
-    // ------------------------------------------------------------------------
-    // 7. ปุ่มแนบสลิปซ้ำท้ายเว็บ
-    // ------------------------------------------------------------------------
+    function readBlobAsDataUrl(blob) {
+      return new Promise(function (resolve) {
+        if (!blob || Number(blob.size || 0) === 0) { resolve(""); return; }
+        compressImageToDataUrl(blob, 1280, 0.84, resolve);
+      });
+    }
+
+    function installSlipGuard() {
+      if (window.__ksV5SlipGuardInstalled) return;
+      window.__ksV5SlipGuardInstalled = true;
+
+      document.addEventListener("change", function (ev) {
+        const inp = ev.target;
+        if (!inp || inp.tagName !== "INPUT" || inp.type !== "file") return;
+        const file = inp.files && inp.files[0];
+        if (!file) return;
+        const hint = String((inp.id || "") + " " + (inp.name || "") + " " + (inp.className || "")).toLowerCase();
+        if (hint.indexOf("scan") >= 0 || inp.closest("#ksReslipModal")) return;
+
+        compressImageToDataUrl(file, 1280, 0.84, function (dataUrl) {
+          if (!dataUrl) return;
+          const payload = { dataUrl: dataUrl, name: file.name || "slip.jpg", type: "image/jpeg", at: Date.now() };
+          ksSlipGuardMap.set(inp, payload);
+          ksLastSlipPayload = payload;
+        });
+      }, true);
+
+      const origFetch = window.fetch;
+      if (typeof origFetch !== "function") return;
+      window.fetch = async function (input, init) {
+        const urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+        const method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+        const isOrderPost = method === "POST" && /\/order(?:$|\?)/i.test(urlStr);
+
+        if (isOrderPost && init && typeof FormData !== "undefined" && init.body instanceof FormData) {
+          try {
+            const fields = {};
+            const files = [];
+            const entries = Array.from(init.body.entries());
+            for (let i = 0; i < entries.length; i++) {
+              const k = entries[i][0];
+              const v = entries[i][1];
+              if (typeof File !== "undefined" && v instanceof File) {
+                let dataUrl = "";
+                if (v.size > 0) dataUrl = await readBlobAsDataUrl(v);
+                if (!dataUrl && ksLastSlipPayload && (Date.now() - ksLastSlipPayload.at < 20 * 60 * 1000)) {
+                  dataUrl = ksLastSlipPayload.dataUrl;
+                }
+                if (dataUrl) {
+                  files.push({ field: k, name: v.name || "slip.jpg", type: "image/jpeg", dataUrl: dataUrl });
+                }
+              } else {
+                if (fields[k] !== undefined) {
+                  if (!Array.isArray(fields[k])) fields[k] = [fields[k]];
+                  fields[k].push(String(v));
+                } else {
+                  fields[k] = String(v);
+                }
+              }
+            }
+            if (!files.length && ksLastSlipPayload && (Date.now() - ksLastSlipPayload.at < 20 * 60 * 1000)) {
+              files.push({ field: "slip", name: ksLastSlipPayload.name, type: "image/jpeg", dataUrl: ksLastSlipPayload.dataUrl });
+            }
+
+            const newHdrs = new Headers((init && init.headers) || {});
+            newHdrs.delete("content-type");
+            newHdrs.set("Content-Type", "application/json");
+            const nextInit = { ...init, headers: newHdrs, body: JSON.stringify({ __ksJsonFormData: true, fields: fields, files: files }) };
+            const resp = await origFetch.call(this, input, nextInit);
+
+            if (resp && resp.ok) {
+              const cloneData = await resp.clone().json().catch(function () { return null; });
+              const ordId = String((cloneData && (cloneData.orderId || cloneData.order_id || cloneData.id)) || fields.orderId || "").trim();
+              const lineId = String(fields.lineId || fields.recipient || fields.rec || fields.line_id || "").trim();
+              if (ordId || lineId) {
+                try {
+                  localStorage.setItem(LS_SLIP_PENDING_KEY, JSON.stringify({ orderId: ordId, lineId: lineId, since: Date.now() }));
+                } catch (_) {}
+                showDeliveryProcessingBanner(ordId, lineId);
+                clearInterval(ksDelivPollTimer);
+                ksDelivPollTimer = setInterval(pollDeliveryStatusOnce, 6500);
+                if (lineId) setTimeout(function () { checkCustomerLoyaltyPoints(lineId, true); }, 2500);
+              }
+            }
+            return resp;
+          } catch (_) {
+            return origFetch.call(this, input, init);
+          }
+        }
+        return origFetch.call(this, input, init);
+      };
+    }
+
     function openReslipModal() {
       const old = document.getElementById("ksReslipModal");
       if (old) old.remove();
       ksReslipPhotoB64 = "";
+      ksReslipPhotoName = "reslip.jpg";
+
+      let lastOrd = "";
+      let lastLine = "";
+      try {
+        const pend = JSON.parse(localStorage.getItem(LS_SLIP_PENDING_KEY) || "null");
+        if (pend) { lastOrd = pend.orderId || ""; lastLine = pend.lineId || ""; }
+      } catch (_) {}
+
       const bg = document.createElement("div");
       bg.id = "ksReslipModal";
       bg.className = "ks-modal-bg";
       bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
       bg.innerHTML =
         '<div class="ks-modal-card">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
-            '<h3 style="font-family:Prompt,sans-serif;font-size:16px;font-weight:800;color:#0E3524;margin:0;">📎 แนบสลิปเพิ่มเติมเข้าออเดอร์เดิม</h3>' +
-            '<button type="button" onclick="document.getElementById(\'ksReslipModal\').remove()" style="border:none;background:#F1F5F9;border-radius:999px;width:28px;height:28px;cursor:pointer;font-weight:800;">✕</button>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+            '<b style="font-family:Prompt,sans-serif;font-size:15.5px;color:#0E3524;">📎 แนบสลิปเพิ่มเติม / ส่งสลิปซ้ำ</b>' +
+            '<button type="button" onclick="document.getElementById(\'ksReslipModal\').remove()" style="border:none;background:#F1F5F9;border-radius:999px;width:28px;height:28px;font-weight:800;cursor:pointer;">✕</button>' +
           '</div>' +
-          '<p style="font-size:12px;color:#64748B;margin:0 0 10px;">สำหรับลูกค้าที่สั่งซื้อไปแล้วแต่ต้องการส่งรูปสลิปซ้ำหรือสลิปเพิ่มเติมให้แอดมินครับ</p>' +
-          '<input id="ksReslipOrd" type="text" placeholder="รหัสออเดอร์ (ถ้ามี เช่น KS1234)" style="width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:11px;padding:9px 11px;font-size:13px;margin-bottom:8px;" />' +
-          '<input id="ksReslipLine" type="text" placeholder="LINE ID ผู้รับ *" style="width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:11px;padding:9px 11px;font-size:13px;margin-bottom:8px;" />' +
-          '<label style="display:block;border:1.5px dashed #134E3A;background:#ECFDF5;border-radius:12px;padding:12px;text-align:center;font-family:Prompt,sans-serif;font-size:13px;font-weight:700;color:#0E3524;cursor:pointer;margin-bottom:8px;">' +
-            '<span id="ksReslipFileLbl">📸 แตะเลือกรูปสลิปจากเครื่อง</span>' +
-            '<input type="file" accept="image/*" style="display:none;" onchange="window.__ksPickReslipFile(this.files && this.files[0])" />' +
+          '<p style="font-size:12px;color:#64748B;margin:0 0 9px;">สำหรับลูกค้าที่โอนแล้วสลิปไม่เข้า หรือต้องการส่งสลิปเพิ่มเติมให้แอดมินครับ</p>' +
+          '<input id="ksReslipOrderId" type="text" value="' + escHtml(lastOrd) + '" placeholder="รหัสออเดอร์ (ถ้ามี เช่น KS1234)" style="width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:7px;" />' +
+          '<input id="ksReslipLineId" type="text" value="' + escHtml(lastLine) + '" placeholder="LINE ID ผู้รับสินค้า *" style="width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:7px;" />' +
+          '<input id="ksReslipNote" type="text" placeholder="หมายเหตุเพิ่มเติม (เช่น ยอดโอน / ชื่อลาย)" style="width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:8px;" />' +
+          '<label style="display:block;border:1.5px dashed #134E3A;background:#ECFDF5;border-radius:11px;padding:10px;text-align:center;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:700;color:#0E3524;cursor:pointer;margin-bottom:9px;">' +
+            '<span id="ksReslipFileLbl">📸 แตะเลือกรูปสลิปการโอน</span>' +
+            '<input type="file" accept="image/*" style="display:none;" onchange="window.__ksPickReslipPhoto(this.files && this.files[0])" />' +
           '</label>' +
-          '<input id="ksReslipNote" type="text" placeholder="หมายเหตุเพิ่มเติม (ไม่บังคับ)" style="width:100%;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:11px;padding:9px 11px;font-size:12.5px;margin-bottom:10px;" />' +
-          '<button type="button" id="ksReslipSendBtn" onclick="window.__ksSubmitReslip()" style="width:100%;border:none;background:linear-gradient(135deg,#0E3524,#134E3A);color:#FEF08A;border-radius:12px;padding:11px;font-family:Prompt,sans-serif;font-size:14px;font-weight:800;cursor:pointer;">📤 ส่งสลิปเพิ่มเติมให้แอดมิน</button>' +
-          '<div id="ksReslipMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;text-align:center;"></div>' +
+          '<button type="button" onclick="window.__ksSubmitReslip()" style="width:100%;border:none;background:#134E3A;color:#FEF08A;border-radius:11px;padding:10px;font-family:Prompt,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;">🚀 ส่งสลิปให้แอดมินทันที</button>' +
+          '<div id="ksReslipMsg" style="font-size:12px;font-weight:700;margin-top:8px;text-align:center;"></div>' +
         '</div>';
       document.body.appendChild(bg);
     }
 
-    window.__ksPickReslipFile = function (file) {
+    window.__ksPickReslipPhoto = function (file) {
       if (!file) return;
       const lbl = document.getElementById("ksReslipFileLbl");
-      if (lbl) lbl.textContent = "⏳ กำลังเตรียมรูปสลิป...";
-      compressImageToDataUrl(file, 1280, 0.82).then(function (b64) {
-        ksReslipPhotoB64 = b64;
-        ksReslipPhotoName = (file.name || "reslip.jpg").replace(/\.\w+$/, ".jpg");
-        if (lbl) lbl.textContent = "✅ พร้อมส่งรูปสลิป: " + file.name;
-      }).catch(function () {
-        if (lbl) lbl.textContent = "⚠️ อ่านรูปไม่สำเร็จ กรุณาเลือกใหม่";
+      if (lbl) lbl.textContent = "⏳ กำลังเตรียมรูป " + file.name + "...";
+      compressImageToDataUrl(file, 1280, 0.84, function (dataUrl) {
+        ksReslipPhotoB64 = dataUrl;
+        ksReslipPhotoName = file.name || "reslip.jpg";
+        if (lbl) lbl.textContent = "✅ พร้อมส่งรูป: " + ksReslipPhotoName;
       });
     };
 
     window.__ksSubmitReslip = async function () {
       const msgEl = document.getElementById("ksReslipMsg");
-      const btn = document.getElementById("ksReslipSendBtn");
-      const ord = String((document.getElementById("ksReslipOrd") && document.getElementById("ksReslipOrd").value) || "").trim();
-      const lid = String((document.getElementById("ksReslipLine") && document.getElementById("ksReslipLine").value) || "").trim();
-      const note = String((document.getElementById("ksReslipNote") && document.getElementById("ksReslipNote").value) || "").trim();
       if (!ksReslipPhotoB64) {
         if (msgEl) { msgEl.style.color = "#991B1B"; msgEl.textContent = "⚠️ กรุณาเลือกรูปสลิปก่อนกดส่งครับ"; }
         return;
       }
-      if (btn) btn.disabled = true;
-      if (msgEl) { msgEl.style.color = "#134E3A"; msgEl.textContent = "⏳ กำลังส่งสลิปเข้าหลังบ้าน..."; }
+      if (msgEl) { msgEl.style.color = "#134E3A"; msgEl.textContent = "⏳ กำลังส่งสลิปให้แอดมิน..."; }
       try {
         const r = await fetch(API_BASE + "/order-reslip", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId: ord, lineId: lid, note: note, slipDataUrl: ksReslipPhotoB64, slipName: ksReslipPhotoName })
+          body: JSON.stringify({
+            orderId: (document.getElementById("ksReslipOrderId") && document.getElementById("ksReslipOrderId").value) || "",
+            lineId: (document.getElementById("ksReslipLineId") && document.getElementById("ksReslipLineId").value) || "",
+            note: (document.getElementById("ksReslipNote") && document.getElementById("ksReslipNote").value) || "",
+            slipDataUrl: ksReslipPhotoB64,
+            slipName: ksReslipPhotoName
+          })
         });
         const d = await r.json().catch(function () { return null; });
         if (d && d.ok) {
-          if (msgEl) { msgEl.style.color = "#15803D"; msgEl.textContent = "✅ ส่งสลิปเพิ่มเติมเรียบร้อยแล้วครับ!"; }
-          startTrackingDelivery(ord, lid);
-          setTimeout(function () { const m = document.getElementById("ksReslipModal"); if (m) m.remove(); }, 1500);
+          if (msgEl) { msgEl.style.color = "#15803D"; msgEl.textContent = "✅ " + (d.message || "ส่งสลิปให้แอดมินเรียบร้อยครับ!"); }
+          setTimeout(function () { const m = document.getElementById("ksReslipModal"); if (m) m.remove(); }, 1600);
         } else {
-          if (msgEl) { msgEl.style.color = "#991B1B"; msgEl.textContent = "⚠️ " + ((d && d.error) || "ส่งไม่สำเร็จ ลองใหม่อีกครั้งครับ"); }
+          if (msgEl) { msgEl.style.color = "#991B1B"; msgEl.textContent = "⚠️ " + ((d && d.error) || "ส่งสลิปไม่สำเร็จ"); }
         }
       } catch (_) {
-        if (msgEl) { msgEl.style.color = "#991B1B"; msgEl.textContent = "⚠️ เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จครับ"; }
-      } finally {
-        if (btn) btn.disabled = false;
+        if (msgEl) { msgEl.style.color = "#991B1B"; msgEl.textContent = "⚠️ เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่"; }
       }
     };
 
@@ -12538,197 +12248,507 @@
       bar.id = "ksFooterReslipBar";
       bar.className = "ks-footer-reslip-bar";
       bar.innerHTML =
-        '<div style="font-size:12.5px;color:#78350F;line-height:1.35;"><b>📎 สั่งซื้อไปแล้วแต่สลิปไม่เข้า?</b> กดแนบสลิปเพิ่มเติมเข้าออเดอร์เดิมได้ที่นี่ครับ</div>' +
-        '<button type="button" class="ks-footer-reslip-btn" onclick="window.__ksOpenReslipModal()">📎 แนบสลิปซ้ำเข้าออเดอร์เดิม</button>';
-      window.__ksOpenReslipModal = openReslipModal;
-      const footer = document.querySelector("footer");
-      if (footer && footer.parentNode) footer.parentNode.insertBefore(bar, footer);
-      else document.body.appendChild(bar);
+        '<div style="font-size:12.5px;color:#78350F;"><b>📎 โอนแล้วสลิปไม่ขึ้น / ต้องการแนบสลิปเพิ่มเติม?</b><div style="font-size:11px;color:#92400E;">ส่งสลิปซ้ำเข้าแชทแอดมินได้ตรงนี้เลยครับ (รองรับทั้ง Android &amp; iPhone)</div></div>' +
+        '<button type="button" class="ks-footer-reslip-btn" onclick="window.__ksOpenReslipModal()">📎 แนบสลิปซ้ำ</button>';
+      const mainEl = document.querySelector("main") || document.body;
+      mainEl.appendChild(bar);
     }
+    window.__ksOpenReslipModal = openReslipModal;
 
     // ------------------------------------------------------------------------
-    // 8. ค้นหาเชื่อม LINE STORE + เพลงไลน์ (ตัวดัง/Official ขึ้นก่อน) & ดูรายละเอียดข้างใน
+    // 3. แถบกำลังจัดส่ง + Pop-up แจ้งจัดส่งสำเร็จพร้อมรูปหลักฐานและคำขอบคุณ
     // ------------------------------------------------------------------------
-    function ensureSearchResultsMount() {
-      let host = document.getElementById("ksUnifiedSearchWrap");
-      if (host) return host;
-      const catCard = document.querySelector(".catalog-card-v2") || findCatalogHeaderBox(ksPrimaryTabContainer) || document.querySelector("main");
-      host = document.createElement("section");
-      host.id = "ksUnifiedSearchWrap";
-      host.style.cssText = "display:none;margin:10px 0 14px;background:#FFFFFF;border:1.5px solid #D4AF37;border-radius:20px;padding:12px;box-shadow:0 6px 20px rgba(14,53,36,0.08);";
-      if (catCard && catCard.insertAdjacentElement) catCard.insertAdjacentElement("afterend", host);
-      else document.body.prepend(host);
-      return host;
+    function showDeliveryProcessingBanner(orderId, lineId) {
+      let b = document.getElementById("ksDelivBanner");
+      if (!b) {
+        b = document.createElement("div");
+        b.id = "ksDelivBanner";
+        b.className = "ks-deliv-banner";
+        document.body.appendChild(b);
+      }
+      b.innerHTML =
+        '<span style="font-size:18px;">📦</span>' +
+        '<div style="flex:1;min-width:0;line-height:1.3;">' +
+          '<b>แอดมินกำลังจัดส่งของขวัญให้คุณ...</b>' +
+          '<div style="font-size:11px;opacity:0.9;">' + escHtml((orderId ? ("ออเดอร์ #" + orderId + " ") : "") + (lineId ? ("• ID: " + lineId) : "")) + '</div>' +
+        '</div>' +
+        '<button type="button" onclick="this.parentElement.remove()" style="border:none;background:rgba(255,255,255,0.18);color:#FEF08A;border-radius:999px;width:24px;height:24px;font-weight:800;cursor:pointer;">✕</button>';
     }
 
-    function openProductDetailModal(item) {
-      if (!item) return;
-      const old = document.getElementById("ksProdDetailModal");
-      if (old) old.remove();
-      window.__ksCurrentDetailItem = item;
-      const isMel = String(item.cat || "").indexOf("เพลง") >= 0;
+    function openDeliverySuccessModal(rec) {
+      const oldB = document.getElementById("ksDelivBanner");
+      if (oldB) oldB.remove();
+      const oldM = document.getElementById("ksDelivSuccessModal");
+      if (oldM) oldM.remove();
+
       const bg = document.createElement("div");
-      bg.id = "ksProdDetailModal";
+      bg.id = "ksDelivSuccessModal";
+      bg.className = "ks-modal-bg";
+      bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+      bg.innerHTML =
+        '<div class="ks-modal-card" style="text-align:center;">' +
+          '<div style="font-size:38px;margin-bottom:4px;">🎉</div>' +
+          '<h3 style="font-family:Prompt,sans-serif;font-size:18px;font-weight:800;color:#0E3524;margin:0 0 6px;">จัดส่งของขวัญเรียบร้อยแล้ว!</h3>' +
+          (rec.orderId ? '<div style="font-size:12px;color:#64748B;margin-bottom:8px;">ออเดอร์ <b>#' + escHtml(rec.orderId) + '</b>' + (rec.lineId ? (' • ผู้รับ: <b>' + escHtml(rec.lineId) + '</b>') : '') + '</div>' : '') +
+          (rec.proofImgUrl ? '<img src="' + escHtml(rec.proofImgUrl) + '" style="width:100%;max-height:300px;object-fit:contain;border-radius:14px;border:1.5px solid #A7F3D0;background:#FAF8F3;margin-bottom:10px;" />' : '') +
+          '<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:10px;font-size:13px;color:#0E3524;line-height:1.45;margin-bottom:12px;">' + escHtml(rec.thankYouMsg || "ขอบคุณที่อุดหนุนร้าน Kingstickerline_sofast นะครับ 💚") + '</div>' +
+          '<button type="button" onclick="document.getElementById(\'ksDelivSuccessModal\').remove()" style="width:100%;border:none;background:#134E3A;color:#FEF08A;border-radius:12px;padding:10px;font-family:Prompt,sans-serif;font-size:14px;font-weight:800;cursor:pointer;">รับทราบ ขอบคุณครับ 💚</button>' +
+        '</div>';
+      document.body.appendChild(bg);
+    }
+
+    async function pollDeliveryStatusOnce() {
+      let pend = null;
+      try { pend = JSON.parse(localStorage.getItem(LS_SLIP_PENDING_KEY) || "null"); } catch (_) {}
+      if (!pend || (!pend.orderId && !pend.lineId)) return;
+      if (Date.now() - Number(pend.since || 0) > 6 * 3600 * 1000) {
+        try { localStorage.removeItem(LS_SLIP_PENDING_KEY); } catch (_) {}
+        return;
+      }
+      try {
+        const u = API_BASE + "/order-delivery-status?orderId=" + encodeURIComponent(pend.orderId || "") + "&lineId=" + encodeURIComponent(pend.lineId || "") + "&since=" + encodeURIComponent(pend.since || 0);
+        const r = await fetch(u);
+        const d = await r.json().catch(function () { return null; });
+        if (d && d.ok && d.status === "delivered") {
+          const sig = String(d.orderId || "") + "_" + String(d.deliveredAt || "");
+          if (localStorage.getItem(LS_SHOWN_DELIV_KEY) !== sig) {
+            localStorage.setItem(LS_SHOWN_DELIV_KEY, sig);
+            openDeliverySuccessModal(d);
+          }
+          localStorage.removeItem(LS_SLIP_PENDING_KEY);
+          clearInterval(ksDelivPollTimer);
+        }
+      } catch (_) {}
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. ตารางเรทเหรียญแนวนอนแถวเดียวเลื่อนขวา (ครบ 120/130 เหรียญ + ปุ่มดูเรททั้งหมด)
+    // ------------------------------------------------------------------------
+    const KS_SHOP_RATES = [
+      { label: "50 เหรียญ", orig: "35฿", price: "20฿", save: "ประหยัด 15฿", hot: true },
+      { label: "70 เหรียญ", orig: "49฿", price: "35฿", save: "ประหยัด 14฿" },
+      { label: "100 เหรียญ", orig: "69฿", price: "40฿", save: "ประหยัด 29฿", hot: true },
+      { label: "120 เหรียญ", orig: "85฿", price: "50฿", save: "ประหยัด 35฿" },
+      { label: "130 เหรียญ", orig: "90฿", price: "55฿", save: "ประหยัด 35฿" },
+      { label: "150 เหรียญ", orig: "105฿", price: "60฿", save: "ประหยัด 45฿" },
+      { label: "🎵 เพลง 85 เหรียญ", orig: "55฿", price: "38฿", save: "ประหยัด 17฿", melody: true }
+    ];
+
+    window.__ksOpenAllRatesModal = function () {
+      const old = document.getElementById("ksAllRatesModal");
+      if (old) old.remove();
+      const bg = document.createElement("div");
+      bg.id = "ksAllRatesModal";
       bg.className = "ks-modal-bg";
       bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
       bg.innerHTML =
         '<div class="ks-modal-card">' +
-          '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
-            '<img src="' + escHtml(item.imgUrl || item.rawImgUrl || "") + '" style="width:64px;height:64px;border-radius:13px;object-fit:' + (isMel ? 'cover' : 'contain') + ';background:#FAF8F3;flex-shrink:0;" />' +
-            '<div style="flex:1;min-width:0;">' +
-              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:14.5px;color:#0E3524;line-height:1.25;">' + escHtml(item.name) + '</div>' +
-              '<div style="font-size:12px;color:#64748B;margin-top:2px;">' + escHtml((item.artist ? item.artist + " • " : "") + (item.cat || "") + " • " + Number(item.c || 50) + " เหรียญ") + '</div>' +
-              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:16px;color:#C81E1E;">' + Number(item.salePrice ?? item.p ?? 20) + '฿</div>' +
-            '</div>' +
-            '<button type="button" onclick="document.getElementById(\'ksProdDetailModal\').remove()" style="border:none;background:#F1F5F9;border-radius:999px;width:28px;height:28px;cursor:pointer;font-weight:800;flex-shrink:0;">✕</button>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+            '<b style="font-family:Prompt,sans-serif;font-size:15.5px;color:#0E3524;">💰 ตารางเรทเหรียญแท้ 100% ทั้งหมด</b>' +
+            '<button type="button" onclick="document.getElementById(\'ksAllRatesModal\').remove()" style="border:none;background:#F1F5F9;border-radius:999px;width:28px;height:28px;font-weight:800;cursor:pointer;">✕</button>' +
           '</div>' +
-          '<div style="display:flex;gap:7px;margin-bottom:10px;">' +
-            ((item.soundUrl || item.rawSoundUrl) ? '<button type="button" onclick="window.__ksPlayPreviewAudio(\'' + escHtml(item.soundUrl || item.rawSoundUrl) + '\',\'' + escHtml(item.rawSoundUrl || "") + '\',\'det_' + escHtml(item.productId || item.id) + '\',this)" style="border:1.5px solid #134E3A;background:#ECFDF5;color:#0E3524;border-radius:11px;padding:9px 14px;font-family:Prompt,sans-serif;font-size:13px;font-weight:800;cursor:pointer;">▶ ฟังเสียงตัวอย่าง</button>' : '') +
-            '<button type="button" onclick="window.__ksAddItemToCart(window.__ksCurrentDetailItem);document.getElementById(\'ksProdDetailModal\').remove();" style="flex:1;border:none;background:linear-gradient(135deg,#0E3524,#134E3A);color:#FEF08A;border-radius:11px;padding:10px;font-family:Prompt,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;">🛒 เพิ่มลงตะกร้า (' + Number(item.salePrice ?? item.p ?? 20) + '฿)</button>' +
+          '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;">' +
+            KS_SHOP_RATES.map(function (r) {
+              return '<div class="ks-rate-pill-card' + (r.hot ? " is-hot" : (r.melody ? " is-melody" : "")) + '" style="min-width:0;padding:10px 8px;">' +
+                '<div class="ks-rate-pill-coin">' + escHtml(r.label) + '</div>' +
+                '<div class="ks-rate-pill-price"><s>' + escHtml(r.orig) + '</s><b>' + escHtml(r.price) + '</b></div>' +
+                '<div class="ks-rate-pill-save">' + escHtml(r.save) + '</div>' +
+              '</div>';
+            }).join("") +
           '</div>' +
-          '<div id="ksDetSubPreview" style="font-size:12px;color:#64748B;text-align:center;padding:8px;">' + (isMel ? '🎵 กดปุ่ม ▶ ฟังเสียงตัวอย่างด้านบนได้เลยครับ' : '⏳ กำลังโหลดลายย่อยแท้จาก LINE STORE...') + '</div>' +
+          '<div style="font-size:11.5px;color:#475569;text-align:center;">เหรียญแท้ส่งเป็นของขวัญเข้า LINE ตรง ไม่หมดอายุ ไม่โดนดึงคืนครับ 💚</div>' +
         '</div>';
       document.body.appendChild(bg);
+    };
 
-      if (!isMel && item.productId) {
-        const catSlug = String(item.cat || "").indexOf("อิโมจิ") >= 0 ? "emoji" : (String(item.cat || "").indexOf("ธีม") >= 0 ? "theme" : "sticker");
-        fetch(API_BASE + "/line-product-detail?cat=" + encodeURIComponent(catSlug) + "&id=" + encodeURIComponent(item.productId))
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            const box = document.getElementById("ksDetSubPreview");
-            if (!box) return;
-            const list = (d && Array.isArray(d.items)) ? d.items : [];
-            if (!list.length) { box.textContent = "พร้อมสั่งซื้อส่งของขวัญแท้ 100% ครับ"; return; }
-            box.innerHTML =
-              '<div style="font-size:11.5px;color:#134E3A;font-weight:700;margin-bottom:6px;">' + (d.hasSound ? '🔊 แตะที่ลายเพื่อฟังเสียงจริงได้เลย!' : '✨ ตัวอย่างลายในชุด (' + list.length + ' ลาย)') + '</div>' +
-              '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">' +
-              list.slice(0, 24).map(function (st, idx) {
-                const clickAttr = st.soundUrl ? (' onclick="window.__ksPlayPreviewAudio(\'' + escHtml(st.soundUrl) + '\',\'' + escHtml(st.rawSoundUrl || "") + '\',\'st_' + escHtml(st.id || idx) + '\')"') : "";
-                return '<div' + clickAttr + ' style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:10px;padding:4px;cursor:' + (st.soundUrl ? 'pointer' : 'default') + ';"><img src="' + escHtml(st.animUrl || st.imgUrl) + '" onerror="this.src=\'' + escHtml(st.imgUrl) + '\'" style="width:100%;aspect-ratio:1/1;object-fit:contain;display:block;" /></div>';
-              }).join("") + '</div>';
-          }).catch(function () {});
+    function ksSetupCoinRatesScroll() {
+      const existing = document.getElementById("ksCustomRatesCard");
+      const allEls = document.querySelectorAll("section, div");
+      let origRateCard = null;
+      for (let i = 0; i < allEls.length; i++) {
+        const el = allEls[i];
+        if (!el || el.id === "ksCustomRatesCard" || el.closest("#ksCustomRatesCard, #ksMiniHeroSec, #ksAllRatesModal, header, nav")) continue;
+        if (el.querySelector(".swiper, .carousel, .banner-track, .hero-slider")) continue;
+        const txt = String(el.textContent || "");
+        if (txt.indexOf("ตารางเรทเหรียญ") >= 0 && txt.indexOf("50 เหรียญ") >= 0 && txt.indexOf("150 เหรียญ") >= 0 && txt.length < 1800) {
+          if (!origRateCard || txt.length < String(origRateCard.textContent || "").length) {
+            origRateCard = el;
+          }
+        }
+      }
+      if (!origRateCard) return;
+
+      origRateCard.classList.add("ks-rates-orig-hidden");
+      if (existing) return;
+
+      const card = document.createElement("section");
+      card.id = "ksCustomRatesCard";
+      card.className = "ks-rates-compact-sec";
+      card.innerHTML =
+        '<div class="ks-rates-compact-head">' +
+          '<div class="ks-rates-compact-title"><span>💰 ตารางเรทเหรียญ</span><span class="ks-rates-swipe-hint">เลื่อนขวา →</span></div>' +
+          '<button type="button" class="ks-rates-all-btn" onclick="window.__ksOpenAllRatesModal()">ดูเรททั้งหมด</button>' +
+        '</div>' +
+        '<div class="ks-rates-compact-track">' +
+          KS_SHOP_RATES.map(function (r) {
+            return '<div class="ks-rate-pill-card' + (r.hot ? " is-hot" : (r.melody ? " is-melody" : "")) + '">' +
+              '<div class="ks-rate-pill-coin">' + escHtml(r.label) + '</div>' +
+              '<div class="ks-rate-pill-price"><s>' + escHtml(r.orig) + '</s><b>' + escHtml(r.price) + '</b></div>' +
+              '<div class="ks-rate-pill-save">' + escHtml(r.save) + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+      origRateCard.insertAdjacentElement("beforebegin", card);
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. ลบกรอบ "วิธีสั่งซื้อง่ายๆ 3 ขั้นตอน" ออก 100% + วางกล่อง "เริ่มต้น 20฿" ใต้ภาพเลื่อน
+    // ------------------------------------------------------------------------
+    function findPromoBannerCard() {
+      const sels = document.querySelectorAll(".hero-banner-wrap, .promo-carousel-card, .promo-slider-card, .banner-carousel, .swiper, section, div");
+      let best = null;
+      for (let i = 0; i < sels.length; i++) {
+        const el = sels[i];
+        if (!el || el.closest("#ksMiniHeroSec, #ksCustomRatesCard, #ksMelodyFeedHost, #ksUnifiedSearchWrap, header, nav")) continue;
+        const txt = String(el.textContent || "");
+        if ((txt.indexOf("แตะดู") >= 0 && txt.indexOf("สั่งซื้อ") >= 0 && txt.indexOf("มาใหม่") >= 0 && txt.length < 2200) || el.classList.contains("promo-carousel-card")) {
+          if (!best || txt.length < String(best.textContent || "").length) best = el;
+        }
+      }
+      if (best && best.parentElement && best.parentElement !== document.body && best.parentElement.tagName !== "MAIN" && String(best.parentElement.textContent || "").length < 2400) {
+        return best.parentElement;
+      }
+      return best;
+    }
+
+    function findHowToStepsCard() {
+      const nodes = document.querySelectorAll("section, div");
+      let best = null;
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (!el || el.id === "ksMiniHeroSec" || el.closest("#ksMiniHeroSec, #ksCustomRatesCard, header, nav")) continue;
+        const txt = String(el.textContent || "");
+        const hasSteps =
+          (txt.indexOf("วิธีสั่งซื้อง่าย") >= 0 && (txt.indexOf("แคปรูป") >= 0 || txt.indexOf("สแกน") >= 0 || txt.indexOf("ใส่ผู้รับ") >= 0)) ||
+          (txt.indexOf("แคปรูปชุดที่ชอบ") >= 0 && txt.indexOf("ใส่ผู้รับ") >= 0);
+        if (hasSteps && txt.length < 1500) {
+          if (!best || txt.length < String(best.textContent || "").length) best = el;
+        }
+      }
+      return best;
+    }
+
+    function ksHideHowToAndPlaceHero() {
+      const howToCard = findHowToStepsCard();
+      const bannerCard = findPromoBannerCard();
+      const heroSec = document.getElementById("ksMiniHeroSec");
+
+      if (howToCard) {
+        if (heroSec && heroSec.dataset.ksPlacedTop !== "1") {
+          howToCard.insertAdjacentElement("beforebegin", heroSec);
+          heroSec.dataset.ksPlacedTop = "1";
+        }
+        howToCard.classList.add("ks-howto-hidden");
+        // เผื่อกรณีกรอบสีขาวชั้นนอกครอบแค่ 3 ขั้นตอน
+        const p = howToCard.parentElement;
+        if (p && p !== document.body && p.tagName !== "MAIN" && !p.contains(heroSec) && String(p.textContent || "").trim().length < 700) {
+          p.classList.add("ks-howto-hidden");
+        }
+      } else if (bannerCard && heroSec && heroSec.dataset.ksPlacedTop !== "1") {
+        bannerCard.insertAdjacentElement("afterend", heroSec);
+        heroSec.dataset.ksPlacedTop = "1";
       }
     }
-    window.__ksOpenProductDetail = openProductDetailModal;
 
-    function renderUnifiedSearchCards() {
-      const host = ensureSearchResultsMount();
-      host.style.display = "block";
-      const fBtn = document.getElementById("ksFloatBackBtn");
-      if (fBtn) fBtn.style.display = "inline-flex";
+    // ------------------------------------------------------------------------
+    // 6. สั่งซื้อด่วนวางลิงก์ (สติกเกอร์ อิโมจิ ธีม เพลงไลน์) + ซ่อนสแกนภาพไว้ในปุ่มกดเพิ่มเติม
+    // ------------------------------------------------------------------------
+    async function lookupAndRenderQuickLink(rawUrl, hostCard) {
+      const urlStr = String(rawUrl || "").trim();
+      if (!urlStr || !/line\.me|lin\.ee|melody\.line\.me|store\.line\.me/i.test(urlStr)) return false;
 
+      let resBox = document.getElementById("ksQuickLinkResult");
+      if (!resBox) {
+        resBox = document.createElement("div");
+        resBox.id = "ksQuickLinkResult";
+        const noteEl = document.getElementById("ksQuickLinkNote");
+        if (noteEl && noteEl.parentElement) noteEl.parentElement.appendChild(resBox);
+        else if (hostCard) hostCard.appendChild(resBox);
+      }
+      resBox.innerHTML = '<div class="ks-link-result-box" style="justify-content:center;font-family:Prompt,sans-serif;font-size:12.5px;color:#134E3A;font-weight:700;">⏳ กำลังดึงข้อมูลและเช็กเรทเหรียญแท้จาก LINE...</div>';
+
+      try {
+        const r = await fetch(API_BASE + "/line-lookup?url=" + encodeURIComponent(urlStr));
+        const d = await r.json().catch(function () { return null; });
+        if (!d || !d.ok || !d.item) {
+          resBox.innerHTML = '<div class="ks-link-result-box" style="border-color:#FCA5A5;color:#991B1B;font-size:12px;">⚠️ ดึงลิงก์นี้ไม่สำเร็จ กรุณาลองคัดลอกลิงก์จากปุ่มแชร์ในแอป LINE หรือใช้ระบบสแกนรูปด้านล่างครับ</div>';
+          return true;
+        }
+        const it = d.item;
+        window.__ksQuickLinkItemRef = it;
+        const isMel = String(it.cat || "").indexOf("เพลง") >= 0;
+        resBox.innerHTML =
+          '<div class="ks-link-result-box">' +
+            '<img src="' + escHtml(it.imgUrl || it.rawImgUrl || "") + '" onerror="this.style.opacity=\'0.2\'" style="width:56px;height:56px;border-radius:10px;object-fit:' + (isMel ? "cover" : "contain") + ';background:#FAF8F3;flex-shrink:0;" />' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:13px;color:#0E3524;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(it.name) + '</div>' +
+              '<div style="font-size:11.5px;color:#475569;">' + escHtml(it.cat + " • " + (it.c || 50) + " เหรียญ") + ' <b style="color:#C81E1E;font-size:14px;">' + Number(it.p || 20) + '฿</b></div>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">' +
+              (isMel ? '<button type="button" onclick="window.__ksPlayPreviewAudio(\'' + escHtml(it.soundUrl || it.rawSoundUrl || "") + '\',\'' + escHtml(it.rawSoundUrl || "") + '\',\'ql_mel\',this)" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0E3524;border-radius:8px;padding:4px 8px;font-family:Prompt,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">▶ ฟัง</button>' : '') +
+              '<button type="button" onclick="window.__ksAddItemToCart(window.__ksQuickLinkItemRef)" style="border:none;background:#134E3A;color:#FEF08A;border-radius:8px;padding:6px 10px;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:800;cursor:pointer;">+ ตะกร้า</button>' +
+            '</div>' +
+          '</div>';
+        return true;
+      } catch (_) {
+        resBox.innerHTML = '<div class="ks-link-result-box" style="border-color:#FCA5A5;color:#991B1B;font-size:12px;">⚠️ เชื่อมต่อระบบเช็กลิงก์ไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ</div>';
+        return true;
+      }
+    }
+
+    function ksSetupQuickOrderCompact() {
+      // ลบข้อความเก่าที่ชวนงงเรื่อง "เมโลดี้แคปภาพ"
+      const smallTexts = document.querySelectorAll("p, span, div, small");
+      for (let i = 0; i < smallTexts.length; i++) {
+        const el = smallTexts[i];
+        if (!el || el.children.length > 1) continue;
+        const t = String(el.textContent || "");
+        if (t.indexOf("เมโลดี้แคปภาพ") >= 0 || (t.indexOf("เพลง") >= 0 && t.indexOf("แคปภาพ") >= 0 && t.indexOf("ไม่ได้") >= 0)) {
+          el.style.display = "none";
+        }
+      }
+
+      const card = document.getElementById("linkOrderCard") || (function () {
+        const secs = document.querySelectorAll("section, div");
+        for (let i = 0; i < secs.length; i++) {
+          const s = secs[i];
+          if (!s || s.closest("#ksMiniHeroSec, #ksCustomRatesCard, header, nav")) continue;
+          const t = String(s.textContent || "");
+          if ((t.indexOf("วางลิงก์") >= 0 || t.indexOf("สั่งซื้อด่วน") >= 0) && s.querySelector("input[type='text'], input[type='url']") && t.length < 2200) {
+            return s;
+          }
+        }
+        return null;
+      })();
+      if (!card) return;
+
+      const linkInp = card.querySelector("input[type='url'], input[type='text']");
+      if (linkInp && !document.getElementById("ksQuickLinkNote")) {
+        const note = document.createElement("div");
+        note.id = "ksQuickLinkNote";
+        note.className = "ks-quick-link-note";
+        note.textContent = "🔗 วางลิงก์เพื่อดูราคา ของสติกเกอร์ อิโมจิ ธีม และเพลงไลน์";
+        const row = linkInp.parentElement || linkInp;
+        row.insertAdjacentElement("beforebegin", note);
+        linkInp.placeholder = "วางลิงก์จาก LINE Store หรือแชร์จากแอป LINE (สติกเกอร์/อิโมจิ/ธีม/เพลง)...";
+      }
+
+      if (linkInp && linkInp.dataset.ksV5LinkBound !== "1") {
+        linkInp.dataset.ksV5LinkBound = "1";
+        linkInp.addEventListener("paste", function () {
+          setTimeout(function () {
+            const v = String(linkInp.value || "").trim();
+            if (/melody\.line\.me|line\.me\/[SR]\/|lin\.ee\//i.test(v)) lookupAndRenderQuickLink(v, card);
+          }, 80);
+        });
+        linkInp.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            const v = String(linkInp.value || "").trim();
+            if (/line\.me|lin\.ee/i.test(v)) {
+              ev.preventDefault();
+              lookupAndRenderQuickLink(v, card);
+            }
+          }
+        });
+        const checkBtn = card.querySelector("button[type='submit'], button");
+        if (checkBtn && checkBtn.dataset.ksV5LinkBtn !== "1" && String(checkBtn.textContent || "").indexOf("เพิ่มเติม") < 0) {
+          checkBtn.dataset.ksV5LinkBtn = "1";
+          checkBtn.addEventListener("click", function () {
+            const v = String(linkInp.value || "").trim();
+            if (/melody\.line\.me|line\.me\/[SR]\/|lin\.ee\//i.test(v)) lookupAndRenderQuickLink(v, card);
+          });
+        }
+      }
+
+      // ยุบส่วนสแกนรูปแคปหน้าจอไว้หลังปุ่มกดเพิ่มเติมเพื่อไม่ให้ลูกค้างง
+      if (card.dataset.ksScanToggleReady === "1") return;
+      const fileInp = card.querySelector("input[type='file']");
+      if (!fileInp) return;
+      let scanZone = fileInp.closest("label, .upload-zone, .drop-zone, .scan-box, div");
+      while (scanZone && scanZone.parentElement && scanZone.parentElement !== card && !scanZone.contains(linkInp)) {
+        if (scanZone.parentElement.contains(linkInp)) break;
+        scanZone = scanZone.parentElement;
+      }
+      if (!scanZone || scanZone.contains(linkInp)) return;
+
+      card.dataset.ksScanToggleReady = "1";
+      scanZone.classList.add("ks-scan-hidden");
+      const wrap = document.createElement("div");
+      wrap.className = "ks-scan-toggle-box";
+      wrap.innerHTML =
+        '<button type="button" id="ksScanToggleBtn" class="ks-scan-toggle-btn">' +
+          '<span>📸 เพิ่มเติม: สแกนรูปจากแคปหน้าจอ (AI คิดราคาอัตโนมัติ)</span>' +
+          '<span id="ksScanArrow">▼</span>' +
+        '</button>' +
+        '<div class="ks-scan-toggle-sub">สะดวกทั้งวางลิงก์ หรือกดปุ่มด้านบนเพื่ออัปโหลดรูปแคปหน้าจอให้ AI อ่านเหรียญและคิดราคาให้ทันที</div>';
+      scanZone.insertAdjacentElement("beforebegin", wrap);
+
+      const toggleFn = function (forceOpen) {
+        const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : scanZone.classList.contains("ks-scan-hidden");
+        scanZone.classList.toggle("ks-scan-hidden", !shouldOpen);
+        const arr = document.getElementById("ksScanArrow");
+        if (arr) arr.textContent = shouldOpen ? "▲" : "▼";
+      };
+      document.getElementById("ksScanToggleBtn").onclick = function () { toggleFn(); };
+      window.__ksOpenQuickScanPanel = function (openScan) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (openScan) toggleFn(true);
+      };
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. เชื่อมช่องค้นหาหน้าร้านเข้ากับ LINE STORE & LINE Melody (ตัวดัง/ทางการขึ้นก่อน)
+    // ------------------------------------------------------------------------
+    function ensureUnifiedSearchWrap() {
+      let wrap = document.getElementById("ksUnifiedSearchWrap");
+      if (!wrap) {
+        wrap = document.createElement("section");
+        wrap.id = "ksUnifiedSearchWrap";
+        wrap.style.cssText = "display:none;background:#FFFFFF;border:1.5px solid #D4AF37;border-radius:20px;padding:12px;margin:10px 0 14px;box-shadow:0 6px 20px rgba(14,53,36,0.08);";
+        const anchor = document.querySelector(".catalog-card-v2") || findCatalogHeaderBox(ksPrimaryTabContainer) || document.querySelector("main");
+        if (anchor && anchor.insertAdjacentElement) anchor.insertAdjacentElement("beforebegin", wrap);
+        else document.body.appendChild(wrap);
+      }
+      return wrap;
+    }
+
+    window.__ksCloseUnifiedSearch = function () {
+      const wrap = document.getElementById("ksUnifiedSearchWrap");
+      if (wrap) wrap.style.display = "none";
+      const fb = document.getElementById("ksFloatBackBtn");
+      if (fb) fb.style.display = "none";
+    };
+
+    function renderUnifiedSearchResults() {
+      const wrap = ensureUnifiedSearchWrap();
       const items = ksSearchState.items || [];
       window.__ksSearchItemsRef = items;
-      host.innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">' +
-          '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:14px;color:#0E3524;">🔍 ผลค้นหาจาก LINE STORE: "' + escHtml(ksSearchState.q) + '" (' + items.length + ' รายการ)</div>' +
-          '<button type="button" onclick="window.__ksCloseUnifiedSearch()" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0E3524;border-radius:999px;padding:4px 11px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">← กลับหน้ารวม</button>' +
+      const cats = [
+        { k: "all", label: "ทั้งหมด" },
+        { k: "sticker", label: "สติกเกอร์" },
+        { k: "emoji", label: "อิโมจิ" },
+        { k: "theme", label: "ธีม" },
+        { k: "melody", label: "เพลง" }
+      ];
+
+      wrap.style.display = "block";
+      const fb = document.getElementById("ksFloatBackBtn");
+      if (fb) fb.style.display = "block";
+
+      wrap.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+          '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:14px;color:#0E3524;">🔍 ผลค้นหาจาก LINE STORE: "' + escHtml(ksSearchState.q) + '" (' + items.length + ')</div>' +
+          '<button type="button" onclick="window.__ksCloseUnifiedSearch()" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#334155;border-radius:999px;padding:3px 10px;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;">✕ ปิด</button>' +
         '</div>' +
-        '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;">' +
-          [["all", "ทั้งหมด"], ["sticker", "🐻 สติกเกอร์"], ["emoji", "😊 อิโมจิ"], ["theme", "🎨 ธีม"], ["melody", "🎵 เพลง"]].map(function (t) {
-            const act = ksSearchState.cat === t[0];
-            return '<button type="button" onclick="window.__ksRunUnifiedSearch(\'' + escHtml(ksSearchState.q).replace(/'/g, "\\'") + '\',\'' + t[0] + '\',false)" style="border:1px solid ' + (act ? '#134E3A' : '#CBD5E1') + ';background:' + (act ? '#134E3A' : '#FFFFFF') + ';color:' + (act ? '#FEF08A' : '#334155') + ';border-radius:999px;padding:4px 10px;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;">' + t[1] + '</button>';
+        '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">' +
+          cats.map(function (c) {
+            const act = ksSearchState.cat === c.k;
+            return '<button type="button" onclick="window.__ksRunLineSearch(\'' + escHtml(ksSearchState.q) + '\',\'' + c.k + '\',false)" style="border:1px solid ' + (act ? "#134E3A" : "#CBD5E1") + ';background:' + (act ? "#134E3A" : "#FFFFFF") + ';color:' + (act ? "#FEF08A" : "#334155") + ';border-radius:999px;padding:4px 11px;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;">' + c.label + '</button>';
           }).join("") +
         '</div>' +
         (items.length ? (
           '<div class="ks-search-grid">' +
           items.map(function (it, idx) {
             const isMel = String(it.cat || "").indexOf("เพลง") >= 0;
-            const badge = it.isOfficial ? '<span class="ks-badge-off">★ ทางการ</span>' : (it.isPopular ? '<span class="ks-badge-hot">🔥 ฮิต</span>' : '');
-            return '<div style="background:#FAF8F3;border:1px solid #E5E0D5;border-radius:15px;padding:8px;display:flex;flex-direction:column;gap:5px;">' +
-              '<div onclick="window.__ksOpenProductDetail(window.__ksSearchItemsRef[' + idx + '])" style="cursor:pointer;position:relative;background:#FFFFFF;border-radius:11px;padding:6px;text-align:center;">' +
-                '<div style="position:absolute;top:5px;left:5px;">' + badge + '</div>' +
-                '<img src="' + escHtml(it.imgUrl || it.rawImgUrl || "") + '" onerror="this.style.opacity=\'0.25\'" style="width:100%;aspect-ratio:1/1;object-fit:' + (isMel ? 'cover' : 'contain') + ';border-radius:8px;display:block;" />' +
+            return '<div class="ks-mel-card">' +
+              '<div onclick="window.__ksOpenProductDetail(window.__ksSearchItemsRef[' + idx + '])" style="cursor:pointer;position:relative;border-radius:11px;overflow:hidden;background:#FAF8F3;">' +
+                (it.isOfficial ? '<span class="ks-badge-off" style="position:absolute;top:5px;left:5px;z-index:2;">★ ทางการ</span>' : (it.isPopular ? '<span class="ks-badge-hot" style="position:absolute;top:5px;left:5px;z-index:2;">🔥 ฮิต</span>' : '')) +
+                '<img src="' + escHtml(it.imgUrl || it.rawImgUrl || "") + '" onerror="this.style.opacity=\'0.2\'" style="width:100%;aspect-ratio:1/1;object-fit:' + (isMel ? "cover" : "contain") + ';display:block;" />' +
               '</div>' +
               '<div onclick="window.__ksOpenProductDetail(window.__ksSearchItemsRef[' + idx + '])" style="cursor:pointer;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;color:#0E3524;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(it.name) + '</div>' +
-              '<div style="font-size:10.5px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml((it.artist ? it.artist + " • " : "") + (it.cat || "")) + '</div>' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;">' +
-                '<b style="font-family:Prompt,sans-serif;color:#C81E1E;font-size:14px;">' + Number(it.p || 20) + '฿</b>' +
-                '<div style="display:flex;gap:4px;">' +
-                  ((it.soundUrl || it.rawSoundUrl) ? '<button type="button" onclick="window.__ksPlayPreviewAudio(\'' + escHtml(it.soundUrl || it.rawSoundUrl) + '\',\'' + escHtml(it.rawSoundUrl || "") + '\',\'sr_' + idx + '\',this)" style="border:1px solid #CBD5E1;background:#FFF;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:700;cursor:pointer;">▶ ฟัง</button>' : '') +
-                  '<button type="button" onclick="window.__ksAddItemToCart(window.__ksSearchItemsRef[' + idx + '])" style="border:none;background:#134E3A;color:#FEF08A;border-radius:8px;padding:5px 9px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;cursor:pointer;">+ ตะกร้า</button>' +
-                '</div>' +
+              '<div style="font-size:10.5px;color:#64748B;">' + escHtml((it.cat || "") + " • " + (it.c || 50) + " เหรียญ") + '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;">' +
+                '<b style="font-family:Prompt,sans-serif;color:#C81E1E;font-size:15px;">' + Number(it.p || 20) + '฿</b>' +
+                (isMel ? '<button type="button" onclick="window.__ksPlayPreviewAudio(\'' + escHtml(it.soundUrl || it.rawSoundUrl || "") + '\',\'' + escHtml(it.rawSoundUrl || "") + '\',\'sr_' + idx + '\',this)" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0E3524;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:700;cursor:pointer;">▶</button>' : '') +
+                '<button type="button" onclick="window.__ksAddItemToCart(window.__ksSearchItemsRef[' + idx + '])" style="border:none;background:#134E3A;color:#FEF08A;border-radius:8px;padding:5px 9px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;cursor:pointer;">+ ตะกร้า</button>' +
               '</div>' +
             '</div>';
-          }).join("") + '</div>' +
-          (ksSearchState.hasMore ? '<div style="text-align:center;margin-top:10px;"><button type="button" onclick="window.__ksRunUnifiedSearch(\'' + escHtml(ksSearchState.q).replace(/'/g, "\\'") + '\',\'' + escHtml(ksSearchState.cat) + '\',true)" style="border:1.5px solid #134E3A;background:#ECFDF5;color:#0E3524;border-radius:999px;padding:7px 18px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;">➕ โหลดผลลัพธ์เพิ่มจาก LINE</button></div>' : '')
-        ) : '<div style="text-align:center;padding:20px;color:#64748B;font-size:13px;">ไม่พบรายการสำหรับคำนี้ ลองพิมพ์สั้นลงหรือวางลิงก์ LINE โดยตรงครับ</div>');
+          }).join("") +
+          '</div>' +
+          (ksSearchState.hasMore ? '<div style="text-align:center;margin-top:11px;"><button type="button" onclick="window.__ksRunLineSearch(\'' + escHtml(ksSearchState.q) + '\',\'' + ksSearchState.cat + '\',true)" style="border:1.5px solid #134E3A;background:#ECFDF5;color:#0E3524;border-radius:999px;padding:7px 18px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer;">➕ โหลดสินค้าเพิ่มอีก</button></div>' : '')
+        ) : '<div style="text-align:center;padding:20px 10px;color:#64748B;font-size:13px;">ไม่พบสินค้าสำหรับคำนี้ ลองเปลี่ยนคำค้นหาหรือเลือกหมวด "ทั้งหมด" ครับ</div>');
     }
 
-    async function runUnifiedLineSearch(q, cat, append) {
-      const cleanQ = String(q || "").trim();
-      if (!cleanQ) return;
-      const host = ensureSearchResultsMount();
-      host.style.display = "block";
-      const targetCat = cat || (ksMelState.isOpen ? "melody" : "all");
+    async function runUnifiedLineSearch(query, catKey, append) {
+      const q = String(query || "").trim();
+      if (!q) return;
+      const cat = String(catKey || "all").toLowerCase();
+      ksSearchState.q = q;
+      ksSearchState.cat = cat;
+      ksSearchState.offset = append ? (ksSearchState.offset + 24) : 0;
+      if (!append) ksSearchState.items = [];
+
+      const wrap = ensureUnifiedSearchWrap();
+      wrap.style.display = "block";
       if (!append) {
-        ksSearchState = { q: cleanQ, cat: targetCat, offset: 0, hasMore: false, items: [] };
-        host.innerHTML = '<div style="text-align:center;padding:18px;font-family:Prompt,sans-serif;font-size:13px;color:#134E3A;font-weight:700;">⏳ กำลังค้นหา "' + escHtml(cleanQ) + '" จาก LINE STORE (ตัวดังขึ้นก่อน)...</div>';
-        host.scrollIntoView({ behavior: "smooth", block: "start" });
+        wrap.innerHTML = '<div style="text-align:center;padding:22px 10px;font-family:Prompt,sans-serif;font-size:13px;color:#134E3A;font-weight:700;">🔍 กำลังค้นหา "' + escHtml(q) + '" จาก LINE STORE (ขึ้นตัวดัง/ทางการก่อน)...</div>';
+        try { wrap.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) {}
       }
+
       try {
-        const u = API_BASE + "/line-search?cat=" + encodeURIComponent(ksSearchState.cat) + "&q=" + encodeURIComponent(cleanQ) + "&limit=30&offset=" + ksSearchState.offset;
+        const u = API_BASE + "/line-search?cat=" + encodeURIComponent(cat) + "&q=" + encodeURIComponent(q) + "&limit=24&offset=" + ksSearchState.offset;
         const r = await fetch(u);
         const d = await r.json().catch(function () { return null; });
         const incoming = (d && Array.isArray(d.items)) ? d.items : [];
-        const seen = {};
-        ksSearchState.items.forEach(function (x) { seen[String(x.cat) + "_" + String(x.productId || x.id)] = true; });
-        incoming.forEach(function (x) {
-          const k = String(x.cat) + "_" + String(x.productId || x.id);
-          if (!seen[k]) { seen[k] = true; ksSearchState.items.push(x); }
-        });
-        ksSearchState.offset += incoming.length;
-        ksSearchState.hasMore = Boolean(d && d.hasMore && incoming.length > 0);
-        renderUnifiedSearchCards();
+        ksSearchState.items = ksSearchState.items.concat(incoming);
+        ksSearchState.hasMore = Boolean(d && d.hasMore);
+        renderUnifiedSearchResults();
       } catch (_) {
-        host.innerHTML = '<div style="text-align:center;padding:16px;color:#991B1B;font-size:13px;">⚠️ ค้นหาไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ</div>';
+        wrap.innerHTML = '<div style="text-align:center;padding:18px;color:#991B1B;font-size:13px;">⚠️ ค้นหาไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ</div>';
       }
     }
-    window.__ksRunUnifiedSearch = runUnifiedLineSearch;
-    window.__ksCloseUnifiedSearch = function () {
-      const host = document.getElementById("ksUnifiedSearchWrap");
-      if (host) host.style.display = "none";
-      const fBtn = document.getElementById("ksFloatBackBtn");
-      if (fBtn) fBtn.style.display = "none";
-    };
+    window.__ksRunLineSearch = runUnifiedLineSearch;
 
     function hookSearchInputs() {
-      const inputs = document.querySelectorAll("input[type='search'], input[placeholder*='ค้นหา'], #topSearchInput, #catalogSearchInput, #searchInput");
+      const inputs = document.querySelectorAll("input[type='search'], input[type='text']");
       for (let i = 0; i < inputs.length; i++) {
         const inp = inputs[i];
         if (!inp || inp.dataset.ksSearchHooked === "1") continue;
+        if (inp.closest("#ksReslipModal, #ksLoyaltyModal, #linkOrderCard")) continue;
+        const ph = String(inp.placeholder || "").toLowerCase();
+        const idCls = String((inp.id || "") + " " + (inp.className || "")).toLowerCase();
+        const isSearchBox = ph.indexOf("ค้นหา") >= 0 || ph.indexOf("search") >= 0 || idCls.indexOf("search") >= 0;
+        if (!isSearchBox) continue;
+
         inp.dataset.ksSearchHooked = "1";
-        inp.placeholder = "ค้นหาสติกเกอร์ อิโมจิ ธีม เพลง เหมือนในแอป LINE...";
-        inp.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") {
-            const val = String(inp.value || "").trim();
-            if (val) {
-              e.preventDefault();
-              e.stopImmediatePropagation();
-              runUnifiedLineSearch(val, "", false);
-            }
-          }
+        if (ph.indexOf("เหมือนในแอป") < 0) {
+          inp.placeholder = "ค้นหาสติกเกอร์ อิโมจิ ธีม เพลง เหมือนในแอป LINE...";
+        }
+
+        const triggerSearch = function (ev) {
+          const val = String(inp.value || "").trim();
+          if (!val) return;
+          if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+          runUnifiedLineSearch(val, ksMelState.isOpen ? "melody" : "all", false);
+        };
+
+        inp.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") triggerSearch(ev);
         }, true);
+
         const parent = inp.parentElement;
         if (parent) {
-          const btn = parent.querySelector("button");
-          if (btn && btn.dataset.ksSearchBtnHooked !== "1") {
+          const btn = parent.querySelector("button[type='submit'], button");
+          if (btn && btn.dataset.ksSearchBtnHooked !== "1" && String(btn.textContent || "").indexOf("ค้นหา") >= 0) {
             btn.dataset.ksSearchBtnHooked = "1";
-            btn.addEventListener("click", function (e) {
-              const val = String(inp.value || "").trim();
-              if (val) {
-                e.preventDefault();
-                e.stopImmediatePropagation();
-                runUnifiedLineSearch(val, "", false);
-              }
-            }, true);
+            btn.addEventListener("click", triggerSearch, true);
           }
         }
       }
     }
 
     // ------------------------------------------------------------------------
-    // 9. คืนปุ่มโหมด 4 หมวด (สติกเกอร์ / อิโมจิ / ธีม / เพลง) + แก้กดเพลงแล้วเพลงหาย 100%
+    // 9. คืนปุ่มโหมด 4 หมวด (สติกเกอร์ / อิโมจิ / ธีม / เพลง) + รวมหมวดเพลงไว้ในกล่องแคตตาล็อกเดียวกัน
     // ------------------------------------------------------------------------
     function replaceElementTextPattern(rootEl, regex, replacement) {
       if (!rootEl) return;
@@ -12749,46 +12769,68 @@
       }
     }
 
+    function looksLikeProductContainer(el) {
+      if (!el) return false;
+      if (el.querySelector("#catalogGrid, #catGrid, #prodGrid, #productGrid, #stickerGrid, .catalog-grid, .prod-grid, .products-grid")) return true;
+      const t = String(el.textContent || "");
+      return (t.indexOf("สติกเกอร์ทางการ") >= 0 || t.indexOf("แตะลองเล่น") >= 0 || t.indexOf("ชุด)") >= 0) && el.querySelectorAll("img").length >= 2;
+    }
+
     function findCatalogHeaderBox(tabContainer) {
-      if (!tabContainer) return document.querySelector(".catalog-card-v2");
-      const known = tabContainer.closest(".catalog-head-v2, .cat-header, .catalog-hero-bar, .catalog-card-v2");
-      if (known) return known;
+      if (!tabContainer) return document.querySelector(".catalog-head-v2, .cat-header, .catalog-hero-bar, .catalog-card-v2");
+      const innerHead = tabContainer.closest(".catalog-head-v2, .cat-header, .catalog-hero-bar");
+      if (innerHead) return innerHead;
+
+      // ไต่ขึ้นหาเฉพาะกล่องส่วนหัว (ปุ่มหมวด + ช่องค้นหา + แท็ก) โดยหยุดก่อนกล่องที่มีรายการสินค้าอยู่ด้วย
       let cur = tabContainer.parentElement;
       while (cur && cur.parentElement && cur.parentElement !== document.body && cur.parentElement.tagName !== "MAIN") {
         const p = cur.parentElement;
+        if (looksLikeProductContainer(p)) break;
         const pTxt = String(p.textContent || "");
         if (pTxt.indexOf("ตารางเรทเหรียญ") >= 0 || pTxt.indexOf("กล่องสุ่ม") >= 0 || pTxt.indexOf("เริ่มต้น 20฿") >= 0) break;
-        if (p.querySelector("input[type='search'], input[placeholder*='ค้นหา']")) {
-          cur = p;
-          break;
-        }
         cur = p;
       }
       return cur || tabContainer.parentElement;
     }
 
+    function dedupeTopLevelNodes(list) {
+      const top = [];
+      for (let i = 0; i < list.length; i++) {
+        const el = list[i];
+        let isDescendant = false;
+        for (let j = 0; j < list.length; j++) {
+          if (i !== j && list[j].contains(el)) { isDescendant = true; break; }
+        }
+        if (!isDescendant) top.push(el);
+      }
+      return top;
+    }
+
     function findOriginalProductAreaNodes(tabContainer) {
       const nodes = [];
+      const hostEl = document.getElementById("ksMelodyFeedHost");
       const addUnique = function (el) {
         if (!el || el.id === "ksMelodyFeedHost" || el.id === "ksUnifiedSearchWrap" || el.id === "ksSpecialDealsSec" || el.id === "ksFooterReslipBar") return;
         if (el.closest("#ksMelodyFeedHost, #ksUnifiedSearchWrap, #ksSpecialDealsSec, #ksMiniHeroSec, #ksCustomRatesCard")) return;
-        if (tabContainer && el.contains(tabContainer)) return;
+        if (tabContainer && (el === tabContainer || el.contains(tabContainer))) return;
+        if (hostEl && el.contains(hostEl)) return;
         if (nodes.indexOf(el) < 0) nodes.push(el);
       };
 
       const headerBox = findCatalogHeaderBox(tabContainer);
-      // 1) ค้นหาในกล่องแม่เดียวกับหัวแคตตาล็อก (sibling ที่อยู่ถัดจากหัวแคตตาล็อกลงไป)
+      // 1) ค้นหากล่องรายการสินค้าที่อยู่ในระดับเดียวกับหัวแคตตาล็อก (อยู่ภายในกล่องแคตตาล็อกเดียวกัน)
       if (headerBox && headerBox.parentElement) {
         let sib = headerBox.nextElementSibling;
         let checked = 0;
-        while (sib && checked < 5) {
+        while (sib && checked < 6) {
           checked++;
           if (sib.id !== "ksMelodyFeedHost" && sib.id !== "ksUnifiedSearchWrap" && sib.id !== "ksFooterReslipBar" && sib.tagName !== "FOOTER") {
             const t = String(sib.textContent || "");
             const looksLikeCatalogList =
-              t.indexOf("สติกเกอร์ทางการ") >= 0 ||
-              t.indexOf("แตะลองเล่น") >= 0 ||
-              t.indexOf("ชุด)") >= 0 ||
+              looksLikeProductContainer(sib) ||
+              t.indexOf("สติกเกอร์") >= 0 && t.indexOf("ชุด") >= 0 ||
+              t.indexOf("อิโมจิ") >= 0 && t.indexOf("ชุด") >= 0 ||
+              t.indexOf("ธีม") >= 0 && t.indexOf("ชุด") >= 0 ||
               (sib.querySelectorAll("img").length >= 2 && (t.indexOf("฿") >= 0 || t.indexOf("เหรียญ") >= 0));
             const isOtherSection = t.indexOf("วางลิงก์เพื่อดูราคา") >= 0 || t.indexOf("สั่งซื้อด่วน") >= 0 || t.indexOf("แนบสลิปซ้ำ") >= 0 || t.indexOf("ตารางเรทเหรียญ") >= 0;
             if (looksLikeCatalogList && !isOtherSection) {
@@ -12799,39 +12841,54 @@
         }
       }
 
-      // 2) ค้นหาจาก ID/class มาตรฐานของหน้าร้านเดิม (ไม่ยุ่งกับกล่องของเราเอง)
+      // 2) ค้นหาจาก ID/class มาตรฐานของหน้าร้านเดิม (กรณีอยู่ลึกกว่า 1 ชั้น)
       const knownList = document.querySelectorAll("#catalogGrid, #catGrid, #prodGrid, #productGrid, #stickerGrid, #catBody, #catalogBody, #catList, #catalogList, #shopGrid, .catalog-grid, .prod-grid, .products-grid");
       for (let i = 0; i < knownList.length; i++) {
         addUnique(knownList[i]);
       }
 
-      return nodes;
+      return dedupeTopLevelNodes(nodes);
     }
 
     function ensureMelodyFeedHost(tabContainer) {
       let host = document.getElementById("ksMelodyFeedHost");
-      if (host) return host;
+      if (!host) {
+        host = document.createElement("div");
+        host.id = "ksMelodyFeedHost";
+      }
 
-      host = document.createElement("section");
-      host.id = "ksMelodyFeedHost";
-
-      const headerBox = findCatalogHeaderBox(tabContainer || ksPrimaryTabContainer);
-      if (headerBox && headerBox.insertAdjacentElement) {
-        headerBox.insertAdjacentElement("afterend", host);
+      // ยึดตำแหน่งวาง #ksMelodyFeedHost ให้อยู่ในกล่องแม่เดียวกับรายการสินค้าของหมวดอื่น (สติกเกอร์/อิโมจิ/ธีม)
+      const origNodes = findOriginalProductAreaNodes(tabContainer || ksPrimaryTabContainer);
+      if (origNodes.length && origNodes[0].parentElement) {
+        const anchor = origNodes[0];
+        if (host.parentElement !== anchor.parentElement || host.nextElementSibling !== anchor) {
+          anchor.insertAdjacentElement("beforebegin", host);
+        }
         return host;
       }
 
-      const mainEl = document.querySelector("main") || document.body;
-      mainEl.appendChild(host);
+      const headerBox = findCatalogHeaderBox(tabContainer || ksPrimaryTabContainer);
+      if (headerBox && headerBox.insertAdjacentElement) {
+        if (!host.parentElement) headerBox.insertAdjacentElement("afterend", host);
+        return host;
+      }
+
+      if (!host.parentElement) {
+        const mainEl = document.querySelector("main") || document.body;
+        mainEl.appendChild(host);
+      }
       return host;
     }
 
     function hideOriginalCatalogForMelody(tabContainer) {
       restoreOriginalCatalogFromMelody();
+      const host = document.getElementById("ksMelodyFeedHost");
       const targets = findOriginalProductAreaNodes(tabContainer || ksPrimaryTabContainer);
-      ksHiddenOrigNodes = targets;
+      ksHiddenOrigNodes = [];
       for (let i = 0; i < targets.length; i++) {
+        if (host && (targets[i] === host || targets[i].contains(host))) continue;
         targets[i].classList.add("ks-orig-grid-hidden");
+        ksHiddenOrigNodes.push(targets[i]);
       }
     }
 
@@ -12978,14 +13035,16 @@
       const badgeLabel = ksMelState.mode === "recommended" ? "🆕 ใหม่" : "🔥 ฮิต";
 
       host.innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<button type="button" onclick="window.__ksLoadMelodyTab(\'bestseller\',false)" style="border:1.5px solid #134E3A;background:' + (ksMelState.mode === "bestseller" ? "#134E3A" : "#FFF") + ';color:' + (ksMelState.mode === "bestseller" ? "#FEF08A" : "#0E3524") + ';border-radius:999px;padding:5px 13px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;">🔥 เพลงขายดี</button>' +
-            '<button type="button" onclick="window.__ksLoadMelodyTab(\'recommended\',false)" style="border:1.5px solid #134E3A;background:' + (ksMelState.mode === "recommended" ? "#134E3A" : "#FFF") + ';color:' + (ksMelState.mode === "recommended" ? "#FEF08A" : "#0E3524") + ';border-radius:999px;padding:5px 13px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;">🆕 เพลงใหม่</button>' +
+        '<div class="ks-mel-bar">' +
+          '<div class="ks-mel-bar-left">' +
+            '<span class="ks-mel-bar-title">🎵 เพลงไลน์ (' + items.length + ' เพลง)</span>' +
+            '<span class="ks-mel-bar-price">85 เหรียญ 38฿</span>' +
           '</div>' +
-          '<div style="font-family:Prompt,sans-serif;font-size:11.5px;color:#0E3524;background:#FEF2F2;border:1px solid #FECACA;border-radius:999px;padding:3px 10px;font-weight:700;">🎵 เพลงไลน์ 85 เหรียญ <b style="color:#C81E1E;">38฿</b></div>' +
+          '<div class="ks-mel-bar-tabs">' +
+            '<button type="button" onclick="window.__ksLoadMelodyTab(\'bestseller\',false)" class="ks-mel-pill' + (ksMelState.mode === "bestseller" ? " is-active" : "") + '">🔥 ขายดี</button>' +
+            '<button type="button" onclick="window.__ksLoadMelodyTab(\'recommended\',false)" class="ks-mel-pill' + (ksMelState.mode === "recommended" ? " is-active" : "") + '">🆕 มาใหม่</button>' +
+          '</div>' +
         '</div>' +
-        '<div style="font-size:11.5px;color:#475569;margin-bottom:10px;line-height:1.4;">💡 พิมพ์ชื่อเพลงหรือศิลปินในช่องค้นหาด้านบนได้เลย (เช่น <b>หวง, โต๊ะริม</b>) หรือกดปุ่ม <b>▶ ฟัง</b> เพื่อทดลองฟังเสียงจริง</div>' +
         (items.length ? (
           '<div class="ks-mel-grid">' +
           items.map(function (it, idx) {
@@ -13019,12 +13078,12 @@
     }
 
     async function loadMelodyTabFeed(mode, append, shouldScroll) {
-      const host = ensureMelodyFeedHost(ksPrimaryTabContainer);
-      if (!host) return;
-
-      // ปิดกล่องผลค้นหาเก่าหากเปิดค้างอยู่ และซ่อนกริดสติกเกอร์เดิมชั่วคราว
+      // ปิดกล่องผลค้นหาเก่าก่อน แล้วสลับแสดงเพลงในกล่องเดียวกับหมวดอื่น
       const sr = document.getElementById("ksUnifiedSearchWrap");
       if (sr) sr.style.display = "none";
+
+      const host = ensureMelodyFeedHost(ksPrimaryTabContainer);
+      if (!host) return;
       hideOriginalCatalogForMelody(ksPrimaryTabContainer);
 
       ksMelState.isOpen = true;
@@ -13256,6 +13315,6 @@
     else bootstrapV54();
   })();
 </script>
-<!-- ===== /Kingsticker Christmas Minimal v5.4 Upgrade ===== -->
+<!-- ===== /Kingsticker Christmas Minimal v5.5 Upgrade ===== -->
 </body>
 </html>
