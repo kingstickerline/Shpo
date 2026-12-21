@@ -11039,7 +11039,9 @@
 
 
 
-<!-- ===== Kingsticker Christmas Minimal v5.2 Upgrade ===== -->
+
+
+<!-- ===== Kingsticker Christmas Minimal v5.3 Upgrade ===== -->
 <style id="ksChristmasMinimalUpgradeCSS">
 /* ==========================================================================
      Kingstickerline_sofast — Frontend Upgrade v5.1 (PC Full + Mobile Compact)
@@ -11248,9 +11250,36 @@
   html:not(.ka-on) .ks-howto-hidden,
   html:not(.ka-on) .ks-rates-orig-hidden,
   html:not(.ka-on) .ks-rate-melody-dup-hide,
+  html:not(.ka-on) .ks-orig-grid-hidden,
   html:not(.ka-on) .trust-strip-card,
   html:not(.ka-on) .ks-scan-hidden {
     display: none !important;
+  }
+
+  /* 3.2 จัดปุ่มหมวดหมู่ 4 โหมด (สติกเกอร์ / อิโมจิ / ธีม / เพลง) แถวเดียวทั้ง PC และมือถือ */
+  html:not(.ka-on) .ks-cat-tabs-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  @media (max-width: 899px) {
+    html:not(.ka-on) .ks-cat-tabs-4 {
+      gap: 5px !important;
+    }
+  }
+  html:not(.ka-on) .ks-melody-tab-fallback-active {
+    background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%) !important;
+    color: #0E3524 !important;
+    border-color: #FEF08A !important;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35) !important;
+  }
+  #ksMelodyFeedHost {
+    display: none;
+    margin-top: 10px;
+  }
+  #ksMelodyFeedHost.is-open {
+    display: block;
   }
 
   /* 3.5 ตารางเรทเหรียญแนวนอนแถวเดียวเลื่อนขวา (กะทัดรัดไม่เกะกะ + ปุ่มดูเรททั้งหมด) */
@@ -12574,7 +12603,7 @@
           '<button type="button" onclick="window.__ksCloseUnifiedSearch()" style="border:1px solid #CBD5E1;background:#F8FAFC;color:#0E3524;border-radius:999px;padding:4px 11px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">← กลับหน้ารวม</button>' +
         '</div>' +
         '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;">' +
-          [["all", "ทั้งหมด"], ["sticker", "🐻 สติกเกอร์"], ["emoji", "😊 อิโมจิ"], ["theme", "🎨 ธีมไลน์"], ["melody", "🎵 เพลงไลน์"]].map(function (t) {
+          [["all", "ทั้งหมด"], ["sticker", "🐻 สติกเกอร์"], ["emoji", "😊 อิโมจิ"], ["theme", "🎨 ธีม"], ["melody", "🎵 เพลง"]].map(function (t) {
             const act = ksSearchState.cat === t[0];
             return '<button type="button" onclick="window.__ksRunUnifiedSearch(\'' + escHtml(ksSearchState.q).replace(/'/g, "\\'") + '\',\'' + t[0] + '\',false)" style="border:1px solid ' + (act ? '#134E3A' : '#CBD5E1') + ';background:' + (act ? '#134E3A' : '#FFFFFF') + ';color:' + (act ? '#FEF08A' : '#334155') + ';border-radius:999px;padding:4px 10px;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;">' + t[1] + '</button>';
           }).join("") +
@@ -12676,16 +12705,188 @@
     }
 
     // ------------------------------------------------------------------------
-    // 9. หมวดเพลงไลน์สด + หมวดลดราคาพิเศษ + เช็กสะสมแต้มครบ 10 แต้ม
+    // 9. คืนปุ่มโหมด 4 หมวด (สติกเกอร์ / อิโมจิ / ธีม / เพลง) + ฟีดเพลงสด + ลดพิเศษ + 10 แต้ม
     // ------------------------------------------------------------------------
+    function replaceElementTextPattern(rootEl, regex, replacement) {
+      if (!rootEl) return;
+      if (rootEl.children.length === 0) {
+        const cur = String(rootEl.textContent || "");
+        if (regex.test(cur)) rootEl.textContent = cur.replace(regex, replacement).trim();
+        return;
+      }
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      for (let i = 0; i < nodes.length; i++) {
+        const val = String(nodes[i].nodeValue || "");
+        if (regex.test(val)) {
+          nodes[i].nodeValue = val.replace(regex, replacement);
+        }
+      }
+    }
+
+    function findCatalogGridElement() {
+      return document.getElementById("catalogGrid") ||
+        document.querySelector(".catalog-card-v2 .catalog-grid, .catalog-card-v2 .prod-grid, .catalog-grid, .prod-grid");
+    }
+
+    function ensureMelodyFeedHost() {
+      const grid = findCatalogGridElement();
+      if (!grid) return null;
+      let host = document.getElementById("ksMelodyFeedHost");
+      if (!host) {
+        host = document.createElement("div");
+        host.id = "ksMelodyFeedHost";
+        grid.insertAdjacentElement("beforebegin", host);
+      }
+      return host;
+    }
+
+    function closeMelodyTabView() {
+      const host = document.getElementById("ksMelodyFeedHost");
+      if (host) host.classList.remove("is-open");
+      const grid = findCatalogGridElement();
+      if (grid) grid.classList.remove("ks-orig-grid-hidden");
+      const melBtn = document.getElementById("ksCatTabMelody") || document.querySelector("[data-ks-melody-tab='1']");
+      if (melBtn) {
+        const activeCls = String((melBtn.parentElement && melBtn.parentElement.dataset.ksActiveClass) || "active");
+        melBtn.classList.remove(activeCls, "active", "is-active", "selected", "on", "ks-melody-tab-fallback-active");
+      }
+    }
+
+    function ksEnsureFourCategoryTabs() {
+      const scope = document.querySelector(".catalog-card-v2") || document;
+      const btns = scope.querySelectorAll("button, [role='tab']");
+      let tabContainer = null;
+      let btnSticker = null;
+      let btnEmoji = null;
+      let btnTheme = null;
+      let btnMelody = null;
+
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        if (!b || b.closest("#ksUnifiedSearchWrap, #ksMiniHeroSec, #ksCustomRatesCard, #ksMelodyFeedHost, nav, header")) continue;
+        const p = b.parentElement;
+        if (!p || p.children.length < 3 || p.children.length > 6) continue;
+        let sEl = null, eEl = null, tEl = null, mEl = null;
+        for (let j = 0; j < p.children.length; j++) {
+          const ch = p.children[j];
+          if (!ch || (ch.tagName !== "BUTTON" && ch.getAttribute("role") !== "tab")) continue;
+          const txt = String(ch.textContent || "").trim();
+          if (txt.indexOf("สติกเกอร์") >= 0) sEl = ch;
+          else if (txt.indexOf("อิโมจิ") >= 0) eEl = ch;
+          else if (txt.indexOf("ธีม") >= 0) tEl = ch;
+          else if (txt.indexOf("เพลง") >= 0 || ch.dataset.ksMelodyTab === "1") mEl = ch;
+        }
+        if (sEl && eEl && tEl) {
+          tabContainer = p;
+          btnSticker = sEl;
+          btnEmoji = eEl;
+          btnTheme = tEl;
+          btnMelody = mEl;
+          break;
+        }
+      }
+
+      if (!tabContainer || !btnTheme) return;
+      tabContainer.classList.add("ks-cat-tabs-4");
+
+      // ตรวจหา class ตอนปุ่มถูกเลือก (active) จากปุ่มเดิมของร้าน เพื่อให้ปุ่ม "เพลง" ใช้สีทอง/ดีไซน์เหมือนเดิมเป๊ะ
+      if (!tabContainer.dataset.ksActiveClass) {
+        const refBtns = [btnSticker, btnEmoji, btnTheme].filter(Boolean);
+        let detected = "";
+        for (let r = 0; r < refBtns.length; r++) {
+          const clsArr = Array.from(refBtns[r].classList || []);
+          for (let c = 0; c < clsArr.length; c++) {
+            const cn = clsArr[c];
+            if (/active|selected|^on$|current/i.test(cn)) { detected = cn; break; }
+          }
+          if (detected) break;
+        }
+        if (!detected && btnSticker && btnTheme) {
+          const sCls = Array.from(btnSticker.classList || []);
+          for (let c = 0; c < sCls.length; c++) {
+            if (!btnTheme.classList.contains(sCls[c])) { detected = sCls[c]; break; }
+          }
+        }
+        tabContainer.dataset.ksActiveClass = detected || "active";
+      }
+
+      // 1) เปลี่ยนข้อความปุ่มธีมให้เหลือแค่ "ธีม"
+      replaceElementTextPattern(btnTheme, /ธีม\s*(?:LINE|ไลน์)/gi, "ธีม");
+
+      // 2) สร้างหรือปรับปุ่ม "เพลง" ให้อยู่แถวเดียวกันครบ 4 โหมด
+      if (!btnMelody) {
+        const clone = btnTheme.cloneNode(true);
+        clone.id = "ksCatTabMelody";
+        clone.type = "button";
+        clone.removeAttribute("onclick");
+        clone.removeAttribute("data-cat");
+        clone.dataset.ksMelodyTab = "1";
+        const activeCls = tabContainer.dataset.ksActiveClass || "active";
+        clone.classList.remove(activeCls, "active", "is-active", "selected", "on", "ks-melody-tab-fallback-active");
+
+        if (clone.children.length === 0) {
+          clone.textContent = "เพลง";
+        } else {
+          const oldSvg = clone.querySelector("svg");
+          if (oldSvg) {
+            oldSvg.outerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+          }
+          replaceElementTextPattern(clone, /ธีม(?:\s*(?:LINE|ไลน์))?/gi, "เพลง");
+          const subEl = clone.querySelector("small, .sub, .tab-sub");
+          if (subEl) subEl.textContent = "85 เหรียญ 38฿";
+        }
+        btnTheme.insertAdjacentElement("afterend", clone);
+        btnMelody = clone;
+      } else {
+        btnMelody.dataset.ksMelodyTab = "1";
+        replaceElementTextPattern(btnMelody, /เพลง\s*(?:LINE|ไลน์)/gi, "เพลง");
+      }
+
+      // 3) ผูก Event กดสลับแท็บทั้ง 4 โหมดให้ทำงานลื่น 100%
+      if (btnMelody.dataset.ksMelBound !== "1") {
+        btnMelody.dataset.ksMelBound = "1";
+        btnMelody.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const activeCls = tabContainer.dataset.ksActiveClass || "active";
+          for (let j = 0; j < tabContainer.children.length; j++) {
+            const sib = tabContainer.children[j];
+            if (sib && sib !== btnMelody) {
+              sib.classList.remove(activeCls, "active", "is-active", "selected", "on", "ks-melody-tab-fallback-active");
+            }
+          }
+          btnMelody.classList.add(activeCls);
+          if (!activeCls || activeCls === "active") btnMelody.classList.add("ks-melody-tab-fallback-active");
+          loadMelodyTabFeed(ksMelState.mode || "bestseller", false);
+        });
+      }
+
+      [btnSticker, btnEmoji, btnTheme].forEach(function (otherBtn) {
+        if (!otherBtn || otherBtn.dataset.ksOtherBound === "1") return;
+        otherBtn.dataset.ksOtherBound = "1";
+        otherBtn.addEventListener("click", function () {
+          closeMelodyTabView();
+          const activeCls = tabContainer.dataset.ksActiveClass || "active";
+          otherBtn.classList.add(activeCls);
+        });
+      });
+    }
+
     async function loadMelodyTabFeed(mode, append) {
-      const grid = document.getElementById("catalogGrid") || document.querySelector(".catalog-grid");
-      if (!grid) return;
+      const grid = findCatalogGridElement();
+      const host = ensureMelodyFeedHost();
+      if (!host) return;
+      if (grid) grid.classList.add("ks-orig-grid-hidden");
+      host.classList.add("is-open");
+
       ksMelState.mode = mode === "recommended" ? "recommended" : "bestseller";
       ksMelState.page = append ? (ksMelState.page + 1) : 1;
       if (!append) {
         ksMelState.items = [];
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;font-family:Prompt,sans-serif;font-size:13px;color:#134E3A;font-weight:700;">🎵 กำลังโหลดเพลงไลน์ฮิตล่าสุด...</div>';
+        host.innerHTML = '<div style="text-align:center;padding:24px;font-family:Prompt,sans-serif;font-size:13px;color:#134E3A;font-weight:700;">🎵 กำลังโหลดเพลงไลน์ฮิตล่าสุด...</div>';
       }
       try {
         const r = await fetch(API_BASE + "/line-melody-feed?mode=" + encodeURIComponent(ksMelState.mode) + "&page=" + ksMelState.page + "&limit=30");
@@ -12694,11 +12895,15 @@
         ksMelState.items = ksMelState.items.concat(incoming);
         ksMelState.hasMore = Boolean(d && d.hasMore);
         window.__ksMelItemsRef = ksMelState.items;
-        grid.innerHTML =
-          '<div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
-            '<button type="button" onclick="window.__ksLoadMelodyTab(\'bestseller\',false)" style="border:1px solid #134E3A;background:' + (ksMelState.mode === "bestseller" ? "#134E3A" : "#FFF") + ';color:' + (ksMelState.mode === "bestseller" ? "#FEF08A" : "#0E3524") + ';border-radius:999px;padding:5px 12px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">🔥 เพลงขายดี</button>' +
-            '<button type="button" onclick="window.__ksLoadMelodyTab(\'recommended\',false)" style="border:1px solid #134E3A;background:' + (ksMelState.mode === "recommended" ? "#134E3A" : "#FFF") + ';color:' + (ksMelState.mode === "recommended" ? "#FEF08A" : "#0E3524") + ';border-radius:999px;padding:5px 12px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">🆕 เพลงใหม่</button>' +
+        host.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:9px;">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" onclick="window.__ksLoadMelodyTab(\'bestseller\',false)" style="border:1px solid #134E3A;background:' + (ksMelState.mode === "bestseller" ? "#134E3A" : "#FFF") + ';color:' + (ksMelState.mode === "bestseller" ? "#FEF08A" : "#0E3524") + ';border-radius:999px;padding:5px 12px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">🔥 เพลงขายดี</button>' +
+              '<button type="button" onclick="window.__ksLoadMelodyTab(\'recommended\',false)" style="border:1px solid #134E3A;background:' + (ksMelState.mode === "recommended" ? "#134E3A" : "#FFF") + ';color:' + (ksMelState.mode === "recommended" ? "#FEF08A" : "#0E3524") + ';border-radius:999px;padding:5px 12px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">🆕 เพลงใหม่</button>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:#64748B;">🎵 เพลงไลน์ 85 เหรียญ <b>38฿</b></div>' +
           '</div>' +
+          '<div class="catalog-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">' +
           ksMelState.items.map(function (it, idx) {
             return '<div style="background:#FFFFFF;border:1px solid #E5E0D5;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,0.04);">' +
               '<div style="position:relative;border-radius:12px;overflow:hidden;background:#FAF8F3;">' +
@@ -12715,7 +12920,8 @@
               '</div>' +
             '</div>';
           }).join("") +
-          (ksMelState.hasMore ? '<div style="grid-column:1/-1;text-align:center;margin-top:8px;"><button type="button" onclick="window.__ksLoadMelodyTab(\'' + ksMelState.mode + '\',true)" style="border:1.5px solid #134E3A;background:#ECFDF5;color:#0E3524;border-radius:999px;padding:8px 20px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;">➕ โหลดเพลงเพิ่มอีก</button></div>' : '');
+          '</div>' +
+          (ksMelState.hasMore ? '<div style="text-align:center;margin-top:10px;"><button type="button" onclick="window.__ksLoadMelodyTab(\'' + ksMelState.mode + '\',true)" style="border:1.5px solid #134E3A;background:#ECFDF5;color:#0E3524;border-radius:999px;padding:8px 20px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;">➕ โหลดเพลงเพิ่มอีก</button></div>' : '');
       } catch (_) {}
     }
     window.__ksLoadMelodyTab = loadMelodyTabFeed;
@@ -12887,16 +13093,7 @@
         hdrAct.appendChild(cb);
       }
 
-      // ดักคลิกแท็บเพลงไลน์ให้โหลดฟีดเพลง v5.0 สดทันที
-      document.addEventListener("click", function (ev) {
-        const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-        if (!btn) return;
-        const txt = String(btn.textContent || "");
-        if (txt.indexOf("เพลงไลน์") >= 0 && btn.closest(".cat-tabs, .catalog-tabs, #catalogTabs, .catalog-card-v2")) {
-          setTimeout(function () { loadMelodyTabFeed("bestseller", false); }, 120);
-        }
-      }, false);
-
+      ksEnsureFourCategoryTabs();
       ksSetupCoinRatesScroll();
       ksHideHowToAndPlaceHero();
       ksSetupQuickOrderCompact();
@@ -12909,6 +13106,7 @@
         if (pill && Array.isArray(window.cart)) {
           pill.textContent = String(window.cart.reduce(function (s, x) { return s + Number(x.qty || 1); }, 0));
         }
+        ksEnsureFourCategoryTabs();
         ksSetupCoinRatesScroll();
         ksHideHowToAndPlaceHero();
         ksSetupQuickOrderCompact();
@@ -12928,6 +13126,6 @@
     else bootstrapV51();
   })();
 </script>
-<!-- ===== /Kingsticker Christmas Minimal v5.2 Upgrade ===== -->
+<!-- ===== /Kingsticker Christmas Minimal v5.3 Upgrade ===== -->
 </body>
 </html>
