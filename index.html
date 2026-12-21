@@ -2424,9 +2424,11 @@
 
 
 
-<!-- KS_V60_UPGRADE_STYLE_START -->
-<style id="ksV60UpgradeStyle">
-/* === KS_V60_CSS_START === */
+
+
+<!-- KS_V61_UPGRADE_STYLE_START -->
+<style id="ksV61UpgradeStyle">
+/* === KS_V61_CSS_START === */
 /* ซ่อนกรอบผลค้นหาเวอร์ชันเก่า และกล่อง Error ซ้ำของช่องวางลิงก์เดิม */
 .ks-legacy-search-hidden,
 .ks-legacy-link-err-hidden,
@@ -2439,6 +2441,48 @@
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
+}
+
+/* ล็อกความสูงแบนเนอร์โปรโมชันด้านบนให้กลับมาพอดีสวย + กันปุ่ม < > ทับตัวหนังสือ */
+.ks-promo-banner-fixed {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 290px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.ks-promo-banner-fixed .ks-promo-unheight {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 270px !important;
+  aspect-ratio: auto !important;
+}
+.ks-promo-banner-fixed .ks-promo-slide-pad {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+}
+.ks-promo-banner-fixed .ks-promo-nav-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ks-promo-banner-fixed .ks-promo-nav-prev {
+  left: 6px !important;
+}
+.ks-promo-banner-fixed .ks-promo-nav-next {
+  right: 6px !important;
 }
 
 /* แถบเรทเหรียญแนวนอนเลื่อนขวา (ครบ 50 - 150 เหรียญ + เพลงไลน์ 85 เหรียญ) */
@@ -2983,9 +3027,9 @@
   max-width: 90vw;
   text-align: center;
 }
-/* === KS_V60_CSS_END === */
+/* === KS_V61_CSS_END === */
 </style>
-<!-- KS_V60_UPGRADE_STYLE_END -->
+<!-- KS_V61_UPGRADE_STYLE_END -->
 </head>
 <body>
   <div id="snowLayer" class="snow-layer"></div>
@@ -14208,12 +14252,15 @@
 
 
 
-<!-- KS_V60_UPGRADE_SCRIPT_START -->
-<script id="ksV60UpgradeScript">
-/* === KS_V60_JS_START === */
+
+
+<!-- KS_V61_UPGRADE_SCRIPT_START -->
+<script id="ksV61UpgradeScript">
+/* === KS_V61_JS_START === */
 (function () {
   "use strict";
-  if (window.__KS_V60_ACTIVE__) return;
+  if (window.__KS_V61_ACTIVE__) return;
+  window.__KS_V61_ACTIVE__ = true;
   window.__KS_V60_ACTIVE__ = true;
   window.__KS_V59_ACTIVE__ = true;
   window.__KS_V58_ACTIVE__ = true;
@@ -14518,6 +14565,72 @@
       }
     }
     return null;
+  }
+
+  // ล็อกความสูงแบนเนอร์โปรโมชันสีส้ม/สไลด์ด้านบนให้กลับมาพอดีสวย + กันปุ่ม < > ทับข้อความ
+  function fixPromoBannerLayout() {
+    try {
+      var catAnchor = findCatalogAnchorEl();
+      var candidates = document.querySelectorAll("section, div");
+      var bestBanner = null;
+      var bestLen = 999999;
+      var bestPrev = null;
+      var bestNext = null;
+
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (!el || el === document.body || el.id === "ksHeroMiniCard" || el.id === "ksCompactRatesWrap" || el.id === "ksUnifiedCatalogPane") continue;
+        if (el.closest("#ksUnifiedCatalogPane") || el.closest(".ks-modal-bg")) continue;
+        if (catAnchor && (catAnchor === el || catAnchor.contains(el))) continue;
+        if (catAnchor && !(el.compareDocumentPosition(catAnchor) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        if (hasProtectedContent(el)) continue;
+
+        var txt = String(el.textContent || "");
+        if (txt.indexOf("แตะดู & สั่งซื้อ") < 0 || txt.length > 1600) continue;
+        if (txt.indexOf("เปิดร้านพร้อมส่งไว") >= 0 && txt.indexOf("แชร์ร้าน") >= 0) continue;
+
+        var btns = el.querySelectorAll("button");
+        var pBtn = null, nBtn = null;
+        for (var b = 0; b < btns.length; b++) {
+          var bt = String(btns[b].textContent || "").trim();
+          if (bt === "<" || bt === "‹" || bt === "❮" || bt === "←") pBtn = btns[b];
+          else if (bt === ">" || bt === "›" || bt === "❯" || bt === "→") nBtn = btns[b];
+        }
+        if (!pBtn && !nBtn && !/slider|carousel|hero-slide|promo-slide|banner/i.test(String(el.className || ""))) continue;
+
+        if (txt.length < bestLen) {
+          bestLen = txt.length;
+          bestBanner = el;
+          bestPrev = pBtn;
+          bestNext = nBtn;
+        }
+      }
+
+      if (!bestBanner) return;
+      bestBanner.classList.add("ks-promo-banner-fixed");
+      if (bestPrev) bestPrev.classList.add("ks-promo-nav-btn", "ks-promo-nav-prev");
+      if (bestNext) bestNext.classList.add("ks-promo-nav-btn", "ks-promo-nav-next");
+
+      var descendants = bestBanner.querySelectorAll("div, section, a");
+      var paddedOne = false;
+      for (var k = 0; k < descendants.length; k++) {
+        var d = descendants[k];
+        if (!d || d === bestPrev || d === bestNext) continue;
+        if (d.offsetHeight > 250) {
+          d.classList.add("ks-promo-unheight");
+        }
+        var dt = String(d.textContent || "");
+        if (!paddedOne && dt.indexOf("แตะดู & สั่งซื้อ") >= 0 && d.querySelectorAll("img").length > 0 && d.offsetWidth >= bestBanner.offsetWidth * 0.85) {
+          d.classList.add("ks-promo-slide-pad");
+          paddedOne = true;
+        }
+      }
+      if (!paddedOne) {
+        bestBanner.classList.add("ks-promo-slide-pad");
+      }
+    } catch (e) {
+      console.error("fixPromoBannerLayout error:", e);
+    }
   }
 
   // ยืนยันว่าเป็นภาพเลื่อนโปรโมชันด้านบนจริงๆ (มีรูปกว้าง >= 140px และอยู่เหนือแคตตาล็อกเท่านั้น)
@@ -15734,6 +15847,7 @@
   // ---------------------------------------------------------------------------
   function bootAll() {
     patchOrderFetchForAndroidSafety();
+    fixPromoBannerLayout();
     applyLayoutUpgrades();
     setupQuickOrderUpgrade();
     setupUnifiedCatalogAndSearch();
@@ -15758,8 +15872,8 @@
   }, 800);
   setInterval(checkLoyaltyAndDelivery, 20000);
 })();
-/* === KS_V60_JS_END === */
+/* === KS_V61_JS_END === */
 </script>
-<!-- KS_V60_UPGRADE_SCRIPT_END -->
+<!-- KS_V61_UPGRADE_SCRIPT_END -->
 </body>
 </html>
