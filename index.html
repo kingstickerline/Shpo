@@ -2420,9 +2420,21 @@
 
   </style>
 
-<!-- KS_V58_UPGRADE_STYLE_START -->
-<style id="ksV58UpgradeStyle">
-/* === KS_V58_CSS_START === */
+
+
+<!-- KS_V59_UPGRADE_STYLE_START -->
+<style id="ksV59UpgradeStyle">
+/* === KS_V59_CSS_START === */
+/* ซ่อนกรอบผลค้นหาเวอร์ชันเก่าที่อาจค้างในไฟล์เดิม */
+.ks-legacy-search-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
 /* 1. โหมด PC เต็มจอ + ปรับระเบียบหัวเว็บและแถบหมวดหมู่ 4 ปุ่มแถวเดียว */
 @media (min-width: 960px) {
   html.ka-on body, body.ka-on { max-width: none !important; width: 100% !important; }
@@ -2983,9 +2995,9 @@
   max-width: 90vw;
   text-align: center;
 }
-/* === KS_V58_CSS_END === */
+/* === KS_V59_CSS_END === */
 </style>
-<!-- KS_V58_UPGRADE_STYLE_END -->
+<!-- KS_V59_UPGRADE_STYLE_END -->
 </head>
 <body>
   <div id="snowLayer" class="snow-layer"></div>
@@ -14204,12 +14216,15 @@
 </script>
 <!-- ===== /Kingsticker Christmas Minimal v5.7 Upgrade ===== -->
 
-<!-- KS_V58_UPGRADE_SCRIPT_START -->
-<script id="ksV58UpgradeScript">
-/* === KS_V58_JS_START === */
+
+
+<!-- KS_V59_UPGRADE_SCRIPT_START -->
+<script id="ksV59UpgradeScript">
+/* === KS_V59_JS_START === */
 (function () {
   "use strict";
-  if (window.__KS_V58_ACTIVE__) return;
+  if (window.__KS_V59_ACTIVE__) return;
+  window.__KS_V59_ACTIVE__ = true;
   window.__KS_V58_ACTIVE__ = true;
 
   var API_BASE = (window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
@@ -14275,6 +14290,46 @@
     if (st.display === "none" || st.visibility === "hidden" || Number(st.opacity) === 0) return false;
     var r = el.getBoundingClientRect();
     return r.width > 12 && r.height > 12;
+  }
+
+  function extractClientPartLabel(title) {
+    var t = String(title || "");
+    if (/vocalody/i.test(t)) return "Vocalody";
+    if (/lo-?fi\s*instrumental/i.test(t)) return "Lo-Fi Inst.";
+    if (/instrumental/i.test(t)) return "Instrumental";
+    if (/calling\s*ver/i.test(t)) return "Calling Ver.";
+    if (/pre[\s-]*hook/i.test(t)) return "ท่อน Pre-Hook";
+    if (/pre[\s-]*chorus/i.test(t)) return "ท่อน Pre-Chorus";
+    if (/\bhook\s*2\b|ท่อนฮุก\s*2/i.test(t)) return "ท่อนฮุก 2";
+    if (/\bhook\b|ท่อนฮุก/i.test(t)) return "ท่อนฮุก (Hook)";
+    if (/\bchorus\s*2\b/i.test(t)) return "ท่อน Chorus 2";
+    if (/\bchorus\b/i.test(t)) return "ท่อน Chorus";
+    if (/\bverse\s*2\b/i.test(t)) return "ท่อน Verse 2";
+    if (/\bverse\b/i.test(t)) return "ท่อน Verse";
+    if (/\bbridge\b/i.test(t)) return "ท่อน Bridge";
+    if (/acoustic/i.test(t)) return "Acoustic Ver.";
+    if (/piano/i.test(t)) return "Piano Ver.";
+    if (/remix/i.test(t)) return "Remix Ver.";
+    return "";
+  }
+
+  // ซ่อนกรอบ "ผลค้นหาจาก LINE STORE:" เวอร์ชันเก่าที่ค้างอยู่ใน index.html เพื่อไม่ให้เด้งซ้อนทับ
+  function hideLegacySearchPopups() {
+    try {
+      var nodes = document.querySelectorAll("section, div");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el || el.id === "ksUnifiedCatalogPane" || el.closest("#ksUnifiedCatalogPane") || el.closest(".ks-modal-bg")) continue;
+        if (el.classList.contains("ks-legacy-search-hidden")) continue;
+        var txt = String(el.textContent || "");
+        if (txt.indexOf("ผลค้นหาจาก LINE STORE") >= 0 && txt.length < 2400) {
+          var box = el.closest("section") || el;
+          if (box && box !== document.body && !box.contains(document.getElementById("ksUnifiedCatalogPane"))) {
+            box.classList.add("ks-legacy-search-hidden");
+          }
+        }
+      }
+    } catch (_) {}
   }
 
   // ---------------------------------------------------------------------------
@@ -14781,9 +14836,27 @@
     emojiBtn: null,
     themeBtn: null,
     melodyBtn: null,
+    searchInputEl: null,
     paneEl: null,
     origListSiblings: []
   };
+
+  function detectCurrentActiveCat() {
+    if (state.activeCat) return state.activeCat;
+    var map = [
+      ["melody", catalogRefs.melodyBtn],
+      ["theme", catalogRefs.themeBtn],
+      ["emoji", catalogRefs.emojiBtn],
+      ["sticker", catalogRefs.stickerBtn]
+    ];
+    for (var i = 0; i < map.length; i++) {
+      var b = map[i][1];
+      if (b && (b.classList.contains("active") || b.classList.contains("is-active"))) {
+        return map[i][0];
+      }
+    }
+    return "sticker";
+  }
 
   function setOrigCatalogVisible(show) {
     for (var i = 0; i < catalogRefs.origListSiblings.length; i++) {
@@ -14829,11 +14902,17 @@
         b.style.fontWeight = "700";
       }
     }
+    if (catalogRefs.searchInputEl) {
+      catalogRefs.searchInputEl.placeholder = (activeKey === "melody")
+        ? "พิมพ์ชื่อเพลงหรือศิลปิน (ขึ้นครบทุกเวอร์ชันเหมือนแอป LINE)..."
+        : "ค้นหาสติกเกอร์ อิโมจิ ธีม เพลง เหมือนในแอป LINE...";
+    }
   }
 
   function renderUnifiedCards(items, headingHtml, modeControlsHtml) {
     var pane = catalogRefs.paneEl;
     if (!pane) return;
+    hideLegacySearchPopups();
     setOrigCatalogVisible(false);
 
     var cardsHtml = "";
@@ -14847,11 +14926,12 @@
         var isMel = String(it.cat || "").indexOf("เพลง") >= 0;
         var img = proxyUrl(it.imgUrl || it.rawImgUrl || "");
         var sound = proxyUrl(it.soundUrl || it.rawSoundUrl || "");
+        var partLbl = it.partLabel || (isMel ? extractClientPartLabel(it.name) : "");
         var badges = "";
         if (it.isOfficial) badges += '<span class="ks-badge-off">★ ทางการ</span>';
         else if (it.isPopular) badges += '<span class="ks-badge-hot">🔥 ฮิต</span>';
         else if (it.isNewBadge) badges += '<span class="ks-badge-off">🆕 ใหม่</span>';
-        if (it.partLabel) badges += '<span class="ks-badge-part">' + esc(it.partLabel) + '</span>';
+        if (partLbl) badges += '<span class="ks-badge-part">' + esc(partLbl) + '</span>';
 
         return '<div class="ks-uc-card" data-uc-idx="' + idx + '">' +
           '<div class="ks-uc-thumb-wrap" data-uc-open="' + idx + '">' +
@@ -15018,29 +15098,37 @@
       clearUnifiedSearch();
       return;
     }
-    var cat = forcedCat || state.activeCat || "all";
+    // ล็อกหมวดตามแท็บที่ผู้ใช้กำลังเปิดอยู่ก่อนเสมอ (เช่น เปิดโหมด "เพลง" อยู่ -> ขึ้นเฉพาะเพลงก่อน!)
+    var cat = forcedCat || detectCurrentActiveCat() || "sticker";
     state.searchQuery = q;
+    hideLegacySearchPopups();
     if (catalogRefs.paneEl) {
       setOrigCatalogVisible(false);
-      catalogRefs.paneEl.innerHTML = '<div style="text-align:center;padding:28px;color:#0E3524;font-weight:700;font-size:13.5px;">🔍 กำลังค้นหา "' + esc(q) + '" จาก LINE STORE...</div>';
+      var loadingLbl = cat === "melody"
+        ? ('🎵 กำลังค้นหาเพลง "' + esc(q) + '" ทุกเวอร์ชันจากแอป LINE Melody...')
+        : ('🔍 กำลังค้นหา "' + esc(q) + '" จาก LINE STORE...');
+      catalogRefs.paneEl.innerHTML = '<div style="text-align:center;padding:28px;color:#0E3524;font-weight:700;font-size:13.5px;">' + loadingLbl + '</div>';
       try { catalogRefs.paneEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
     }
 
-    fetch(API_BASE + "/line-search?cat=" + encodeURIComponent(cat) + "&q=" + encodeURIComponent(q) + "&limit=48")
+    fetch(API_BASE + "/line-search?cat=" + encodeURIComponent(cat) + "&q=" + encodeURIComponent(q) + "&limit=50")
       .then(function (r) { return r.json(); })
       .then(function (d) {
+        hideLegacySearchPopups();
         state.searchItems = (d && Array.isArray(d.items)) ? d.items : [];
-        var catNames = { all: "ทุกหมวด", sticker: "สติกเกอร์", emoji: "อิโมจิ", theme: "ธีม", melody: "เพลง" };
-        var controls =
-          '<button type="button" class="ks-uc-chip' + (cat === "sticker" ? " is-active" : "") + '" data-sc="sticker">สติกเกอร์</button>' +
-          '<button type="button" class="ks-uc-chip' + (cat === "emoji" ? " is-active" : "") + '" data-sc="emoji">อิโมจิ</button>' +
-          '<button type="button" class="ks-uc-chip' + (cat === "theme" ? " is-active" : "") + '" data-sc="theme">ธีม</button>' +
-          '<button type="button" class="ks-uc-chip' + (cat === "melody" ? " is-active" : "") + '" data-sc="melody">เพลง</button>' +
-          '<button type="button" class="ks-uc-chip" id="ksClearSearchBtn" style="border-color:#FCA5A5;color:#991B1B;background:#FEF2F2;">✕ ล้างคำค้นหา</button>';
+        var catNames = { all: "ทุกหมวด", sticker: "สติกเกอร์", emoji: "อิโมจิ", theme: "ธีม", melody: "เพลงไลน์" };
+        // จัดเรียงปุ่มหมวดให้หมวดปัจจุบันเด่นชัด และมีตัวเลือกสลับดูหมวดอื่นหรือทั้งหมดได้ง่าย
+        var order = (cat === "melody")
+          ? [["melody", "🎵 เพลง"], ["sticker", "สติกเกอร์"], ["emoji", "อิโมจิ"], ["theme", "ธีม"], ["all", "ทั้งหมด"]]
+          : [["sticker", "สติกเกอร์"], ["emoji", "อิโมจิ"], ["theme", "ธีม"], ["melody", "🎵 เพลง"], ["all", "ทั้งหมด"]];
+        var controls = order.map(function (pair) {
+          return '<button type="button" class="ks-uc-chip' + (cat === pair[0] ? " is-active" : "") + '" data-sc="' + pair[0] + '">' + pair[1] + '</button>';
+        }).join("") +
+          '<button type="button" class="ks-uc-chip" id="ksClearSearchBtn" style="border-color:#FCA5A5;color:#991B1B;background:#FEF2F2;">✕ ล้าง</button>';
 
         renderUnifiedCards(
           state.searchItems,
-          '<b style="font-size:13.5px;color:#0E3524;">🔍 ผลค้นหา "' + esc(q) + '" • ' + (catNames[cat] || cat) + ' (' + state.searchItems.length + ')</b>',
+          '<b style="font-size:13.5px;color:#0E3524;">' + (cat === "melody" ? "🎵" : "🔍") + ' ผลค้นหา "' + esc(q) + '" • ' + (catNames[cat] || cat) + ' (' + state.searchItems.length + ')</b>',
           controls
         );
 
@@ -15051,7 +15139,7 @@
           (function (b) {
             var k = b.getAttribute("data-sc");
             b.onclick = function () {
-              highlightCatButtons(k);
+              if (k !== "all") highlightCatButtons(k);
               runUnifiedSearch(q, k);
             };
           })(scBtns[i]);
@@ -15068,6 +15156,8 @@
 
   function clearUnifiedSearch() {
     state.searchQuery = "";
+    hideLegacySearchPopups();
+    if (catalogRefs.searchInputEl) catalogRefs.searchInputEl.value = "";
     if (state.activeCat === "melody") {
       loadMelodyCatalog(state.melodyMode, false);
     } else {
@@ -15089,8 +15179,8 @@
       if (!stBtn || !thBtn || !stBtn.parentElement) return;
 
       var row = stBtn.parentElement;
-      if (row.dataset.ksV58CatReady) return;
-      row.dataset.ksV58CatReady = "1";
+      if (row.dataset.ksV59CatReady) return;
+      row.dataset.ksV59CatReady = "1";
       row.classList.add("ks-cat-row-4");
 
       // แก้ชื่อปุ่มธีมให้เหลือแค่ "ธีม"
@@ -15154,45 +15244,82 @@
       melBtn.addEventListener("click", function (ev) {
         ev.preventDefault();
         ev.stopImmediatePropagation();
-        if (state.searchQuery) {
-          highlightCatButtons("melody");
-          runUnifiedSearch(state.searchQuery, "melody");
+        stopAudio();
+        highlightCatButtons("melody");
+        var typed = catalogRefs.searchInputEl ? String(catalogRefs.searchInputEl.value || "").trim() : "";
+        if (state.searchQuery || typed) {
+          runUnifiedSearch(state.searchQuery || typed, "melody");
         } else {
           loadMelodyCatalog(state.melodyMode, false);
         }
       }, true);
 
-      // ผูกช่องค้นหาหลักทั้งหมดให้วิ่งเข้าค้นหารวม LINE STORE / LINE Melody ตรงในแคตตาล็อกหลัก
+      // หาช่องค้นหาหลักในแคตตาล็อก
       var searchInputs = document.querySelectorAll("input[type='search'], input[type='text']");
       for (var s = 0; s < searchInputs.length; s++) {
-        (function (inp) {
-          var ph = String(inp.placeholder || "");
-          if (!/ค้นหาสติกเกอร์|ค้นหา|สติกเกอร์ อิโมจิ/i.test(ph)) return;
-          if (/วางลิงก์/i.test(ph) || inp.dataset.ksV58SearchBound) return;
-          inp.dataset.ksV58SearchBound = "1";
+        var inp = searchInputs[s];
+        var ph = String(inp.placeholder || "");
+        if (!/ค้นหาสติกเกอร์|ค้นหา|สติกเกอร์ อิโมจิ|ชื่อเพลง/i.test(ph)) continue;
+        if (/วางลิงก์/i.test(ph)) continue;
+        catalogRefs.searchInputEl = inp;
+        break;
+      }
 
-          inp.addEventListener("keydown", function (ev) {
-            if (ev.key === "Enter") {
-              var q = String(inp.value || "").trim();
-              if (!q) return;
-              ev.preventDefault();
-              ev.stopImmediatePropagation();
-              runUnifiedSearch(q, state.activeCat || "sticker");
+      // ดักจับปุ่ม "ค้นหา" และปุ่ม Enter ระดับ document (Capture Phase สูงสุด) เพื่อไม่ให้โค้ดเก่าของร้านตัดหน้าไปเปิดกรอบทั้งหมด!
+      if (!window.__ksV59GlobalSearchHooked) {
+        window.__ksV59GlobalSearchHooked = true;
+
+        var findMainSearchInput = function () {
+          if (catalogRefs.searchInputEl && document.contains(catalogRefs.searchInputEl)) return catalogRefs.searchInputEl;
+          var list = document.querySelectorAll("input[type='search'], input[type='text']");
+          for (var i = 0; i < list.length; i++) {
+            var p = String(list[i].placeholder || "");
+            if (/ค้นหาสติกเกอร์|ค้นหา|สติกเกอร์ อิโมจิ|ชื่อเพลง/i.test(p) && !/วางลิงก์/i.test(p)) {
+              catalogRefs.searchInputEl = list[i];
+              return list[i];
             }
-          }, true);
-
-          var parentRow = inp.parentElement;
-          var sBtn = parentRow && parentRow.querySelector("button");
-          if (sBtn && /ค้นหา/.test(String(sBtn.textContent || ""))) {
-            sBtn.addEventListener("click", function (ev) {
-              var q = String(inp.value || "").trim();
-              if (!q) return;
-              ev.preventDefault();
-              ev.stopImmediatePropagation();
-              runUnifiedSearch(q, state.activeCat || "sticker");
-            }, true);
           }
-        })(searchInputs[s]);
+          return null;
+        };
+
+        document.addEventListener("click", function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+          if (!btn || btn.closest("#ksUnifiedCatalogPane") || btn.closest(".ks-modal-bg")) return;
+          var bt = String(btn.textContent || "").trim();
+          if (bt !== "ค้นหา" && bt !== "🔍 ค้นหา") return;
+          var inp = findMainSearchInput();
+          if (!inp) return;
+          var q = String(inp.value || "").trim();
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          if (!q) {
+            showToast("⚠️ กรุณาพิมพ์คำค้นหาก่อนครับ");
+            try { inp.focus(); } catch (_) {}
+            return;
+          }
+          runUnifiedSearch(q, detectCurrentActiveCat());
+        }, true);
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Enter") return;
+          var inp = findMainSearchInput();
+          if (!inp || ev.target !== inp) return;
+          var q = String(inp.value || "").trim();
+          if (!q) return;
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          runUnifiedSearch(q, detectCurrentActiveCat());
+        }, true);
+
+        document.addEventListener("submit", function (ev) {
+          var inp = findMainSearchInput();
+          if (!inp || !ev.target || !ev.target.contains(inp)) return;
+          var q = String(inp.value || "").trim();
+          if (!q) return;
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          runUnifiedSearch(q, detectCurrentActiveCat());
+        }, true);
       }
     } catch (e) {
       console.error("setupUnifiedCatalogAndSearch error:", e);
@@ -15512,6 +15639,7 @@
     applyLayoutUpgrades();
     setupQuickOrderUpgrade();
     setupUnifiedCatalogAndSearch();
+    hideLegacySearchPopups();
     syncCheckoutSlipBar();
   }
 
@@ -15525,11 +15653,14 @@
     setTimeout(bootAll, 1400);
     setTimeout(checkLoyaltyAndDelivery, 2500);
   });
-  setInterval(syncCheckoutSlipBar, 800);
+  setInterval(function () {
+    syncCheckoutSlipBar();
+    hideLegacySearchPopups();
+  }, 800);
   setInterval(checkLoyaltyAndDelivery, 20000);
 })();
-/* === KS_V58_JS_END === */
+/* === KS_V59_JS_END === */
 </script>
-<!-- KS_V58_UPGRADE_SCRIPT_END -->
+<!-- KS_V59_UPGRADE_SCRIPT_END -->
 </body>
 </html>
