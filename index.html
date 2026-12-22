@@ -17433,6 +17433,7 @@
 </script>
 <!-- KS_V78_UPGRADE_SCRIPT_END -->
 
+
 <!-- KS_SCAN_ONLY_FIX_START -->
 <style id="ksScanOnlyFixStyle">
 .ks-scan-only-hidden {
@@ -17445,8 +17446,26 @@
   if (window.__KS_SCAN_ONLY_FIX_ACTIVE__) return;
   window.__KS_SCAN_ONLY_FIX_ACTIVE__ = true;
 
+  var STORE_TITLES_KEY = 'ks_scan_only_store_titles_v1';
   var addedStoreTitles = new Set();
   var moTimer = null;
+
+  try {
+    var savedTitles = JSON.parse(sessionStorage.getItem(STORE_TITLES_KEY) || '[]');
+    if (Array.isArray(savedTitles)) {
+      for (var si = 0; si < savedTitles.length; si++) {
+        if (typeof savedTitles[si] === 'string' && savedTitles[si].length >= 3) {
+          addedStoreTitles.add(savedTitles[si]);
+        }
+      }
+    }
+  } catch (_) {}
+
+  function persistStoreTitles() {
+    try {
+      sessionStorage.setItem(STORE_TITLES_KEY, JSON.stringify(Array.from(addedStoreTitles).slice(-80)));
+    } catch (_) {}
+  }
 
   function normText(s) {
     return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -17461,7 +17480,7 @@
           var ariaModal = String(cur.getAttribute('aria-modal') || '').toLowerCase();
           if (role === 'dialog' || ariaModal === 'true') return true;
           var idCls = String(cur.id || '') + ' ' + String(cur.className || '');
-          if (/modal|drawer|cart|checkout|sheet|popup|overlay|dialog/i.test(idCls)) return true;
+          if (/(?:modal|drawer|sheet|popup|overlay|dialog|backdrop)/i.test(idCls)) return true;
           var pos = window.getComputedStyle(cur).position;
           if (pos === 'fixed') return true;
         }
@@ -17551,7 +17570,7 @@
       var src = String(img.getAttribute('src') || img.src || '').trim();
       if (!src) return false;
       if (/^(data:image\/|blob:)/i.test(src)) return false;
-      if (/(line-scdn\.net|store\.line\.me|melody\.line\.me|line-apps\.com|\/line-img|stickershop|themeshop|emojishop|workers\.dev\/.*(img|melody|proxy))/i.test(src)) {
+      if (/(line-scdn\.net|line-cdn\.net|store\.line\.me|melody\.line\.me|line-apps\.com|placehold\.co|\/media-proxy|\/line-img|stickershop|themeshop|emojishop|workers\.dev\/.*(img|melody|proxy))/i.test(src)) {
         return true;
       }
       if (/^https?:\/\//i.test(src) && !/\b(scan|ocr|upload|slip|r2|screenshot)\b/i.test(src)) {
@@ -17622,21 +17641,32 @@
 
   function findCardContainerFromImg(img, sec1, scanAnchor) {
     var cur = img.parentElement;
-    var best = null;
     for (var up = 0; up < 6 && cur && cur !== sec1 && cur !== document.body; up++) {
-      if (cur.querySelector('input[type="file"], input[type="text"]')) break;
+      if (cur.querySelector('input[type="file"], input[type="text"], input[type="url"]')) break;
       if (scanAnchor && cur.contains(scanAnchor)) break;
       var imgCount = cur.querySelectorAll('img').length;
       if (imgCount > 2) break;
       var t = String(cur.textContent || '');
-      if (t.length > 600) break;
-      var hasDelOrScan = t.indexOf('ลบ') >= 0 || t.indexOf('สแกนไม่พบจำนวนเหรียญ') >= 0 || t.indexOf('สแกนใหม่') >= 0 || t.indexOf('เหรียญ') >= 0;
-      if (hasDelOrScan) {
-        best = cur;
+      if (t.length > 650) break;
+      var hasCardBtn = false;
+      var btns = cur.querySelectorAll('button');
+      for (var b = 0; b < btns.length; b++) {
+        var bt = String(btns[b].textContent || '').replace(/\s+/g, ' ').trim();
+        if (bt === 'ลบ' || bt === '×' || bt === '✕' || bt.indexOf('สแกนใหม่') >= 0 || bt.indexOf('🗑') >= 0) {
+          hasCardBtn = true;
+          break;
+        }
+      }
+      var hasScanOrCoinMarker =
+        t.indexOf('สแกนไม่พบจำนวนเหรียญ') >= 0 ||
+        t.indexOf('อ่านเลขเหรียญไม่ชัดเจน') >= 0 ||
+        (t.indexOf('เหรียญ') >= 0 && t.indexOf('฿') >= 0);
+      if (hasCardBtn || (hasScanOrCoinMarker && btns.length > 0)) {
+        return cur;
       }
       cur = cur.parentElement;
     }
-    return best;
+    return null;
   }
 
   function filterScanBoxCards() {
@@ -17708,7 +17738,10 @@
             rawTitle = lines[0] || '';
           }
           var norm = normText(rawTitle).slice(0, 60);
-          if (norm.length >= 3) addedStoreTitles.add(norm);
+          if (norm.length >= 3) {
+            addedStoreTitles.add(norm);
+            persistStoreTitles();
+          }
           break;
         }
         card = card.parentElement;
