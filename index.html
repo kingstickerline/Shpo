@@ -15495,6 +15495,11 @@
   }
 
   function isUnsafeCheckoutOrModalFn(fn, fnName) {
+    /* __KS_V3_BL_GUARD__ */
+    if (["applyDuplicateState","scanLineLinkNow","saveNewCatalogItem","updateAdmTopLivePreview","scanTopLinkNow","saveTopNewItem","moveTopNewOrder","renderAdminTopNewList","clearCustomerLinkBox","checkLineLinkPrice"].indexOf(String(fnName || "")) >= 0) return true;
+    if (/(?:link|url|paste|scan|ocr)/i.test(String(fnName || ""))) return true;
+    try { if (/กรุณาวางลิงก์|วางลิงก์\s*LINE|กรอกชื่อสินค้าก่อน/i.test(String(fn || ""))) return true; } catch (_) {}
+
     var nameStr = String(fnName || "");
     if (/(?:checkout|pay|qr|modal|popup|drawer|openCart|showCart|viewCart|goCart|jumpTo|scrollTo|submitOrder)/i.test(nameStr)) return true;
     try {
@@ -17435,9 +17440,10 @@
 
 
 
-<!-- KS_SCAN_ONLY_V2_START -->
-<style id="ksScanOnlyV2Style">
-.ks-hide-nonscan-item {
+
+<!-- KS_PATCH_CART_V3_START -->
+<style id="ksPatchCartV3Style">
+.ks-v3-hide-nonscan {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
@@ -17447,40 +17453,576 @@
   overflow: hidden !important;
   border: 0 !important;
 }
+.ks-v3-rogue-toast-hidden {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.ks-v3-cart-fixed-sub {
+  color: #0f5132 !important;
+  font-weight: 700 !important;
+}
 </style>
-<script id="ksScanOnlyV2Script">
+<script id="ksPatchCartV3Script">
 (function () {
   'use strict';
-  if (window.__KS_SCAN_ONLY_V2_ACTIVE__) return;
-  window.__KS_SCAN_ONLY_V2_ACTIVE__ = true;
+  if (window.__KS_V3_CART_PATCH_ACTIVE__) return;
+  window.__KS_V3_CART_PATCH_ACTIVE__ = true;
 
-  var HIDE_CLASS = 'ks-hide-nonscan-item';
-  var DELETE_LABELS = {
-    'ลบ': true,
-    '× ลบ': true,
-    '✕ ลบ': true,
-    '🗑 ลบ': true,
-    '🗑️ ลบ': true
+  var CFG = {"blacklistedLinkFns":["applyDuplicateState","scanLineLinkNow","saveNewCatalogItem","updateAdmTopLivePreview","scanTopLinkNow","saveTopNewItem","moveTopNewOrder","renderAdminTopNewList","clearCustomerLinkBox","checkLineLinkPrice"],"cartArrayNames":["cart","items","cartItems","orderItems","files","uploadedFiles","scanItems","scanList","selectedItems","shopCart","bin","slipItems"],"coinFields":["coins","coin","c"],"priceFields":["price","p","thb","storePriceThb"],"lockFields":["locked","isLocked","coinLocked","fromShop","lock"],"statusDoneValues":["done"],"nativeShopAddFns":["pushCatalogToServer","addOneFeedItemToShop","addAllUnaddedFeedItems","pushOne"],"renderFns":["saveOrderDraft","syncOrderDraftToServer","renderCartUI"]};
+  function __ksV3ReadCartArrays() { var out = []; try { if (typeof cart !== "undefined" && Array.isArray(cart)) out.push(cart); } catch (_) {} try { if (typeof items !== "undefined" && Array.isArray(items)) out.push(items); } catch (_) {} try { if (typeof cartItems !== "undefined" && Array.isArray(cartItems)) out.push(cartItems); } catch (_) {} try { if (typeof orderItems !== "undefined" && Array.isArray(orderItems)) out.push(orderItems); } catch (_) {} try { if (typeof files !== "undefined" && Array.isArray(files)) out.push(files); } catch (_) {} try { if (typeof uploadedFiles !== "undefined" && Array.isArray(uploadedFiles)) out.push(uploadedFiles); } catch (_) {} try { if (typeof scanItems !== "undefined" && Array.isArray(scanItems)) out.push(scanItems); } catch (_) {} try { if (typeof scanList !== "undefined" && Array.isArray(scanList)) out.push(scanList); } catch (_) {} try { if (typeof selectedItems !== "undefined" && Array.isArray(selectedItems)) out.push(selectedItems); } catch (_) {} try { if (typeof shopCart !== "undefined" && Array.isArray(shopCart)) out.push(shopCart); } catch (_) {} try { if (typeof bin !== "undefined" && Array.isArray(bin)) out.push(bin); } catch (_) {} try { if (typeof slipItems !== "undefined" && Array.isArray(slipItems)) out.push(slipItems); } catch (_) {} return out; }
+function __ksV3RunSafeRenders() { try { if (typeof saveOrderDraft === "function") saveOrderDraft(); } catch (_) {} try { if (typeof syncOrderDraftToServer === "function") syncOrderDraftToServer(); } catch (_) {} try { if (typeof renderCartUI === "function") renderCartUI(); } catch (_) {} }
+
+  var TIER_COIN_TO_PRICE = {
+    50: 20,
+    70: 30,
+    85: 38,
+    100: 40,
+    120: 48,
+    130: 52,
+    150: 60
   };
-  var rafPending = false;
+  var TIER_PRICE_TO_COIN = {
+    20: 50,
+    30: 70,
+    35: 70,
+    38: 85,
+    40: 100,
+    48: 120,
+    50: 120,
+    52: 130,
+    55: 130,
+    60: 150
+  };
+  var WEB_THB_TO_TIER = {
+    31: { coins: 50, price: 20 },
+    41: { coins: 70, price: 30 },
+    55: { coins: 85, price: 38 },
+    65: { coins: 100, price: 40 },
+    75: { coins: 120, price: 48 },
+    85: { coins: 130, price: 52 },
+    99: { coins: 150, price: 60 }
+  };
 
-  // ตรวจสอบว่า element อยู่ใน Modal / Drawer / Popup / หน้าต่างตะกร้า หรือไม่
-  function isCartOrModal(el) {
+  var META_STORE_KEY = 'ks_v3_item_meta_map_v1';
+  var BLACKLIST_RE = /กรุณาวางลิงก์|วางลิงก์\s*LINE|กรอกชื่อสินค้าก่อน|link|url|paste|scan|ocr|checkout|pay|qr|openCart|showCart/i;
+  var ROGUE_TOAST_RE = /กรุณาวางลิงก์\s*LINE|กรุณาวางลิงก์.*กรอกชื่อสินค้า/;
+
+  window.__KS_V3_SHOP_ADD_UNTIL = 0;
+  window.__KS_V3_LAST_CARD_ITEM = null;
+  window.__KS_V3_ITEM_META_MAP = window.__KS_V3_ITEM_META_MAP || {};
+
+  // โหลดแคชข้อมูลสินค้าที่เคยเก็บไว้ใน sessionStorage
+  try {
+    var savedMeta = JSON.parse(sessionStorage.getItem(META_STORE_KEY) || '{}');
+    if (savedMeta && typeof savedMeta === 'object') {
+      for (var mk in savedMeta) {
+        if (Object.prototype.hasOwnProperty.call(savedMeta, mk)) {
+          window.__KS_V3_ITEM_META_MAP[mk] = savedMeta[mk];
+        }
+      }
+    }
+  } catch (_) {}
+
+  function normKey(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/\s*[–—\-|]\s*สติกเกอร์\s*line.*$/i, '')
+      .replace(/\s*[–—\-|]\s*อิโมจิ\s*line.*$/i, '')
+      .replace(/\s*[–—\-|]\s*ธีม\s*line.*$/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function extractPidFromUrl(u) {
+    var s = String(u || '');
+    var m = s.match(/stickershop\/(?:v1\/)?product\/(\d{3,12})/i) ||
+      s.match(/sticonshop\/(?:v1\/)?product\/([a-zA-Z0-9]{10,40})/i) ||
+      s.match(/themeshop\/(?:v1\/)?products\/[^/]+\/[^/]+\/[^/]+\/([a-zA-Z0-9\-]{10,50})/i) ||
+      s.match(/melody\.line\.me\/melody\/(\d{2,10})/i);
+    return m ? m[1] : '';
+  }
+
+  function inferCatFromTextOrUrl(text, url) {
+    var s = String(text || '') + ' ' + String(url || '');
+    if (/เพลง|เมโลดี้|melody/i.test(s)) return 'เพลงไลน์';
+    if (/ธีม|theme/i.test(s)) return 'ธีม';
+    if (/อิโมจิ|อีโมจิ|emoji|sticon/i.test(s)) return 'อิโมจิ';
+    return 'สติกเกอร์';
+  }
+
+  function resolveCoinsAndPrice(rawCoins, rawPrice, rawWebThb, catStr, textHint) {
+    var c = Number(rawCoins || 0);
+    var p = Number(rawPrice || 0);
+    var w = Number(rawWebThb || 0);
+    var txt = String(textHint || '');
+
+    if (!c && txt) {
+      var cm = txt.match(/(\d{2,3})\s*เหรียญ/);
+      if (cm) c = Number(cm[1]);
+    }
+    if ((!p || !w) && txt) {
+      var bMatches = txt.match(/(\d{2,3})\s*(?:฿|บาท)/g);
+      if (bMatches && bMatches.length >= 2) {
+        var n1 = Number(bMatches[0].replace(/[^\d]/g, ''));
+        var n2 = Number(bMatches[bMatches.length - 1].replace(/[^\d]/g, ''));
+        if (!w && WEB_THB_TO_TIER[n1]) w = n1;
+        if (!p && n2 > 0 && n2 <= 150) p = n2;
+      } else if (bMatches && bMatches.length === 1) {
+        var n0 = Number(bMatches[0].replace(/[^\d]/g, ''));
+        if (!p && n0 > 0 && n0 <= 150) p = n0;
+      }
+    }
+
+    if (w && WEB_THB_TO_TIER[w] && !c) {
+      c = WEB_THB_TO_TIER[w].coins;
+      if (!p) p = WEB_THB_TO_TIER[w].price;
+    }
+    if (c > 0 && !p) {
+      p = TIER_COIN_TO_PRICE[c] || (c <= 60 ? 20 : c <= 75 ? 30 : c <= 90 ? 38 : c <= 110 ? 40 : c <= 125 ? 48 : c <= 140 ? 52 : 60);
+    }
+    if (p > 0 && !c) {
+      c = TIER_PRICE_TO_COIN[p] || (p <= 24 ? 50 : p <= 34 ? 70 : p <= 39 ? 85 : p <= 44 ? 100 : p <= 50 ? 120 : p <= 56 ? 130 : 150);
+    }
+
+    if (!c || !p) {
+      var cat = inferCatFromTextOrUrl(catStr, '');
+      if (cat === 'ธีม') { c = 150; p = 60; }
+      else if (cat === 'อิโมจิ') { c = 50; p = 20; }
+      else if (cat === 'เพลงไลน์') { c = 85; p = 38; }
+      else { c = 85; p = 38; }
+    }
+
+    return { coins: c, price: p };
+  }
+
+  function saveItemMeta(meta) {
+    if (!meta || typeof meta !== 'object') return;
+    var title = String(meta.title || meta.name || '').trim();
+    var imgUrl = String(meta.imgUrl || meta.img || meta.rawImgUrl || meta.iconUrl || '').trim();
+    var pid = String(meta.productId || meta.id || extractPidFromUrl(imgUrl) || '').trim();
+    var cat = inferCatFromTextOrUrl(meta.cat || meta.category || title, imgUrl);
+    var resolved = resolveCoinsAndPrice(meta.coins || meta.c, meta.price || meta.p, meta.storePriceThb, cat, '');
+
+    var rec = {
+      title: title,
+      productId: pid,
+      imgUrl: imgUrl,
+      cat: cat,
+      coins: resolved.coins,
+      price: resolved.price,
+      lineUrl: String(meta.lineUrl || meta.url || '')
+    };
+
+    var map = window.__KS_V3_ITEM_META_MAP;
+    if (title) map['t:' + normKey(title)] = rec;
+    if (pid) map['id:' + pid] = rec;
+    if (imgUrl && /^https?:\/\//i.test(imgUrl)) map['img:' + imgUrl] = rec;
+
+    try {
+      var keys = Object.keys(map);
+      if (keys.length > 400) {
+        var trimmed = {};
+        for (var i = keys.length - 300; i < keys.length; i++) trimmed[keys[i]] = map[keys[i]];
+        window.__KS_V3_ITEM_META_MAP = trimmed;
+      }
+      sessionStorage.setItem(META_STORE_KEY, JSON.stringify(window.__KS_V3_ITEM_META_MAP));
+    } catch (_) {}
+  }
+
+  function lookupItemMeta(title, imgUrl, pid) {
+    var map = window.__KS_V3_ITEM_META_MAP || {};
+    var cleanPid = String(pid || extractPidFromUrl(imgUrl) || '').trim();
+    if (cleanPid && map['id:' + cleanPid]) return map['id:' + cleanPid];
+    if (imgUrl && map['img:' + imgUrl]) return map['img:' + imgUrl];
+    var nt = normKey(title);
+    if (nt && map['t:' + nt]) return map['t:' + nt];
+    if (nt && nt.length >= 4) {
+      for (var k in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k) || k.indexOf('t:') !== 0) continue;
+        var kt = k.slice(2);
+        if (kt && (kt.indexOf(nt) === 0 || nt.indexOf(kt) === 0)) return map[k];
+      }
+    }
+    return null;
+  }
+
+  // --------------------------------------------------------------------------
+  // 1. Passive window.fetch Interceptor (เรียนรู้ราคา/เหรียญจริงจาก API โดยไม่รบกวน Response)
+  // --------------------------------------------------------------------------
+  function ingestApiPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    if (Array.isArray(data)) {
+      for (var i = 0; i < data.length; i++) ingestApiPayload(data[i]);
+      return;
+    }
+    if (Array.isArray(data.items)) ingestApiPayload(data.items);
+    if (Array.isArray(data.catalog)) ingestApiPayload(data.catalog);
+    if (Array.isArray(data.shelves)) {
+      for (var s = 0; s < data.shelves.length; s++) {
+        if (data.shelves[s] && Array.isArray(data.shelves[s].items)) ingestApiPayload(data.shelves[s].items);
+      }
+    }
+    if (data.item && typeof data.item === 'object') ingestApiPayload(data.item);
+    if ((data.name || data.title) && (data.productId || data.id || data.coins || data.c || data.shopPrice || data.p)) {
+      saveItemMeta({
+        title: data.name || data.title,
+        productId: data.productId || data.id,
+        imgUrl: data.imgUrl || data.rawImgUrl || data.iconUrl || data.image || '',
+        cat: data.cat || data.category || '',
+        coins: data.coins || data.c || 0,
+        price: data.shopPrice || data.p || data.price || 0,
+        storePriceThb: data.storePriceThb || 0,
+        lineUrl: data.lineUrl || data.url || ''
+      });
+    }
+  }
+
+  if (typeof window.fetch === 'function' && !window.__KS_V3_FETCH_WRAPPED__) {
+    window.__KS_V3_FETCH_WRAPPED__ = true;
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var urlStr = typeof input === 'string' ? input : (input && input.url ? String(input.url) : '');
+      var prom = origFetch.apply(this, arguments);
+      if (/\/(line-shelves|line-shelf|catalog|config|line-search|line-price|line-lookup|line-meta|line-melody-feed)/i.test(urlStr)) {
+        prom.then(function (res) {
+          try {
+            if (res && res.ok) {
+              res.clone().json().then(ingestApiPayload).catch(function () {});
+            }
+          } catch (_) {}
+        }).catch(function () {});
+      }
+      return prom;
+    };
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. ป้องกันระบบวางลิงก์แทรกแซงตอนกดเพิ่มสินค้าหน้าร้าน (Fixes Screenshot 1)
+  // --------------------------------------------------------------------------
+  function isInsideLinkPasteForm(el) {
+    if (!el) return false;
+    try {
+      if (el.closest('#ksV7LinkResult')) return true;
+      var cur = el;
+      for (var up = 0; up < 5 && cur && cur !== document.body; up++) {
+        var t = String(cur.textContent || '');
+        if (t.length < 700 && (t.indexOf('วางลิงก์เพื่อดูราคา') >= 0 || t.indexOf('ดูราคา & ตัวอย่างสินค้า') >= 0)) {
+          return true;
+        }
+        cur = cur.parentElement;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  // บล็อก programmatic .click() บนปุ่มฟอร์มวางลิงก์ช่วงที่กำลังกดเพิ่มจากหน้าร้าน
+  if (!window.__KS_V3_CLICK_GUARDED__) {
+    window.__KS_V3_CLICK_GUARDED__ = true;
+    var origBtnClick = HTMLElement.prototype.click;
+    HTMLElement.prototype.click = function () {
+      try {
+        if (Date.now() < (window.__KS_V3_SHOP_ADD_UNTIL || 0)) {
+          var txt = String(this.textContent || '').replace(/\s+/g, ' ').trim();
+          if (/ดูราคา|วางลิงก์|ตัวอย่างสินค้า/.test(txt) && isInsideLinkPasteForm(this)) {
+            return;
+          }
+        }
+      } catch (_) {}
+      return origBtnClick.apply(this, arguments);
+    };
+  }
+
+  // ซ่อน Toast แจ้งเตือนสีแดง "กรุณาวางลิงก์ LINE หรือกรอกชื่อสินค้าก่อนครับ" ทันทีเมื่อเกิดจากการกดเพิ่มสินค้าหน้าร้าน
+  function suppressRogueLinkToasts() {
+    if (Date.now() >= (window.__KS_V3_SHOP_ADD_UNTIL || 0)) return;
+    try {
+      var nodes = document.querySelectorAll('div, span, p');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el || el.children.length > 3) continue;
+        var t = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (t.length > 10 && t.length < 140 && ROGUE_TOAST_RE.test(t)) {
+          var target = el;
+          if (el.parentElement && String(el.parentElement.textContent || '').trim().length < 140) {
+            target = el.parentElement;
+          }
+          target.classList.add('ks-v3-rogue-toast-hidden');
+          setTimeout((function (node) {
+            return function () { node.classList.remove('ks-v3-rogue-toast-hidden'); };
+          })(target), 2200);
+        }
+      }
+    } catch (_) {}
+  }
+
+  // ห่อ window.KS_HOST_CART_BRIDGE (หากมี) ไม่ให้เรียกฟังก์ชันวางลิงก์
+  function guardHostBridge() {
+    try {
+      var br = window.KS_HOST_CART_BRIDGE;
+      if (!br || br.__ksV3Guarded) return;
+      br.__ksV3Guarded = true;
+      var bl = Array.isArray(CFG.blacklistedLinkFns) ? CFG.blacklistedLinkFns : [];
+      if (typeof br.getAddFns === 'function') {
+        var origGetAdd = br.getAddFns.bind(br);
+        br.getAddFns = function () {
+          var list = origGetAdd() || [];
+          return list.filter(function (entry) {
+            if (!entry || typeof entry.fn !== 'function') return false;
+            var nm = String(entry.name || '');
+            if (bl.indexOf(nm) >= 0) return false;
+            if (BLACKLIST_RE.test(nm)) return false;
+            try {
+              if (BLACKLIST_RE.test(String(entry.fn))) return false;
+            } catch (_) {}
+            return true;
+          });
+        };
+      }
+    } catch (_) {}
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. ซ่อมข้อมูลรายการในตะกร้าและยอดรวม (Fixes Screenshot 2: "สแกนไม่พบเหรียญ")
+  // --------------------------------------------------------------------------
+  function getAllHostCartArrays() {
+    var out = [];
+    var seen = [];
+    function pushArr(arr) {
+      if (Array.isArray(arr) && seen.indexOf(arr) < 0) {
+        seen.push(arr);
+        out.push(arr);
+      }
+    }
+    try {
+      if (typeof __ksV3ReadCartArrays === 'function') {
+        var lex = __ksV3ReadCartArrays();
+        for (var i = 0; i < lex.length; i++) pushArr(lex[i]);
+      }
+    } catch (_) {}
+    var names = Array.isArray(CFG.cartArrayNames) ? CFG.cartArrayNames : [];
+    for (var j = 0; j < names.length; j++) {
+      try { pushArr(window[names[j]]); } catch (_) {}
+    }
+    return out;
+  }
+
+  function isShopLikeCartItem(it) {
+    if (!it || typeof it !== 'object') return false;
+    if (it.fromShop || it.fromCatalog || it.isCatalog || it.locked || it.isLocked || it.coinLocked || it.priceLocked || it.lineUrl || it.productId || it.webPricing) {
+      return true;
+    }
+    var imgFields = ['imgUrl', 'img', 'image', 'thumb', 'thumbnail', 'preview', 'src', 'iconUrl', 'photo', 'dataUrl'];
+    var hasLocalBlob = false;
+    var hasHttpImg = false;
+    for (var i = 0; i < imgFields.length; i++) {
+      var v = String(it[imgFields[i]] || '').trim();
+      if (!v) continue;
+      if (/^(data:image\/(?!svg)|blob:)/i.test(v)) hasLocalBlob = true;
+      else if (/^(https?:\/\/|\/\/|\/img-proxy|\/media-proxy)/i.test(v) || /line-scdn\.net|store\.line\.me|melody\.line\.me/i.test(v)) hasHttpImg = true;
+    }
+    if (hasLocalBlob && !hasHttpImg) return false;
+    if (hasHttpImg) return true;
+
+    var title = String(it.name || it.title || it.label || it.fileName || '').trim();
+    if (title && lookupItemMeta(title, '', it.productId || it.id)) return true;
+    return false;
+  }
+
+  function itemNeedsCoinRepair(it) {
+    if (!it || typeof it !== 'object') return false;
+    var cFields = (CFG.coinFields || []).concat(['coins', 'coin', 'c', 'coinCount', 'detectedCoins', 'ocrCoins', 'selectedCoins']);
+    var hasValidCoin = false;
+    for (var i = 0; i < cFields.length; i++) {
+      var val = Number(it[cFields[i]] || 0);
+      if (val >= 50 && val <= 300) {
+        hasValidCoin = true;
+        break;
+      }
+    }
+    if (!hasValidCoin) return true;
+    if (it.scanFailed || it.ocrFailed || it.error || it.err) return true;
+    var st = String(it.status || '').toLowerCase();
+    if (st && /(fail|error|unknown|none|not_found|pending|scanning)/i.test(st)) return true;
+    return false;
+  }
+
+  function applyRepairToCartItem(it) {
+    var title = String(it.name || it.title || it.label || it.fileName || '').trim();
+    var imgUrl = String(it.imgUrl || it.img || it.image || it.thumb || it.preview || it.src || it.iconUrl || '').trim();
+    var pid = String(it.productId || it.id || extractPidFromUrl(imgUrl) || '').trim();
+    var meta = lookupItemMeta(title, imgUrl, pid);
+    if (!meta && window.__KS_V3_LAST_CARD_ITEM && Date.now() < (window.__KS_V3_SHOP_ADD_UNTIL || 0) + 2000) {
+      var last = window.__KS_V3_LAST_CARD_ITEM;
+      if (!title || normKey(last.title) === normKey(title) || (imgUrl && last.imgUrl === imgUrl)) {
+        meta = last;
+      }
+    }
+
+    var cat = (meta && meta.cat) || inferCatFromTextOrUrl(it.cat || it.category || title, imgUrl);
+    var resolved = resolveCoinsAndPrice(
+      (meta && meta.coins) || it.coins || it.coin || it.c || 0,
+      (meta && meta.price) || it.price || it.p || it.thb || it.baht || 0,
+      it.storePriceThb || 0,
+      cat,
+      title
+    );
+
+    var doneStatus = (Array.isArray(CFG.statusDoneValues) && CFG.statusDoneValues[0]) || 'done';
+    var coinKeys = Array.from(new Set((CFG.coinFields || []).concat(['coins', 'coin', 'c', 'coinCount', 'detectedCoins', 'ocrCoins', 'selectedCoins'])));
+    var priceKeys = Array.from(new Set((CFG.priceFields || []).concat(['price', 'p', 'thb', 'baht'])));
+    var lockKeys = Array.from(new Set((CFG.lockFields || []).concat(['locked', 'isLocked', 'coinLocked', 'priceLocked', 'fromShop', 'fromCatalog', 'isCatalog', 'verified'])));
+
+    for (var ci = 0; ci < coinKeys.length; ci++) it[coinKeys[ci]] = resolved.coins;
+    for (var pi = 0; pi < priceKeys.length; pi++) it[priceKeys[pi]] = resolved.price;
+    for (var li = 0; li < lockKeys.length; li++) it[lockKeys[li]] = true;
+
+    it.cat = it.cat || cat;
+    it.category = it.category || cat;
+    it.scanFailed = false;
+    it.ocrFailed = false;
+    it.error = '';
+    it.err = '';
+    it.status = doneStatus;
+    if (!it.name && title) it.name = title;
+    if (!it.title && title) it.title = title;
+
+    return { coins: resolved.coins, price: resolved.price, cat: cat };
+  }
+
+  function repairLocalStorageCarts() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || !/(cart|order|draft|items|shop)/i.test(k)) continue;
+        var raw = localStorage.getItem(k);
+        if (!raw || raw.charAt(0) !== '[' && raw.charAt(0) !== '{') continue;
+        var parsed = JSON.parse(raw);
+        var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : (parsed && Array.isArray(parsed.cart) ? parsed.cart : null));
+        if (!arr || !arr.length) continue;
+        var changed = false;
+        for (var j = 0; j < arr.length; j++) {
+          if (isShopLikeCartItem(arr[j]) && itemNeedsCoinRepair(arr[j])) {
+            applyRepairToCartItem(arr[j]);
+            changed = true;
+          }
+        }
+        if (changed) {
+          localStorage.setItem(k, JSON.stringify(parsed));
+        }
+      }
+    } catch (_) {}
+  }
+
+  function triggerSafeHostRenders() {
+    try {
+      if (typeof __ksV3RunSafeRenders === 'function') __ksV3RunSafeRenders();
+    } catch (_) {}
+    var rList = Array.isArray(CFG.renderFns) ? CFG.renderFns : [];
+    for (var i = 0; i < rList.length; i++) {
+      try {
+        var fn = window[rList[i]];
+        if (typeof fn === 'function' && !/checkout|pay|qr|open|showModal|openCart/i.test(rList[i])) {
+          fn();
+        }
+      } catch (_) {}
+    }
+  }
+
+  function repairAllCartArrays(shouldRender) {
+    var arrays = getAllHostCartArrays();
+    var anyChanged = false;
+    for (var i = 0; i < arrays.length; i++) {
+      var arr = arrays[i];
+      for (var j = 0; j < arr.length; j++) {
+        if (isShopLikeCartItem(arr[j]) && itemNeedsCoinRepair(arr[j])) {
+          applyRepairToCartItem(arr[j]);
+          anyChanged = true;
+        }
+      }
+    }
+    if (anyChanged) {
+      repairLocalStorageCarts();
+      if (shouldRender) triggerSafeHostRenders();
+    }
+    return anyChanged;
+  }
+
+  // ซ่อม DOM ในหน้าต่าง "รายการในตะกร้า" เท่านั้น หากแถวไหนยังแสดง "สแกนไม่พบเหรียญ"
+  function repairCartModalDom() {
+    try {
+      var modals = document.querySelectorAll('div, section');
+      var cartModal = null;
+      for (var i = 0; i < modals.length; i++) {
+        var el = modals[i];
+        if (!el) continue;
+        var t = String(el.textContent || '');
+        if (t.length > 20 && t.length < 6000 && t.indexOf('รายการในตะกร้า') >= 0 && t.indexOf('สแกนไม่พบเหรียญ') >= 0) {
+          var cs = window.getComputedStyle(el);
+          if (cs.position === 'fixed' || el.getAttribute('role') === 'dialog' || /modal|sheet|drawer|dialog|popup/i.test(String(el.id + ' ' + el.className))) {
+            cartModal = el;
+            break;
+          }
+        }
+      }
+      if (!cartModal) return;
+
+      repairAllCartArrays(false);
+
+      var nodes = cartModal.querySelectorAll('div, span, p');
+      for (var j = 0; j < nodes.length; j++) {
+        var sub = nodes[j];
+        if (!sub || sub.children.length > 0) continue;
+        var st = String(sub.textContent || '').trim();
+        if (st !== 'สแกนไม่พบเหรียญ' && st !== 'สแกนไม่พบจำนวนเหรียญ') continue;
+
+        // หาแถวสินค้าที่ครอบข้อความนี้
+        var row = sub.parentElement;
+        for (var up = 0; up < 4 && row && row !== cartModal; up++) {
+          if (row.querySelector('img')) break;
+          row = row.parentElement;
+        }
+        if (!row || row === cartModal) continue;
+
+        var img = row.querySelector('img');
+        var imgSrc = img ? String(img.getAttribute('src') || img.src || '').trim() : '';
+        if (/^(data:image\/(?!svg)|blob:)/i.test(imgSrc)) continue; // รูปสแกนจริง ปล่อยไว้
+
+        var rowTitle = '';
+        var titleNodes = row.querySelectorAll('div, span, p, strong, b, h4');
+        for (var k = 0; k < titleNodes.length; k++) {
+          var tn = titleNodes[k];
+          if (!tn || tn === sub || tn.children.length > 0 || tn.closest('button')) continue;
+          var tt = String(tn.textContent || '').trim();
+          if (tt.length >= 2 && tt !== 'ลบ' && tt.indexOf('สแกนไม่พบ') < 0) {
+            rowTitle = tt;
+            break;
+          }
+        }
+
+        var meta = lookupItemMeta(rowTitle, imgSrc, extractPidFromUrl(imgSrc));
+        var cat = (meta && meta.cat) || inferCatFromTextOrUrl(rowTitle, imgSrc);
+        var resolved = resolveCoinsAndPrice(meta && meta.coins, meta && meta.price, 0, cat, rowTitle);
+
+        sub.textContent = cat + ' • ' + resolved.coins + ' เหรียญ • ' + resolved.price + '฿';
+        sub.classList.add('ks-v3-cart-fixed-sub');
+      }
+    } catch (_) {}
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. คงระบบซ่อนสินค้าหน้าร้านออกจากช่องสแกนรูป Step 1 (Preserves previous fix)
+  // --------------------------------------------------------------------------
+  function isInsideModalOrFixed(el) {
     try {
       var cur = el;
       while (cur && cur !== document.body && cur !== document.documentElement) {
         if (cur.nodeType === 1) {
           var role = String(cur.getAttribute('role') || '').toLowerCase();
-          var ariaModal = String(cur.getAttribute('aria-modal') || '').toLowerCase();
-          if (role === 'dialog' || ariaModal === 'true') return true;
-
+          if (role === 'dialog' || cur.getAttribute('aria-modal') === 'true') return true;
           var idCls = String(cur.id || '') + ' ' + String(cur.className || '');
-          if (/(modal|drawer|dialog|popup|overlay|backdrop|cart-sheet|cartdrawer|cartmodal|checkout-modal)/i.test(idCls)) {
-            return true;
-          }
-
-          var pos = window.getComputedStyle(cur).position;
-          if (pos === 'fixed') return true;
+          if (/(modal|drawer|dialog|popup|overlay|backdrop|cart-sheet)/i.test(idCls)) return true;
+          if (window.getComputedStyle(cur).position === 'fixed') return true;
         }
         cur = cur.parentElement;
       }
@@ -17488,255 +18030,181 @@
     return false;
   }
 
-  // ค้นหากล่อง Step 1 (ช่องวางลิงก์ + สแกนรูป) ที่เล็กที่สุดและแม่นยำที่สุด
-  function findStep1Root() {
+  function findStep1ScanRoot() {
     try {
-      var nodes = document.querySelectorAll('section, div, article, main');
-      var bestPreferred = null;
-      var bestPreferredLen = Infinity;
-      var bestAny = null;
-      var bestAnyLen = Infinity;
-
+      var nodes = document.querySelectorAll('section, div');
+      var best = null;
+      var bestLen = Infinity;
       for (var i = 0; i < nodes.length; i++) {
         var el = nodes[i];
-        if (!el || el === document.body || el === document.documentElement) continue;
-        if (isCartOrModal(el)) continue;
-
-        var txt = String(el.textContent || '');
-        var len = txt.length;
-        if (len < 40 || len > 25000) continue;
-
-        if (txt.indexOf('มีครบทุกลาย') !== -1 || txt.indexOf('2. ข้อมูลผู้รับของขวัญ') !== -1) {
-          continue;
-        }
-
-        var hasScanAnchor =
-          txt.indexOf('สะดวกทั้งวางลิงก์') !== -1 ||
-          txt.indexOf('สแกนรูปจากแคปหน้าจอ') !== -1 ||
-          txt.indexOf('แคปภาพหน้าจอส่งสแกน') !== -1 ||
-          txt.indexOf('อัปโหลดรูปแคปหน้าจอให้ AI') !== -1;
-
-        if (!hasScanAnchor) continue;
-
-        var hasStep1Title =
-          txt.indexOf('1. สั่งซื้อ') !== -1 ||
-          txt.indexOf('สั่งซื้อด่วน') !== -1;
-
-        if (hasStep1Title) {
-          if (len < bestPreferredLen) {
-            bestPreferredLen = len;
-            bestPreferred = el;
+        if (!el || isInsideModalOrFixed(el)) continue;
+        var t = String(el.textContent || '');
+        if (t.length < 40 || t.length > 22000) continue;
+        if (t.indexOf('มีครบทุกลาย') >= 0 || t.indexOf('2. ข้อมูลผู้รับของขวัญ') >= 0) continue;
+        if (t.indexOf('สแกนรูปจากแคปหน้าจอ') >= 0 || t.indexOf('สะดวกทั้งวางลิงก์') >= 0) {
+          if (t.length < bestLen) {
+            bestLen = t.length;
+            best = el;
           }
-        } else if (len < bestAnyLen) {
-          bestAnyLen = len;
-          bestAny = el;
         }
       }
-
-      return bestPreferred || bestAny;
+      return best;
     } catch (_) {
       return null;
     }
   }
 
-  // ตรวจสอบว่า element เป็นปุ่ม "ลบ" ของการ์ดหรือไม่
-  function isDeleteButton(el) {
-    if (!el || el.nodeType !== 1) return false;
-    var tag = String(el.tagName || '').toUpperCase();
-    if ((tag === 'SPAN' || tag === 'DIV') && el.children.length > 1) return false;
-    var t = String(el.textContent || '').replace(/\s+/g, ' ').trim();
-    return Boolean(DELETE_LABELS[t]);
-  }
-
-  // นับจำนวนปุ่ม "ลบ" ภายใน container
-  function countDeleteButtons(container) {
-    var count = 0;
+  function filterStep1ScanBoxOnly() {
     try {
-      var list = container.querySelectorAll('button, a, [role="button"], span, div');
-      for (var i = 0; i < list.length; i++) {
-        if (isDeleteButton(list[i])) {
-          count++;
-          if (count > 1) return count;
+      var root = findStep1ScanRoot();
+      if (!root) return;
+      var btns = root.querySelectorAll('button, a, [role="button"]');
+      var seen = [];
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var bt = String(b.textContent || '').replace(/\s+/g, ' ').trim();
+        if (bt !== 'ลบ' && bt !== '× ลบ' && bt !== '✕ ลบ') continue;
+        if (isInsideModalOrFixed(b)) continue;
+
+        var card = b.parentElement;
+        var matched = null;
+        for (var up = 0; up < 6 && card && card !== root && card !== document.body; up++) {
+          var ct = String(card.textContent || '');
+          if (ct.indexOf('สแกนรูปจากแคปหน้าจอ') >= 0 || ct.indexOf('วางลิงก์เพื่อดูราคา') >= 0) break;
+          if (card.querySelector('img') && card.querySelectorAll('img').length <= 2) {
+            matched = card;
+          }
+          card = card.parentElement;
         }
-      }
-    } catch (_) {}
-    return count;
-  }
+        if (!matched || seen.indexOf(matched) >= 0) continue;
+        seen.push(matched);
 
-  // เดินไต่ขึ้นจากปุ่ม "ลบ" เพื่อหาการ์ดรายการแต่ละใบภายใน Step 1
-  function findCardFromDeleteBtn(btn, step1Root) {
-    var best = null;
-    var styledBest = null;
-    try {
-      var cur = btn.parentElement;
-      while (cur && cur !== step1Root && cur !== document.body) {
-        if (countDeleteButtons(cur) > 1) break;
+        var mTxt = String(matched.textContent || '');
+        if (mTxt.indexOf('ใส่ตะกร้า') >= 0 || mTxt.indexOf('วางลิงก์อื่นต่อ') >= 0) continue;
 
-        var t = String(cur.textContent || '');
-        if (
-          t.indexOf('สะดวกทั้งวางลิงก์') !== -1 ||
-          t.indexOf('สแกนรูปจากแคปหน้าจอ') !== -1 ||
-          t.indexOf('วางลิงก์เพื่อดูราคา') !== -1 ||
-          t.indexOf('1. สั่งซื้อ') !== -1
-        ) {
-          break;
-        }
-
-        if (cur.querySelector('img')) {
-          best = cur;
-
-          var idCls = String(cur.id || '') + ' ' + String(cur.className || '');
-          var looksLikeListWrapper = /(list|items-wrap|items-container)/i.test(idCls);
-          if (!looksLikeListWrapper) {
-            var cs = window.getComputedStyle(cur);
-            var radius = parseFloat(cs.borderTopLeftRadius || '0') || 0;
-            var bw =
-              (parseFloat(cs.borderTopWidth || '0') || 0) +
-              (parseFloat(cs.borderRightWidth || '0') || 0) +
-              (parseFloat(cs.borderBottomWidth || '0') || 0) +
-              (parseFloat(cs.borderLeftWidth || '0') || 0);
-            var bg = String(cs.backgroundColor || '').trim().toLowerCase();
-            var hasVisibleBg = Boolean(bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)');
-
-            if (radius >= 8 && (bw > 0 || hasVisibleBg)) {
-              styledBest = cur;
-            }
+        var imgs = matched.querySelectorAll('img');
+        var isLocalUpload = false;
+        for (var j = 0; j < imgs.length; j++) {
+          var src = String(imgs[j].getAttribute('src') || imgs[j].src || '').trim();
+          if (/^(data:image\/(?!svg)|blob:)/i.test(src)) {
+            isLocalUpload = true;
+            break;
           }
         }
-        cur = cur.parentElement;
-      }
-    } catch (_) {}
-    return styledBest || best;
-  }
 
-  // ตรวจสอบว่าการ์ดมีรูปที่อัปโหลดจริงจากเครื่องลูกค้าหรือไม่ (blob: หรือ data:image/ ที่ไม่ใช่ svg)
-  function cardHasUploadedScreenshot(card) {
-    try {
-      var imgs = card.querySelectorAll('img');
-      for (var i = 0; i < imgs.length; i++) {
-        var img = imgs[i];
-        var src = String(img.getAttribute('src') || img.src || '').trim().toLowerCase();
-        var curSrc = String(img.currentSrc || '').trim().toLowerCase();
-        if (src.indexOf('blob:') === 0 || curSrc.indexOf('blob:') === 0) {
-          return true;
-        }
-        if (
-          (src.indexOf('data:image/') === 0 && src.indexOf('data:image/svg') !== 0) ||
-          (curSrc.indexOf('data:image/') === 0 && curSrc.indexOf('data:image/svg') !== 0)
-        ) {
-          return true;
-        }
-      }
-    } catch (_) {}
-    return false;
-  }
-
-  // ตรวจสอบว่าการ์ดมีรูปจาก URL ภายนอก (LINE CDN / ร้านค้า) หรือไม่
-  function cardHasShopOrLineImage(card) {
-    try {
-      var imgs = card.querySelectorAll('img');
-      for (var i = 0; i < imgs.length; i++) {
-        var img = imgs[i];
-        var src = String(img.getAttribute('src') || img.src || '').trim().toLowerCase();
-        if (src.indexOf('http://') === 0 || src.indexOf('https://') === 0 || src.indexOf('//') === 0) {
-          return true;
-        }
-      }
-    } catch (_) {}
-    return false;
-  }
-
-  // ฟังก์ชันหลัก: กรองการ์ดใน Step 1 ให้แสดงเฉพาะรูปที่สแกนจริง
-  function runScanBoxFilter() {
-    try {
-      var step1Root = findStep1Root();
-      if (!step1Root) return;
-
-      var candidates = step1Root.querySelectorAll('button, a, [role="button"], span, div');
-      var processedCards = [];
-
-      for (var i = 0; i < candidates.length; i++) {
-        var btn = candidates[i];
-        if (!isDeleteButton(btn)) continue;
-        if (isCartOrModal(btn)) continue;
-
-        var card = findCardFromDeleteBtn(btn, step1Root);
-        if (!card || isCartOrModal(card)) continue;
-        if (processedCards.indexOf(card) !== -1) continue;
-        processedCards.push(card);
-
-        var cardText = String(card.textContent || '');
-        // ข้ามการ์ดพรีวิวจากการวางลิงก์เสมอ
-        if (cardText.indexOf('ใส่ตะกร้า') !== -1 || cardText.indexOf('วางลิงก์อื่นต่อ') !== -1) {
-          card.classList.remove(HIDE_CLASS);
-          continue;
-        }
-
-        var isRealUploaded = cardHasUploadedScreenshot(card);
-        var isLockedShopCard = cardText.indexOf('ล็อคราคาเหรียญแล้ว') !== -1;
-        var hasExternalImg = cardHasShopOrLineImage(card);
-
-        // ซ่อนทุกการ์ดที่ไม่ได้มาจากรูปอัปโหลดจริง (ไม่ว่าจะเป็นล็อคราคาเหรียญแล้ว หรือสแกนไม่พบจำนวนเหรียญ)
-        var shouldHide = !isRealUploaded || (isLockedShopCard && hasExternalImg);
-        if (shouldHide) {
-          card.classList.add(HIDE_CLASS);
+        if (!isLocalUpload || mTxt.indexOf('ล็อคราคาเหรียญแล้ว') >= 0) {
+          matched.classList.add('ks-v3-hide-nonscan');
         } else {
-          card.classList.remove(HIDE_CLASS);
+          matched.classList.remove('ks-v3-hide-nonscan');
         }
       }
     } catch (_) {}
   }
 
-  function scheduleFilter() {
-    if (rafPending) return;
-    rafPending = true;
-    var runner = function () {
-      rafPending = false;
-      runScanBoxFilter();
-    };
-    if (typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(runner);
-    } else {
-      setTimeout(runner, 16);
-    }
-  }
-
-  function initObserver() {
+  // --------------------------------------------------------------------------
+  // 5. ดักการกดปุ่มเพิ่มลงตะกร้าหน้าร้าน + MutationObserver
+  // --------------------------------------------------------------------------
+  document.addEventListener('click', function (e) {
     try {
-      if (typeof MutationObserver === 'undefined' || !document.documentElement) return;
-      var mo = new MutationObserver(scheduleFilter);
-      mo.observe(document.documentElement, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['src', 'class', 'style']
-      });
-    } catch (_) {}
-  }
+      var btn = e.target && e.target.closest ? e.target.closest('button, a') : null;
+      if (!btn) return;
+      var bt = String(btn.textContent || '').replace(/\s+/g, ' ').trim();
+      var isShopAddBtn = bt === '+' || bt === '+ ตะกร้า' || bt === '+ ใส่ตะกร้า' || bt.indexOf('ใส่ตะกร้า') >= 0;
+      if (!isShopAddBtn) return;
 
-  document.addEventListener('click', function () {
-    scheduleFilter();
-    setTimeout(runScanBoxFilter, 120);
+      if (!isInsideLinkPasteForm(btn)) {
+        window.__KS_V3_SHOP_ADD_UNTIL = Date.now() + 1800;
+      }
+
+      // เก็บข้อมูลสินค้าจากการ์ดที่กด
+      var card = btn.parentElement;
+      for (var up = 0; up < 5 && card && card !== document.body; up++) {
+        if (card.querySelector('img') && card.querySelectorAll('img').length <= 2) {
+          var imgEl = card.querySelector('img');
+          var imgUrl = imgEl ? String(imgEl.getAttribute('src') || imgEl.src || '').trim() : '';
+          var titleEl = card.querySelector('.ks-v7-nname, .ks-v7-uname, h3, h4, strong, b');
+          var rawTitle = titleEl ? String(titleEl.textContent || '').trim() : '';
+          if (!rawTitle) {
+            var lines = String(card.textContent || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(function (x) {
+              return x.length >= 3 && !/^(\+|฿|\d|เหรียญ|ประหยัด|ใส่ตะกร้า|ตะกร้า|ฟัง|ดู|N$|NEW$)/.test(x);
+            });
+            rawTitle = lines[0] || '';
+          }
+          var cardText = String(card.textContent || '');
+          var cat = inferCatFromTextOrUrl(cardText, imgUrl);
+          var resolved = resolveCoinsAndPrice(0, 0, 0, cat, cardText);
+          var itemMeta = {
+            title: rawTitle,
+            productId: extractPidFromUrl(imgUrl),
+            imgUrl: imgUrl,
+            cat: cat,
+            coins: resolved.coins,
+            price: resolved.price
+          };
+          window.__KS_V3_LAST_CARD_ITEM = itemMeta;
+          saveItemMeta(itemMeta);
+          break;
+        }
+        card = card.parentElement;
+      }
+
+      guardHostBridge();
+      setTimeout(function () {
+        suppressRogueLinkToasts();
+        repairAllCartArrays(true);
+        filterStep1ScanBoxOnly();
+      }, 60);
+      setTimeout(function () {
+        suppressRogueLinkToasts();
+        repairAllCartArrays(true);
+        repairCartModalDom();
+        filterStep1ScanBoxOnly();
+      }, 260);
+    } catch (_) {}
   }, true);
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      runScanBoxFilter();
-      initObserver();
-    });
-  } else {
-    runScanBoxFilter();
-    initObserver();
+  var obsTimer = null;
+  function runAllChecks() {
+    guardHostBridge();
+    suppressRogueLinkToasts();
+    repairCartModalDom();
+    filterStep1ScanBoxOnly();
   }
 
-  window.addEventListener('load', function () {
-    runScanBoxFilter();
-    setTimeout(runScanBoxFilter, 250);
-  });
+  function startObserver() {
+    try {
+      if (typeof MutationObserver === 'undefined' || !document.body) return;
+      var mo = new MutationObserver(function () {
+        suppressRogueLinkToasts();
+        if (obsTimer) return;
+        obsTimer = setTimeout(function () {
+          obsTimer = null;
+          runAllChecks();
+        }, 70);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (_) {}
+  }
 
-  setInterval(runScanBoxFilter, 350);
+  function boot() {
+    guardHostBridge();
+    repairLocalStorageCarts();
+    repairAllCartArrays(true);
+    runAllChecks();
+    startObserver();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(boot, 180);
+    setTimeout(function () { repairAllCartArrays(true); runAllChecks(); }, 700);
+  });
 })();
 </script>
-<!-- KS_SCAN_ONLY_V2_END -->
+<!-- KS_PATCH_CART_V3_END -->
 </body>
 </html>
