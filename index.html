@@ -185,16 +185,20 @@
   </style>
 
 
-<!-- KS_V833_HEAD_START -->
-<script id="ksV833HeadGuard">
+
+<!-- KS_V840_HEAD_START -->
+<script id="ksV840HeadGuard">
 (function () {
   "use strict";
-  if (window.__KS_V833_HEAD_READY__) return;
-  window.__KS_V833_HEAD_READY__ = true;
+  if (window.__KS_V840_HEAD_READY__) return;
+  window.__KS_V840_HEAD_READY__ = true;
 
   var LOGO_CANDS = ["./logo.jpg", "./logo.png", "./logo.jfif", "./logo.jpeg", "./logo.webp", "./images/logo.jpg", "./images/logo.png"];
   var QR_CANDS = ["./qr.jpg", "./qr.png", "./qr.jfif", "./qr.jpeg", "./promptpay.jpg", "./promptpay.png", "./payment-qr.jpg", "./images/qr.jpg", "./images/qr.png"];
   var PLACEHOLDER_PRODUCT = "https://placehold.co/240x240/F6F1E9/6B4F3B?text=LINE";
+
+  window._ksLogoCandidates = LOGO_CANDS;
+  window._ksQrCandidates = QR_CANDS;
 
   window._ksBuildProductImgFallbacks = function (catKey, pid, rawFallback) {
     var out = [];
@@ -218,7 +222,9 @@
       var hex = cleanPid.replace(/[^a-zA-Z0-9]/g, "");
       if (hex.length >= 6) {
         var base = "https://shop.line-scdn.net/themeshop/v1/products/" + hex.slice(0, 2) + "/" + hex.slice(2, 4) + "/" + hex.slice(4, 6) + "/" + cleanPid;
-        for (var v = 1; v <= 6; v++) addU(base + "/" + v + "/WEBSTORE/icon_198x278.png");
+        for (var v = 1; v <= 6; v++) {
+          addU(base + "/" + v + "/WEBSTORE/icon_198x278.png");
+        }
         addU(base + "/1/WEBSTORE/image_01.png");
         addU(base + "/2/WEBSTORE/image_01.png");
       }
@@ -227,76 +233,72 @@
     return out;
   };
 
-  if (typeof window.onProductImgError !== "function") {
-    window.onProductImgError = function (imgEl) {
-      try {
-        if (!imgEl) return;
-        var catKey = String(imgEl.getAttribute("data-cat-key") || "sticker").toLowerCase();
-        var pid = String(imgEl.getAttribute("data-pid") || "").trim();
-        var rawFallback = String(imgEl.getAttribute("data-raw-img") || "").trim();
-        var list = window._ksBuildProductImgFallbacks(catKey, pid, rawFallback);
-        var cur = String(imgEl.getAttribute("src") || imgEl.src || "").trim();
-        var idx = Number(imgEl.getAttribute("data-img-try") || 0);
-        while (idx < list.length && list[idx] === cur) idx++;
-        if (idx < list.length) {
-          imgEl.setAttribute("data-img-try", String(idx + 1));
-          imgEl.src = list[idx];
-          return;
-        }
+  window.onProductImgError = function (imgEl) {
+    try {
+      if (!imgEl) return;
+      var catKey = String(imgEl.getAttribute("data-cat-key") || "sticker").toLowerCase();
+      var pid = String(imgEl.getAttribute("data-pid") || "").trim();
+      var rawFallback = String(imgEl.getAttribute("data-raw-img") || "").trim();
+      var list = window._ksBuildProductImgFallbacks(catKey, pid, rawFallback);
+      var cur = String(imgEl.getAttribute("src") || imgEl.src || "").trim();
+      var idx = Number(imgEl.getAttribute("data-img-try") || 0);
+      while (idx < list.length && list[idx] === cur) idx++;
+      if (idx < list.length) {
+        imgEl.setAttribute("data-img-try", String(idx + 1));
+        imgEl.src = list[idx];
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.src = PLACEHOLDER_PRODUCT;
+    } catch (_) {
+      if (imgEl) {
         imgEl.onerror = null;
         imgEl.src = PLACEHOLDER_PRODUCT;
-      } catch (_) {
-        if (imgEl) { imgEl.onerror = null; imgEl.src = PLACEHOLDER_PRODUCT; }
       }
-    };
-  }
+    }
+  };
 
-  if (typeof window.onProductImgLoad !== "function") {
-    window.onProductImgLoad = function (imgEl) {
-      try {
-        if (imgEl && imgEl.naturalWidth > 0 && imgEl.naturalWidth <= 2 && imgEl.naturalHeight <= 2) {
-          window.onProductImgError(imgEl);
-        }
-      } catch (_) {}
-    };
-  }
+  window.onProductImgLoad = function (imgEl) {
+    try {
+      if (!imgEl) return;
+      if (imgEl.naturalWidth > 0 && imgEl.naturalWidth <= 2 && imgEl.naturalHeight <= 2) {
+        window.onProductImgError(imgEl);
+      }
+    } catch (_) {}
+  };
 
-  if (typeof window.onShopLogoError !== "function") {
-    window.onShopLogoError = function (imgEl) {
-      try {
-        if (!imgEl) return;
-        var idx = Number(imgEl.getAttribute("data-logo-try") || 0);
-        if (idx < LOGO_CANDS.length) {
-          imgEl.setAttribute("data-logo-try", String(idx + 1));
-          imgEl.src = LOGO_CANDS[idx];
-          return;
-        }
-        imgEl.classList.add("hidden");
-        var fb = document.getElementById("shopLogoFallback");
-        if (fb) fb.classList.remove("hidden");
-      } catch (_) {}
-    };
-  }
+  window.onShopLogoError = function (imgEl) {
+    try {
+      if (!imgEl) return;
+      var idx = Number(imgEl.getAttribute("data-logo-try") || 0);
+      if (idx < LOGO_CANDS.length) {
+        imgEl.setAttribute("data-logo-try", String(idx + 1));
+        imgEl.src = LOGO_CANDS[idx];
+        return;
+      }
+      imgEl.classList.add("hidden");
+      var fb = document.getElementById("shopLogoFallback");
+      if (fb) fb.classList.remove("hidden");
+    } catch (_) {}
+  };
 
-  if (typeof window.onShopQrError !== "function") {
-    window.onShopQrError = function (imgEl) {
-      try {
-        if (!imgEl) return;
-        var idx = Number(imgEl.getAttribute("data-qr-try") || 0);
-        if (idx < QR_CANDS.length) {
-          imgEl.setAttribute("data-qr-try", String(idx + 1));
-          imgEl.src = QR_CANDS[idx];
-          return;
-        }
-        imgEl.classList.add("hidden");
-        var fb = document.getElementById("shopQrFallback");
-        if (fb) fb.classList.remove("hidden");
-      } catch (_) {}
-    };
-  }
+  window.onShopQrError = function (imgEl) {
+    try {
+      if (!imgEl) return;
+      var idx = Number(imgEl.getAttribute("data-qr-try") || 0);
+      if (idx < QR_CANDS.length) {
+        imgEl.setAttribute("data-qr-try", String(idx + 1));
+        imgEl.src = QR_CANDS[idx];
+        return;
+      }
+      imgEl.classList.add("hidden");
+      var fb = document.getElementById("shopQrFallback");
+      if (fb) fb.classList.remove("hidden");
+    } catch (_) {}
+  };
 })();
 </script>
-<!-- KS_V833_HEAD_END -->
+<!-- KS_V840_HEAD_END -->
 </head>
 <body class="min-h-screen">
 
@@ -3222,12 +3224,13 @@
   </script>
 
 
-<!-- KS_V833_BODY_START -->
-<script id="ksV833BodyPatch">
+
+<!-- KS_V840_BODY_START -->
+<script id="ksV840BodyPatch">
 (function () {
   "use strict";
-  if (window.__KS_V833_BODY_PATCH__) return;
-  window.__KS_V833_BODY_PATCH__ = true;
+  if (window.__KS_V840_BODY_PATCH__) return;
+  window.__KS_V840_BODY_PATCH__ = true;
 
   var API_BASE = String(window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LUCKY_STORE_KEY = "ks_v833_lucky_lock";
@@ -3246,6 +3249,15 @@
     95: 150, 99: 150, 100: 150, 105: 150, 109: 150, 115: 150, 119: 150
   };
   var MELODY_PRICE = 38;
+  var SHOP_STATUS = "open"; // "open" | "maintenance" | "closed"
+  var SHOP_STATUS_MSG = "";
+  var NEW_BADGE_LABEL = "ใหม่จริง! ✨";
+  var LAST_LOCKED_QR_AMT = "";
+  var LOCKED_QR_READY = false;
+  var NEW_PRODUCT_IDS = {};
+
+  // เก็บข้อมูลรูปสแกนในหน่วยความจำเพื่อแนบส่งเข้า /order ไปยัง Telegram ครบ 100%
+  window.__KS_V840_SCAN_IMG_MAP__ = window.__KS_V840_SCAN_IMG_MAP__ || {};
 
   var FOREIGN_SCRIPT_RE = /[\u3040-\u30FF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F\u0400-\u04FF\u0600-\u06FF\u0E80-\u0EFF\u1000-\u109F\u1780-\u17FF]/;
   var VN_DIACRITIC_RE = /[ăâđêôơưĂÂĐÊÔƠƯạảấầậẩẫắằặẳẵẹẻẽếềệểễỉịọỏốồộổỗớờợởỡụủứừựửữỳỵỷỹ]/;
@@ -3289,12 +3301,13 @@
   }
 
   function getActiveShopRate(tier) {
+    if (Number(COIN_TO_PRICE[tier]) > 0) return Number(COIN_TO_PRICE[tier]);
     try {
       if (window.LIVE_PRICING && window.LIVE_PRICING.coinToPrice && Number(window.LIVE_PRICING.coinToPrice[tier]) > 0) {
         return Number(window.LIVE_PRICING.coinToPrice[tier]);
       }
     } catch (_) {}
-    return Number(COIN_TO_PRICE[tier] || 20);
+    return 20;
   }
 
   function extractLineShareUrl(rawText) {
@@ -3304,6 +3317,19 @@
     var bare = s.match(/(?:store\.line\.me|line\.me|lin\.ee)\/[^\s"<>]+/i);
     if (bare && bare[0]) return "https://" + bare[0].replace(/[).,;]+$/, "");
     return s;
+  }
+
+  function dataUrlToBlobClient(dataUrl) {
+    try {
+      var m = String(dataUrl || "").trim().match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=\r\n]+)$/);
+      if (!m || typeof atob !== "function" || typeof Blob === "undefined") return null;
+      var bin = atob(m[2].replace(/\s+/g, ""));
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: m[1] });
+    } catch (_) {
+      return null;
+    }
   }
 
   // คำนวณราคาคู่ขนาน: รองรับทั้งราคาเว็บสโตร์ (THB/USD/SGD/JPY/TWD) และเหรียญ/ราคาในแอป LINE
@@ -3392,7 +3418,6 @@
       };
     }
 
-    // จับคู่เลขเหรียญ + ราคาประมาณในแอป LINE เช่น "100 (ราว 70 บาท)", "120 (ราว 85 บาท)", "85 (ประมาณ 59 บาท)"
     var pairRules = [
       { c: 150, re: /\b150\b[^0-9]{0,20}\b(?:105|99)\b|\b(?:ราว|ประมาณ)\s*(?:105|109)\s*(?:บาท|THB|฿)?/i },
       { c: 130, re: /\b130\b[^0-9]{0,20}\b(?:91|85)\b|\b(?:ราว|ประมาณ)\s*(?:91|90)\s*(?:บาท|THB|฿)?/i },
@@ -3416,7 +3441,6 @@
       }
     }
 
-    // จับราคาหน้าเว็บสโตร์ไทย (THB / ฿)
     var thbM = txt.match(/(?:THB|฿)\s*(\d{2,3})|(\d{2,3})\s*(?:THB|฿|บาท)/i);
     if (thbM && !/ราว|ประมาณ/.test(txt)) {
       var tv = Number(thbM[1] || thbM[2]);
@@ -3433,7 +3457,6 @@
       }
     }
 
-    // จับตัวเลขเหรียญพร้อมคำว่า "เหรียญ" หรือ "coins"
     var coinM = txt.match(/\b(150|130|120|100|85|70|50)\s*(?:เหรียญ|coins?\b)/i);
     if (coinM) {
       var c3 = Number(coinM[1]);
@@ -3446,17 +3469,12 @@
         label: c3 + " เหรียญ"
       };
     }
-
     return null;
   }
 
-  // จัดการ Device ID และสิทธิ์กล่องสุ่มรายวัน (LocalStorage + Cookie กันรีเว็บสุ่มซ้ำ)
   function getThaiDateStr() {
-    try {
-      return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
-    } catch (_) {
-      return new Date().toISOString().slice(0, 10);
-    }
+    try { return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10); }
+    catch (_) { return new Date().toISOString().slice(0, 10); }
   }
 
   function getOrCreateDeviceId() {
@@ -3484,8 +3502,7 @@
         if (m) rec = JSON.parse(decodeURIComponent(m[1]));
       } catch (_) {}
     }
-    if (rec && rec.date === today && rec.code) return rec;
-    return null;
+    return (rec && rec.date === today && rec.code) ? rec : null;
   }
 
   function saveLocalLuckyLock(code, discount, lineId) {
@@ -3500,14 +3517,107 @@
     return rec;
   }
 
-  // ดัก window.fetch เพื่อกรองสินค้าต่างชาติ + ซิงก์ราคาจริง + ล็อกกล่องสุ่ม
-  if (typeof window.fetch === "function" && !window.__KS_V833_FETCH_WRAPPED__) {
-    window.__KS_V833_FETCH_WRAPPED__ = true;
+  // บังคับแนบรูปสแกน + รูปสลิป + รูป QR ผู้รับ เข้า POST /order ก่อนส่งถึง Worker
+  function enrichOrderRequestBeforeSend(init) {
+    try {
+      if (!init || !init.body) return init;
+      if (typeof FormData !== "undefined" && init.body instanceof FormData) {
+        var fd = init.body;
+        var hasSlipField = false;
+        var hasQrField = false;
+        var existingScanCount = 0;
+        fd.forEach(function (v, k) {
+          var kl = String(k || "").toLowerCase();
+          if (/slip|receipt|payment/.test(kl) && v) hasSlipField = true;
+          if (/qr|recipient_qr/.test(kl) && v) hasQrField = true;
+          if (/^scan_/.test(kl) && v) existingScanCount++;
+        });
+
+        if (!hasSlipField && window.app) {
+          if (window.app.slipFile) fd.append("slip", window.app.slipFile, window.app.slipFile.name || "slip.jpg");
+          else if (window.app.slipDataUrl) {
+            var sb = dataUrlToBlobClient(window.app.slipDataUrl);
+            if (sb) fd.append("slip", sb, "slip.jpg");
+          }
+        }
+        if (!hasQrField && window.app) {
+          if (window.app.recipientQrFile) fd.append("recipient_qr", window.app.recipientQrFile, window.app.recipientQrFile.name || "recipient_qr.jpg");
+          else if (window.app.recipientQrDataUrl) {
+            var qb = dataUrlToBlobClient(window.app.recipientQrDataUrl);
+            if (qb) fd.append("recipient_qr", qb, "recipient_qr.jpg");
+          }
+        }
+
+        var rawItems = fd.get("items") || fd.get("cart");
+        var arr = [];
+        try { if (rawItems) arr = JSON.parse(String(rawItems)); } catch (_) {}
+        if (!arr.length && window.app && Array.isArray(window.app.cart)) arr = window.app.cart;
+
+        if (Array.isArray(arr) && arr.length) {
+          var scanNum = existingScanCount;
+          for (var i = 0; i < arr.length; i++) {
+            var it = arr[i];
+            if (!it) continue;
+            var sid = String(it.id || it.productId || "");
+            var dataUrl = (typeof it.imgUrl === "string" && it.imgUrl.indexOf("data:image/") === 0)
+              ? it.imgUrl
+              : (window.__KS_V840_SCAN_IMG_MAP__[sid] || "");
+            if (dataUrl && scanNum < 6) {
+              var b = dataUrlToBlobClient(dataUrl);
+              if (b) {
+                scanNum++;
+                fd.append("scan_" + scanNum, b, "scan_item_" + scanNum + ".jpg");
+              }
+            }
+          }
+        }
+        return init;
+      }
+
+      if (typeof init.body === "string" && init.body.trim().charAt(0) === "{") {
+        var bodyObj = JSON.parse(init.body);
+        if (window.app) {
+          if (!bodyObj.slipDataUrl && window.app.slipDataUrl) bodyObj.slipDataUrl = window.app.slipDataUrl;
+          if (!bodyObj.recipientQrDataUrl && window.app.recipientQrDataUrl) bodyObj.recipientQrDataUrl = window.app.recipientQrDataUrl;
+        }
+        var itemsList = Array.isArray(bodyObj.items) ? bodyObj.items : (Array.isArray(bodyObj.cart) ? bodyObj.cart : []);
+        for (var j = 0; j < itemsList.length; j++) {
+          var x = itemsList[j];
+          var xid = String((x && (x.id || x.productId)) || "");
+          if (x && (!x.imgUrl || String(x.imgUrl).indexOf("data:image/") !== 0) && window.__KS_V840_SCAN_IMG_MAP__[xid]) {
+            x.imgUrl = window.__KS_V840_SCAN_IMG_MAP__[xid];
+          }
+        }
+        return Object.assign({}, init, { body: JSON.stringify(bodyObj) });
+      }
+    } catch (_) {}
+    return init;
+  }
+
+  // ดัก window.fetch เพื่อกรองสินค้าต่างชาติ + ซิงก์ราคา + แนบรูปออเดอร์ + ล็อกกล่องสุ่ม
+  if (typeof window.fetch === "function" && !window.__KS_V840_FETCH_WRAPPED__) {
+    window.__KS_V840_FETCH_WRAPPED__ = true;
     var origFetch = window.fetch.bind(window);
+    window.__ksV840RawFetch = origFetch;
+
     window.fetch = async function (input, init) {
       var urlStr = typeof input === "string" ? input : (input && input.url ? String(input.url) : "");
+      var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
 
-      // แปลงข้อความแชร์ LINE ที่วางใน /line-lookup ให้เหลือเฉพาะ URL สะอาด
+      if (method === "POST" && /\/order(?:\?|$)/i.test(urlStr)) {
+        if (SHOP_STATUS === "closed" || SHOP_STATUS === "maintenance") {
+          var errMsg = SHOP_STATUS === "maintenance"
+            ? "ขออภัย ร้านกำลังปรับปรุงระบบชั่วคราว ยังไม่สามารถส่งออเดอร์ได้ครับ"
+            : "ขออภัย ร้านปิดให้บริการชั่วคราว กรุณารอเปิดร้านก่อนทำรายการนะครับ";
+          if (typeof window.showToast === "function") window.showToast("⚠️ " + errMsg);
+          return new Response(JSON.stringify({ ok: false, error: errMsg }), {
+            status: 503,
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+          });
+        }
+        init = enrichOrderRequestBeforeSend(init);
+      }
+
       if (/\/line-lookup/i.test(urlStr)) {
         try {
           var uObj = new URL(urlStr, window.location.origin);
@@ -3521,7 +3631,6 @@
         } catch (_) {}
       }
 
-      // แนบ deviceId ให้คำขอกล่องสุ่มเสมอ
       if (/\/(?:v7\/)?lucky-(?:spin|status)/i.test(urlStr)) {
         try {
           var devId = getOrCreateDeviceId();
@@ -3540,7 +3649,6 @@
       var res = await origFetch(input, init);
       if (!res || !res.ok) return res;
 
-      // อัปเดตเรทราคาจาก /config
       if (/\/config(?:\?|$)/i.test(urlStr)) {
         try {
           var cfg = await res.clone().json();
@@ -3554,7 +3662,6 @@
         return res;
       }
 
-      // ก) กรองสินค้าต่างชาติออกจาก /line-bestsellers + จัดเรียงลายไทยขึ้นก่อน
       if (/\/line-bestsellers/i.test(urlStr)) {
         try {
           var d = await res.clone().json();
@@ -3587,28 +3694,35 @@
         } catch (_) {}
       }
 
-      // ก2) ล็อคและซิงก์ราคาจริงใน /line-search และ /line-shelf (สินค้ามาใหม่ล่าสุด) ให้ตรง 100%
       if (/\/(?:line-search|line-shelf)/i.test(urlStr)) {
         try {
           var sd = await res.clone().json();
+          var isShelf = /\/line-shelf/i.test(urlStr);
+          if (sd && sd.newBadgeLabel) NEW_BADGE_LABEL = String(sd.newBadgeLabel);
           if (sd && Array.isArray(sd.items)) {
             var sCat = /theme/i.test(urlStr) ? "theme" : (/emoji/i.test(urlStr) ? "emoji" : "sticker");
             sd.items = sd.items.map(function (it) {
               if (!it) return it;
               var cKey = /theme|ธีม/i.test(String(it.cat || it.lineUrl || sCat)) ? "theme" : (/emoji|sticon|อิโมจิ/i.test(String(it.cat || it.lineUrl || sCat)) ? "emoji" : "sticker");
               var pr = resolveDualLinePrice(it, cKey);
+              if (isShelf && (it.productId || it.id)) {
+                NEW_PRODUCT_IDS[String(it.productId || it.id)] = String(it.newBadgeText || NEW_BADGE_LABEL || "ใหม่จริง! ✨");
+              }
               return Object.assign({}, it, {
                 c: pr.c, coins: pr.c, p: pr.p, price: pr.p,
                 storePriceThb: pr.web, web: pr.web, appThb: pr.appThb,
+                isNewBadge: isShelf ? true : Boolean(it.isNewBadge),
+                realNewFlag: isShelf ? true : Boolean(it.realNewFlag),
+                newBadgeText: isShelf ? String(it.newBadgeText || NEW_BADGE_LABEL) : (it.newBadgeText || ""),
                 priceVerified: Boolean(it.priceVerified || pr.priceVerified)
               });
             });
+            if (isShelf) setTimeout(injectNewRealBadges, 140);
             return new Response(JSON.stringify(sd), { status: res.status, headers: { "Content-Type": "application/json; charset=utf-8" } });
           }
         } catch (_) {}
       }
 
-      // ข) ซิงก์ราคาจาก /line-lookup (เช็ก /line-price ซ้ำหากยังไม่ยืนยันราคา)
       if (/\/line-lookup/i.test(urlStr)) {
         try {
           var lk = await res.clone().json();
@@ -3642,7 +3756,6 @@
         } catch (_) {}
       }
 
-      // ค) บันทึกผลกล่องสุ่มลงเครื่องทันที (กันรีเว็บสุ่มซ้ำ)
       if (/\/(?:v7\/)?lucky-(?:spin|status)/i.test(urlStr)) {
         try {
           var lj = await res.clone().json();
@@ -3656,9 +3769,176 @@
     };
   }
 
-  // =========================================================================
-  // OCR สแกนรูปแคปหน้าจออัตโนมัติ + ล็อคราคาห้ามลูกค้าแก้ไข (เอาช่อง Dropdown ออก 100%)
-  // =========================================================================
+  // ซิงก์สถานะร้าน เปิด/ปรับปรุง/ปิดร้าน + เรทเหรียญสดจาก Worker v8.4.0
+  function renderShopStatusUi() {
+    try {
+      if (!document || !document.body) return;
+      var oldBanner = document.getElementById("ksV840ShopStatusBanner");
+      var oldOverlay = document.getElementById("ksV840ShopStatusOverlay");
+      if (SHOP_STATUS === "open") {
+        if (oldBanner) oldBanner.remove();
+        if (oldOverlay) oldOverlay.remove();
+        return;
+      }
+
+      var isMaint = SHOP_STATUS === "maintenance";
+      var title = isMaint ? "🛠️ กำลังปรับปรุงระบบชั่วคราว" : "🔴 ร้านปิดให้บริการชั่วคราว";
+      var desc = SHOP_STATUS_MSG || (isMaint
+        ? "แอดมินกำลังอัปเดตระบบให้ดียิ่งขึ้น จะกลับมาเปิดรับออเดอร์ในอีกสักครู่ครับ"
+        : "ขณะนี้นอกเวลาทำการหรือร้านพักชั่วคราว คุณสามารถเลือกดูสินค้าไว้ก่อนได้ แต่ยังงดรับการโอนเงินชั่วคราวครับ");
+
+      if (!oldBanner) {
+        oldBanner = document.createElement("div");
+        oldBanner.id = "ksV840ShopStatusBanner";
+        oldBanner.style.cssText = "position:sticky;top:0;z-index:9990;padding:8px 14px;text-align:center;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;" +
+          (isMaint ? "background:#FEF7E6;color:#92400E;border-bottom:2px solid #F59E0B;" : "background:#FDF2F2;color:#991B1B;border-bottom:2px solid #DC2626;");
+        oldBanner.textContent = title + " — " + desc;
+        document.body.insertBefore(oldBanner, document.body.firstChild);
+      }
+
+      if (!oldOverlay && !window.__KS_V840_DISMISSED_STATUS__) {
+        oldOverlay = document.createElement("div");
+        oldOverlay.id = "ksV840ShopStatusOverlay";
+        oldOverlay.style.cssText = "position:fixed;inset:0;z-index:99990;background:rgba(28,25,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
+        oldOverlay.innerHTML =
+          '<div style="width:100%;max-width:380px;background:#FFFDF9;border:2px solid #D5BC94;border-radius:24px;padding:24px;text-align:center;font-family:Prompt,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
+            '<div style="font-size:44px;line-height:1;">' + (isMaint ? "🛠️" : "🔴") + '</div>' +
+            '<h2 style="margin:12px 0 6px;font-size:18px;font-weight:800;color:#382B22;">' + escHtml(title) + '</h2>' +
+            '<p style="margin:0 0 16px;font-size:13px;color:#6B5A4C;line-height:1.55;">' + escHtml(desc) + '</p>' +
+            '<button type="button" id="ksV840BrowseOnlyBtn" style="width:100%;border:none;background:#6B4F3B;color:#FFFDF9;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer;">👀 ขอเข้าดูสินค้าก่อน (งดรับโอนชั่วคราว)</button>' +
+          '</div>';
+        document.body.appendChild(oldOverlay);
+        var btn = document.getElementById("ksV840BrowseOnlyBtn");
+        if (btn) btn.onclick = function () {
+          window.__KS_V840_DISMISSED_STATUS__ = true;
+          oldOverlay.remove();
+        };
+      }
+    } catch (_) {}
+  }
+
+  function syncShopStatusAndRates() {
+    var fetcher = window.__ksV840RawFetch || window.fetch;
+    if (typeof fetcher !== "function") return;
+    fetcher(API_BASE + "/v7/shop-status")
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        SHOP_STATUS = String(d.shopStatus || "open");
+        SHOP_STATUS_MSG = String(d.statusMessage || "");
+        LOCKED_QR_READY = Boolean(d.lockedQrReady);
+        if (d.newBadgeLabel) NEW_BADGE_LABEL = String(d.newBadgeLabel);
+
+        if (d.pricing && typeof d.pricing === "object") {
+          [50, 70, 85, 100, 120, 130, 150].forEach(function (c) {
+            var v = Number(d.pricing["c" + c] || 0);
+            if (v > 0) {
+              COIN_TO_PRICE[c] = v;
+              if (window.LIVE_PRICING && window.LIVE_PRICING.coinToPrice) window.LIVE_PRICING.coinToPrice[c] = v;
+            }
+          });
+          if (Number(d.pricing.melody) > 0) {
+            MELODY_PRICE = Number(d.pricing.melody);
+            if (window.LIVE_PRICING) window.LIVE_PRICING.melodyPrice = MELODY_PRICE;
+          }
+          if (typeof window.renderRateRail === "function") {
+            try { window.renderRateRail(); } catch (_) {}
+          }
+        }
+        renderShopStatusUi();
+        injectNewRealBadges();
+      })
+      .catch(function () {});
+  }
+
+  // ระบบ QR พร้อมเพย์ล็อคยอดโอนอัตโนมัติในหน้าชำระเงิน (EMVCo Dynamic QR)
+  function getCurrentCheckoutPayAmount() {
+    try {
+      var el = document.getElementById("s2PayAmount") || document.getElementById("s1NetTotal") || document.getElementById("modalTotalTxt");
+      if (el) {
+        var m = String(el.textContent || "").replace(/,/g, "").match(/(\d+(?:\.\d{1,2})?)/);
+        if (m && Number(m[1]) > 0) return Number(m[1]);
+      }
+      if (typeof window.getCartTotals === "function") {
+        var t = window.getCartTotals();
+        if (t && Number(t.net) > 0) return Number(t.net);
+      }
+    } catch (_) {}
+    return 0;
+  }
+
+  function syncLockedPromptPayQr() {
+    try {
+      if (!LOCKED_QR_READY) return;
+      var qrImg = document.getElementById("shopQrImg");
+      var step2 = document.getElementById("coStep2");
+      if (!qrImg) return;
+      if (step2 && step2.classList.contains("hidden")) return;
+
+      var amt = getCurrentCheckoutPayAmount();
+      if (!(amt > 0)) return;
+      var amtKey = amt.toFixed(2);
+      if (LAST_LOCKED_QR_AMT === amtKey && qrImg.getAttribute("data-ks-v840-locked") === amtKey) return;
+      LAST_LOCKED_QR_AMT = amtKey;
+
+      var fetcher = window.__ksV840RawFetch || window.fetch;
+      if (typeof fetcher !== "function") return;
+      fetcher(API_BASE + "/v7/promptpay-qr?amount=" + encodeURIComponent(amtKey))
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.ok || !d.qrImgUrl) return;
+          qrImg.src = d.qrImgUrl;
+          qrImg.setAttribute("data-ks-v840-locked", amtKey);
+          qrImg.classList.remove("hidden");
+          var fb = document.getElementById("shopQrFallback");
+          if (fb) fb.classList.add("hidden");
+
+          var badge = document.getElementById("ksV840LockedQrBadge");
+          if (!badge && qrImg.parentNode) {
+            badge = document.createElement("div");
+            badge.id = "ksV840LockedQrBadge";
+            badge.style.cssText = "margin-bottom:6px;padding:5px 10px;border-radius:10px;background:#EEF3EC;border:1px solid #3E5C3A;color:#2F472C;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;";
+            qrImg.parentNode.insertBefore(badge, qrImg);
+          }
+          if (badge) {
+            badge.textContent = "🔒 ล็อคยอดโอน " + d.amount + " บาท อัตโนมัติ (สแกนจ่ายได้ทุกธนาคาร)";
+          }
+        })
+        .catch(function () {});
+    } catch (_) {}
+  }
+
+  // ติดป้าย "ใหม่จริง! ✨" เด่นชัดบนการ์ดสินค้ามาใหม่ล่าสุดทุกชุด
+  function injectNewRealBadges() {
+    try {
+      if (!document || typeof document.querySelectorAll !== "function") return;
+      var isNewTabActive = Boolean(window.app && window.app.feedTab === "new");
+      var imgs = document.querySelectorAll("img[data-pid]");
+      for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i];
+        var pid = String(im.getAttribute("data-pid") || "").trim();
+        var badgeText = NEW_PRODUCT_IDS[pid] || (isNewTabActive && im.closest("#activeFeedGrid") ? NEW_BADGE_LABEL : "");
+        var wrap = im.parentElement;
+        if (!wrap) continue;
+        var existing = wrap.querySelector("[data-ks-v840-newbadge='1']");
+        if (badgeText) {
+          if (!existing) {
+            var sp = document.createElement("span");
+            sp.setAttribute("data-ks-v840-newbadge", "1");
+            sp.style.cssText = "position:absolute;top:5px;right:5px;z-index:4;background:linear-gradient(135deg,#DC2626,#B44B28);color:#FEF08A;border:1px solid #F5DEB3;border-radius:999px;padding:2px 7px;font-family:Prompt,sans-serif;font-size:9.5px;font-weight:800;box-shadow:0 2px 8px rgba(180,75,40,0.35);pointer-events:none;";
+            sp.textContent = badgeText;
+            wrap.appendChild(sp);
+          } else if (existing.textContent !== badgeText) {
+            existing.textContent = badgeText;
+          }
+        } else if (existing) {
+          existing.remove();
+        }
+      }
+    } catch (_) {}
+  }
+
+  // OCR สแกนรูปแคปหน้าจออัตโนมัติ + ล็อคราคาห้ามแก้ไข + เก็บรูปส่งเข้า Telegram
   var tessPromise = null;
   function loadTesseract() {
     if (window.Tesseract && typeof window.Tesseract.recognize === "function") return Promise.resolve(window.Tesseract);
@@ -3736,7 +4016,7 @@
             '<div class="font-head font-black text-[18px] text-[#B44B28] shrink-0">' + det.p + '฿</div>' +
           '</div>' +
           '<button type="button" onclick="window.__ksV833AddScanToCart(' + idx + ')" class="w-full rounded-xl bg-[#6B4F3B] hover:bg-[#563E2E] text-[#FFFDF9] font-head font-extrabold text-[12.5px] py-2.5 px-3 cursor-pointer">' +
-            '🔒 ล็อคราคา ' + det.p + '฿ &amp; เพิ่มลงตะกร้า' +
+            '🔒 ล็อคราคา ' + det.p + '฿ &amp; เพิ่มลงตะกร้า (ส่งรูปเข้าแอดมินอัตโนมัติ)' +
           '</button>';
       } else {
         bodyHtml =
@@ -3777,13 +4057,8 @@
         var text2 = (res2 && res2.data && res2.data.text) ? String(res2.data.text) : "";
         detected = parseOcrLinePrice(text2);
       }
-      if (detected) {
-        item.detected = detected;
-        item.status = "locked";
-      } else {
-        item.detected = null;
-        item.status = "failed";
-      }
+      if (detected) { item.detected = detected; item.status = "locked"; }
+      else { item.detected = null; item.status = "failed"; }
     } catch (_) {
       item.detected = null;
       item.status = "failed";
@@ -3791,23 +4066,19 @@
     renderLockedOcrList();
   }
 
-  window.__ksV833RemoveScan = function (idx) {
-    ocrScanQueue.splice(idx, 1);
-    renderLockedOcrList();
-  };
-
-  window.__ksV833RetryScan = function (idx) {
-    var it = ocrScanQueue[idx];
-    if (it) runOcrOnScanItem(it, true);
-  };
+  window.__ksV833RemoveScan = function (idx) { ocrScanQueue.splice(idx, 1); renderLockedOcrList(); };
+  window.__ksV833RetryScan = function (idx) { var it = ocrScanQueue[idx]; if (it) runOcrOnScanItem(it, true); };
 
   window.__ksV833AddScanToCart = function (idx) {
     var it = ocrScanQueue[idx];
     if (!it || it.status !== "locked" || !it.detected) return;
     var det = it.detected;
+    var scanId = "scan_" + Date.now() + "_" + idx;
+    window.__KS_V840_SCAN_IMG_MAP__[scanId] = it.dataUrl;
+
     var prod = {
-      id: "scan_" + Date.now() + "_" + idx,
-      productId: "scan_" + Date.now() + "_" + idx,
+      id: scanId,
+      productId: scanId,
       name: (det.catKey === "melody" ? "เพลง LINE Melody (สแกนรูป)" : ("รายการสแกนรูป (" + det.c + " เหรียญ)")),
       cat: det.cat,
       catKey: det.catKey,
@@ -3822,9 +4093,8 @@
       priceVerified: true,
       priceLocked: true
     };
-    if (typeof window.addToCart === "function") {
-      window.addToCart(prod);
-    } else if (window.app && Array.isArray(window.app.cart)) {
+    if (typeof window.addToCart === "function") window.addToCart(prod);
+    else if (window.app && Array.isArray(window.app.cart)) {
       window.app.cart.push(prod);
       if (typeof window.syncCartUi === "function") window.syncCartUi();
     }
@@ -3835,7 +4105,6 @@
     }
   };
 
-  // ผูกระบบ OCR แทนตัวเลือก Dropdown เก่าเมื่อเลือกรูปสแกน
   window.onScanImagesPicked = function (inputEl) {
     var files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
     if (!files.length) return;
@@ -3857,7 +4126,6 @@
     try { inputEl.value = ""; } catch (_) {}
   };
 
-  // คืนค่าล็อกกล่องสุ่มรายวันทันทีที่เปิดหน้าเว็บ (กันลูกค้ารีเฟรชเว็บสุ่มใหม่)
   function restoreLuckyLockUi() {
     var lock = readLocalLuckyLock();
     if (!lock) return;
@@ -3872,20 +4140,35 @@
     } catch (_) {}
   }
 
-  // ส่งออกฟังก์ชันสำหรับ Self-Test
-  window.__KS_V833_UTILS__ = {
+  var booted = false;
+  function bootV840() {
+    if (booted) return;
+    booted = true;
+    restoreLuckyLockUi();
+    syncShopStatusAndRates();
+    setTimeout(injectNewRealBadges, 500);
+    if (typeof setInterval === "function") {
+      setInterval(function () {
+        syncLockedPromptPayQr();
+        injectNewRealBadges();
+      }, 900);
+    }
+  }
+
+  window.__KS_V840_UTILS__ = {
     isThaiMarketItem: isThaiMarketItem,
     resolveDualLinePrice: resolveDualLinePrice,
     parseOcrLinePrice: parseOcrLinePrice,
-    extractLineShareUrl: extractLineShareUrl
+    extractLineShareUrl: extractLineShareUrl,
+    enrichOrderRequestBeforeSend: enrichOrderRequestBeforeSend
   };
 
   if (typeof window.addEventListener === "function") {
-    window.addEventListener("DOMContentLoaded", restoreLuckyLockUi);
-    window.addEventListener("load", restoreLuckyLockUi);
+    window.addEventListener("DOMContentLoaded", bootV840);
+    window.addEventListener("load", bootV840);
   }
 })();
 </script>
-<!-- KS_V833_BODY_END -->
+<!-- KS_V840_BODY_END -->
 </body>
 </html>
