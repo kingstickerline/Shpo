@@ -15905,29 +15905,11 @@
     syncNativeShelvesAndDedupeRecommended(state.newShelfItems);
   }
 
+  /* __KS_V795_CLEAN_NEW_CFG__ */
   var NEW_SHELF_MODE_CFG = {
-    sticker: {
-      tabs: [
-        { key: "sticker_new", label: "ทางการมาใหม่" },
-        { key: "sticker_creators_new", label: "ครีเอเตอร์ไทยมาใหม่" }
-      ]
-    },
-    emoji: {
-      tabs: [
-        { key: "emoji_new", label: "อิโมจิมาใหม่ล่าสุด" }
-      ]
-    },
-    theme: {
-      tabs: [
-        { key: "theme_official_new", label: "ธีมทางการใหม่ล่าสุด" },
-        { key: "theme_creators_new", label: "ครีเอเตอร์ธีมมาใหม่" }
-      ]
-    },
-    melody: {
-      tabs: [
-        { key: "melody_new", label: "เพลงไลน์มาใหม่ล่าสุด" }
-      ]
-    }
+    sticker: { tabs: [{ key: "sticker_new", label: "สติกเกอร์มาใหม่ล่าสุด" }] },
+    emoji: { tabs: [{ key: "emoji_new", label: "อิโมจิมาใหม่ล่าสุด" }] },
+    theme: { tabs: [{ key: "theme_official_new", label: "ธีมมาใหม่ล่าสุด" }] }
   };
 
   function isInNativeSubView() {
@@ -17459,9 +17441,11 @@
 
 
 
+
 <!-- KS_PATCH_FIX_V5_START -->
 <style id="ksPatchFixV5Style">
-.ks-v4-hide-nonscan {
+.ks-v4-hide-nonscan,
+.ks-v795-melody-removed {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
@@ -17470,6 +17454,9 @@
   padding: 0 !important;
   overflow: hidden !important;
   border: 0 !important;
+}
+#ksV7NewShelfHost .ks-v7-newshelf-tabs {
+  display: none !important;
 }
 .ks-v4-rogue-toast-hidden {
   display: none !important;
@@ -17944,8 +17931,16 @@ function __ksV5RunSafeRenders() { try { if (typeof saveOrderDraft === "function"
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || 'https://kingsticker-api.rarkzaza12346.workers.dev').replace(/\/+$/, '');
   var FALLBACK_IMG = 'https://placehold.co/300x300/FAF8F3/0D3B2C?text=LINE';
-  var META_STORE_KEY = 'ks_v5_item_meta_map_v1';
+  var META_STORE_KEY = 'ks_v795_item_meta_map';
   var ROGUE_TOAST_RE = /กรุณาวางลิงก์\s*LINE|กรุณาวางลิงก์.*กรอกชื่อสินค้า/;
+
+  // ล้างแคชราคาเก่าที่เคยค้างจากเวอร์ชันก่อนหน้าเพื่อให้ราคาตรงทันที
+  try {
+    sessionStorage.removeItem('ks_v786_price_map');
+    sessionStorage.removeItem('ks_v787_price_map');
+    sessionStorage.removeItem('ks_v5_item_meta_map_v1');
+    sessionStorage.removeItem('ks_v3_item_meta_map_v1');
+  } catch (_) {}
 
   var TIER_COIN_TO_PRICE = { 50: 20, 70: 35, 85: 38, 100: 40, 120: 50, 130: 55, 150: 60 };
   var TIER_PRICE_TO_COIN = { 20: 50, 30: 70, 35: 70, 38: 85, 40: 100, 48: 120, 50: 120, 52: 130, 55: 130, 60: 150 };
@@ -19218,8 +19213,54 @@ function __ksV5RunSafeRenders() { try { if (typeof saveOrderDraft === "function"
   }, true);
 
   var obsTm = null;
+  function hideMelodyModeAndNotice() {
+    try {
+      // 1) ซ่อนปุ่มโหมด "เพลง" / "เพลงไลน์" ในแถบเลือกโหมดสินค้า (คงเหลือ สติกเกอร์ | อิโมจิ | ธีม)
+      var btns = document.querySelectorAll('button');
+      var stickerBtn = null;
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        if (!b || b.closest('#ksV4PreviewModal') || b.closest('header')) continue;
+        var clean = String(b.textContent || '').replace(/[^\u0E00-\u0E7F]/g, '').trim();
+        if (clean === 'สติกเกอร์' || clean === 'สติ๊กเกอร์') stickerBtn = b;
+        if (clean === 'เพลง' || clean === 'เพลงไลน์') {
+          var par = b.parentElement;
+          var parTxt = par ? String(par.textContent || '') : '';
+          if (parTxt.indexOf('สติกเกอร์') >= 0 && parTxt.indexOf('อิโมจิ') >= 0 && parTxt.indexOf('ธีม') >= 0) {
+            var isCurrentlyActive = /active|selected|is-on|amber|yellow|gold/i.test(String(b.className || ''));
+            b.classList.add('ks-v795-melody-removed');
+            if (isCurrentlyActive && stickerBtn) {
+              try { stickerBtn.click(); } catch (_) {}
+            }
+          }
+        }
+      }
+      // 2) อัปเดตข้อความแนะนำในกล่อง Step 1 ให้ลูกค้าใช้สแกนรูปแคปหน้าจอสำหรับเพลงไลน์
+      var notes = document.querySelectorAll('div, p, span');
+      for (var j = 0; j < notes.length; j++) {
+        var n = notes[j];
+        if (!n || n.children.length > 0 || n.closest('#ksV4PreviewModal')) continue;
+        var nt = String(n.textContent || '').trim();
+        if (nt === 'สติกเกอร์ • อิโมจิ • ธีม • เพลง') {
+          n.textContent = 'สติกเกอร์ • อิโมจิ • ธีม';
+        } else if (nt.indexOf('รองรับวางลิงก์เพลงไลน์') >= 0 && nt.length < 320) {
+          n.textContent = '🎵 สำหรับเพลงไลน์ (LINE Melody) แนะนำให้แคปภาพหน้าจอเพลงแล้วกดอัปโหลด/วางรูปในช่องสแกนด้านล่างได้เลยครับ';
+        }
+      }
+      // 3) ปรับ placeholder ช่องค้นหาหลักให้ตรง 3 โหมด
+      var inputs = document.querySelectorAll('input[placeholder*="เพลง"]');
+      for (var k = 0; k < inputs.length; k++) {
+        var ph = String(inputs[k].getAttribute('placeholder') || '');
+        if (ph.indexOf('ค้นหาสติกเกอร์') >= 0) {
+          inputs[k].setAttribute('placeholder', ph.replace(/\s*เพลง\s*/g, ' ').replace(/\s+/g, ' ').trim());
+        }
+      }
+    } catch (_) {}
+  }
+
   function runAllGuards() {
     suppressRogueLinkToasts();
+    hideMelodyModeAndNotice();
     fixBrokenEmojiImagesInDom();
     hideShopCardsInScanBoxNow();
     repairCartModalDom();
