@@ -41,7 +41,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* การ์ดและปุ่มธีมญี่ปุ่นมูจิ */
+    /* การ์ดและปุ่มสไตล์ญี่ปุ่นมูจิ */
     .muji-card {
       background: var(--bg-card);
       border: 1px solid var(--border-main);
@@ -67,10 +67,21 @@
       background: var(--primary) !important;
       color: var(--primary-text) !important;
       border-color: var(--primary) !important;
-      box-shadow: 0 4px 12px rgba(107, 79, 59, 0.2);
+      box-shadow: 0 4px 12px rgba(107, 79, 59, 0.22);
     }
 
-    /* การ์ดหน้าร้าน Shopee เข้าธีมมูจิ */
+    /* กรอบไอคอนหัวข้อมินิมอล */
+    .muji-ico-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* การ์ดหน้าร้าน Shopee โทนอบอุ่นเข้าธีมมูจิ */
     .muji-shopee-card {
       background: linear-gradient(135deg, #FFF7F4 0%, #FFFDF9 65%, #FFF2EC 100%);
       border: 1.5px solid #F6C5B5;
@@ -107,18 +118,6 @@
       color: #FFFFFF;
     }
 
-    /* โหมดจิ้มแก้ข้อความบนหน้าเว็บ (Visual Click-to-Edit) */
-    body.cms-pick-mode [data-cms-focus] {
-      outline: 2px dashed #D97706 !important;
-      outline-offset: 3px;
-      border-radius: 8px;
-      cursor: pointer !important;
-      transition: background 0.15s ease;
-    }
-    body.cms-pick-mode [data-cms-focus]:hover {
-      background: rgba(254, 240, 138, 0.35) !important;
-    }
-
     details.muji-faq summary { list-style: none; cursor: pointer; }
     details.muji-faq summary::-webkit-details-marker { display: none; }
     details.muji-faq[open] .faq-chev { transform: rotate(180deg); }
@@ -141,59 +140,38 @@
 <body class="min-h-screen">
 
   <!-- =========================================================================
-       แถบสถานะโหมดแก้ไขข้อความ (แสดงเฉพาะตอนแอดมินเปิดโหมดแก้ไขเองเท่านั้น)
-       ========================================================================= -->
-  <div id="cmsTopRibbon" class="hidden sticky top-0 z-50 bg-[#382B22] text-[#F5DEB3] border-b border-[#D4AF37]/50 px-3 py-2 shadow-lg">
-    <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 font-head font-bold">
-        <span>✏️ โหมดแก้ไขข้อความหน้าร้าน</span>
-        <span id="cmsDirtyBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px]">ยังไม่บันทึก</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button type="button" id="cmsPickBtn" onclick="toggleCmsPickMode()" class="font-head font-bold px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#FFFDF9] cursor-pointer">
-          👆 จิ้มแก้บนเว็บ
-        </button>
-        <button type="button" onclick="openCmsDrawer()" class="font-head font-bold px-2.5 py-1 rounded-lg bg-[#D4AF37] text-[#292524] cursor-pointer">
-          📝 แผงแก้คำ
-        </button>
-        <button type="button" onclick="saveCmsToCloud()" class="font-head font-extrabold px-3 py-1 rounded-lg bg-emerald-500 text-stone-950 cursor-pointer">
-          💾 บันทึกขึ้นเว็บจริง
-        </button>
-        <button type="button" onclick="exitCmsMode()" class="font-head font-bold px-2.5 py-1 rounded-lg bg-red-500/25 text-red-100 cursor-pointer">
-          ปิดโหมดแก้
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       มุมมอง A: หน้าร้านหลัก (Storefront View)
+       มุมมอง A: หน้าร้านหลัก (Storefront View — สะอาด 100% ไม่รกปุ่มแก้ไข)
        ========================================================================= -->
   <div id="viewStorefront" class="max-w-3xl mx-auto min-h-screen">
 
-    <!-- 1. Header แถวเดียวเรียบง่าย -->
+    <!-- 1. Header แถวเดียว + โลโก้ร้านเดิม -->
     <header class="sticky top-0 z-30 px-3.5 py-2.5 border-b border-[#E3D8C6]" style="background: rgba(246, 241, 233, 0.94); backdrop-filter: blur(10px);">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- แตะโลโก้ 👑 5 ครั้งเร็วๆ เพื่อเปิดโหมดแก้ไขข้อความได้ทันที -->
-          <button type="button" onclick="onLogoSecretTap()" aria-label="โลโก้ร้าน" class="w-9 h-9 rounded-xl bg-[#6B4F3B] text-[#FFFDF9] flex items-center justify-center text-sm font-head font-bold shrink-0 shadow-sm cursor-pointer">
-            👑
-          </button>
+          <!-- กรอบโลโก้ร้านเดิม (ดึงอัตโนมัติจากไฟล์ใน GitHub / หลังบ้าน) -->
+          <div class="w-10 h-10 rounded-xl bg-[#6B4F3B] border border-[#DFD2BE] overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+            <img id="shopLogoImg" src="./logo.png" alt="โลโก้ร้าน Kingstickerline_sofast" class="w-full h-full object-cover" onerror="onShopLogoError(this,'shopLogoFallback')" />
+            <svg id="shopLogoFallback" class="hidden w-5 h-5 text-[#FFFDF9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18h18l-2-11-4.5 4.5L12 5 9.5 11.5 5 7 3 18z" />
+            </svg>
+          </div>
           <div class="min-w-0">
-            <div data-cms-text="shopName" data-cms-focus="f_shopName" class="font-head font-extrabold text-[13.5px] leading-tight truncate text-[#382B22]">
+            <div data-cms-text="shopName" class="font-head font-extrabold text-[13.5px] leading-tight truncate text-[#382B22]">
               Kingstickerline_sofast
             </div>
-            <div data-cms-text="shopTagline" data-cms-focus="f_shopTagline" class="text-[10.5px] text-[#7B6B5D] truncate">
+            <div data-cms-text="shopTagline" class="text-[10.5px] text-[#7B6B5D] truncate">
               เหรียญแท้ 100% • ส่งเป็นของขวัญ 1–3 นาที
             </div>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="openChatModal()" class="muji-card font-head text-[11.5px] font-bold px-2.5 py-1.5 text-[#382B22] cursor-pointer">
-            💬 แชท
+          <button type="button" onclick="openChatModal()" class="muji-card font-head text-[11.5px] font-bold px-2.5 py-1.5 text-[#382B22] inline-flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>แชท</span>
           </button>
-          <button type="button" onclick="openStampModal()" class="muji-card font-head text-[11.5px] font-bold px-2.5 py-1.5 text-[#382B22] cursor-pointer">
-            🧾 แต้ม
+          <button type="button" onclick="openStampModal()" class="muji-card font-head text-[11.5px] font-bold px-2.5 py-1.5 text-[#382B22] inline-flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#3E5C3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>แต้ม</span>
           </button>
         </div>
       </div>
@@ -204,34 +182,36 @@
       <!-- สไลด์ภาพจากหลังบ้าน (/hero-slides — แสดงอัตโนมัติเมื่อแอดมินเพิ่มภาพใน /admin-v7) -->
       <section id="heroSlidesWrap" class="hidden rounded-[20px] overflow-hidden border border-[#E3D8C6] shadow-sm relative bg-[#382B22]"></section>
 
-      <!-- 2. Hero มูจิอบอุ่น + 2 ปุ่มชัดๆ -->
+      <!-- 2. Hero มูจิอบอุ่น + 2 ปุ่มหลัก -->
       <section class="rounded-[20px] p-4 sm:p-5 border border-[#E3D8C6] space-y-3" style="background: linear-gradient(135deg, #EFE6D6 0%, #FAF6EE 100%);">
         <div>
           <div class="flex flex-wrap items-center gap-1.5 mb-2">
-            <span data-cms-text="heroBadge" data-cms-focus="f_heroBadge" class="inline-flex items-center gap-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">
-              🌿 ส่งไว 1–3 นาที • เหรียญแท้ 100%
+            <span class="inline-flex items-center gap-1.5 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-cms-text="heroBadge">ส่งไว 1–3 นาที • เหรียญแท้ 100%</span>
             </span>
-            <button type="button" onclick="scrollToEl('secTrust')" data-cms-focus="f_shopeeRating" class="inline-flex items-center gap-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] cursor-pointer">
-              <span>🧡 มีหน้าร้านใน Shopee</span>
+            <button type="button" onclick="scrollToEl('secTrust')" class="inline-flex items-center gap-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] cursor-pointer">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              <span>มีหน้าร้านใน Shopee</span>
               <span data-cms-text="shopeeRating">★ 4.9</span>
             </button>
           </div>
-          <h1 data-cms-text="heroTitle" data-cms-focus="f_heroTitle" class="font-head font-extrabold text-[18px] sm:text-[21px] leading-snug text-[#382B22] m-0">
+          <h1 data-cms-text="heroTitle" class="font-head font-extrabold text-[18px] sm:text-[21px] leading-snug text-[#382B22] m-0">
             สติกเกอร์ อิโมจิ ธีมไลน์ ราคาประหยัด
           </h1>
-          <p data-cms-text="heroSubtitle" data-cms-focus="f_heroSubtitle" class="text-[12px] text-[#7B6B5D] mt-1 mb-0">
+          <p data-cms-text="heroSubtitle" class="text-[12px] text-[#7B6B5D] mt-1 mb-0">
             เลือกง่าย สบายตา ครบทุกลายจาก LINE Store พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม
           </p>
         </div>
 
-        <!-- 2 ปุ่มหลักแทนวิธีสั่งซื้อ 3 ขั้นตอน -->
+        <!-- 2 ปุ่มชัดๆ: เลือกซื้อเลย | วางลิงก์ / สแกนรูป -->
         <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-          <button type="button" onclick="scrollToEl('secCatalog')" data-cms-focus="f_btnShopNow" class="muji-btn-primary font-head font-bold text-[12.5px] sm:text-[13px] py-2.5 px-3 flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
-            <span>🛍️</span>
+          <button type="button" onclick="scrollToEl('secCatalog')" class="muji-btn-primary font-head font-bold text-[12.5px] sm:text-[13px] py-2.5 px-3 flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span data-cms-text="btnShopNow">เลือกซื้อเลย</span>
           </button>
-          <button type="button" onclick="scrollToEl('secQuickOrder')" data-cms-focus="f_btnQuickOrder" class="muji-card font-head font-bold text-[12px] sm:text-[13px] py-2.5 px-3 text-[#382B22] flex items-center justify-center gap-1.5 cursor-pointer">
-            <span>🔗</span>
+          <button type="button" onclick="scrollToEl('secQuickOrder')" class="muji-card font-head font-bold text-[12px] sm:text-[13px] py-2.5 px-3 text-[#382B22] flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span data-cms-text="btnQuickOrder">วางลิงก์ / สแกนรูป</span>
           </button>
         </div>
@@ -240,13 +220,18 @@
       <!-- 3. ตารางเรทเหรียญแยกออกมา (เลื่อนขวา + ดูทั้งหมด) -->
       <section class="space-y-2">
         <div class="flex items-center justify-between px-0.5">
-          <div class="flex items-center gap-1.5">
-            <span class="text-sm">🪙</span>
-            <h2 data-cms-text="rateSectionTitle" data-cms-focus="f_rateSectionTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">ตารางเรทเหรียญแท้</h2>
-            <span class="text-[10.5px] text-[#7B6B5D]">เลื่อนขวา →</span>
+          <div class="flex items-center gap-2">
+            <span class="muji-ico-chip bg-[#EFE6D6] text-[#6B4F3B] border border-[#DFD2BE]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5"/><line x1="12" y1="6.5" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="17.5"/></svg>
+            </span>
+            <div>
+              <h2 data-cms-text="rateSectionTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0 leading-tight">ตารางเรทเหรียญแท้</h2>
+              <div class="text-[10px] text-[#7B6B5D]">เลื่อนไปทางขวาเพื่อดูทุกเรท</div>
+            </div>
           </div>
-          <button type="button" onclick="openRateModal()" class="muji-btn-sage font-head font-bold text-[11px] px-2.5 py-1 rounded-full cursor-pointer">
-            ดูทั้งหมด ›
+          <button type="button" onclick="openRateModal()" class="muji-btn-sage font-head font-bold text-[11px] px-3 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer">
+            <span>ดูทั้งหมด</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
         <div id="rateRail" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -254,52 +239,59 @@
 
       <!-- 4. บัตรสะสมแต้ม + กล่องสุ่มส่วนลด -->
       <section class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="openStampModal()" class="text-left rounded-[18px] p-3.5 border border-[#D8CBB8] bg-[#F7F0E4] flex flex-col justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+        <button type="button" onclick="openStampModal()" class="text-left rounded-[18px] p-3.5 border border-[#D8CBB8] bg-[#F7F0E4] flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-xl leading-none">💳</span>
-            <span id="stampBadgeMini" class="font-head font-bold text-[10px] px-2 py-0.5 rounded-full bg-[#6B4F3B] text-[#FFFDF9]">เช็กแต้ม</span>
+            <span class="w-9 h-9 rounded-xl bg-[#FFFDF9] border border-[#E3D8C6] text-[#6B4F3B] flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M7 15h3"/><circle cx="17" cy="15" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <span id="stampBadgeMini" class="font-head font-bold text-[10px] px-2.5 py-0.5 rounded-full bg-[#6B4F3B] text-[#FFFDF9]">เช็กแต้ม</span>
           </div>
           <div>
-            <div data-cms-text="stampCardTitle" data-cms-focus="f_stampCardTitle" class="font-head font-extrabold text-[13px] text-[#382B22] leading-tight">บัตรสะสมแต้ม</div>
-            <div data-cms-text="stampCardSub" data-cms-focus="f_stampCardSub" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ครบ 10 ดวง แลกฟรี!</div>
+            <div data-cms-text="stampCardTitle" class="font-head font-extrabold text-[13px] text-[#382B22] leading-tight">บัตรสะสมแต้ม</div>
+            <div data-cms-text="stampCardSub" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ครบ 10 ดวง แลกฟรี!</div>
           </div>
           <div class="w-full h-1.5 rounded-full overflow-hidden bg-[#E3D8C6]">
             <div id="stampBarMini" class="h-full rounded-full bg-[#6B4F3B] transition-all duration-300" style="width: 20%;"></div>
           </div>
         </button>
 
-        <button type="button" onclick="openLuckyModal()" class="text-left rounded-[18px] p-3.5 border border-[#DFC9B5] bg-[#FDF3E7] flex flex-col justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+        <button type="button" onclick="openLuckyModal()" class="text-left rounded-[18px] p-3.5 border border-[#DFC9B5] bg-[#FDF3E7] flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-xl leading-none">🎁</span>
-            <span id="luckyBadgeMini" class="font-head font-bold text-[10px] px-2 py-0.5 rounded-full bg-[#B44B28] text-white">สุ่มฟรี!</span>
+            <span class="w-9 h-9 rounded-xl bg-[#FFFDF9] border border-[#E8D0BC] text-[#B44B28] flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </span>
+            <span id="luckyBadgeMini" class="font-head font-bold text-[10px] px-2.5 py-0.5 rounded-full bg-[#B44B28] text-white">สุ่มฟรี</span>
           </div>
           <div>
-            <div data-cms-text="luckyCardTitle" data-cms-focus="f_luckyCardTitle" class="font-head font-extrabold text-[13px] text-[#382B22] leading-tight">กล่องสุ่มส่วนลด</div>
-            <div id="luckySubMini" data-cms-text="luckyCardSub" data-cms-focus="f_luckyCardSub" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ลุ้นโค้ดลด 1–5฿ ทุกวัน</div>
+            <div data-cms-text="luckyCardTitle" class="font-head font-extrabold text-[13px] text-[#382B22] leading-tight">กล่องสุ่มส่วนลด</div>
+            <div id="luckySubMini" data-cms-text="luckyCardSub" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ลุ้นโค้ดลด 1–5฿ ทุกวัน</div>
           </div>
-          <div class="font-head font-bold text-[10.5px] text-[#6B4F3B]">แตะเปิดกล่องเลย ›</div>
+          <div class="font-head font-bold text-[10.5px] text-[#6B4F3B] inline-flex items-center gap-0.5">
+            <span>แตะเปิดกล่องเลย</span>
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
         </button>
       </section>
 
       <!-- 5. ไอคอน 3 โหมดเต็มกรอบ (สติกเกอร์ | อิโมจิ | ธีม) + ค้นหา LINE Store สด -->
       <section id="secCatalog" class="muji-card p-3.5 space-y-3">
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-cat="sticker" onclick="setCat('sticker')" class="cat-btn muji-tab-on font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-            <span class="text-lg leading-none">🐻</span>
+          <button type="button" data-cat="sticker" onclick="setCat('sticker')" class="cat-btn muji-tab-on font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/><path d="M9 13h.01"/><path d="M14 13h.01"/><path d="M9.5 16.5a3 3 0 0 0 4 0"/></svg>
             <span>สติกเกอร์</span>
           </button>
-          <button type="button" data-cat="emoji" onclick="setCat('emoji')" class="cat-btn font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-            <span class="text-lg leading-none">😊</span>
+          <button type="button" data-cat="emoji" onclick="setCat('emoji')" class="cat-btn font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><line x1="9" y1="9.5" x2="9.01" y2="9.5" stroke-width="2.5"/><line x1="15" y1="9.5" x2="15.01" y2="9.5" stroke-width="2.5"/></svg>
             <span>อิโมจิ</span>
           </button>
-          <button type="button" data-cat="theme" onclick="setCat('theme')" class="cat-btn font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-            <span class="text-lg leading-none">🎨</span>
+          <button type="button" data-cat="theme" onclick="setCat('theme')" class="cat-btn font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6Z"/></svg>
             <span>ธีม</span>
           </button>
         </div>
 
-        <form onsubmit="event.preventDefault(); runLiveSearch(false);" class="flex items-center gap-1.5 rounded-2xl px-3 py-1.5 border border-[#E3D8C6] bg-[#F6F1E9]">
-          <span class="text-[#7B6B5D] text-sm">🔍</span>
+        <form onsubmit="event.preventDefault(); runLiveSearch(false);" class="flex items-center gap-2 rounded-2xl px-3 py-1.5 border border-[#E3D8C6] bg-[#F6F1E9]">
+          <svg class="w-4 h-4 text-[#7B6B5D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input
             id="searchBox"
             type="text"
@@ -308,15 +300,15 @@
             class="flex-1 bg-transparent text-[12.5px] text-[#382B22] outline-none py-1 placeholder:text-[#9A8B7C]"
           />
           <button type="button" id="searchClearBtn" onclick="clearLiveSearch()" class="hidden text-[11px] font-head font-bold text-[#7B6B5D] px-1.5 cursor-pointer">ล้าง</button>
-          <button type="submit" class="muji-btn-primary font-head font-bold text-[11.5px] px-3 py-1.5 rounded-xl shrink-0 cursor-pointer">ค้นหา</button>
+          <button type="submit" class="muji-btn-primary font-head font-bold text-[11.5px] px-3.5 py-1.5 rounded-xl shrink-0 cursor-pointer">ค้นหา</button>
         </form>
       </section>
 
-      <!-- โซนผลค้นหาสดจาก LINE STORE (เปิดเมื่อลูกค้าพิมพ์ค้นหา) -->
+      <!-- โซนผลค้นหาสดจาก LINE STORE -->
       <section id="secSearchResults" class="hidden space-y-2.5">
         <div class="muji-card p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div id="searchResTitle" class="font-head font-extrabold text-[13.5px] text-[#382B22] truncate">🔎 ผลค้นหา</div>
+            <div id="searchResTitle" class="font-head font-extrabold text-[13.5px] text-[#382B22] truncate">ผลค้นหา</div>
             <div id="searchResSub" class="text-[11px] text-[#7B6B5D]">ราคาบาทไทยแท้ตรงเรทร้าน 100%</div>
           </div>
           <button type="button" onclick="clearLiveSearch()" class="font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full bg-[#FDF2F2] text-[#B44B28] border border-[#F5C6C6] shrink-0 cursor-pointer">
@@ -324,76 +316,76 @@
           </button>
         </div>
         <div id="searchFilterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-sflt="POPULAR" onclick="setSearchFilter('POPULAR')" class="sflt-btn muji-tab-on font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full border border-[#E3D8C6] shrink-0 cursor-pointer">🔥 ยอดนิยม</button>
-          <button type="button" data-sflt="OFFICIAL" onclick="setSearchFilter('OFFICIAL')" class="sflt-btn muji-card font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">⭐ ทางการ</button>
-          <button type="button" data-sflt="CREATORS" onclick="setSearchFilter('CREATORS')" class="sflt-btn muji-card font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">✨ ครีเอเตอร์</button>
-          <button type="button" data-sflt="NEW" onclick="setSearchFilter('NEW')" class="sflt-btn muji-card font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">🆕 มาใหม่</button>
+          <button type="button" data-sflt="POPULAR" onclick="setSearchFilter('POPULAR')" class="sflt-btn muji-tab-on font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full border border-[#E3D8C6] shrink-0 cursor-pointer">ยอดนิยม</button>
+          <button type="button" data-sflt="OFFICIAL" onclick="setSearchFilter('OFFICIAL')" class="sflt-btn muji-card font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">ทางการ</button>
+          <button type="button" data-sflt="CREATORS" onclick="setSearchFilter('CREATORS')" class="sflt-btn muji-card font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">ครีเอเตอร์</button>
+          <button type="button" data-sflt="NEW" onclick="setSearchFilter('NEW')" class="sflt-btn muji-card font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full shrink-0 cursor-pointer">มาใหม่</button>
         </div>
         <div id="searchGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
         <div class="text-center pt-1">
           <button type="button" id="searchMoreBtn" onclick="runLiveSearch(true)" class="hidden muji-card font-head font-bold text-[12px] px-5 py-2 text-[#382B22] cursor-pointer">
-            ➕ โหลดผลค้นหาเพิ่ม
+            + โหลดผลค้นหาเพิ่ม
           </button>
         </div>
       </section>
 
-      <!-- โซนแคตตาล็อกหลัก (ซ่อนชั่วคราวตอนกำลังดูผลค้นหา) -->
+      <!-- โซนแคตตาล็อกหลัก -->
       <div id="mainCatalogWrap" class="space-y-4">
         <!-- 6. โหมดมาใหม่ล่าสุดบนสุด (ว่างเปล่า/ซ่อนไว้จนกว่าแอดมินจะเพิ่มเองใน /admin-v7) -->
         <section id="secNewManual" class="hidden space-y-2.5"></section>
 
-        <!-- 7. สินค้าขายดี (รวมทุกแนว ทางการ+ครีเอเตอร์ อ้างอิง LINE จริง) -->
-        <section class="space-y-2.5">
-          <div class="flex items-center justify-between px-0.5">
-            <div class="flex items-center gap-1.5">
-              <span class="text-base">🔥</span>
-              <h2 id="bestTitle" class="font-head font-extrabold text-[15px] text-[#382B22] m-0">สติกเกอร์ขายดี</h2>
-              <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">อ้างอิง LINE</span>
-            </div>
-            <span class="text-[11px] text-[#7B6B5D]">รวมทุกแนว</span>
-          </div>
-          <div id="bestGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
-          <div class="text-center pt-1">
-            <button type="button" id="bestMoreBtn" onclick="loadMoreCatalog('best')" class="muji-card font-head font-bold text-[12px] px-5 py-2 text-[#382B22] cursor-pointer">
-              ➕ ดูสินค้าขายดีเพิ่มอีก
+        <!-- 7. สลับ 2 โหมดในคลิกเดียว: แนะนำสำหรับคุณ (มาก่อน) | สินค้าขายดี (ไม่ต้องเลื่อนยาว!) -->
+        <section class="space-y-3">
+          <div class="muji-card p-1.5 grid grid-cols-2 gap-1.5">
+            <button type="button" id="feedTabRec" onclick="setFeedTab('rec')" class="muji-tab-on font-head font-bold text-[12.5px] py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+              <span data-cms-text="recSectionTitle">แนะนำสำหรับคุณ</span>
+            </button>
+            <button type="button" id="feedTabBest" onclick="setFeedTab('best')" class="font-head font-bold text-[12.5px] py-2.5 px-3 rounded-xl text-[#7B6B5D] hover:text-[#382B22] flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span id="bestTabLabel">สติกเกอร์ขายดี</span>
             </button>
           </div>
-        </section>
 
-        <!-- 8. แนะนำสำหรับคุณ (ดึงเพิ่มจากร้านและ LINE Store ได้เรื่อยๆ) -->
-        <section class="space-y-2.5 pt-1">
-          <div class="flex items-center justify-between px-0.5">
-            <div class="flex items-center gap-1.5">
-              <span class="text-base">✨</span>
-              <h2 data-cms-text="recSectionTitle" data-cms-focus="f_recSectionTitle" class="font-head font-extrabold text-[15px] text-[#382B22] m-0">แนะนำสำหรับคุณ</h2>
-            </div>
-            <span class="text-[11px] text-[#7B6B5D]">อัปเดตเพิ่มเรื่อยๆ</span>
+          <div class="flex items-center justify-between px-1 text-[11px] text-[#7B6B5D]">
+            <span id="feedSubNote" class="font-head font-semibold text-[#3E5C3A]">คัดลายน่ารักยอดนิยม อัปเดตเพิ่มได้เรื่อยๆ</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] font-head font-bold text-[10px]">อ้างอิง LINE Store</span>
           </div>
-          <div id="recGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+
+          <div id="feedGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+
           <div class="text-center pt-1">
-            <button type="button" id="recMoreBtn" onclick="loadMoreCatalog('rec')" class="muji-card font-head font-bold text-[12px] px-5 py-2 text-[#382B22] cursor-pointer">
-              ➕ โหลดรายการแนะนำเพิ่ม
+            <button type="button" id="feedMoreBtn" onclick="loadMoreActiveFeed()" class="muji-card font-head font-bold text-[12px] px-5 py-2.5 text-[#382B22] inline-flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span id="feedMoreLbl">โหลดรายการแนะนำเพิ่ม</span>
             </button>
           </div>
         </section>
       </div>
 
-      <!-- 9. สั่งซื้อด่วน วางลิงก์ / สแกนรูป (2 แท็บสะอาด ไม่รก) -->
+      <!-- 8. สั่งซื้อด่วน วางลิงก์ / สแกนรูป (2 แท็บสะอาด ไม่รก) -->
       <section id="secQuickOrder" class="muji-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 data-cms-text="quickOrderTitle" data-cms-focus="f_quickOrderTitle" class="font-head font-extrabold text-[15px] text-[#382B22] m-0">สั่งซื้อด่วนนอกรายการ</h2>
-            <p data-cms-text="quickOrderSub" data-cms-focus="f_quickOrderSub" class="text-[11.5px] text-[#7B6B5D] m-0">วางลิงก์จากแอป LINE หรือแนบรูปแคปหน้าจอได้ทันที</p>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="muji-ico-chip bg-[#EFE6D6] text-[#6B4F3B] border border-[#DFD2BE]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <h2 data-cms-text="quickOrderTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0 leading-tight">สั่งซื้อด่วนนอกรายการ</h2>
+              <p data-cms-text="quickOrderSub" class="text-[11px] text-[#7B6B5D] m-0 truncate">วางลิงก์จากแอป LINE หรือแนบรูปแคปหน้าจอได้ทันที</p>
+            </div>
           </div>
-          <span class="text-[10.5px] font-head font-bold px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] shrink-0">เช็กราคาอัตโนมัติ</span>
+          <span class="text-[10px] font-head font-bold px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">เช็กราคาอัตโนมัติ</span>
         </div>
 
         <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#EFE8DC] border border-[#E3D8C6]">
-          <button type="button" id="qoTabLink" onclick="setQuickTab('link')" class="font-head font-bold text-[12px] py-2 rounded-xl bg-[#FFFDF9] text-[#382B22] shadow-sm transition cursor-pointer">
-            🔗 วางลิงก์ LINE
+          <button type="button" id="qoTabLink" onclick="setQuickTab('link')" class="font-head font-bold text-[12px] py-2 rounded-xl bg-[#FFFDF9] text-[#382B22] shadow-sm inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>วางลิงก์ LINE</span>
           </button>
-          <button type="button" id="qoTabScan" onclick="setQuickTab('scan')" class="font-head font-bold text-[12px] py-2 rounded-xl text-[#7B6B5D] transition cursor-pointer">
-            📸 สแกนรูปแคปหน้าจอ
+          <button type="button" id="qoTabScan" onclick="setQuickTab('scan')" class="font-head font-bold text-[12px] py-2 rounded-xl text-[#7B6B5D] inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg>
+            <span>สแกนรูปแคปหน้าจอ</span>
           </button>
         </div>
 
@@ -407,16 +399,21 @@
           </div>
           <div id="quickLinkResult"></div>
           <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px] bg-[#FAF4E8] border border-[#E3D4BC] text-[#6B4F3B]">
-            <span data-cms-text="melodyNotice" data-cms-focus="f_melodyNotice">🎵 เพลง LINE Melody วางลิงก์ไม่ได้ — ให้ใช้แท็บสแกนรูปแคปหน้าจอแทนครับ</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span data-cms-text="melodyNotice">เพลง LINE Melody วางลิงก์ไม่ได้ — ให้ใช้แท็บสแกนรูปแคปหน้าจอแทนครับ</span>
+            </span>
             <button type="button" onclick="setQuickTab('scan')" class="font-head font-bold underline shrink-0 cursor-pointer">สลับเลย</button>
           </div>
         </div>
 
-        <!-- แท็บ 2: แนบรูปแคปหน้าจอ (รองรับครบทุกเรท + เพลง 38฿) -->
+        <!-- แท็บ 2: แนบรูปแคปหน้าจอ -->
         <div id="qoPaneScan" class="hidden space-y-3">
           <label class="block rounded-2xl border-2 border-dashed border-[#C5D6C0] bg-[#EEF3EC] p-5 text-center cursor-pointer hover:bg-[#E4EFE1] transition">
             <input id="scanFileInput" type="file" accept="image/*" multiple class="hidden" onchange="onScanImagesPick(this)" />
-            <div class="text-2xl mb-1">📸</div>
+            <div class="w-10 h-10 rounded-2xl bg-white/80 text-[#3E5C3A] flex items-center justify-center mx-auto mb-2 border border-[#C5D6C0]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
             <div class="font-head font-bold text-[13px] text-[#3E5C3A]">แตะเพื่อเลือกรูปแคปหน้าจอ (เลือกได้หลายรูป)</div>
             <div class="text-[11px] text-[#6A7F66] mt-0.5">รองรับ สติกเกอร์ • อิโมจิ • ธีม • เพลง LINE Melody (38฿)</div>
           </label>
@@ -425,11 +422,11 @@
       </section>
 
       <!-- ===============================================================
-           10. โซนสร้างความน่าเชื่อถือ + หน้าร้าน Shopee + รีวิว + FAQ + Footer
+           9. โซนสร้างความน่าเชื่อถือ + หน้าร้าน Shopee + รีวิว + FAQ + Footer
            =============================================================== -->
       <section id="secTrust" class="space-y-3.5 pt-2">
 
-        <!-- 10.1 การ์ดยืนยันหน้าร้านจริงใน Shopee -->
+        <!-- 9.1 การ์ดยืนยันหน้าร้านจริงใน Shopee -->
         <div class="muji-shopee-card p-4 space-y-3">
           <div class="flex items-start justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -442,22 +439,23 @@
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span data-cms-text="shopeeTitle" data-cms-focus="f_shopeeTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22]">มีหน้าร้านจริงใน Shopee</span>
-                  <span data-cms-text="shopeeBadge" data-cms-focus="f_shopeeBadge" class="font-head font-bold text-[9.5px] px-2 py-0.5 rounded-full bg-[#EE4D2D] text-white">ร้านแนะนำ ✓</span>
+                  <span data-cms-text="shopeeTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22]">มีหน้าร้านจริงใน Shopee</span>
+                  <span data-cms-text="shopeeBadge" class="font-head font-bold text-[9.5px] px-2 py-0.5 rounded-full bg-[#EE4D2D] text-white">ร้านแนะนำ ✓</span>
                 </div>
                 <div class="text-[11.5px] text-[#7B6B5D] mt-0.5">
-                  ชื่อร้าน: <b data-cms-text="shopeeShopName" data-cms-focus="f_shopeeShopName" class="text-[#382B22]">Kingstickerline_sofast</b>
+                  ชื่อร้าน: <b data-cms-text="shopeeShopName" class="text-[#382B22]">Kingstickerline_sofast</b>
                 </div>
               </div>
             </div>
             <div class="text-right shrink-0">
-              <div data-cms-text="shopeeRating" data-cms-focus="f_shopeeRating" class="font-head font-black text-[15px] text-[#EE4D2D] leading-none">★ 4.9</div>
-              <div data-cms-text="shopeeReviewsCount" data-cms-focus="f_shopeeReviewsCount" class="text-[10.5px] text-[#7B6B5D] mt-0.5">3,800+ รีวิว</div>
+              <div data-cms-text="shopeeRating" class="font-head font-black text-[15px] text-[#EE4D2D] leading-none">★ 4.9</div>
+              <div data-cms-text="shopeeReviewsCount" class="text-[10.5px] text-[#7B6B5D] mt-0.5">3,800+ รีวิว</div>
             </div>
           </div>
 
-          <div data-cms-text="shopeeDesc" data-cms-focus="f_shopeeDesc" class="rounded-xl bg-white/85 border border-[#F6D5CA] px-3 py-2 text-[11.5px] text-[#563E2E] leading-relaxed">
-            🛡️ มั่นใจได้ 100% ไม่โกงแน่นอน: เปิดขายจริงทั้งบน Shopee และหน้าเว็บนี้ — สั่งผ่านเว็บได้ราคาถูกกว่า พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่มครับ
+          <div class="rounded-xl bg-white/85 border border-[#F6D5CA] px-3 py-2 text-[11.5px] text-[#563E2E] leading-relaxed flex items-start gap-2">
+            <svg class="w-4 h-4 text-[#EE4D2D] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span data-cms-text="shopeeDesc">มั่นใจได้ 100% ไม่โกงแน่นอน: เปิดขายจริงทั้งบน Shopee และหน้าเว็บนี้ — สั่งผ่านเว็บได้ราคาถูกกว่า พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่มครับ</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -466,85 +464,101 @@
               href="https://shopee.co.th"
               target="_blank"
               rel="noopener noreferrer"
-              data-cms-focus="f_shopeeUrl"
               class="muji-shopee-btn font-head font-extrabold text-[12px] py-2.5 px-3 text-center flex items-center justify-center gap-1.5 no-underline"
             >
-              <span data-cms-text="shopeeBtnLabel">🧡 ดูหน้าร้านใน Shopee</span>
-              <span>↗</span>
+              <span data-cms-text="shopeeBtnLabel">ดูหน้าร้านใน Shopee</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
-            <button type="button" onclick="scrollToEl('secReviews')" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#382B22] cursor-pointer">
-              ⭐ อ่านรีวิวลูกค้าจริง
+            <button type="button" onclick="scrollToEl('secReviews')" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#382B22] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-[#D97706]" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>อ่านรีวิวลูกค้าจริง</span>
             </button>
           </div>
         </div>
 
-        <!-- 10.2 สถิติความน่าเชื่อถือ 3 ช่อง -->
+        <!-- 9.2 สถิติความน่าเชื่อถือ 3 ช่อง -->
         <div id="trustStatsGrid" class="grid grid-cols-3 gap-2"></div>
 
-        <!-- 10.3 คำรับประกัน 4 ข้อ -->
+        <!-- 9.3 คำรับประกัน 4 ข้อ -->
         <div class="muji-card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 data-cms-text="guaranteesTitle" data-cms-focus="f_guaranteesTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">🛡️ รับประกันความมั่นใจทุกออเดอร์</h2>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="muji-ico-chip bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <h2 data-cms-text="guaranteesTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">รับประกันความมั่นใจทุกออเดอร์</h2>
+            </div>
             <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">Verified Shop</span>
           </div>
           <div id="guaranteesGrid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- 10.4 รีวิวลูกค้าจริง (เลื่อนขวา) -->
+        <!-- 9.4 รีวิวลูกค้าจริง (เลื่อนขวา) -->
         <div id="secReviews" class="space-y-2">
           <div class="flex items-center justify-between px-0.5">
-            <div class="flex items-center gap-1.5">
-              <span class="text-sm">⭐</span>
-              <h2 data-cms-text="reviewsTitle" data-cms-focus="f_reviewsTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">เสียงรีวิวจากลูกค้าจริง</h2>
+            <div class="flex items-center gap-2">
+              <span class="muji-ico-chip bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <h2 data-cms-text="reviewsTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">เสียงรีวิวจากลูกค้าจริง</h2>
             </div>
             <span class="text-[10.5px] text-[#7B6B5D]">เลื่อนอ่าน →</span>
           </div>
           <div id="reviewsRail" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <!-- 10.5 คำถามที่พบบ่อย (FAQ) -->
-        <div class="muji-card p-4 space-y-2">
-          <h2 data-cms-text="faqTitle" data-cms-focus="f_faqTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] mb-1 mt-0">❓ คำถามที่พบบ่อย</h2>
+        <!-- 9.5 คำถามที่พบบ่อย (FAQ) -->
+        <div class="muji-card p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="muji-ico-chip bg-[#EFE6D6] text-[#6B4F3B] border border-[#DFD2BE]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <h2 data-cms-text="faqTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">คำถามที่พบบ่อย</h2>
+          </div>
           <div id="faqList" class="space-y-2"></div>
         </div>
 
-        <!-- 10.6 Footer ข้อมูลร้าน + ช่องทางติดต่อ + ปุ่มเข้าโหมดแก้ข้อความสำหรับเจ้าของร้าน -->
+        <!-- 9.6 Footer ข้อมูลร้าน + ช่องทางติดต่อ (ไม่มีปุ่มแก้ไขปะปนบนหน้าร้าน) -->
         <footer class="rounded-[20px] p-4 bg-[#EFE8DC] border border-[#DFD3C0] text-center space-y-3">
-          <div class="space-y-0.5">
-            <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">
-              👑 <span data-cms-text="shopName">Kingstickerline_sofast</span>
+          <div class="flex flex-col items-center space-y-1">
+            <div class="flex items-center justify-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-[#6B4F3B] overflow-hidden flex items-center justify-center shrink-0">
+                <img id="footerLogoImg" src="./logo.png" alt="Logo" class="w-full h-full object-cover" onerror="onShopLogoError(this,'footerLogoFallback')" />
+                <svg id="footerLogoFallback" class="hidden w-4 h-4 text-[#FFFDF9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18l-2-11-4.5 4.5L12 5 9.5 11.5 5 7 3 18z"/></svg>
+              </div>
+              <div data-cms-text="shopName" class="font-head font-extrabold text-[14.5px] text-[#382B22]">Kingstickerline_sofast</div>
             </div>
-            <div data-cms-text="footerSubtitle" data-cms-focus="f_footerSubtitle" class="text-[11.5px] text-[#6B5A4C]">
+            <div data-cms-text="footerSubtitle" class="text-[11.5px] text-[#6B5A4C]">
               ร้านจำหน่ายสติกเกอร์ อิโมจิ ธีมไลน์ และเมโลดี้ เหรียญแท้ 100%
             </div>
-            <div data-cms-text="openingHours" data-cms-focus="f_openingHours" class="text-[11px] font-head font-semibold text-[#3E5C3A]">
-              🕒 เปิดบริการทุกวัน 09:00 – 24:00 น. (ส่งไว 1–3 นาที)
+            <div class="text-[11px] font-head font-semibold text-[#3E5C3A] inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-cms-text="openingHours">เปิดบริการทุกวัน 09:00 – 24:00 น. (ส่งไว 1–3 นาที)</span>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <a id="footerShopeeLink" href="https://shopee.co.th" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] no-underline">
-              🧡 Shopee
+            <a id="footerShopeeLink" href="https://shopee.co.th" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] no-underline inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              <span>Shopee</span>
             </a>
-            <button type="button" onclick="openChatModal()" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFFDF9] text-[#382B22] border border-[#DFD3C0] cursor-pointer">
-              💬 แชทหน้าเว็บ
+            <button type="button" onclick="openChatModal()" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFFDF9] text-[#382B22] border border-[#DFD3C0] inline-flex items-center gap-1 cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>แชทหน้าเว็บ</span>
             </button>
-            <a id="footerLineLink" href="https://line.me" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] no-underline">
-              💚 LINE ร้าน
+            <a id="footerLineLink" href="https://line.me" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] no-underline inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              <span>LINE ร้าน</span>
             </a>
-            <button type="button" onclick="openStampModal()" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFFDF9] text-[#6B4F3B] border border-[#DFD3C0] cursor-pointer">
-              💳 เช็กแต้มสะสม
+            <button type="button" onclick="openStampModal()" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFFDF9] text-[#6B4F3B] border border-[#DFD3C0] inline-flex items-center gap-1 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>เช็กแต้มสะสม</span>
             </button>
           </div>
 
-          <div class="pt-2.5 border-t border-[#DFD3C0] text-[10.5px] text-[#7B6B5D] space-y-1.5">
-            <div data-cms-text="footerTrustNote" data-cms-focus="f_footerTrustNote">🔒 ระบบชำระเงินพร้อมเพย์ปลอดภัย • ตรวจสอบสลิปและเก็บประวัติออเดอร์ทุกชิ้น</div>
-            <div data-cms-text="footerCopyright" data-cms-focus="f_footerCopyright">© 2026 Kingstickerline_sofast • All Rights Reserved</div>
-            <div class="pt-1">
-              <button type="button" onclick="requestCmsAccess()" class="text-[10.5px] font-head font-semibold text-[#7B6B5D] hover:text-[#382B22] underline cursor-pointer">
-                ⚙️ แก้ไขข้อความบนเว็บ (สำหรับเจ้าของร้าน)
-              </button>
-            </div>
+          <div class="pt-2.5 border-t border-[#DFD3C0] text-[10.5px] text-[#7B6B5D] space-y-1">
+            <div data-cms-text="footerTrustNote">ระบบชำระเงินพร้อมเพย์ปลอดภัย • ตรวจสอบสลิปและเก็บประวัติออเดอร์ทุกชิ้น</div>
+            <div data-cms-text="footerCopyright">© 2026 Kingstickerline_sofast • All Rights Reserved</div>
           </div>
         </footer>
 
@@ -556,15 +570,18 @@
   <div id="floatingCartWrap" class="muji-cart-float">
     <button type="button" onclick="openCartModal()" class="pointer-events-auto muji-btn-primary w-full px-4 py-3 shadow-2xl flex items-center justify-between gap-3 border border-[#F5DEB3]/30 cursor-pointer">
       <div class="flex items-center gap-2.5">
-        <span id="cartCountBadge" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-sm font-head font-extrabold">0</span>
+        <span class="relative w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#FFFDF9]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D4AF37] text-[#292524] font-head font-extrabold text-[10px] flex items-center justify-center">0</span>
+        </span>
         <div class="text-left">
           <div class="font-head font-extrabold text-[13px] leading-tight">ดูรายการในตะกร้า</div>
           <div id="cartSaveHint" class="text-[10.5px] opacity-90">เลือกสินค้าเพิ่มลงตะกร้าได้เลย</div>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 font-head font-extrabold text-[15px]">
+      <div class="flex items-center gap-1 font-head font-extrabold text-[15px]">
         <span id="cartTotalBar">0฿</span>
-        <span>›</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
     </button>
   </div>
@@ -577,8 +594,9 @@
       <div class="flex items-center justify-between gap-2">
         <button type="button" onclick="backFromCheckout()" class="font-head font-bold text-[12px] px-3 py-1.5 rounded-xl bg-[#EFE8DC] text-[#382B22] cursor-pointer">← กลับ</button>
         <div class="font-head font-extrabold text-[14.5px] text-[#382B22]" id="coHeaderTitle">ระบุผู้รับของขวัญ</div>
-        <button type="button" onclick="openCartModal()" class="font-head font-bold text-[11px] px-2.5 py-1.5 rounded-xl bg-[#EEF3EC] text-[#3E5C3A] cursor-pointer">
-          🛍️ <span id="coTopCnt">0</span> ชิ้น
+        <button type="button" onclick="openCartModal()" class="font-head font-bold text-[11px] px-2.5 py-1.5 rounded-xl bg-[#EEF3EC] text-[#3E5C3A] inline-flex items-center gap-1 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          <span><span id="coTopCnt">0</span> ชิ้น</span>
         </button>
       </div>
       <div class="grid grid-cols-3 gap-1.5 text-[11px] font-head font-bold">
@@ -593,7 +611,7 @@
       <div id="coStep1" class="space-y-3.5">
         <div class="muji-card p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-head font-extrabold text-[13.5px] text-[#382B22]">📦 รายการสั่งซื้อ (<span id="s1ItemCnt">0</span> ชุด)</div>
+            <div class="font-head font-extrabold text-[13.5px] text-[#382B22]">รายการสั่งซื้อ (<span id="s1ItemCnt">0</span> ชุด)</div>
             <button type="button" onclick="toggleOrderListCollapse()" id="s1ToggleListBtn" class="font-head font-bold text-[11px] text-[#6B4F3B] underline cursor-pointer">ซ่อนรายการ</button>
           </div>
           <div id="s1OrderItems" class="space-y-2"></div>
@@ -612,32 +630,35 @@
 
         <div class="muji-card p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-head font-extrabold text-[13.5px] text-[#382B22]">🆔 ข้อมูลผู้รับของขวัญ</div>
-            <button type="button" onclick="document.getElementById('coGuideBox').classList.toggle('hidden')" class="font-head font-bold text-[11px] text-[#6B4F3B] underline cursor-pointer">❓ วิธีหา ID / QR</button>
+            <div class="font-head font-extrabold text-[13.5px] text-[#382B22] inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>ข้อมูลผู้รับของขวัญ</span>
+            </div>
+            <button type="button" onclick="document.getElementById('coGuideBox').classList.toggle('hidden')" class="font-head font-bold text-[11px] text-[#6B4F3B] underline cursor-pointer">วิธีหา ID / QR</button>
           </div>
 
           <div id="coGuideBox" class="hidden rounded-xl p-3 text-[11px] space-y-1 bg-[#FAF4E8] border border-[#E3D4BC] text-[#563E2E]">
-            <div class="font-head font-extrabold">📌 วิธีดูไอดีไลน์ (ไม่เกิน 5 วินาที):</div>
-            <div>1. เปิดแอป LINE → กดเฟือง <b>ตั้งค่า (⚙️)</b> → <b>โปรไฟล์</b> → ดูช่อง <b>ID</b></div>
+            <div class="font-head font-extrabold">วิธีดูไอดีไลน์ (ไม่เกิน 5 วินาที):</div>
+            <div>1. เปิดแอป LINE → กดเฟือง <b>ตั้งค่า</b> → <b>โปรไฟล์</b> → ดูช่อง <b>ID</b></div>
             <div>2. เปิดสวิตช์ <b>อนุญาตให้เพิ่มเพื่อนด้วย ID</b> ให้เรียบร้อย</div>
-            <div>3. หากจำไม่ได้หรือปิดค้นหา ID ไว้ กดสลับไปแท็บ <b>📱 รูป QR</b> แนบรูปได้เลยครับ</div>
+            <div>3. หากจำไม่ได้หรือปิดค้นหา ID ไว้ กดสลับไปแท็บ <b>รูป QR</b> แนบรูปได้เลยครับ</div>
           </div>
 
           <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#EFE8DC] border border-[#E3D8C6]">
-            <button type="button" id="coSelfBtn" onclick="setGiftMode('self')" class="font-head font-bold text-[12px] py-2 rounded-lg bg-[#FFFDF9] text-[#382B22] shadow-sm cursor-pointer">🙋‍♂️ ซื้อให้ตัวเอง</button>
-            <button type="button" id="coFriendBtn" onclick="setGiftMode('friend')" class="font-head font-bold text-[12px] py-2 rounded-lg text-[#7B6B5D] cursor-pointer">🎁 ส่งให้เพื่อน</button>
+            <button type="button" id="coSelfBtn" onclick="setGiftMode('self')" class="font-head font-bold text-[12px] py-2 rounded-lg bg-[#FFFDF9] text-[#382B22] shadow-sm cursor-pointer">ซื้อให้ตัวเอง</button>
+            <button type="button" id="coFriendBtn" onclick="setGiftMode('friend')" class="font-head font-bold text-[12px] py-2 rounded-lg text-[#7B6B5D] cursor-pointer">ส่งให้เพื่อน</button>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" id="coTabId" onclick="setIdMethod('id')" class="muji-tab-on font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] cursor-pointer">🆔 พิมพ์ ID</button>
-            <button type="button" id="coTabQr" onclick="setIdMethod('qr')" class="font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] cursor-pointer">📱 รูป QR</button>
-            <button type="button" id="coTabLink" onclick="setIdMethod('link')" class="font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] cursor-pointer">🔗 ลิงก์ไลน์</button>
+            <button type="button" id="coTabId" onclick="setIdMethod('id')" class="muji-tab-on font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] cursor-pointer">พิมพ์ ID</button>
+            <button type="button" id="coTabQr" onclick="setIdMethod('qr')" class="font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] cursor-pointer">รูป QR</button>
+            <button type="button" id="coTabLink" onclick="setIdMethod('link')" class="font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] cursor-pointer">ลิงก์ไลน์</button>
           </div>
 
           <div id="coPaneId" class="space-y-2">
             <div id="coRecentIds" class="flex items-center gap-1.5 flex-wrap"></div>
             <input id="coLineId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ภาษาอังกฤษ เช่น somchai.99" oninput="validateLineIdInput(this.value)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3.5 py-2.5 text-[13px] font-head font-semibold text-[#382B22] outline-none focus:border-[#6B4F3B]" />
-            <div id="coIdFeedback" class="text-[11px] text-[#7B6B5D] px-1">💡 ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ</div>
+            <div id="coIdFeedback" class="text-[11px] text-[#7B6B5D] px-1">ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ</div>
             <label class="flex items-start gap-2 rounded-xl p-2.5 bg-[#F6F1E9] border border-[#E3D8C6] text-[11px] text-[#382B22] cursor-pointer">
               <input id="coAllowIdCheck" type="checkbox" checked class="mt-0.5 accent-[#6B4F3B]" />
               <span>เปิด <b>"อนุญาตให้เพิ่มเพื่อนด้วย ID"</b> ในแอป LINE แล้ว</span>
@@ -648,7 +669,9 @@
             <label class="block rounded-2xl border-2 border-dashed border-[#C5D6C0] bg-[#EEF3EC] p-4 text-center cursor-pointer">
               <input id="coRecQrInput" type="file" accept="image/*" class="hidden" onchange="onRecipientQrPick(this)" />
               <div id="coQrPreview" class="space-y-1">
-                <div class="text-2xl">📱</div>
+                <div class="w-9 h-9 rounded-xl bg-white/85 text-[#3E5C3A] flex items-center justify-center mx-auto border border-[#C5D6C0]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v6h-6"/></svg>
+                </div>
                 <div class="font-head font-bold text-[12.5px] text-[#3E5C3A]">แตะเพื่อเลือกรูป QR โค้ดไลน์ผู้รับ</div>
                 <div class="text-[10.5px] text-[#6A7F66]">แอดมินหาเจอ 100% แม้ปิดค้นหา ID ไว้</div>
               </div>
@@ -657,11 +680,11 @@
 
           <div id="coPaneLink" class="hidden space-y-2">
             <input id="coLineLink" type="url" placeholder="วางลิงก์ https://line.me/ti/p/xxxxx" oninput="validateLineLinkInput(this.value)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3.5 py-2.5 text-[12.5px] text-[#382B22] outline-none focus:border-[#6B4F3B]" />
-            <div id="coLinkFeedback" class="text-[11px] text-[#7B6B5D] px-1">💡 เข้า LINE → เพิ่มเพื่อน → QR โค้ดของฉัน → คัดลอกลิงก์มาวางที่นี่</div>
+            <div id="coLinkFeedback" class="text-[11px] text-[#7B6B5D] px-1">เข้า LINE → เพิ่มเพื่อน → QR โค้ดของฉัน → คัดลอกลิงก์มาวางที่นี่</div>
           </div>
 
           <div id="coBuyerWrap" class="hidden rounded-xl p-3 bg-[#FAF4E8] border border-[#E3D4BC] space-y-1.5">
-            <div class="font-head font-bold text-[11.5px] text-[#563E2E]">👑 ไอดีคนซื้อ (สำหรับเก็บแต้มสะสมเข้าบัตรของคุณ)</div>
+            <div class="font-head font-bold text-[11.5px] text-[#563E2E]">ไอดีคนซื้อ (สำหรับเก็บแต้มสะสมเข้าบัตรของคุณ)</div>
             <input id="coBuyerId" type="text" placeholder="ใส่ LINE ID ของคุณเอง (เว้นว่างได้)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 text-[12px] text-[#382B22] outline-none" />
           </div>
         </div>
@@ -672,12 +695,12 @@
             <span id="s1NetTotal" class="font-head font-black text-[20px] text-[#B44B28]">0.00 บาท</span>
           </div>
           <button type="button" onclick="proceedToPaymentStep()" class="muji-btn-primary w-full font-head font-extrabold text-[14px] py-3 shadow-md cursor-pointer">
-            ถัดไป: สแกนจ่ายพร้อมเพย์ &amp; แนบสลิป →
+            ถัดไป: สแกนจ่าย &amp; แนบสลิป →
           </button>
         </div>
       </div>
 
-      <!-- STEP 2: หน้าชำระเงิน (QR พร้อมเพย์ + คัดลอกยอด/เลขบัญชี + แนบสลิป) -->
+      <!-- STEP 2: หน้าชำระเงิน (คิวอาร์จ่ายเงินร้านเดิม + คัดลอกยอด/เลขบัญชี + แนบสลิป) -->
       <div id="coStep2" class="hidden space-y-3.5 anim-sheet">
         <div class="rounded-[20px] p-4 bg-[#6B4F3B] text-[#FFFDF9] space-y-2.5 shadow-md">
           <div class="flex items-center justify-between gap-2">
@@ -686,11 +709,11 @@
               <div class="font-head font-black text-[28px] leading-tight" id="s2PayAmount">0.00 ฿</div>
             </div>
             <button type="button" onclick="copyPayAmount()" class="font-head font-bold text-[11.5px] px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/25 cursor-pointer">
-              📋 คัดลอกยอด
+              คัดลอกยอด
             </button>
           </div>
           <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2 text-[11.5px]">
-            <span class="opacity-90 truncate">👤 ผู้รับ: <b id="s2RecipientSummary">-</b></span>
+            <span class="opacity-90 truncate">ผู้รับ: <b id="s2RecipientSummary">-</b></span>
             <button type="button" onclick="goCheckoutStep(1)" class="underline font-head font-bold shrink-0 cursor-pointer">แก้ไข</button>
           </div>
         </div>
@@ -698,38 +721,40 @@
         <div class="muji-card p-4 space-y-3.5 text-center">
           <div class="flex items-center justify-between gap-2 text-left">
             <div>
-              <div class="font-head font-extrabold text-[14px] text-[#382B22]">สแกน QR พร้อมเพย์ (รองรับทุกธนาคาร)</div>
-              <div class="text-[11px] text-[#7B6B5D]">สแกนจ่ายได้ทันที ระบบล็อกยอดเงินตรงเป๊ะ</div>
+              <div class="font-head font-extrabold text-[14px] text-[#382B22]">สแกน QR ชำระเงินของร้าน</div>
+              <div class="text-[11px] text-[#7B6B5D]">รองรับทุกแอปธนาคารในไทย โอนตรงไม่มีค่าธรรมเนียม</div>
             </div>
             <span class="font-head font-extrabold text-[10.5px] px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">PromptPay</span>
           </div>
 
-          <div class="mx-auto w-[220px] rounded-2xl bg-white border-2 border-[#E3D8C6] p-3 shadow-sm space-y-2">
-            <div class="rounded-lg bg-[#1A3B6E] text-white font-head font-bold text-[10.5px] py-1 tracking-wide">THAI QR PAYMENT • พร้อมเพย์</div>
-            <img id="promptpayQrImg" src="" alt="PromptPay QR" class="w-44 h-44 mx-auto object-contain rounded-lg bg-white" onerror="onPromptPayQrError(this)" />
+          <!-- กรอบแสดงคิวอาร์จ่ายเงินร้านเดิม (ดึงจากหลังบ้าน / ไฟล์ qr.png / PromptPay อัตโนมัติ) -->
+          <div class="mx-auto max-w-[260px] rounded-2xl bg-white border-2 border-[#E3D8C6] p-3 shadow-sm space-y-2">
+            <div class="rounded-lg bg-[#1A3B6E] text-white font-head font-bold text-[10.5px] py-1 tracking-wide">THAI QR PAYMENT • ชำระเงินร้าน</div>
+            <img id="promptpayQrImg" src="./qr.png" alt="QR ชำระเงินร้าน Kingstickerline_sofast" class="w-52 h-auto max-h-64 mx-auto object-contain rounded-lg bg-white" onerror="onShopQrError(this)" />
+            <div id="qrFallbackNote" class="hidden text-[11px] text-[#B44B28] font-head font-semibold py-2">กรุณาอัปโหลดรูป QR ร้านในหลังบ้าน /admin-v7 หรือวางไฟล์ qr.png ใน GitHub</div>
             <div class="font-head font-bold text-[11px] text-[#382B22]">
               ชื่อบัญชี: <span id="payAccNameDisp" data-cms-text="bankAccountName" class="text-[#6B4F3B]">Kingstickerline_sofast</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="copyPayAmount()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 cursor-pointer">📋 คัดลอกยอดโอน</button>
-            <button type="button" onclick="copyBankNumber()" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#382B22] cursor-pointer">📋 คัดลอกเลขบัญชี</button>
+            <button type="button" onclick="downloadShopQr()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 cursor-pointer">บันทึกรูป QR</button>
+            <button type="button" onclick="copyPayAmount()" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#382B22] cursor-pointer">คัดลอกยอดโอน</button>
           </div>
 
-          <div class="rounded-xl p-2.5 bg-[#F6F1E9] border border-[#E3D8C6] flex items-center justify-between gap-2 text-left text-[11.5px]">
+          <div id="bankAccRow" class="hidden rounded-xl p-2.5 bg-[#F6F1E9] border border-[#E3D8C6] flex items-center justify-between gap-2 text-left text-[11.5px]">
             <div>
               <div data-cms-text="bankName" class="text-[#7B6B5D] text-[10.5px]">พร้อมเพย์ / ธนาคาร</div>
-              <div id="bankAccText" data-cms-text="bankAccountNumber" class="font-head font-extrabold text-[#382B22] tracking-wide">098-765-4321</div>
+              <div id="bankAccText" data-cms-text="bankAccountNumber" class="font-head font-extrabold text-[#382B22] tracking-wide"></div>
             </div>
-            <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-white border border-[#E3D8C6] text-[#3E5C3A]">โอนตรงฟรีค่าธรรมเนียม</span>
+            <button type="button" onclick="copyBankNumber()" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#E3D8C6] text-[#6B4F3B] cursor-pointer">คัดลอกเลข</button>
           </div>
         </div>
 
         <div class="muji-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-head font-extrabold text-[14px] text-[#382B22]">📎 แนบสลิปโอนเงิน</div>
+              <div class="font-head font-extrabold text-[14px] text-[#382B22]">แนบสลิปโอนเงิน</div>
               <div class="text-[11px] text-[#7B6B5D]">แนบสลิปแล้วกดยืนยัน แอดมินจัดส่งใน 1–3 นาที</div>
             </div>
             <span id="slipStatusPill" class="font-head font-bold text-[10.5px] px-2.5 py-1 rounded-full bg-[#FAF4E8] text-[#7B6B5D] border border-[#E3D8C6]">รอแนบสลิป</span>
@@ -738,7 +763,9 @@
           <label class="block rounded-2xl border-2 border-dashed border-[#D6C3A5] bg-[#FAF6EE] p-4 text-center cursor-pointer hover:bg-[#F3EBD9] transition">
             <input id="slipFileInput" type="file" accept="image/*" class="hidden" onchange="onSlipFilePick(this)" />
             <div id="slipPreviewBox" class="space-y-1.5">
-              <div class="text-3xl leading-none">🧾</div>
+              <div class="w-10 h-10 rounded-xl bg-white text-[#6B4F3B] flex items-center justify-center mx-auto border border-[#DFD3C1]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
               <div class="font-head font-bold text-[13px] text-[#382B22]">แตะเพื่อเลือกรูปสลิปโอนเงินจากเครื่อง</div>
               <div class="text-[11px] text-[#7B6B5D]">รองรับภาพหน้าจอสลิปทุกธนาคาร (JPG / PNG)</div>
             </div>
@@ -746,14 +773,16 @@
         </div>
 
         <button type="button" id="submitPayBtn" onclick="submitLiveOrder()" class="muji-btn-primary w-full font-head font-extrabold text-[14.5px] py-3.5 shadow-lg cursor-pointer">
-          ✅ ยืนยันแจ้งโอน &amp; ส่งออเดอร์
+          ยืนยันแจ้งโอน &amp; ส่งออเดอร์
         </button>
       </div>
 
       <!-- STEP 3: ใบเสร็จสำเร็จ -->
       <div id="coStep3" class="hidden space-y-3.5 anim-sheet">
         <div class="muji-card p-5 text-center space-y-3">
-          <div class="w-16 h-16 rounded-full bg-[#EEF3EC] border-2 border-[#7FA67A] text-3xl flex items-center justify-center mx-auto">✅</div>
+          <div class="w-16 h-16 rounded-full bg-[#EEF3EC] border-2 border-[#7FA67A] text-[#3E5C3A] flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
           <div>
             <h2 class="font-head font-extrabold text-[18px] text-[#382B22] m-0">รับออเดอร์เรียบร้อยแล้ว!</h2>
             <p class="text-[12px] text-[#7B6B5D] mt-1 mb-0">แอดมินกำลังตรวจสอบสลิปและจัดส่งของขวัญให้ใน 1–3 นาทีครับ</p>
@@ -761,11 +790,11 @@
           <div class="inline-flex items-center gap-2 rounded-2xl bg-[#F6F1E9] border border-[#E3D8C6] px-4 py-2">
             <span class="text-[11px] text-[#7B6B5D]">เลขออเดอร์:</span>
             <span id="s3OrderId" class="font-head font-black text-[15px] text-[#6B4F3B]">KS-000000</span>
-            <button type="button" onclick="copyTextSafe(document.getElementById('s3OrderId').textContent,'📋 คัดลอกเลขออเดอร์แล้ว!')" class="font-head font-bold text-[11px] px-2 py-0.5 rounded-lg bg-white border border-[#E3D8C6] text-[#382B22] cursor-pointer">คัดลอก</button>
+            <button type="button" onclick="copyTextSafe(document.getElementById('s3OrderId').textContent,'คัดลอกเลขออเดอร์แล้ว!')" class="font-head font-bold text-[11px] px-2 py-0.5 rounded-lg bg-white border border-[#E3D8C6] text-[#382B22] cursor-pointer">คัดลอก</button>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-2">
-            <button type="button" onclick="openChatModal()" class="muji-card font-head font-bold text-[12.5px] py-2.5 text-[#382B22] cursor-pointer">💬 ทักแชทแอดมิน</button>
-            <button type="button" onclick="closeAllOverlays()" class="muji-btn-primary font-head font-bold text-[12.5px] py-2.5 cursor-pointer">🏠 กลับหน้าร้าน</button>
+            <button type="button" onclick="openChatModal()" class="muji-card font-head font-bold text-[12.5px] py-2.5 text-[#382B22] cursor-pointer">ทักแชทแอดมิน</button>
+            <button type="button" onclick="closeAllOverlays()" class="muji-btn-primary font-head font-bold text-[12.5px] py-2.5 cursor-pointer">กลับหน้าร้าน</button>
           </div>
         </div>
       </div>
@@ -773,12 +802,12 @@
   </div>
 
   <!-- =========================================================================
-       MODALS: เรทเหรียญ / แต้มสะสม / กล่องสุ่ม / ตะกร้า / พรีวิวสินค้า / แชท / PIN / CMS
+       MODALS: เรทเหรียญ / แต้มสะสม / กล่องสุ่ม / ตะกร้า / พรีวิวสินค้า / แชท
        ========================================================================= -->
   <div id="rateModal" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[85vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
-        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">🪙 ตารางเรทเหรียญแท้ 100%</div>
+        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">ตารางเรทเหรียญแท้ 100%</div>
         <button type="button" onclick="closeModal('rateModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer">✕</button>
       </div>
       <div id="rateModalBody" class="p-3.5 space-y-2 overflow-y-auto flex-1"></div>
@@ -791,7 +820,7 @@
   <div id="stampModal" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
-        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">💳 บัตรสะสมแต้มสมาชิก</div>
+        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">บัตรสะสมแต้มสมาชิก</div>
         <button type="button" onclick="closeModal('stampModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer">✕</button>
       </div>
       <div class="p-4 space-y-3 overflow-y-auto">
@@ -807,7 +836,7 @@
           <div id="stampGrid" class="grid grid-cols-5 gap-2"></div>
           <div id="stampHintTxt" class="text-[11px] text-[#7B6B5D] text-center">สะสมครบ 10 ดวง แลกฟรีสติกเกอร์ 50 เหรียญทันที!</div>
         </div>
-        <button type="button" id="redeemStampBtn" onclick="redeemFreeSticker()" class="muji-btn-primary w-full font-head font-bold text-[13px] py-2.5 cursor-pointer">🎁 ใช้ 10 แต้ม แลกฟรี 50 เหรียญ</button>
+        <button type="button" id="redeemStampBtn" onclick="redeemFreeSticker()" class="muji-btn-primary w-full font-head font-bold text-[13px] py-2.5 cursor-pointer">ใช้ 10 แต้ม แลกฟรี 50 เหรียญ</button>
       </div>
     </div>
   </div>
@@ -815,13 +844,15 @@
   <div id="luckyModal" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
-        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">🎁 กล่องสุ่มส่วนลดฟรีรายวัน</div>
+        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">กล่องสุ่มส่วนลดฟรีรายวัน</div>
         <button type="button" onclick="closeModal('luckyModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer">✕</button>
       </div>
       <div class="p-4 text-center space-y-3.5">
         <input id="luckyIdInput" type="text" placeholder="ใส่ LINE ID ของคุณเพื่อรับสิทธิ์สุ่มฟรีวันนี้..." class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-2.5 text-[12.5px] outline-none" />
         <div class="rounded-2xl p-5 bg-[#FAF3E6] border border-[#E3D4BC] space-y-2.5">
-          <div id="luckyBoxIcon" class="text-6xl leading-none select-none cursor-pointer inline-block" onclick="spinLuckyLive()">🎁</div>
+          <div id="luckyBoxIcon" class="w-16 h-16 rounded-2xl bg-[#FFFDF9] border border-[#E3D4BC] text-[#B44B28] flex items-center justify-center mx-auto cursor-pointer shadow-sm" onclick="spinLuckyLive()">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
           <div id="luckyResultTitle" class="font-head font-extrabold text-[15.5px] text-[#382B22]">แตะเปิดกล่องลุ้นส่วนลด 1–5฿!</div>
           <div id="luckyResultDesc" class="text-[11.5px] text-[#7B6B5D]">รับฟรี 1 สิทธิ์/วัน ต่อ 1 ไอดีไลน์ ใช้ลดในตะกร้าได้ทันที</div>
           <div id="luckyCodeBox" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#E3D8C6]">
@@ -829,7 +860,7 @@
             <span id="luckyCodeVal" class="font-head font-black text-[16px] text-[#B44B28]"></span>
           </div>
         </div>
-        <button type="button" id="luckyActionBtn" onclick="spinLuckyLive()" class="muji-btn-primary w-full font-head font-extrabold text-[13.5px] py-3 cursor-pointer">✨ เปิดกล่องสุ่มเลย!</button>
+        <button type="button" id="luckyActionBtn" onclick="spinLuckyLive()" class="muji-btn-primary w-full font-head font-extrabold text-[13.5px] py-3 cursor-pointer">เปิดกล่องสุ่มเลย!</button>
       </div>
     </div>
   </div>
@@ -837,7 +868,7 @@
   <div id="cartBackdrop" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
-        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">🛍️ รายการในตะกร้า (<span id="modalCartCnt">0</span>)</div>
+        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">รายการในตะกร้า (<span id="modalCartCnt">0</span>)</div>
         <button type="button" onclick="closeModal('cartBackdrop')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer">✕</button>
       </div>
       <div id="cartItemsList" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 bg-[#F6F1E9]"></div>
@@ -849,7 +880,7 @@
         <div class="rounded-2xl p-3 bg-[#6B4F3B] text-[#FFFDF9] flex items-center justify-between gap-2">
           <div>
             <div class="font-head font-bold text-[12px] opacity-90">ยอดชำระสุทธิ</div>
-            <div id="modalSavePill" class="inline-flex items-center gap-1 mt-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFFDF9] text-[#3E5C3A]">✨ เหรียญแท้ 100%</div>
+            <div id="modalSavePill" class="inline-flex items-center gap-1 mt-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFFDF9] text-[#3E5C3A]">เหรียญแท้ 100%</div>
           </div>
           <div class="text-right">
             <div id="modalTotalTxt" class="font-head font-black text-[22px] leading-none">0฿</div>
@@ -888,7 +919,7 @@
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[82vh]">
       <div class="px-4 py-3 border-b border-[#E3D8C6] flex items-center justify-between">
         <div>
-          <div class="font-head font-extrabold text-[14px] text-[#382B22]">💬 แชทคุยกับแอดมิน</div>
+          <div class="font-head font-extrabold text-[14px] text-[#382B22]">แชทคุยกับแอดมิน</div>
           <div class="text-[10.5px] text-[#7B6B5D]">สอบถามสินค้า แจ้งปัญหา หรือตามออเดอร์ได้เลยครับ</div>
         </div>
         <button type="button" onclick="closeModal('chatModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer">✕</button>
@@ -901,172 +932,27 @@
     </div>
   </div>
 
-  <!-- MODAL: ใส่รหัส PIN เข้าโหมดแก้ไขข้อความ -->
-  <div id="cmsPinModal" class="hidden fixed inset-0 z-[75] bg-black/65 backdrop-blur-[3px] flex items-center justify-center p-4">
-    <div class="anim-sheet w-full max-w-xs muji-card p-5 space-y-3.5 text-center">
-      <div class="text-3xl">🔐</div>
-      <div>
-        <div class="font-head font-extrabold text-[15px] text-[#382B22]">เข้าโหมดแก้ไขข้อความบนเว็บ</div>
-        <div class="text-[11.5px] text-[#7B6B5D] mt-0.5">กรอกรหัสผ่านแอดมิน (ค่าเริ่มต้นคือ <b>1234</b> เปลี่ยนทีหลังได้)</div>
-      </div>
-      <input id="cmsPinInput" type="password" inputmode="numeric" placeholder="กรอกรหัส PIN..." onkeydown="if(event.key==='Enter')verifyCmsPin();" class="w-full text-center tracking-widest font-head font-bold text-base rounded-xl border border-[#DFD3C1] bg-white px-3 py-2.5 outline-none focus:border-[#6B4F3B]" />
-      <div id="cmsPinErr" class="hidden text-[11px] font-head font-bold text-[#B44B28]"></div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="closeModal('cmsPinModal')" class="muji-card font-head font-bold text-[12.5px] py-2.5 text-[#382B22] cursor-pointer">ยกเลิก</button>
-        <button type="button" onclick="verifyCmsPin()" class="muji-btn-primary font-head font-extrabold text-[12.5px] py-2.5 cursor-pointer">เข้าสู่โหมดแก้</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- DRAWER: แผงแก้ไขข้อความบนเว็บเองได้ทุกจุด (Live Website Content Editor CMS) -->
-  <div id="cmsDrawerWrap" class="hidden fixed inset-0 z-[70] bg-black/45 flex justify-end">
-    <div class="w-full max-w-md bg-[#FFFDF9] h-full shadow-2xl border-l-2 border-[#D4AF37] flex flex-col anim-sheet">
-      <div class="px-4 py-3.5 bg-[#382B22] text-[#F5DEB3] flex items-center justify-between gap-2">
-        <div>
-          <div class="font-head font-extrabold text-[14.5px]">✏️ แก้ไขข้อความบนเว็บเองได้ทุกจุด</div>
-          <div class="text-[10.5px] text-stone-300">พิมพ์แล้วเห็นผลบนเว็บทันที • กดบันทึกเพื่อขึ้นเว็บจริงทุกคน</div>
-        </div>
-        <button type="button" onclick="closeCmsDrawer()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold text-sm cursor-pointer">✕</button>
-      </div>
-
-      <div class="grid grid-cols-5 gap-1 p-2 bg-[#EFE8DC] border-b border-[#E3D8C6] text-[10.5px] font-head font-bold">
-        <button type="button" data-ctab="hero" onclick="switchCmsTab('hero')" class="cms-tab muji-tab-on py-1.5 rounded-lg cursor-pointer">🏠 หัวเว็บ</button>
-        <button type="button" data-ctab="shopee" onclick="switchCmsTab('shopee')" class="cms-tab bg-white text-[#382B22] py-1.5 rounded-lg cursor-pointer">🧡 Shopee</button>
-        <button type="button" data-ctab="social" onclick="switchCmsTab('social')" class="cms-tab bg-white text-[#382B22] py-1.5 rounded-lg cursor-pointer">⭐ รีวิว/FAQ</button>
-        <button type="button" data-ctab="pay" onclick="switchCmsTab('pay')" class="cms-tab bg-white text-[#382B22] py-1.5 rounded-lg cursor-pointer">💳 ชำระเงิน</button>
-        <button type="button" data-ctab="sys" onclick="switchCmsTab('sys')" class="cms-tab bg-white text-[#382B22] py-1.5 rounded-lg cursor-pointer">🔐 ระบบ</button>
-      </div>
-
-      <div class="p-4 overflow-y-auto flex-1 space-y-3 text-xs">
-        <div id="ctab-hero" class="cms-pane space-y-2.5">
-          <div><label class="font-head font-bold text-[#382B22]">ชื่อร้าน</label><input id="f_shopName" oninput="cmsSet('shopName',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">คำโปรยใต้ชื่อร้าน</label><input id="f_shopTagline" oninput="cmsSet('shopTagline',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">ป้ายเล็กด้านบน Hero</label><input id="f_heroBadge" oninput="cmsSet('heroBadge',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">หัวข้อใหญ่กลางหน้า</label><input id="f_heroTitle" oninput="cmsSet('heroTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">คำอธิบายใต้หัวข้อใหญ่</label><textarea id="f_heroSubtitle" rows="2" oninput="cmsSet('heroSubtitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none"></textarea></div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="font-head font-bold text-[#382B22]">ข้อความปุ่มซ้าย</label><input id="f_btnShopNow" oninput="cmsSet('btnShopNow',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ข้อความปุ่มขวา</label><input id="f_btnQuickOrder" oninput="cmsSet('btnQuickOrder',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#EFE8DC]">
-            <div><label class="font-head font-bold text-[#382B22]">ชื่อหัวข้อตารางเหรียญ</label><input id="f_rateSectionTitle" oninput="cmsSet('rateSectionTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ชื่อหัวข้อแนะนำ</label><input id="f_recSectionTitle" oninput="cmsSet('recSectionTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">หัวข้อบัตรสะสมแต้ม</label><input id="f_stampCardTitle" oninput="cmsSet('stampCardTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">คำอธิบายบัตรแต้ม</label><input id="f_stampCardSub" oninput="cmsSet('stampCardSub',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">หัวข้อกล่องสุ่ม</label><input id="f_luckyCardTitle" oninput="cmsSet('luckyCardTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">คำอธิบายกล่องสุ่ม</label><input id="f_luckyCardSub" oninput="cmsSet('luckyCardSub',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          </div>
-          <div class="pt-2 border-t border-[#EFE8DC] space-y-2">
-            <div><label class="font-head font-bold text-[#382B22]">หัวข้อสั่งซื้อด่วน</label><input id="f_quickOrderTitle" oninput="cmsSet('quickOrderTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">คำอธิบายสั่งซื้อด่วน</label><input id="f_quickOrderSub" oninput="cmsSet('quickOrderSub',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ข้อความแจ้งเตือนเพลงไลน์</label><textarea id="f_melodyNotice" rows="2" oninput="cmsSet('melodyNotice',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none"></textarea></div>
-          </div>
-        </div>
-
-        <div id="ctab-shopee" class="cms-pane hidden space-y-2.5">
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="font-head font-bold text-[#382B22]">หัวข้อการ์ด Shopee</label><input id="f_shopeeTitle" oninput="cmsSet('shopeeTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ป้ายเล็ก Shopee</label><input id="f_shopeeBadge" oninput="cmsSet('shopeeBadge',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ชื่อร้านใน Shopee</label><input id="f_shopeeShopName" oninput="cmsSet('shopeeShopName',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">คะแนนดาว</label><input id="f_shopeeRating" oninput="cmsSet('shopeeRating',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">จำนวนรีวิว</label><input id="f_shopeeReviewsCount" oninput="cmsSet('shopeeReviewsCount',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ข้อความปุ่ม Shopee</label><input id="f_shopeeBtnLabel" oninput="cmsSet('shopeeBtnLabel',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          </div>
-          <div><label class="font-head font-bold text-[#382B22]">ลิงก์หน้าร้าน Shopee จริง (https://...)</label><input id="f_shopeeUrl" type="url" oninput="cmsSet('shopeeUrl',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">ข้อความยืนยันความน่าเชื่อถือ Shopee</label><textarea id="f_shopeeDesc" rows="2" oninput="cmsSet('shopeeDesc',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none"></textarea></div>
-          <div class="pt-2 border-t border-[#EFE8DC] space-y-2">
-            <div class="font-head font-extrabold text-[#382B22]">📊 สถิติ 3 ช่อง</div>
-            <div id="cmsStatsEditor" class="space-y-1.5"></div>
-          </div>
-          <div class="pt-2 border-t border-[#EFE8DC] space-y-2">
-            <div><label class="font-head font-bold text-[#382B22]">หัวข้อรับประกัน</label><input id="f_guaranteesTitle" oninput="cmsSet('guaranteesTitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div id="cmsGuaranteesEditor" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <div id="ctab-social" class="cms-pane hidden space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="font-head font-extrabold text-[#382B22]">⭐ รีวิวลูกค้าจริง</label>
-              <button type="button" onclick="cmsAddReview()" class="muji-btn-sage font-head font-bold px-2.5 py-1 text-[11px] cursor-pointer">+ เพิ่มรีวิว</button>
-            </div>
-            <input id="f_reviewsTitle" oninput="cmsSet('reviewsTitle',this.value)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-1.5 outline-none" placeholder="หัวข้อโซนรีวิว" />
-            <div id="cmsReviewsEditor" class="space-y-2"></div>
-          </div>
-          <div class="pt-3 border-t border-[#EFE8DC] space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="font-head font-extrabold text-[#382B22]">❓ คำถามที่พบบ่อย (FAQ)</label>
-              <button type="button" onclick="cmsAddFaq()" class="muji-btn-sage font-head font-bold px-2.5 py-1 text-[11px] cursor-pointer">+ เพิ่มคำถาม</button>
-            </div>
-            <input id="f_faqTitle" oninput="cmsSet('faqTitle',this.value)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-1.5 outline-none" placeholder="หัวข้อโซน FAQ" />
-            <div id="cmsFaqEditor" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <div id="ctab-pay" class="cms-pane hidden space-y-2.5">
-          <div class="font-head font-extrabold text-[#382B22]">💳 ข้อมูลรับชำระเงิน (พร้อมเพย์)</div>
-          <div><label class="font-head font-bold text-[#382B22]">เบอร์/เลขพร้อมเพย์ (ใช้สร้าง QR อัตโนมัติ)</label><input id="f_promptpayId" oninput="cmsSet('promptpayId',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">ชื่อธนาคาร / ช่องทาง</label><input id="f_bankName" oninput="cmsSet('bankName',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">เลขบัญชีแสดงบนหน้าเว็บ</label><input id="f_bankAccountNumber" oninput="cmsSet('bankAccountNumber',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div><label class="font-head font-bold text-[#382B22]">ชื่อบัญชี</label><input id="f_bankAccountName" oninput="cmsSet('bankAccountName',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          <div class="pt-2 border-t border-[#EFE8DC] space-y-2">
-            <div class="font-head font-extrabold text-[#382B22]">📍 Footer &amp; ช่องทางติดต่อ</div>
-            <div><label class="font-head font-bold text-[#382B22]">คำอธิบายร้านท้ายเว็บ</label><input id="f_footerSubtitle" oninput="cmsSet('footerSubtitle',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">เวลาเปิดทำการ</label><input id="f_openingHours" oninput="cmsSet('openingHours',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ลิงก์ LINE Official ร้าน</label><input id="f_lineOaUrl" type="url" oninput="cmsSet('lineOaUrl',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ข้อความความปลอดภัยท้ายเว็บ</label><input id="f_footerTrustNote" oninput="cmsSet('footerTrustNote',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-            <div><label class="font-head font-bold text-[#382B22]">ลิขสิทธิ์ท้ายเว็บ</label><input id="f_footerCopyright" oninput="cmsSet('footerCopyright',this.value)" class="w-full mt-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" /></div>
-          </div>
-        </div>
-
-        <div id="ctab-sys" class="cms-pane hidden space-y-3">
-          <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#E3D8C6] space-y-2">
-            <div class="font-head font-extrabold text-[#382B22]">🔑 เปลี่ยนรหัสผ่านแก้ไขเว็บ (PIN)</div>
-            <input id="cmsNewPinInput" type="password" inputmode="numeric" placeholder="ตั้งรหัส PIN ใหม่ (4–12 หลัก)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 outline-none" />
-            <div class="text-[11px] text-[#7B6B5D]">ใส่รหัสใหม่แล้วกดปุ่ม "💾 บันทึกขึ้นเว็บจริง" ด้านล่างเพื่ออัปเดตรหัสทันที</div>
-          </div>
-          <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#E3D8C6] space-y-2">
-            <div class="font-head font-extrabold text-[#382B22]">📦 สำรองข้อมูลข้อความทั้งหมด</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="copyTextSafe(JSON.stringify(siteContent,null,2),'📋 คัดลอกไฟล์สำรองข้อความแล้ว!')" class="muji-card font-head font-bold py-2 text-[#382B22] cursor-pointer">📋 คัดลอก JSON</button>
-              <button type="button" onclick="resetCmsDefaults()" class="font-head font-bold py-2 rounded-xl bg-[#FDF2F2] text-[#B44B28] border border-[#F5C6C6] cursor-pointer">↺ คืนค่าเริ่มต้น</button>
-            </div>
-          </div>
-          <div class="rounded-2xl p-3 bg-[#EEF3EC] border border-[#C5D6C0] text-[11px] text-[#3E5C3A] leading-relaxed">
-            💡 <b>วิธีเข้าโหมดแก้ไขครั้งต่อไป:</b><br/>
-            • กดปุ่ม <b>⚙️ แก้ไขข้อความบนเว็บ</b> ท้ายหน้าเว็บ<br/>
-            • หรือแตะที่โลโก้ <b>👑</b> มุมซ้ายบน 5 ครั้งติดกัน<br/>
-            • หรือเปิดลิงก์เว็บแล้วต่อท้ายด้วย <code>?edit=1</code>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-3.5 border-t border-[#E3D8C6] bg-[#FAF6EE] space-y-1.5">
-        <button type="button" id="cmsSaveBtn" onclick="saveCmsToCloud()" class="muji-btn-primary w-full font-head font-extrabold text-[13.5px] py-3 shadow-md cursor-pointer">
-          💾 บันทึกขึ้นเว็บจริง (ลูกค้าทุกคนเห็นทันที)
-        </button>
-        <div id="cmsSaveHint" class="text-[10.5px] text-center text-[#7B6B5D]">ซิงก์ตรงเข้า Cloudflare KV (/v7/admin/site-content/save)</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast แจ้งเตือนกลางหน้าจอ -->
+  <!-- Toast แจ้งเตือน -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] hidden rounded-full bg-[#382B22] text-[#F5DEB3] border border-[#D4AF37]/60 px-5 py-2.5 font-head text-xs font-bold shadow-2xl max-w-[90vw] text-center"></div>
 
   <script>
     "use strict";
 
     // =========================================================================
-    // 1. ตั้งค่า API หลัก, ตารางราคาบาทไทยชุดเดียว (Single Source of Truth) และ CMS
+    // 1. ตั้งค่า API หลัก + เส้นทางไฟล์โลโก้ & QR เดิมของร้าน (ปรับจากหลังบ้าน /admin-v7 ได้ทันที)
     // =========================================================================
     const API_BASE = String(window.KS_API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
     const FALLBACK_IMG = "https://placehold.co/300x300/F6F1E9/6B4F3B?text=LINE";
-    const LS_CMS_KEY = "ks_muji_cms_v821";
-    const LS_CART_KEY = "ks_muji_cart_v821";
-    const LS_RECENTS_KEY = "ks_muji_recent_ids_v821";
-    const LS_CHAT_ROOM_KEY = "ks_muji_chat_room_v821";
+    const LS_CMS_KEY = "ks_muji_cms_v822";
+    const LS_CART_KEY = "ks_muji_cart_v822";
+    const LS_RECENTS_KEY = "ks_muji_recent_ids_v822";
+    const LS_CHAT_ROOM_KEY = "ks_muji_chat_room_v822";
 
-    // ตารางราคาบาทไทยมาตรฐาน (ซิงก์อัปเดตสดจาก /v7/admin/settings เมื่อเปิดเว็บ)
+    // ลำดับไฟล์โลโก้เดิมและ QR จ่ายเงินเดิมใน GitHub Repo (ระบบจะไล่เช็กอัตโนมัติ + อ่านจากหลังบ้าน /admin-v7 ก่อน)
+    const LOGO_CANDIDATES = ["./logo.png", "./logo.jpg", "./logo.jpeg", "./logo.webp", "./images/logo.png", "./images/logo.jpg"];
+    const QR_CANDIDATES = ["./qr.png", "./qr.jpg", "./qr.jpeg", "./promptpay.png", "./promptpay.jpg", "./payment-qr.png", "./images/qr.png", "./images/qr.jpg"];
+
+    // ตารางราคาบาทไทยชุดเดียวทั้งเว็บ (ซิงก์อัปเดตสดจาก /v7/admin/settings)
     const LIVE_PRICING = {
       coinToPrice: { 50: 20, 70: 35, 85: 38, 100: 40, 120: 50, 130: 55, 150: 60 },
       coinToThb: { 50: 31, 70: 41, 85: 55, 100: 65, 120: 75, 130: 85, 150: 99 },
@@ -1084,14 +970,17 @@
         { coins: 120, label: "120 เหรียญ", web: ct[120], price: cp[120], tag: "สติกเกอร์ทางการ" },
         { coins: 130, label: "130 เหรียญ", web: ct[130], price: cp[130], tag: "ลายพิเศษ" },
         { coins: 150, label: "150 เหรียญ", web: ct[150], price: cp[150], tag: "ธีมไลน์" },
-        { coins: 85, label: "🎵 เพลงไลน์", web: ct[85], price: cp[85], tag: "สแกนรูป" }
+        { coins: 85, label: "เพลง LINE Melody", web: ct[85], price: cp[85], tag: "สแกนรูป" }
       ];
     }
 
+    // ข้อความและข้อมูลร้านเริ่มต้น (แก้ไขทั้งหมดได้จากระบบหลังบ้าน /admin-v7)
     const DEFAULT_SITE_CONTENT = {
+      logoUrl: "",
+      qrImageUrl: "",
       shopName: "Kingstickerline_sofast",
       shopTagline: "เหรียญแท้ 100% • ส่งเป็นของขวัญ 1–3 นาที",
-      heroBadge: "🌿 ส่งไว 1–3 นาที • เหรียญแท้ 100%",
+      heroBadge: "ส่งไว 1–3 นาที • เหรียญแท้ 100%",
       heroTitle: "สติกเกอร์ อิโมจิ ธีมไลน์ ราคาประหยัด",
       heroSubtitle: "เลือกง่าย สบายตา ครบทุกลายจาก LINE Store พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม",
       btnShopNow: "เลือกซื้อเลย",
@@ -1104,26 +993,26 @@
       recSectionTitle: "แนะนำสำหรับคุณ",
       quickOrderTitle: "สั่งซื้อด่วนนอกรายการ",
       quickOrderSub: "วางลิงก์จากแอป LINE หรือแนบรูปแคปหน้าจอได้ทันที",
-      melodyNotice: "🎵 เพลง LINE Melody วางลิงก์ไม่ได้ — ให้ใช้แท็บสแกนรูปแคปหน้าจอแทนครับ",
+      melodyNotice: "เพลง LINE Melody วางลิงก์ไม่ได้ — ให้ใช้แท็บสแกนรูปแคปหน้าจอแทนครับ",
       shopeeTitle: "มีหน้าร้านจริงใน Shopee",
       shopeeBadge: "ร้านแนะนำ ✓",
       shopeeShopName: "Kingstickerline_sofast",
       shopeeRating: "★ 4.9",
       shopeeReviewsCount: "3,800+ รีวิว",
-      shopeeDesc: "🛡️ มั่นใจได้ 100% ไม่โกงแน่นอน: เปิดขายจริงทั้งบน Shopee และหน้าเว็บนี้ — สั่งผ่านเว็บได้ราคาถูกกว่า พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่มครับ",
-      shopeeBtnLabel: "🧡 ดูหน้าร้านใน Shopee",
+      shopeeDesc: "มั่นใจได้ 100% ไม่โกงแน่นอน: เปิดขายจริงทั้งบน Shopee และหน้าเว็บนี้ — สั่งผ่านเว็บได้ราคาถูกกว่า พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่มครับ",
+      shopeeBtnLabel: "ดูหน้าร้านใน Shopee",
       shopeeUrl: "https://shopee.co.th",
       stats: [
         { val: "15,400+", label: "ออเดอร์จัดส่งแล้ว" },
         { val: "4.9 ★", label: "คะแนนรีวิวจริง" },
         { val: "1–3 นาที", label: "ส่งไวเป็นของขวัญ" }
       ],
-      guaranteesTitle: "🛡️ รับประกันความมั่นใจทุกออเดอร์",
+      guaranteesTitle: "รับประกันความมั่นใจทุกออเดอร์",
       guarantees: [
-        { title: "🪙 เหรียญแท้ 100%", desc: "กดส่งตรงจากระบบ LINE ใช้ได้ถาวร ไม่มีดึงคืนแน่นอน" },
-        { title: "🔒 ไม่ขอรหัสผ่าน", desc: "ส่งเป็นของขวัญผ่าน ID หรือ QR ไม่ต้องแอดเพื่อน ปลอดภัยสุดๆ" },
-        { title: "✅ การันตีได้ของชัวร์", desc: "ส่งไม่เข้าหรือติดปัญหา ยินดีเปลี่ยนลายหรือคืนเงินเต็มจำนวน" },
-        { title: "💬 แอดมินคนไทยดูแล", desc: "เปิดร้านทุกวัน 09:00–24:00 น. ทักสอบถามได้ตลอดเวลา" }
+        { title: "เหรียญแท้ 100%", desc: "กดส่งตรงจากระบบ LINE ใช้ได้ถาวร ไม่มีดึงคืนแน่นอน" },
+        { title: "ไม่ขอรหัสผ่าน", desc: "ส่งเป็นของขวัญผ่าน ID หรือ QR ไม่ต้องแอดเพื่อน ปลอดภัยสุดๆ" },
+        { title: "การันตีได้ของชัวร์", desc: "ส่งไม่เข้าหรือติดปัญหา ยินดีเปลี่ยนลายหรือคืนเงินเต็มจำนวน" },
+        { title: "แอดมินคนไทยดูแล", desc: "เปิดร้านทุกวัน 09:00–24:00 น. ทักสอบถามได้ตลอดเวลา" }
       ],
       reviewsTitle: "เสียงรีวิวจากลูกค้าจริง",
       reviews: [
@@ -1131,22 +1020,29 @@
         { name: "คุณบาส • @ba***24", badge: "หน้าเว็บ ★ 5", text: "หน้าเว็บใช้ง่ายมากครับ เลือกลายดูตัวอย่างได้จริง ส่งให้แฟนเป็นของขวัญแค่แนบรูป QR แฟนได้เลย สะดวกสุดๆ" },
         { name: "คุณพลอย • @pl***07", badge: "Shopee ★ 5", text: "ร้านนี้เหรียญแท้แน่นอน ซื้อมาเกิน 20 ชุดแล้วไม่เคยหายเลย แถมเปิดกล่องสุ่มได้โค้ดลดทุกวัน คุ้มมากค่ะ" }
       ],
-      faqTitle: "❓ คำถามที่พบบ่อย",
+      faqTitle: "คำถามที่พบบ่อย",
       faqs: [
         { q: "สั่งในเว็บกับสั่งใน Shopee ต่างกันยังไง?", a: "เป็นร้านเดียวกัน 100% ครับ แต่สั่งหน้าเว็บจะได้ราคาประหยัดกว่า (ไม่มีค่าธรรมเนียมแพลตฟอร์ม) พร้อมเก็บแต้มสะสมครบ 10 ดวงแลกฟรี และเปิดกล่องสุ่มลดเพิ่มได้ทุกวัน" },
         { q: "เหรียญแท้ไหม ซื้อแล้วสติกเกอร์จะหายไหม?", a: "เหรียญแท้ถูกลิขสิทธิ์ 100% ซื้อผ่านระบบ LINE โดยตรงและส่งให้เป็นของขวัญ ใช้ได้ถาวรตลอดชีพ ไม่มีวันหมดอายุหรือโดนดึงคืนครับ" },
         { q: "โอนเงินแล้วรอนานไหม มีปัญหาติดต่อทางไหน?", a: "หลังแนบสลิป แอดมินจัดส่งให้ภายใน 1–3 นาทีครับ หากมีคำถามหรือต้องการเปลี่ยนลาย สามารถกดปุ่มแชทด้านบนได้ทันที" }
       ],
-      promptpayId: "0987654321",
-      bankName: "พร้อมเพย์ / ธนาคารกสิกรไทย",
-      bankAccountNumber: "098-765-4321",
+      promptpayId: "",
+      bankName: "พร้อมเพย์ / ธนาคาร",
+      bankAccountNumber: "",
       bankAccountName: "Kingstickerline_sofast",
       footerSubtitle: "ร้านจำหน่ายสติกเกอร์ อิโมจิ ธีมไลน์ และเมโลดี้ เหรียญแท้ 100%",
-      openingHours: "🕒 เปิดบริการทุกวัน 09:00 – 24:00 น. (ส่งไว 1–3 นาที)",
+      openingHours: "เปิดบริการทุกวัน 09:00 – 24:00 น. (ส่งไว 1–3 นาที)",
       lineOaUrl: "https://line.me",
-      footerTrustNote: "🔒 ระบบชำระเงินพร้อมเพย์ปลอดภัย • ตรวจสอบสลิปและเก็บประวัติออเดอร์ทุกชิ้น",
+      footerTrustNote: "ระบบชำระเงินพร้อมเพย์ปลอดภัย • ตรวจสอบสลิปและเก็บประวัติออเดอร์ทุกชิ้น",
       footerCopyright: "© 2026 Kingstickerline_sofast • All Rights Reserved"
     };
+
+    const GUARANTEE_SVGS = [
+      '<svg class="w-4 h-4 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+      '<svg class="w-4 h-4 text-[#3E5C3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      '<svg class="w-4 h-4 text-[#B44B28]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+      '<svg class="w-4 h-4 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>'
+    ];
 
     const BEST_SEEDS = {
       sticker: ["น่ารัก", "แมว", "ทำงาน", "หมี", "กระต่าย", "คำโต", "คู่รัก"],
@@ -1154,16 +1050,17 @@
       theme: ["มินิมอล", "แมว", "น่ารัก", "สีครีม", "สนูปปี้", "พาสเทล"]
     };
 
-    let siteContent = cloneDeep(DEFAULT_SITE_CONTENT);
+    let siteContent = JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
 
     const app = {
       cat: "sticker",
+      feedTab: "rec", // ค่าเริ่มต้นสลับให้ "แนะนำสำหรับคุณ" มาก่อน แล้วกดสลับไป "สินค้าขายดี" ได้ในคลิกเดียว
       shopCatalog: [],
       newItems: [],
-      bestItems: [],
       recItems: [],
-      bestPage: 0,
+      bestItems: [],
       recPage: 0,
+      bestPage: 0,
       searchOpen: false,
       searchQuery: "",
       searchFilter: "POPULAR",
@@ -1185,17 +1082,11 @@
       recentIds: [],
       scanDrafts: [],
       audioEl: null,
-      cmsActive: false,
-      cmsPin: "",
-      cmsPickMode: false,
-      cmsDirty: false,
-      logoTaps: 0,
-      logoTapTm: null,
       chatRoom: "",
       heroSlideLink: ""
     };
 
-    // โหลดแคช CMS, ตะกร้า, ไอดีเก่า และห้องแชท
+    // โหลดแคชข้อความ, ตะกร้า, ไอดีเก่า และห้องแชท
     try {
       const savedCms = JSON.parse(localStorage.getItem(LS_CMS_KEY) || "null");
       if (savedCms && typeof savedCms === "object") siteContent = mergeSiteContent(DEFAULT_SITE_CONTENT, savedCms);
@@ -1216,20 +1107,18 @@
     }
 
     // -------------------------------------------------------------------------
-    // 2. Utilities & Exact Thai Pricing Resolver (ราคาตรง 100% ทุกจุด)
+    // 2. Utilities, โลโก้ร้านเดิม, QR จ่ายเงินเดิม และระบบล็อคราคาบาทไทย 100%
     // -------------------------------------------------------------------------
-    function cloneDeep(obj) { return JSON.parse(JSON.stringify(obj)); }
-
     function mergeSiteContent(base, incoming) {
-      const out = cloneDeep(base);
+      const out = JSON.parse(JSON.stringify(base));
       if (!incoming || typeof incoming !== "object") return out;
       Object.keys(incoming).forEach(k => {
         if (incoming[k] !== undefined && incoming[k] !== null) out[k] = incoming[k];
       });
-      if (!Array.isArray(out.stats) || !out.stats.length) out.stats = cloneDeep(base.stats);
-      if (!Array.isArray(out.guarantees) || !out.guarantees.length) out.guarantees = cloneDeep(base.guarantees);
-      if (!Array.isArray(out.reviews)) out.reviews = cloneDeep(base.reviews);
-      if (!Array.isArray(out.faqs)) out.faqs = cloneDeep(base.faqs);
+      if (!Array.isArray(out.stats) || !out.stats.length) out.stats = JSON.parse(JSON.stringify(base.stats));
+      if (!Array.isArray(out.guarantees) || !out.guarantees.length) out.guarantees = JSON.parse(JSON.stringify(base.guarantees));
+      if (!Array.isArray(out.reviews)) out.reviews = JSON.parse(JSON.stringify(base.reviews));
+      if (!Array.isArray(out.faqs)) out.faqs = JSON.parse(JSON.stringify(base.faqs));
       return out;
     }
 
@@ -1270,9 +1159,9 @@
         tmp.setSelectionRange(0, tmp.value.length);
         const ok = document.execCommand("copy");
         document.body.removeChild(tmp);
-        showToast(ok ? msg : "⚠️ คัดลอกไม่สำเร็จ");
+        showToast(ok ? msg : "คัดลอกไม่สำเร็จ");
       } catch (_) {
-        showToast("⚠️ คัดลอกไม่สำเร็จ");
+        showToast("คัดลอกไม่สำเร็จ");
       }
     }
 
@@ -1291,6 +1180,96 @@
       document.getElementById("viewCheckout").classList.add("hidden");
       document.getElementById("viewStorefront").classList.remove("hidden");
       document.getElementById("floatingCartWrap").classList.remove("hidden");
+    }
+
+    // จัดการโหลดโลโก้ร้านเดิม (ลองจากหลังบ้านก่อน แล้วไล่ลอง logo.png / logo.jpg ใน GitHub)
+    function applyShopLogoSources() {
+      const custom = String(siteContent.logoUrl || "").trim();
+      const first = custom || LOGO_CANDIDATES[0];
+      [["shopLogoImg", "shopLogoFallback"], ["footerLogoImg", "footerLogoFallback"]].forEach(([imgId, fbId]) => {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        if (!img) return;
+        img.dataset.logoIdx = custom ? "-1" : "0";
+        img.classList.remove("hidden");
+        if (fb) fb.classList.add("hidden");
+        img.src = first;
+      });
+    }
+
+    function onShopLogoError(img, fbId) {
+      const curIdx = Number(img.dataset.logoIdx || 0);
+      const nextIdx = curIdx + 1;
+      if (nextIdx >= 0 && nextIdx < LOGO_CANDIDATES.length) {
+        img.dataset.logoIdx = String(nextIdx);
+        img.src = LOGO_CANDIDATES[nextIdx];
+        return;
+      }
+      img.onerror = null;
+      img.classList.add("hidden");
+      const fb = document.getElementById(fbId);
+      if (fb) fb.classList.remove("hidden");
+    }
+
+    // จัดการโหลด QR จ่ายเงินร้านเดิม (หลังบ้าน qrImageUrl → PromptPay ยอดตรงจาก promptpayId → ไฟล์ qr.png/qr.jpg ใน GitHub)
+    function updatePaymentQrDisplay() {
+      const img = document.getElementById("promptpayQrImg");
+      const note = document.getElementById("qrFallbackNote");
+      if (!img) return;
+      if (note) note.classList.add("hidden");
+      img.classList.remove("hidden");
+
+      const customQr = String(siteContent.qrImageUrl || "").trim();
+      const ppId = String(siteContent.promptpayId || "").replace(/[^0-9]/g, "");
+      const t = getCartTotals();
+
+      if (customQr) {
+        img.dataset.qrMode = "custom";
+        img.dataset.qrIdx = "-1";
+        img.src = customQr;
+      } else if (ppId.length >= 10) {
+        img.dataset.qrMode = "promptpay";
+        img.dataset.qrIdx = "-1";
+        img.src = `https://promptpay.io/${ppId}/${t.net.toFixed(2)}.png`;
+      } else {
+        img.dataset.qrMode = "repo";
+        img.dataset.qrIdx = "0";
+        img.src = QR_CANDIDATES[0];
+      }
+
+      const accNum = String(siteContent.bankAccountNumber || "").trim();
+      const accRow = document.getElementById("bankAccRow");
+      if (accRow) accRow.classList.toggle("hidden", !accNum);
+    }
+
+    function onShopQrError(img) {
+      const curIdx = Number(img.dataset.qrIdx || 0);
+      const nextIdx = curIdx + 1;
+      if (nextIdx >= 0 && nextIdx < QR_CANDIDATES.length) {
+        img.dataset.qrIdx = String(nextIdx);
+        img.src = QR_CANDIDATES[nextIdx];
+        return;
+      }
+      img.onerror = null;
+      img.classList.add("hidden");
+      const note = document.getElementById("qrFallbackNote");
+      if (note) note.classList.remove("hidden");
+    }
+
+    function downloadShopQr() {
+      const img = document.getElementById("promptpayQrImg");
+      if (!img || !img.src || img.classList.contains("hidden")) {
+        showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = img.src;
+      a.download = "kingstickerline-qr.png";
+      a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 400);
+      showToast("กำลังบันทึกรูป QR ชำระเงินของร้าน...");
     }
 
     function normalizeEmojiUrl(u) {
@@ -1335,7 +1314,6 @@
     function parseThaiBahtFromRawText(rawPriceText) {
       const s = String(rawPriceText || "").trim();
       if (!s) return null;
-      // ตัดสกุลเงินต่างประเทศ (USD/JPY/EUR/TWD/SGD) ทิ้ง 100%
       if (/US\$|\$|USD|JPY|¥|￥|EUR|€|NT\$|TWD|S\$|SGD|KRW|₩/i.test(s)) return null;
       const mCoin = s.match(/(\d{2,3})\s*(?:coins?|เหรียญ|NLC)/i);
       if (mCoin) {
@@ -1347,27 +1325,21 @@
       return mapThaiBahtToCoinTier(Number(mThb[1] || mThb[2] || 0));
     }
 
-    // คำนวณและล็อคราคาบาทไทยแท้ให้ตรง 100% (การ์ด / พรีวิว / ตะกร้า / หน้าโอน ใช้ฟังก์ชันนี้ตัวเดียว)
     function normalizeItem(raw, fallbackCat, isManualPinned) {
       if (!raw) return null;
       const img = normalizeEmojiUrl(raw.imgUrl || raw.rawImgUrl || raw.iconUrl || raw.img || "") || FALLBACK_IMG;
       const catKey = normCatKey(raw.cat || raw.category || fallbackCat, img);
-      let c = 0;
-      let p = 0;
-      let web = 0;
+      let c = 0, p = 0, web = 0;
       let priceVerified = Boolean(raw.priceVerified || isManualPinned);
 
       if (isManualPinned) {
-        // รายการมาใหม่ที่แอดมินตั้งราคาเองใน /admin-v7 ให้ยึดตัวเลขที่แอดมินกรอกตรงๆ
         c = snapCoinTier(raw.c || raw.coins || (catKey === "theme" ? 150 : 50));
         p = Number(raw.p !== undefined ? raw.p : (raw.price !== undefined ? raw.price : (LIVE_PRICING.coinToPrice[c] || 20)));
         web = Number(raw.storePriceThb || raw.web || LIVE_PRICING.coinToThb[c] || p);
       } else {
         const fromRawText = parseThaiBahtFromRawText(raw.rawPriceText || raw.priceString || "");
         if (fromRawText) {
-          c = fromRawText.c;
-          web = fromRawText.web;
-          priceVerified = true;
+          c = fromRawText.c; web = fromRawText.web; priceVerified = true;
         } else if (Number(raw.storePriceThb || 0) >= 25 && Number(raw.storePriceThb || 0) <= 180) {
           const fromThb = mapThaiBahtToCoinTier(Number(raw.storePriceThb));
           c = fromThb ? fromThb.c : snapCoinTier(raw.c || raw.coins || (catKey === "theme" ? 150 : 50));
@@ -1376,12 +1348,8 @@
           c = snapCoinTier(raw.c || raw.coins || (catKey === "theme" ? 150 : 50));
           web = LIVE_PRICING.coinToThb[c] || (catKey === "theme" ? 99 : 31);
         }
-
-        // คำนวณราคาขายตามเรทร้านจริง (แก้เคสข้อมูลเก่าที่เคยเก็บราคาเพี้ยน)
         p = Number(LIVE_PRICING.coinToPrice[c] || 20);
-        if (raw.promoActive && Number(raw.promoPrice) > 0 && Number(raw.promoPrice) < p) {
-          p = Number(raw.promoPrice);
-        }
+        if (raw.promoActive && Number(raw.promoPrice) > 0 && Number(raw.promoPrice) < p) p = Number(raw.promoPrice);
       }
 
       return {
@@ -1390,10 +1358,7 @@
         name: String(raw.name || raw.title || "สินค้า LINE").trim(),
         catKey,
         cat: thaiCatLabel(catKey),
-        c,
-        p,
-        web,
-        priceVerified,
+        c, p, web, priceVerified,
         imgUrl: img,
         lineUrl: String(raw.lineUrl || raw.url || ""),
         hasAnimation: Boolean(raw.hasAnimation),
@@ -1404,7 +1369,90 @@
       };
     }
 
-    // ดึงเรทราคาจริงจากหลังบ้าน (/v7/admin/settings) เพื่อให้หน้าเว็บตรงกับที่แอดมินตั้งเสมอ
+    // ดึงข้อมูลข้อความ + โลโก้ + QR + บัญชี จากระบบหลังบ้าน (/v7/site-content และ /config เดิม)
+    function applySiteContentToDom() {
+      document.title = (siteContent.shopName || "Kingstickerline_sofast") + " — สติกเกอร์ อิโมจิ ธีมไลน์ เหรียญแท้";
+      document.querySelectorAll("[data-cms-text]").forEach(el => {
+        const key = el.getAttribute("data-cms-text");
+        if (key && siteContent[key] !== undefined) el.textContent = String(siteContent[key]);
+      });
+
+      const shUrl = siteContent.shopeeUrl || "https://shopee.co.th";
+      const lnUrl = siteContent.lineOaUrl || "https://line.me";
+      document.getElementById("shopeeMainLink").href = shUrl;
+      document.getElementById("footerShopeeLink").href = shUrl;
+      document.getElementById("footerLineLink").href = lnUrl;
+
+      const statColors = ["text-[#6B4F3B]", "text-[#3E5C3A]", "text-[#B44B28]"];
+      document.getElementById("trustStatsGrid").innerHTML = (siteContent.stats || []).slice(0, 3).map((st, idx) => `
+        <div class="muji-card p-3 text-center">
+          <div class="font-head font-black text-[16px] ${statColors[idx % 3]} leading-tight">${esc(st.val)}</div>
+          <div class="text-[10.5px] text-[#7B6B5D] mt-0.5">${esc(st.label)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("guaranteesGrid").innerHTML = (siteContent.guarantees || []).map((g, idx) => `
+        <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#EAE0D0] space-y-1.5">
+          <div class="flex items-center gap-1.5 font-head font-bold text-[12px] text-[#382B22]">
+            ${GUARANTEE_SVGS[idx % GUARANTEE_SVGS.length]}
+            <span>${esc(g.title)}</span>
+          </div>
+          <div class="text-[10.5px] text-[#7B6B5D] leading-snug">${esc(g.desc)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("reviewsRail").innerHTML = (siteContent.reviews || []).map(rv => `
+        <article class="muji-card p-3 w-[240px] shrink-0 space-y-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-head font-bold text-[#382B22] truncate">${esc(rv.name)}</span>
+            <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#FFF2EC] text-[#D93F21] shrink-0">${esc(rv.badge)}</span>
+          </div>
+          <p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">“${esc(rv.text)}”</p>
+          <div class="text-[10px] text-[#3E5C3A] font-head font-semibold">✓ ยืนยันการสั่งซื้อจริง</div>
+        </article>
+      `).join("");
+
+      document.getElementById("faqList").innerHTML = (siteContent.faqs || []).map(fq => `
+        <details class="muji-faq rounded-xl bg-[#FAF6EE] border border-[#E6DCCB] px-3 py-2.5">
+          <summary class="flex items-center justify-between gap-2 font-head font-bold text-[12px] text-[#382B22]">
+            <span>${esc(fq.q)}</span>
+            <svg class="faq-chev w-4 h-4 text-[#7B6B5D] shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="text-[11.5px] text-[#6B5A4C] mt-2 mb-0 leading-relaxed">${esc(fq.a)}</p>
+        </details>
+      `).join("");
+
+      applyShopLogoSources();
+      updatePaymentQrDisplay();
+    }
+
+    function loadCloudConfigAndContent() {
+      // 1) ดึงข้อความ + โลโก้ + QR ที่ตั้งไว้ในหลังบ้าน /admin-v7
+      fetchJsonT(API_BASE + "/v7/site-content", {}, 6500)
+        .then(d => {
+          if (d && d.ok && d.content && typeof d.content === "object") {
+            siteContent = mergeSiteContent(DEFAULT_SITE_CONTENT, d.content);
+            try { localStorage.setItem(LS_CMS_KEY, JSON.stringify(siteContent)); } catch (_) {}
+            applySiteContentToDom();
+          }
+        })
+        .catch(() => {});
+
+      // 2) ดึงข้อมูลเดิมจาก /config (เผื่อร้านตั้ง promptpay / qr / logo ไว้ใน Worker เดิม)
+      fetchJsonT(API_BASE + "/config", {}, 6500)
+        .then(d => {
+          if (!d || typeof d !== "object") return;
+          let changed = false;
+          if (!siteContent.logoUrl && (d.logoUrl || d.shopLogo)) { siteContent.logoUrl = d.logoUrl || d.shopLogo; changed = true; }
+          if (!siteContent.qrImageUrl && (d.qrUrl || d.qrImage || d.paymentQr)) { siteContent.qrImageUrl = d.qrUrl || d.qrImage || d.paymentQr; changed = true; }
+          if (!siteContent.promptpayId && (d.promptpay || d.promptpayId)) { siteContent.promptpayId = String(d.promptpay || d.promptpayId); changed = true; }
+          if (!siteContent.bankAccountNumber && (d.bankAccount || d.bankNumber)) { siteContent.bankAccountNumber = String(d.bankAccount || d.bankNumber); changed = true; }
+          if (d.bankAccountName && siteContent.bankAccountName === "Kingstickerline_sofast") { siteContent.bankAccountName = String(d.bankAccountName); changed = true; }
+          if (changed) applySiteContentToDom();
+        })
+        .catch(() => {});
+    }
+
     function syncLiveRatesFromCloud() {
       return fetchJsonT(API_BASE + "/v7/admin/settings", {}, 6500)
         .then(d => {
@@ -1425,267 +1473,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. ระบบแสดงผลข้อความจาก CMS + โหมดแก้ไขคำบนเว็บเอง (Live CMS)
-    // -------------------------------------------------------------------------
-    function applySiteContentToDom() {
-      document.title = (siteContent.shopName || "Kingstickerline_sofast") + " — สติกเกอร์ อิโมจิ ธีมไลน์ เหรียญแท้";
-      document.querySelectorAll("[data-cms-text]").forEach(el => {
-        const key = el.getAttribute("data-cms-text");
-        if (key && siteContent[key] !== undefined) el.textContent = String(siteContent[key]);
-      });
-
-      const shUrl = siteContent.shopeeUrl || "https://shopee.co.th";
-      const lnUrl = siteContent.lineOaUrl || "https://line.me";
-      document.getElementById("shopeeMainLink").href = shUrl;
-      document.getElementById("footerShopeeLink").href = shUrl;
-      document.getElementById("footerLineLink").href = lnUrl;
-
-      const statColors = ["text-[#6B4F3B]", "text-[#3E5C3A]", "text-[#B44B28]"];
-      document.getElementById("trustStatsGrid").innerHTML = (siteContent.stats || []).slice(0, 3).map((st, idx) => `
-        <div class="muji-card p-3 text-center" data-cms-focus="stat_${idx}">
-          <div class="font-head font-black text-[16px] ${statColors[idx % 3]} leading-tight">${esc(st.val)}</div>
-          <div class="text-[10.5px] text-[#7B6B5D] mt-0.5">${esc(st.label)}</div>
-        </div>
-      `).join("");
-
-      document.getElementById("guaranteesGrid").innerHTML = (siteContent.guarantees || []).map((g, idx) => `
-        <div class="rounded-2xl p-2.5 bg-[#FAF6EE] border border-[#EAE0D0] space-y-1" data-cms-focus="guar_${idx}">
-          <div class="font-head font-bold text-[12px] text-[#382B22]">${esc(g.title)}</div>
-          <div class="text-[10.5px] text-[#7B6B5D] leading-snug">${esc(g.desc)}</div>
-        </div>
-      `).join("");
-
-      document.getElementById("reviewsRail").innerHTML = (siteContent.reviews || []).map((rv, idx) => `
-        <article class="muji-card p-3 w-[240px] shrink-0 space-y-1.5" data-cms-focus="rev_${idx}">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-head font-bold text-[#382B22] truncate">${esc(rv.name)}</span>
-            <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#FFF2EC] text-[#D93F21] shrink-0">${esc(rv.badge)}</span>
-          </div>
-          <p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">“${esc(rv.text)}”</p>
-          <div class="text-[10px] text-[#3E5C3A] font-head font-semibold">✓ ยืนยันการสั่งซื้อจริง</div>
-        </article>
-      `).join("");
-
-      document.getElementById("faqList").innerHTML = (siteContent.faqs || []).map((fq, idx) => `
-        <details class="muji-faq rounded-xl bg-[#FAF6EE] border border-[#E6DCCB] px-3 py-2.5" data-cms-focus="faq_${idx}">
-          <summary class="flex items-center justify-between gap-2 font-head font-bold text-[12px] text-[#382B22]">
-            <span>${esc(fq.q)}</span>
-            <span class="faq-chev text-[#7B6B5D] transition-transform">▾</span>
-          </summary>
-          <p class="text-[11.5px] text-[#6B5A4C] mt-2 mb-0 leading-relaxed">${esc(fq.a)}</p>
-        </details>
-      `).join("");
-
-      updatePromptPayQrSrc();
-    }
-
-    function loadSiteContentFromCloud() {
-      fetchJsonT(API_BASE + "/v7/site-content", {}, 6500)
-        .then(d => {
-          if (d && d.ok && d.content && typeof d.content === "object") {
-            siteContent = mergeSiteContent(DEFAULT_SITE_CONTENT, d.content);
-            try { localStorage.setItem(LS_CMS_KEY, JSON.stringify(siteContent)); } catch (_) {}
-            applySiteContentToDom();
-            if (app.cmsActive) populateCmsEditorFields();
-          }
-        })
-        .catch(() => {});
-    }
-
-    function onLogoSecretTap() {
-      app.logoTaps++;
-      clearTimeout(app.logoTapTm);
-      if (app.logoTaps >= 5) { app.logoTaps = 0; requestCmsAccess(); return; }
-      app.logoTapTm = setTimeout(() => { app.logoTaps = 0; }, 1600);
-    }
-
-    function requestCmsAccess() {
-      if (app.cmsActive) { openCmsDrawer(); return; }
-      document.getElementById("cmsPinInput").value = "";
-      document.getElementById("cmsPinErr").classList.add("hidden");
-      document.getElementById("cmsPinModal").classList.remove("hidden");
-      setTimeout(() => document.getElementById("cmsPinInput").focus(), 120);
-    }
-
-    function verifyCmsPin() {
-      const pin = String(document.getElementById("cmsPinInput").value || "").trim();
-      const err = document.getElementById("cmsPinErr");
-      if (pin.length < 4) {
-        err.textContent = "กรุณากรอกรหัสผ่านอย่างน้อย 4 หลักครับ";
-        err.classList.remove("hidden");
-        return;
-      }
-      app.cmsPin = pin;
-      app.cmsActive = true;
-      closeModal("cmsPinModal");
-      document.getElementById("cmsTopRibbon").classList.remove("hidden");
-      populateCmsEditorFields();
-      openCmsDrawer();
-      showToast("✏️ เปิดโหมดแก้ไขข้อความแล้ว (แก้เสร็จกดปุ่มบันทึกขึ้นเว็บจริง)");
-    }
-
-    function exitCmsMode() {
-      app.cmsActive = false;
-      app.cmsPickMode = false;
-      document.body.classList.remove("cms-pick-mode");
-      document.getElementById("cmsTopRibbon").classList.add("hidden");
-      closeCmsDrawer();
-      showToast("ออกจากโหมดแก้ไขข้อความแล้ว");
-    }
-
-    function openCmsDrawer(tabKey) {
-      populateCmsEditorFields();
-      if (tabKey) switchCmsTab(tabKey);
-      document.getElementById("cmsDrawerWrap").classList.remove("hidden");
-    }
-
-    function closeCmsDrawer() { document.getElementById("cmsDrawerWrap").classList.add("hidden"); }
-
-    function switchCmsTab(tabKey) {
-      document.querySelectorAll(".cms-pane").forEach(p => p.classList.add("hidden"));
-      const pane = document.getElementById("ctab-" + tabKey);
-      if (pane) pane.classList.remove("hidden");
-      document.querySelectorAll(".cms-tab").forEach(btn => {
-        btn.classList.toggle("muji-tab-on", btn.getAttribute("data-ctab") === tabKey);
-      });
-    }
-
-    function toggleCmsPickMode() {
-      app.cmsPickMode = !app.cmsPickMode;
-      document.body.classList.toggle("cms-pick-mode", app.cmsPickMode);
-      document.getElementById("cmsPickBtn").textContent = app.cmsPickMode ? "✅ กำลังจิ้มแก้..." : "👆 จิ้มแก้บนเว็บ";
-      if (app.cmsPickMode) { closeCmsDrawer(); showToast("👆 แตะข้อความที่ต้องการแก้บนหน้าเว็บได้เลยครับ"); }
-    }
-
-    document.addEventListener("click", function (e) {
-      if (!app.cmsActive || !app.cmsPickMode) return;
-      const hit = e.target && e.target.closest ? e.target.closest("[data-cms-focus]") : null;
-      if (!hit || hit.closest("#cmsDrawerWrap") || hit.closest("#cmsTopRibbon")) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const targetId = hit.getAttribute("data-cms-focus");
-      let tab = "hero";
-      if (/shopee|stat_|guar_/i.test(targetId)) tab = "shopee";
-      else if (/rev_|faq_|reviewsTitle|faqTitle/i.test(targetId)) tab = "social";
-      else if (/footer|openingHours|bank|promptpay|lineOa/i.test(targetId)) tab = "pay";
-      app.cmsPickMode = false;
-      document.body.classList.remove("cms-pick-mode");
-      document.getElementById("cmsPickBtn").textContent = "👆 จิ้มแก้บนเว็บ";
-      openCmsDrawer(tab);
-      setTimeout(() => {
-        const inp = document.getElementById(targetId);
-        if (inp) { inp.scrollIntoView({ behavior: "smooth", block: "center" }); inp.focus(); }
-      }, 150);
-    }, true);
-
-    function markCmsDirty() {
-      app.cmsDirty = true;
-      document.getElementById("cmsDirtyBadge").classList.remove("hidden");
-    }
-
-    function cmsSet(key, val) {
-      siteContent[key] = val;
-      markCmsDirty();
-      applySiteContentToDom();
-    }
-
-    function populateCmsEditorFields() {
-      const simpleKeys = [
-        "shopName", "shopTagline", "heroBadge", "heroTitle", "heroSubtitle", "btnShopNow", "btnQuickOrder",
-        "rateSectionTitle", "recSectionTitle", "stampCardTitle", "stampCardSub", "luckyCardTitle", "luckyCardSub",
-        "quickOrderTitle", "quickOrderSub", "melodyNotice", "shopeeTitle", "shopeeBadge", "shopeeShopName",
-        "shopeeRating", "shopeeReviewsCount", "shopeeDesc", "shopeeBtnLabel", "shopeeUrl", "guaranteesTitle",
-        "reviewsTitle", "faqTitle", "promptpayId", "bankName", "bankAccountNumber", "bankAccountName",
-        "footerSubtitle", "openingHours", "lineOaUrl", "footerTrustNote", "footerCopyright"
-      ];
-      simpleKeys.forEach(k => {
-        const el = document.getElementById("f_" + k);
-        if (el) el.value = siteContent[k] || "";
-      });
-
-      document.getElementById("cmsStatsEditor").innerHTML = (siteContent.stats || []).map((st, i) => `
-        <div class="grid grid-cols-2 gap-1.5" id="stat_${i}">
-          <input value="${esc(st.val)}" oninput="siteContent.stats[${i}].val=this.value;markCmsDirty();applySiteContentToDom();" class="rounded-xl border border-[#DFD3C1] bg-white px-2.5 py-1.5 font-bold outline-none" placeholder="ตัวเลข" />
-          <input value="${esc(st.label)}" oninput="siteContent.stats[${i}].label=this.value;markCmsDirty();applySiteContentToDom();" class="rounded-xl border border-[#DFD3C1] bg-white px-2.5 py-1.5 outline-none" placeholder="คำอธิบาย" />
-        </div>
-      `).join("");
-
-      document.getElementById("cmsGuaranteesEditor").innerHTML = (siteContent.guarantees || []).map((g, i) => `
-        <div class="rounded-xl bg-[#FAF6EE] border border-[#E3D8C6] p-2 space-y-1.5" id="guar_${i}">
-          <input value="${esc(g.title)}" oninput="siteContent.guarantees[${i}].title=this.value;markCmsDirty();applySiteContentToDom();" class="w-full rounded-lg border border-[#DFD3C1] bg-white px-2.5 py-1 font-bold outline-none" />
-          <input value="${esc(g.desc)}" oninput="siteContent.guarantees[${i}].desc=this.value;markCmsDirty();applySiteContentToDom();" class="w-full rounded-lg border border-[#DFD3C1] bg-white px-2.5 py-1 outline-none" />
-        </div>
-      `).join("");
-
-      document.getElementById("cmsReviewsEditor").innerHTML = (siteContent.reviews || []).map((rv, i) => `
-        <div class="rounded-xl bg-[#FAF6EE] border border-[#E3D8C6] p-2.5 space-y-1.5" id="rev_${i}">
-          <div class="flex gap-1.5">
-            <input value="${esc(rv.name)}" oninput="siteContent.reviews[${i}].name=this.value;markCmsDirty();applySiteContentToDom();" class="flex-1 rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 font-bold outline-none" placeholder="ชื่อลูกค้า" />
-            <input value="${esc(rv.badge)}" oninput="siteContent.reviews[${i}].badge=this.value;markCmsDirty();applySiteContentToDom();" class="w-24 rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 outline-none" placeholder="Shopee ★ 5" />
-            <button type="button" onclick="cmsDelReview(${i})" class="px-2 rounded-lg bg-[#FDF2F2] text-[#B44B28] font-bold cursor-pointer">ลบ</button>
-          </div>
-          <textarea rows="2" oninput="siteContent.reviews[${i}].text=this.value;markCmsDirty();applySiteContentToDom();" class="w-full rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 outline-none">${esc(rv.text)}</textarea>
-        </div>
-      `).join("");
-
-      document.getElementById("cmsFaqEditor").innerHTML = (siteContent.faqs || []).map((fq, i) => `
-        <div class="rounded-xl bg-[#FAF6EE] border border-[#E3D8C6] p-2.5 space-y-1.5" id="faq_${i}">
-          <div class="flex gap-1.5">
-            <input value="${esc(fq.q)}" oninput="siteContent.faqs[${i}].q=this.value;markCmsDirty();applySiteContentToDom();" class="flex-1 rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 font-bold outline-none" placeholder="คำถาม" />
-            <button type="button" onclick="cmsDelFaq(${i})" class="px-2 rounded-lg bg-[#FDF2F2] text-[#B44B28] font-bold cursor-pointer">ลบ</button>
-          </div>
-          <textarea rows="2" oninput="siteContent.faqs[${i}].a=this.value;markCmsDirty();applySiteContentToDom();" class="w-full rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 outline-none">${esc(fq.a)}</textarea>
-        </div>
-      `).join("");
-    }
-
-    function cmsAddReview() {
-      siteContent.reviews.unshift({ name: "คุณลูกค้าใหม่", badge: "Shopee ★ 5", text: "ส่งไวมากครับ เหรียญแท้แน่นอน" });
-      markCmsDirty(); applySiteContentToDom(); populateCmsEditorFields();
-    }
-    function cmsDelReview(i) { siteContent.reviews.splice(i, 1); markCmsDirty(); applySiteContentToDom(); populateCmsEditorFields(); }
-    function cmsAddFaq() {
-      siteContent.faqs.push({ q: "คำถามใหม่?", a: "คำตอบรายละเอียดสำหรับลูกค้าครับ" });
-      markCmsDirty(); applySiteContentToDom(); populateCmsEditorFields();
-    }
-    function cmsDelFaq(i) { siteContent.faqs.splice(i, 1); markCmsDirty(); applySiteContentToDom(); populateCmsEditorFields(); }
-    function resetCmsDefaults() {
-      siteContent = cloneDeep(DEFAULT_SITE_CONTENT);
-      markCmsDirty(); applySiteContentToDom(); populateCmsEditorFields();
-      showToast("↺ คืนค่าข้อความเริ่มต้นแล้ว (กดบันทึกเพื่อยืนยัน)");
-    }
-
-    function saveCmsToCloud() {
-      const btn = document.getElementById("cmsSaveBtn");
-      const newPin = String((document.getElementById("cmsNewPinInput") || {}).value || "").trim();
-      try { localStorage.setItem(LS_CMS_KEY, JSON.stringify(siteContent)); } catch (_) {}
-      btn.disabled = true;
-      btn.textContent = "⏳ กำลังบันทึกขึ้นเว็บจริง...";
-
-      fetchJsonT(API_BASE + "/v7/admin/site-content/save", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: app.cmsPin || "1234", newPin: newPin || undefined, content: siteContent })
-      }, 9000)
-        .then(d => {
-          if (d && d.ok) {
-            app.cmsDirty = false;
-            document.getElementById("cmsDirtyBadge").classList.add("hidden");
-            if (newPin) { app.cmsPin = newPin; document.getElementById("cmsNewPinInput").value = ""; }
-            showToast("✅ บันทึกข้อความขึ้นเว็บจริง (Cloudflare KV) แล้ว!");
-          } else {
-            showToast("⚠️ " + ((d && d.error) || "รหัส PIN ไม่ถูกต้อง หรือยังไม่ได้อัปเกรด Worker v8.2"));
-          }
-        })
-        .catch(() => { showToast("💾 บันทึกในเครื่องนี้แล้ว (อัปเดต Worker v8.2 เพื่อให้ลูกค้าทุกคนเห็นตรงกัน)"); })
-        .finally(() => {
-          btn.disabled = false;
-          btn.textContent = "💾 บันทึกขึ้นเว็บจริง (ลูกค้าทุกคนเห็นทันที)";
-        });
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. ตารางเหรียญ + สไลด์ + โหลดแคตตาล็อกจริงจาก LINE Store / Worker
+    // 3. ตารางเรทเหรียญ + สไลด์ + แคตตาล็อกแบบสลับ 2 โหมด (แนะนำสำหรับคุณ | ขายดี)
     // -------------------------------------------------------------------------
     function renderRateRail() {
       const list = getCoinRatesList();
@@ -1705,7 +1493,7 @@
         `;
       }).join("") + `
         <button type="button" onclick="openRateModal()" class="rounded-[18px] border-2 border-dashed border-[#C5D6C0] bg-[#EEF3EC] text-[#3E5C3A] px-3.5 py-2.5 min-w-[90px] shrink-0 flex flex-col items-center justify-center gap-1 cursor-pointer">
-          <span class="font-head font-extrabold text-base leading-none">›</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
           <span class="font-head font-bold text-[11px] whitespace-nowrap">ดูทั้งหมด</span>
         </button>
       `;
@@ -1751,20 +1539,39 @@
 
     function setCat(catKey) {
       app.cat = catKey;
-      app.bestPage = 0;
       app.recPage = 0;
-      app.bestItems = [];
+      app.bestPage = 0;
       app.recItems = [];
+      app.bestItems = [];
       document.querySelectorAll(".cat-btn").forEach(btn => {
         btn.classList.toggle("muji-tab-on", btn.getAttribute("data-cat") === catKey);
       });
+      document.getElementById("bestTabLabel").textContent = thaiCatLabel(catKey) + "ขายดี";
       if (app.searchOpen) { runLiveSearch(false); return; }
-      document.getElementById("bestTitle").textContent = thaiCatLabel(catKey) + "ขายดี";
       loadManualNewShelf();
       loadCatalogForCurrentCat();
     }
 
-    // โหมดมาใหม่ล่าสุดบนสุด (ว่างเปล่า/ซ่อนไว้จนกว่าแอดมินจะเพิ่มเองใน /admin-v7)
+    // สลับระหว่าง "แนะนำสำหรับคุณ" กับ "สินค้าขายดี" ในคลิกเดียว ไม่ต้องเลื่อนยาว!
+    function setFeedTab(tabKey) {
+      app.feedTab = tabKey === "best" ? "best" : "rec";
+      const isRec = app.feedTab === "rec";
+      document.getElementById("feedTabRec").className = "font-head font-bold text-[12.5px] py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer " + (isRec ? "muji-tab-on" : "text-[#7B6B5D] hover:text-[#382B22]");
+      document.getElementById("feedTabBest").className = "font-head font-bold text-[12.5px] py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer " + (!isRec ? "muji-tab-on" : "text-[#7B6B5D] hover:text-[#382B22]");
+      document.getElementById("feedSubNote").textContent = isRec
+        ? "คัดลายน่ารักยอดนิยม อัปเดตเพิ่มได้เรื่อยๆ"
+        : ("รวม" + thaiCatLabel(app.cat) + "ขายดีทั้งทางการและครีเอเตอร์");
+      document.getElementById("feedMoreLbl").textContent = isRec ? "โหลดรายการแนะนำเพิ่ม" : "ดูสินค้าขายดีเพิ่มอีก";
+      renderActiveFeedGrid();
+    }
+
+    function renderActiveFeedGrid() {
+      const isRec = app.feedTab === "rec";
+      const list = isRec ? app.recItems : app.bestItems;
+      const listName = isRec ? "recItems" : "bestItems";
+      renderGrid("feedGrid", list, listName, isRec ? "กำลังโหลดรายการแนะนำ..." : "กำลังโหลดสินค้าขายดี...");
+    }
+
     function loadManualNewShelf() {
       const host = document.getElementById("secNewManual");
       const shelfKey = app.cat === "theme" ? "theme_official_new" : (app.cat === "emoji" ? "emoji_new" : "sticker_new");
@@ -1804,12 +1611,14 @@
     }
 
     function productCardHtml(it, listName, idx) {
-      const feat = it.hasSound ? "🔊" : (it.hasAnimation ? "▶" : "");
+      const featSvg = it.hasSound
+        ? '<svg class="w-3.5 h-3.5 text-[#3E5C3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'
+        : (it.hasAnimation ? '<svg class="w-3 h-3 text-[#6B4F3B]" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>' : "");
       return `
         <div class="muji-card p-2.5 flex flex-col gap-1.5">
           <div onclick="openProductPreview(app.${listName}[${idx}])" class="relative aspect-square rounded-2xl bg-[#F6F1E9] p-2 flex items-center justify-center cursor-pointer overflow-hidden">
-            ${it.inShopCatalog ? '<span class="absolute top-1.5 left-1.5 font-head font-bold text-[9px] px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">🏪 ในร้าน</span>' : ""}
-            ${feat ? `<span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-white/90 border border-[#E3D8C6] text-[11px] flex items-center justify-center">${feat}</span>` : ""}
+            ${it.inShopCatalog ? '<span class="absolute top-1.5 left-1.5 font-head font-bold text-[9px] px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">ในร้าน</span>' : ""}
+            ${featSvg ? `<span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-white/95 border border-[#E3D8C6] flex items-center justify-center">${featSvg}</span>` : ""}
             <img src="${esc(it.imgUrl)}" onerror="this.src='${FALLBACK_IMG}'" loading="lazy" alt="${esc(it.name)}" class="w-full h-full object-contain" />
           </div>
           <div onclick="openProductPreview(app.${listName}[${idx}])" class="font-head font-bold text-[12px] leading-snug text-[#382B22] line-clamp-2 min-h-[32px] pt-0.5 cursor-pointer">${esc(it.name)}</div>
@@ -1856,52 +1665,54 @@
 
     async function loadCatalogForCurrentCat() {
       const curCat = app.cat;
-      document.getElementById("bestGrid").innerHTML = '<div class="col-span-2 sm:col-span-3 text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังโหลดสินค้าขายดีจาก LINE Store...</div>';
-      document.getElementById("recGrid").innerHTML = '<div class="col-span-2 sm:col-span-3 text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังโหลดรายการแนะนำ...</div>';
+      document.getElementById("feedGrid").innerHTML = '<div class="col-span-2 sm:col-span-3 md:col-span-4 text-center py-8 text-xs text-[#7B6B5D]">กำลังโหลดรายการจาก LINE Store...</div>';
 
       const shopForCat = app.shopCatalog.filter(x => x.catKey === curCat);
-      const [bestLive, recLive] = await Promise.all([
-        fetchLineFeedChunk(curCat, 0, "POPULAR"),
-        fetchLineFeedChunk(curCat, 1, "POPULAR")
+      const [recLive, bestLive] = await Promise.all([
+        fetchLineFeedChunk(curCat, 1, "POPULAR"),
+        fetchLineFeedChunk(curCat, 0, "POPULAR")
       ]);
       if (app.cat !== curCat) return;
 
+      // ชุดแนะนำสำหรับคุณ (รวมสินค้าที่ร้านเพิ่มจากหลังบ้าน + ลายแนะนำจาก LINE)
+      const seenRec = new Set();
+      app.recItems = [];
+      [...shopForCat, ...recLive].forEach(it => {
+        if (it && it.id && !seenRec.has(it.id)) { seenRec.add(it.id); app.recItems.push(it); }
+      });
+
+      // ชุดสินค้าขายดี (อ้างอิงยอดนิยมจาก LINE Store)
       const seenBest = new Set();
       app.bestItems = [];
-      [...shopForCat.slice(0, 8), ...bestLive].forEach(it => {
+      [...bestLive, ...shopForCat.slice(0, 8)].forEach(it => {
         if (it && it.id && !seenBest.has(it.id)) { seenBest.add(it.id); app.bestItems.push(it); }
       });
 
-      const seenRec = new Set();
-      app.recItems = [];
-      [...shopForCat.slice(8), ...recLive].forEach(it => {
-        if (it && it.id && !seenBest.has(it.id) && !seenRec.has(it.id)) { seenRec.add(it.id); app.recItems.push(it); }
-      });
-
-      app.bestPage = 1;
       app.recPage = 2;
-      renderGrid("bestGrid", app.bestItems, "bestItems", "ไม่พบรายการขายดีในขณะนี้ กดโหลดเพิ่มหรือค้นหาได้เลยครับ");
-      renderGrid("recGrid", app.recItems, "recItems", "ไม่พบรายการแนะนำในขณะนี้ กดโหลดเพิ่มได้เลยครับ");
+      app.bestPage = 1;
+      renderActiveFeedGrid();
     }
 
-    async function loadMoreCatalog(section) {
-      const btn = document.getElementById(section === "best" ? "bestMoreBtn" : "recMoreBtn");
+    async function loadMoreActiveFeed() {
+      const isRec = app.feedTab === "rec";
+      const btn = document.getElementById("feedMoreBtn");
+      const lbl = document.getElementById("feedMoreLbl");
       btn.disabled = true;
-      btn.textContent = "⏳ กำลังโหลดเพิ่ม...";
-      const pageNum = section === "best" ? app.bestPage++ : app.recPage++;
+      lbl.textContent = "กำลังโหลดเพิ่ม...";
+      const pageNum = isRec ? app.recPage++ : app.bestPage++;
       const more = await fetchLineFeedChunk(app.cat, pageNum, "POPULAR");
-      const target = section === "best" ? app.bestItems : app.recItems;
+      const target = isRec ? app.recItems : app.bestItems;
       const seen = new Set(target.map(x => x.id));
       let added = 0;
       more.forEach(it => { if (it && !seen.has(it.id)) { seen.add(it.id); target.push(it); added++; } });
-      renderGrid(section === "best" ? "bestGrid" : "recGrid", target, section === "best" ? "bestItems" : "recItems", "ไม่พบรายการ");
+      renderActiveFeedGrid();
       btn.disabled = false;
-      btn.textContent = section === "best" ? "➕ ดูสินค้าขายดีเพิ่มอีก" : "➕ โหลดรายการแนะนำเพิ่ม";
+      lbl.textContent = isRec ? "โหลดรายการแนะนำเพิ่ม" : "ดูสินค้าขายดีเพิ่มอีก";
       if (!added) showToast("โหลดครบทุกรายการในชุดนี้แล้ว ลองพิมพ์คำค้นหาเพิ่มเติมได้เลยครับ");
     }
 
     // -------------------------------------------------------------------------
-    // 5. ค้นหาสดจาก LINE STORE (ทุกโหมด ราคาบาทไทยตรง 100%)
+    // 4. ค้นหาสดจาก LINE STORE (ทุกโหมด ราคาบาทไทยตรง 100%)
     // -------------------------------------------------------------------------
     function onSearchInputChanged() {
       const v = String(document.getElementById("searchBox").value || "").trim();
@@ -1937,8 +1748,8 @@
 
       document.getElementById("mainCatalogWrap").classList.add("hidden");
       document.getElementById("secSearchResults").classList.remove("hidden");
-      document.getElementById("searchResTitle").textContent = `🔎 ผลค้นหา "${q}" (${thaiCatLabel(app.cat)})`;
-      if (!append) document.getElementById("searchGrid").innerHTML = '<div class="col-span-2 sm:col-span-3 text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังค้นหาจาก LINE STORE ไทย...</div>';
+      document.getElementById("searchResTitle").textContent = `ผลค้นหา "${q}" (${thaiCatLabel(app.cat)})`;
+      if (!append) document.getElementById("searchGrid").innerHTML = '<div class="col-span-2 sm:col-span-3 md:col-span-4 text-center py-8 text-xs text-[#7B6B5D]">กำลังค้นหาจาก LINE STORE ไทย...</div>';
 
       const typeP = (app.searchFilter === "OFFICIAL" || app.searchFilter === "CREATORS") ? app.searchFilter : "ALL";
       const sortP = app.searchFilter === "NEW" ? "NEW" : "POPULAR";
@@ -1956,12 +1767,12 @@
           document.getElementById("searchMoreBtn").classList.toggle("hidden", !app.searchHasMore);
         })
         .catch(() => {
-          renderGrid("searchGrid", app.searchItems, "searchItems", "⚠️ เชื่อมต่อค้นหาช้า กรุณากดค้นหาใหม่อีกครั้งครับ");
+          renderGrid("searchGrid", app.searchItems, "searchItems", "เชื่อมต่อค้นหาช้า กรุณากดค้นหาใหม่อีกครั้งครับ");
         });
     }
 
     // -------------------------------------------------------------------------
-    // 6. หน้าต่างดูตัวอย่างสินค้าจริงครบ 3 โหมด + ยืนยันราคาจริง 100% ก่อนลงตะกร้า
+    // 5. หน้าต่างดูตัวอย่างสินค้าจริงครบ 3 โหมด + ยืนยันราคาจริง 100% ก่อนลงตะกร้า
     // -------------------------------------------------------------------------
     function stopStickerSound() {
       if (app.audioEl) { try { app.audioEl.pause(); app.audioEl.currentTime = 0; } catch (_) {} }
@@ -1999,12 +1810,11 @@
       paintPreviewPriceBar(item);
 
       const body = document.getElementById("prevBody");
-      body.innerHTML = `<div class="text-center py-10 text-xs text-[#7B6B5D]">⏳ กำลังโหลดตัวอย่าง${esc(item.cat)}จริงจาก LINE...</div>`;
+      body.innerHTML = `<div class="text-center py-10 text-xs text-[#7B6B5D]">กำลังโหลดตัวอย่าง${esc(item.cat)}จริงจาก LINE...</div>`;
       document.getElementById("previewModal").classList.remove("hidden");
 
       const pid = item.productId || item.id;
 
-      // ถ้ารายการนี้ยังไม่ยืนยันราคาบาทไทยแท้ เช็กสดจาก /line-price เพื่อล็อคราคาให้ตรง 100%
       if (!item.priceVerified && pid) {
         fetchJsonT(`${API_BASE}/line-price?id=${encodeURIComponent(pid)}&cat=${encodeURIComponent(item.catKey)}&title=${encodeURIComponent(item.name)}`, {}, 7000)
           .then(pd => {
@@ -2035,7 +1845,7 @@
           }
           if (item.catKey === "theme") {
             body.innerHTML = `
-              <div class="font-head font-bold text-[12px] text-[#3E5C3A] mb-2">📱 ตัวอย่างหน้าจอธีมจริง (${list.length} หน้า)</div>
+              <div class="font-head font-bold text-[12px] text-[#3E5C3A] mb-2">ตัวอย่างหน้าจอธีมจริง (${list.length} หน้า)</div>
               <div class="grid grid-cols-2 gap-2">
                 ${list.map(sc => `<img src="${esc(sc.imgUrl || sc.url)}" loading="lazy" class="w-full rounded-xl border border-[#E3D8C6]" onerror="this.style.display='none'" />`).join("")}
               </div>
@@ -2051,7 +1861,7 @@
             <div class="muji-line-stage mb-3">
               <div class="flex items-center justify-between text-[11px] font-head font-bold mb-2">
                 <span>ตัวอย่าง${item.catKey === "emoji" ? "อิโมจิ" : "สติกเกอร์"}ในแชท LINE</span>
-                <span class="bg-black/25 px-2.5 py-0.5 rounded-full text-[10px]">${hasSnd ? "🔊 แตะฟังเสียง" : (hasAnim ? "▶ แตะดูขยับ" : "แตะขยาย")}</span>
+                <span class="bg-black/25 px-2.5 py-0.5 rounded-full text-[10px]">${hasSnd ? "แตะฟังเสียง" : (hasAnim ? "แตะดูขยับ" : "แตะขยาย")}</span>
               </div>
               <div class="flex items-end justify-end gap-2">
                 <div class="text-[10px] text-right opacity-90">อ่านแล้ว<br/>${tm}</div>
@@ -2094,31 +1904,31 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. สั่งซื้อด่วน: วางลิงก์ LINE / แนบรูปแคปหน้าจอ (ครบทุกเรทเหรียญ)
+    // 6. สั่งซื้อด่วน: วางลิงก์ LINE / แนบรูปแคปหน้าจอ
     // -------------------------------------------------------------------------
     function setQuickTab(tab) {
       const isLink = tab === "link";
       document.getElementById("qoPaneLink").classList.toggle("hidden", !isLink);
       document.getElementById("qoPaneScan").classList.toggle("hidden", isLink);
-      document.getElementById("qoTabLink").className = "font-head font-bold text-[12px] py-2 rounded-xl transition cursor-pointer " + (isLink ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
-      document.getElementById("qoTabScan").className = "font-head font-bold text-[12px] py-2 rounded-xl transition cursor-pointer " + (!isLink ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
+      document.getElementById("qoTabLink").className = "font-head font-bold text-[12px] py-2 rounded-xl inline-flex items-center justify-center gap-1.5 transition cursor-pointer " + (isLink ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
+      document.getElementById("qoTabScan").className = "font-head font-bold text-[12px] py-2 rounded-xl inline-flex items-center justify-center gap-1.5 transition cursor-pointer " + (!isLink ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
     }
 
     function lookupQuickLink() {
       const raw = String(document.getElementById("quickLinkInput").value || "").trim();
       const box = document.getElementById("quickLinkResult");
-      if (!raw) { box.innerHTML = '<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">⚠️ กรุณาวางลิงก์สินค้าจาก LINE ก่อนครับ</div>'; return; }
+      if (!raw) { box.innerHTML = '<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">กรุณาวางลิงก์สินค้าจาก LINE ก่อนครับ</div>'; return; }
       if (/melody\.line\.me|\/melody\//i.test(raw)) {
         box.innerHTML = "";
-        showToast("🎵 เพลงไลน์วางลิงก์ไม่ได้ — สลับไปแท็บสแกนรูปให้แล้วครับ");
+        showToast("เพลงไลน์วางลิงก์ไม่ได้ — สลับไปแท็บสแกนรูปให้แล้วครับ");
         setQuickTab("scan");
         return;
       }
-      box.innerHTML = '<div class="rounded-xl p-3 bg-[#EEF3EC] text-[#3E5C3A] text-xs font-head font-bold text-center">⏳ กำลังตรวจสอบลิงก์และดึงราคาจริง...</div>';
+      box.innerHTML = '<div class="rounded-xl p-3 bg-[#EEF3EC] text-[#3E5C3A] text-xs font-head font-bold text-center">กำลังตรวจสอบลิงก์และดึงราคาจริง...</div>';
       fetchJsonT(API_BASE + "/line-lookup?url=" + encodeURIComponent(raw), {}, 12000)
         .then(d => {
           if (!d || !d.ok || !d.item) {
-            box.innerHTML = `<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">⚠️ ${esc((d && d.error) || "ไม่สามารถอ่านลิงก์นี้ได้")}</div>`;
+            box.innerHTML = `<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">${esc((d && d.error) || "ไม่สามารถอ่านลิงก์นี้ได้")}</div>`;
             return;
           }
           const it = normalizeItem(d.item, "", false);
@@ -2137,14 +1947,14 @@
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="openProductPreview(window.__lastLinkItem)" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer">👁️ ดูตัวอย่าง</button>
+                <button type="button" onclick="openProductPreview(window.__lastLinkItem)" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer">ดูตัวอย่าง</button>
                 <button type="button" onclick="addToCart(window.__lastLinkItem)" class="muji-btn-primary font-head font-bold text-[12px] py-2 cursor-pointer">+ ใส่ตะกร้า (${it.p}฿)</button>
               </div>
             </div>
           `;
         })
         .catch(() => {
-          box.innerHTML = '<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">⚠️ ตรวจสอบลิงก์ไม่สำเร็จ กรุณาลองอีกครั้งครับ</div>';
+          box.innerHTML = '<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">ตรวจสอบลิงก์ไม่สำเร็จ กรุณาลองอีกครั้งครับ</div>';
         });
     }
 
@@ -2156,7 +1966,7 @@
         reader.onload = ev => {
           app.scanDrafts.push({
             id: "scan_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            name: "📸 รูปแคปหน้าจอ (" + file.name.slice(0, 18) + ")",
+            name: "รูปแคปหน้าจอ (" + file.name.slice(0, 18) + ")",
             dataUrl: ev.target.result,
             tier: `85:${LIVE_PRICING.coinToPrice[85]}:เพลง/85 เหรียญ`
           });
@@ -2169,15 +1979,14 @@
 
     function renderScanDrafts() {
       const cp = LIVE_PRICING.coinToPrice;
-      const host = document.getElementById("scanDraftList");
-      host.innerHTML = app.scanDrafts.map((dr, idx) => `
+      document.getElementById("scanDraftList").innerHTML = app.scanDrafts.map((dr, idx) => `
         <div class="rounded-2xl p-2.5 bg-[#FAF6EE] border border-[#E3D8C6] flex items-center gap-2.5">
           <img src="${dr.dataUrl}" class="w-14 h-14 rounded-xl object-cover border border-[#E3D8C6] shrink-0" />
           <div class="flex-1 min-w-0 space-y-1.5">
             <select onchange="app.scanDrafts[${idx}].tier=this.value" class="w-full rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 text-[11.5px] font-head font-bold text-[#382B22] outline-none">
               <option value="50:${cp[50]}:สติกเกอร์/อิโมจิ" ${dr.tier.startsWith("50:") ? "selected" : ""}>50 เหรียญ → ${cp[50]} บาท</option>
               <option value="70:${cp[70]}:สติกเกอร์/อิโมจิ" ${dr.tier.startsWith("70:") ? "selected" : ""}>70 เหรียญ → ${cp[70]} บาท</option>
-              <option value="85:${cp[85]}:เพลง/85 เหรียญ" ${dr.tier.startsWith("85:") ? "selected" : ""}>🎵 เพลงไลน์ / 85 เหรียญ → ${cp[85]} บาท</option>
+              <option value="85:${cp[85]}:เพลง/85 เหรียญ" ${dr.tier.startsWith("85:") ? "selected" : ""}>เพลงไลน์ / 85 เหรียญ → ${cp[85]} บาท</option>
               <option value="100:${cp[100]}:สติกเกอร์/อิโมจิ" ${dr.tier.startsWith("100:") ? "selected" : ""}>100 เหรียญ → ${cp[100]} บาท</option>
               <option value="120:${cp[120]}:สติกเกอร์" ${dr.tier.startsWith("120:") ? "selected" : ""}>120 เหรียญ → ${cp[120]} บาท</option>
               <option value="130:${cp[130]}:สติกเกอร์" ${dr.tier.startsWith("130:") ? "selected" : ""}>130 เหรียญ → ${cp[130]} บาท</option>
@@ -2198,24 +2007,13 @@
       const [cStr, pStr, catLabel] = dr.tier.split(":");
       const c = snapCoinTier(Number(cStr || 85));
       const p = Number(pStr || LIVE_PRICING.coinToPrice[c] || 38);
-      addToCart({
-        id: dr.id,
-        productId: dr.id,
-        name: dr.name,
-        cat: catLabel,
-        catKey: c === 150 ? "theme" : "sticker",
-        c,
-        p,
-        web: LIVE_PRICING.coinToThb[c] || p,
-        priceVerified: true,
-        imgUrl: dr.dataUrl
-      });
+      addToCart({ id: dr.id, productId: dr.id, name: dr.name, cat: catLabel, catKey: c === 150 ? "theme" : "sticker", c, p, web: LIVE_PRICING.coinToThb[c] || p, priceVerified: true, imgUrl: dr.dataUrl });
       app.scanDrafts.splice(idx, 1);
       renderScanDrafts();
     }
 
     // -------------------------------------------------------------------------
-    // 8. ตะกร้าสินค้า + บัตรสะสมแต้ม + กล่องสุ่ม
+    // 7. ตะกร้าสินค้า + บัตรสะสมแต้ม + กล่องสุ่ม
     // -------------------------------------------------------------------------
     function persistCart() {
       try { localStorage.setItem(LS_CART_KEY, JSON.stringify(app.cart)); } catch (_) {}
@@ -2240,7 +2038,7 @@
       app.cart.push(locked);
       persistCart();
       syncCartUi();
-      showToast(`✅ เพิ่ม "${locked.name.slice(0, 22)}" (${locked.free ? "ฟรี 0฿" : (locked.p + "฿")}) ลงตะกร้าแล้ว`);
+      showToast(`เพิ่ม "${locked.name.slice(0, 22)}" (${locked.free ? "ฟรี 0฿" : (locked.p + "฿")}) ลงตะกร้าแล้ว`);
     }
 
     function removeCartIdx(idx) {
@@ -2265,12 +2063,12 @@
       document.getElementById("cartSaveHint").textContent = t.saved > 0 ? `ประหยัดรวม ${t.saved} บาท` : "เลือกสินค้าเพิ่มลงตะกร้าได้เลย";
       document.getElementById("modalCartCnt").textContent = t.cnt;
       document.getElementById("modalTotalTxt").textContent = t.net + "฿";
-      document.getElementById("modalSavePill").textContent = t.saved > 0 ? `🎉 ประหยัดรวม ${t.saved} บาท` : "✨ เหรียญแท้ 100%";
+      document.getElementById("modalSavePill").textContent = t.saved > 0 ? `ประหยัดรวม ${t.saved} บาท` : "เหรียญแท้ 100%";
 
       const prRow = document.getElementById("cartPromoRow");
       if (app.appliedPromo && t.cnt > 0) {
         prRow.classList.remove("hidden");
-        document.getElementById("cartPromoTxt").textContent = `🎟️ ใช้โค้ด ${app.appliedPromo.code} ลด ${t.disc}฿`;
+        document.getElementById("cartPromoTxt").textContent = `ใช้โค้ด ${app.appliedPromo.code} ลด ${t.disc}฿`;
       } else prRow.classList.add("hidden");
 
       document.getElementById("cartItemsList").innerHTML = t.cnt ? app.cart.map((it, i) => `
@@ -2301,7 +2099,10 @@
       let h = "";
       for (let i = 1; i <= 10; i++) {
         const on = i <= n;
-        h += `<div class="aspect-square rounded-xl flex items-center justify-center font-head font-bold text-xs border ${on ? "bg-[#6B4F3B] text-[#FFFDF9] border-[#6B4F3B]" : "bg-white text-[#9A8B7C] border-[#E3D8C6]"}">${on ? "👑" : (i === 10 ? "🎁" : i)}</div>`;
+        const inner = on
+          ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
+          : (i === 10 ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>' : i);
+        h += `<div class="aspect-square rounded-xl flex items-center justify-center font-head font-bold text-xs border ${on ? "bg-[#6B4F3B] text-[#FFFDF9] border-[#6B4F3B]" : "bg-white text-[#9A8B7C] border-[#E3D8C6]"}">${inner}</div>`;
       }
       document.getElementById("stampGrid").innerHTML = h;
       document.getElementById("redeemStampBtn").style.opacity = n >= 10 ? "1" : "0.55";
@@ -2316,12 +2117,12 @@
     function checkStampsLive() {
       const id = String(document.getElementById("stampIdInput").value || "").trim().replace(/^@+/, "");
       if (!id) return showToast("กรุณาใส่ LINE ID ก่อนครับ");
-      showToast("⏳ กำลังเช็กแต้มสะสม...");
+      showToast("กำลังเช็กแต้มสะสม...");
       fetchJsonT(`${API_BASE}/stamps?lineId=${encodeURIComponent(id)}`, {}, 6500)
         .then(d => {
           app.stamps = Number((d && (d.stamps ?? d.count ?? d.points)) || 0);
           syncStampUi();
-          showToast(`👑 คุณ ${id} มีแต้มสะสม ${app.stamps} / 10 ดวง`);
+          showToast(`คุณ ${id} มีแต้มสะสม ${app.stamps} / 10 ดวง`);
         })
         .catch(() => { showToast("เชื่อมต่อระบบแต้มไม่สำเร็จ กรุณาลองอีกครั้งครับ"); });
     }
@@ -2329,7 +2130,7 @@
     function redeemFreeSticker() {
       if (app.stamps < 10) return showToast("ต้องสะสมแต้มครบ 10 ดวงก่อนครับ");
       app.stamps -= 10;
-      addToCart({ id: "free_" + Date.now(), productId: "free_stamp", name: "🎁 แลกฟรีจากบัตรสะสมแต้ม (50 เหรียญ)", cat: "สติกเกอร์", catKey: "sticker", c: 50, p: 0, web: LIVE_PRICING.coinToThb[50], imgUrl: FALLBACK_IMG, free: true });
+      addToCart({ id: "free_" + Date.now(), productId: "free_stamp", name: "แลกฟรีจากบัตรสะสมแต้ม (50 เหรียญ)", cat: "สติกเกอร์", catKey: "sticker", c: 50, p: 0, web: LIVE_PRICING.coinToThb[50], imgUrl: FALLBACK_IMG, free: true });
       syncStampUi(); closeModal("stampModal");
     }
 
@@ -2342,7 +2143,7 @@
       if (app.luckyWon) {
         app.appliedPromo = { ...app.luckyWon };
         syncCartUi(); closeModal("luckyModal"); openCartModal();
-        showToast(`✅ ใช้โค้ด ${app.appliedPromo.code} ลด ${app.appliedPromo.discount}฿ แล้ว!`);
+        showToast(`ใช้โค้ด ${app.appliedPromo.code} ลด ${app.appliedPromo.discount}฿ แล้ว!`);
         return;
       }
       const lineId = String(document.getElementById("luckyIdInput").value || "").trim().replace(/^@+/, "");
@@ -2358,7 +2159,7 @@
         .then(d => {
           ico.classList.remove("gift-wiggle");
           if (d && d.ok && d.code) setLuckyWon({ code: d.code, discount: Number(d.discount || 2) });
-          else if (d && d.error) showToast("⚠️ " + d.error);
+          else if (d && d.error) showToast(d.error);
           else fallbackLocalLucky();
         })
         .catch(() => { ico.classList.remove("gift-wiggle"); fallbackLocalLucky(); });
@@ -2373,19 +2174,18 @@
       app.luckyWon = prize;
       document.getElementById("luckyBadgeMini").textContent = `ลด ${prize.discount}฿`;
       document.getElementById("luckySubMini").textContent = `ได้โค้ด ${prize.code} แล้ว!`;
-      document.getElementById("luckyBoxIcon").textContent = "🎉";
       document.getElementById("luckyResultTitle").textContent = `ยินดีด้วย! ได้ส่วนลด ${prize.discount} บาท`;
       document.getElementById("luckyCodeVal").textContent = prize.code;
       document.getElementById("luckyCodeBox").classList.remove("hidden");
-      document.getElementById("luckyActionBtn").textContent = `✅ ใช้โค้ด ${prize.code} ลด ${prize.discount}฿ ทันที`;
-      showToast(`🎉 ได้โค้ด ${prize.code} ลด ${prize.discount} บาท!`);
+      document.getElementById("luckyActionBtn").textContent = `ใช้โค้ด ${prize.code} ลด ${prize.discount}฿ ทันที`;
+      showToast(`ได้โค้ด ${prize.code} ลด ${prize.discount} บาท!`);
     }
 
     // -------------------------------------------------------------------------
-    // 9. หน้าชำระเงิน 3 ขั้นตอน + พร้อมเพย์ QR + ส่งออเดอร์จริงเข้า Worker
+    // 8. หน้าชำระเงิน 3 ขั้นตอน + QR จ่ายเงินร้าน + ส่งออเดอร์เข้าหลังบ้าน
     // -------------------------------------------------------------------------
     function openCheckoutView(stepNum) {
-      if (!app.cart.length) return showToast("⚠️ กรุณาเลือกสินค้าลงตะกร้าก่อนครับ");
+      if (!app.cart.length) return showToast("กรุณาเลือกสินค้าลงตะกร้าก่อนครับ");
       ["rateModal", "stampModal", "luckyModal", "cartBackdrop", "previewModal"].forEach(closeModal);
       document.getElementById("viewStorefront").classList.add("hidden");
       document.getElementById("floatingCartWrap").classList.add("hidden");
@@ -2412,21 +2212,8 @@
       });
       const titles = { 1: "ระบุผู้รับของขวัญ", 2: "สแกนจ่าย & แนบสลิป", 3: "ยืนยันออเดอร์สำเร็จ" };
       document.getElementById("coHeaderTitle").textContent = titles[step] || "ชำระเงิน";
-      if (step === 2) updatePromptPayQrSrc();
+      if (step === 2) updatePaymentQrDisplay();
       syncCheckoutSummary();
-    }
-
-    function updatePromptPayQrSrc() {
-      const qrImg = document.getElementById("promptpayQrImg");
-      if (!qrImg) return;
-      const t = getCartTotals();
-      const ppId = String(siteContent.promptpayId || siteContent.bankAccountNumber || "").replace(/[^0-9]/g, "");
-      if (ppId.length >= 10) qrImg.src = `https://promptpay.io/${ppId}/${t.net.toFixed(2)}.png`;
-    }
-
-    function onPromptPayQrError(img) {
-      img.onerror = null;
-      img.src = "https://placehold.co/240x240/FFFDF9/6B4F3B?text=PromptPay+QR";
     }
 
     function syncCheckoutSummary() {
@@ -2452,7 +2239,7 @@
       const pBar = document.getElementById("coPromoAppliedBar");
       if (app.appliedPromo) {
         pBar.classList.remove("hidden");
-        document.getElementById("coPromoAppliedTxt").textContent = `🎟️ ใช้โค้ด ${app.appliedPromo.code} ลด ${t.disc}฿`;
+        document.getElementById("coPromoAppliedTxt").textContent = `ใช้โค้ด ${app.appliedPromo.code} ลด ${t.disc}฿`;
       } else pBar.classList.add("hidden");
     }
 
@@ -2477,13 +2264,13 @@
             app.appliedPromo = { code: d.code || code, discount: Number(d.discount || 0) };
             document.getElementById("coPromoInput").value = "";
             syncCartUi();
-            showToast(`✅ ใช้โค้ด ${app.appliedPromo.code} ลด ${app.appliedPromo.discount}฿ แล้ว!`);
-          } else showToast("⚠️ " + ((d && d.error) || "ไม่พบโค้ดส่วนลดนี้ครับ"));
+            showToast(`ใช้โค้ด ${app.appliedPromo.code} ลด ${app.appliedPromo.discount}฿ แล้ว!`);
+          } else showToast((d && d.error) || "ไม่พบโค้ดส่วนลดนี้ครับ");
         })
         .catch(() => {
           const fb = { NY1: 1, NY2: 2, NY3: 3, NY5: 5, HNY2027: 3 };
-          if (fb[code]) { app.appliedPromo = { code, discount: fb[code] }; syncCartUi(); showToast(`✅ ใช้โค้ด ${code} ลด ${fb[code]}฿ แล้ว!`); }
-          else showToast("⚠️ ไม่พบโค้ดส่วนลดนี้ครับ");
+          if (fb[code]) { app.appliedPromo = { code, discount: fb[code] }; syncCartUi(); showToast(`ใช้โค้ด ${code} ลด ${fb[code]}฿ แล้ว!`); }
+          else showToast("ไม่พบโค้ดส่วนลดนี้ครับ");
         });
     }
 
@@ -2516,20 +2303,20 @@
     function validateLineIdInput(raw) {
       const fb = document.getElementById("coIdFeedback");
       const val = String(raw || "").trim();
-      if (!val) { fb.className = "text-[11px] text-[#7B6B5D] px-1"; fb.textContent = "💡 ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ"; return false; }
+      if (!val) { fb.className = "text-[11px] text-[#7B6B5D] px-1"; fb.textContent = "ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ"; return false; }
       if (/[\u0E00-\u0E7F]|\s/.test(val)) {
         fb.className = "text-[11px] font-head font-bold text-[#991B1B] bg-[#FDF2F2] border border-[#F5C6C6] rounded-xl px-2.5 py-1.5";
-        fb.innerHTML = '⚠️ <b>ชื่อภาษาไทยหรือเว้นวรรค</b> ไม่ใช่ LINE ID — <button type="button" onclick="setIdMethod(\'qr\')" class="underline cursor-pointer">กดส่งรูป QR แทนได้เลย</button>';
+        fb.innerHTML = 'ชื่อภาษาไทยหรือเว้นวรรคไม่ใช่ LINE ID — <button type="button" onclick="setIdMethod(\'qr\')" class="underline cursor-pointer">กดส่งรูป QR แทนได้เลย</button>';
         return false;
       }
       const clean = val.replace(/^@+/, "");
       if (!/^[a-zA-Z0-9._-]{3,40}$/.test(clean)) {
         fb.className = "text-[11px] font-head font-bold text-[#991B1B] bg-[#FDF2F2] border border-[#F5C6C6] rounded-xl px-2.5 py-1.5";
-        fb.textContent = "⚠️ LINE ID ต้องมีอย่างน้อย 3 ตัวอักษร (a-z, 0-9, จุด, ขีด)";
+        fb.textContent = "LINE ID ต้องมีอย่างน้อย 3 ตัวอักษร (a-z, 0-9, จุด, ขีด)";
         return false;
       }
       fb.className = "text-[11px] text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-xl px-2.5 py-1.5 font-head font-bold";
-      fb.textContent = `✅ รูปแบบ LINE ID ถูกต้อง (${clean}) — พร้อมส่งเป็นของขวัญ`;
+      fb.textContent = `รูปแบบ LINE ID ถูกต้อง (${clean}) — พร้อมส่งเป็นของขวัญ`;
       return true;
     }
 
@@ -2538,11 +2325,11 @@
       const val = String(raw || "").trim();
       if (/line\.me\/ti\/p\/|lin\.ee\//i.test(val)) {
         fb.className = "text-[11px] text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-xl px-2.5 py-1.5 font-head font-bold";
-        fb.textContent = "✅ ลิงก์เพิ่มเพื่อน LINE ถูกต้อง";
+        fb.textContent = "ลิงก์เพิ่มเพื่อน LINE ถูกต้อง";
         return true;
       }
       fb.className = "text-[11px] text-[#9A3412] bg-[#FFF7ED] border border-[#FED7AA] rounded-xl px-2.5 py-1.5 font-head font-bold";
-      fb.textContent = "⚠️ กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...";
+      fb.textContent = "กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...";
       return false;
     }
 
@@ -2554,17 +2341,17 @@
       r.onload = ev => {
         document.getElementById("coQrPreview").innerHTML = `
           <img src="${ev.target.result}" class="w-24 h-24 object-contain mx-auto rounded-xl bg-white p-1 border border-[#C5D6C0]" />
-          <div class="font-head font-bold text-[11.5px] text-[#3E5C3A] pt-1">✅ แนบรูป QR ผู้รับแล้ว (แตะเปลี่ยนรูปได้)</div>
+          <div class="font-head font-bold text-[11.5px] text-[#3E5C3A] pt-1">แนบรูป QR ผู้รับแล้ว (แตะเปลี่ยนรูปได้)</div>
         `;
       };
       r.readAsDataURL(f);
     }
 
     function proceedToPaymentStep() {
-      if (!app.cart.length) return showToast("⚠️ กรุณาเลือกสินค้าก่อนครับ");
+      if (!app.cart.length) return showToast("กรุณาเลือกสินค้าก่อนครับ");
       if (app.idMethod === "id") {
         const raw = document.getElementById("coLineId").value.trim();
-        if (!validateLineIdInput(raw)) return showToast("⚠️ กรุณาใส่ LINE ID ให้ถูกต้อง หรือสลับไปส่งรูป QR");
+        if (!validateLineIdInput(raw)) return showToast("กรุณาใส่ LINE ID ให้ถูกต้อง หรือสลับไปส่งรูป QR");
         const clean = raw.replace(/^@+/, "");
         app.recipientSummary = (app.giftMode === "friend" ? "เพื่อน ID: " : "ID: ") + clean;
         if (!app.recentIds.includes(clean)) {
@@ -2573,11 +2360,11 @@
           try { localStorage.setItem(LS_RECENTS_KEY, JSON.stringify(app.recentIds)); } catch (_) {}
         }
       } else if (app.idMethod === "qr") {
-        if (!app.recQrFile) return showToast("📱 กรุณาแนบรูป QR โค้ดผู้รับก่อนครับ");
+        if (!app.recQrFile) return showToast("กรุณาแนบรูป QR โค้ดผู้รับก่อนครับ");
         app.recipientSummary = "แนบรูป QR ผู้รับ";
       } else {
         const lnk = document.getElementById("coLineLink").value.trim();
-        if (!validateLineLinkInput(lnk)) return showToast("🔗 กรุณาวางลิงก์ line.me/ti/p/... ให้ถูกต้อง");
+        if (!validateLineLinkInput(lnk)) return showToast("กรุณาวางลิงก์ line.me/ti/p/... ให้ถูกต้อง");
         app.recipientSummary = "ลิงก์: " + lnk;
       }
       goCheckoutStep(2);
@@ -2585,12 +2372,13 @@
 
     function copyPayAmount() {
       const t = getCartTotals();
-      copyTextSafe(t.net.toFixed(2), `📋 คัดลอกยอดโอน ${t.net.toFixed(2)} บาทแล้ว!`);
+      copyTextSafe(t.net.toFixed(2), `คัดลอกยอดโอน ${t.net.toFixed(2)} บาทแล้ว!`);
     }
 
     function copyBankNumber() {
       const num = String(siteContent.bankAccountNumber || siteContent.promptpayId || "").replace(/[^0-9]/g, "");
-      copyTextSafe(num, `📋 คัดลอกเลขบัญชี ${siteContent.bankAccountNumber} แล้ว!`);
+      if (!num) return showToast("ยังไม่ได้ตั้งค่าเลขบัญชีในหลังบ้านครับ");
+      copyTextSafe(num, `คัดลอกเลขบัญชี ${siteContent.bankAccountNumber} แล้ว!`);
     }
 
     function onSlipFilePick(input) {
@@ -2601,7 +2389,7 @@
       r.onload = ev => {
         document.getElementById("slipPreviewBox").innerHTML = `
           <img src="${ev.target.result}" class="w-36 max-h-44 object-contain mx-auto rounded-xl border border-[#C5D6C0] bg-white p-1 shadow-sm" />
-          <div class="font-head font-bold text-[12px] text-[#3E5C3A] pt-1">✅ แนบสลิปเรียบร้อยแล้ว (แตะเปลี่ยนรูปได้)</div>
+          <div class="font-head font-bold text-[12px] text-[#3E5C3A] pt-1">แนบสลิปเรียบร้อยแล้ว (แตะเปลี่ยนรูปได้)</div>
         `;
         const pill = document.getElementById("slipStatusPill");
         pill.textContent = "แนบสลิปแล้ว ✓";
@@ -2611,11 +2399,11 @@
     }
 
     function submitLiveOrder() {
-      if (!app.slipFile) return showToast("⚠️ กรุณาแนบรูปสลิปโอนเงินก่อนกดยืนยันครับ");
+      if (!app.slipFile) return showToast("กรุณาแนบรูปสลิปโอนเงินก่อนกดยืนยันครับ");
       const btn = document.getElementById("submitPayBtn");
       const t = getCartTotals();
       btn.disabled = true;
-      btn.textContent = "⏳ กำลังส่งออเดอร์เข้าหลังบ้านร้าน...";
+      btn.textContent = "กำลังส่งออเดอร์เข้าหลังบ้านร้าน...";
 
       const fd = new FormData();
       fd.append("room", app.chatRoom);
@@ -2639,19 +2427,19 @@
           persistCart();
           syncCartUi();
           goCheckoutStep(3);
-          showToast(`🎉 ส่งออเดอร์ ${oid} สำเร็จ!`);
+          showToast(`ส่งออเดอร์ ${oid} สำเร็จ!`);
         })
         .catch(() => {
-          showToast("⚠️ ส่งออเดอร์ไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้ง หรือทักแชทแอดมินครับ");
+          showToast("ส่งออเดอร์ไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้งครับ");
         })
         .finally(() => {
           btn.disabled = false;
-          btn.textContent = "✅ ยืนยันแจ้งโอน & ส่งออเดอร์";
+          btn.textContent = "ยืนยันแจ้งโอน & ส่งออเดอร์";
         });
     }
 
     // -------------------------------------------------------------------------
-    // 10. ระบบแชทลูกค้า (เชื่อม /v7/chat/messages & /v7/chat/send)
+    // 9. ระบบแชทลูกค้า (เชื่อม /v7/chat/messages & /v7/chat/send)
     // -------------------------------------------------------------------------
     function openChatModal() {
       document.getElementById("chatModal").classList.remove("hidden");
@@ -2664,7 +2452,7 @@
         .then(d => {
           const msgs = (d && Array.isArray(d.messages)) ? d.messages : [];
           if (!msgs.length) {
-            box.innerHTML = '<div class="text-center text-xs text-[#7B6B5D] py-8">👋 สวัสดีครับ! มีคำถามเรื่องสติกเกอร์หรือออเดอร์ พิมพ์ทักแอดมินด้านล่างได้เลยครับ</div>';
+            box.innerHTML = '<div class="text-center text-xs text-[#7B6B5D] py-8">สวัสดีครับ! มีคำถามเรื่องสติกเกอร์หรือออเดอร์ พิมพ์ทักแอดมินด้านล่างได้เลยครับ</div>';
             return;
           }
           box.innerHTML = msgs.map(m => `
@@ -2677,7 +2465,7 @@
           box.scrollTop = box.scrollHeight;
         })
         .catch(() => {
-          box.innerHTML = '<div class="text-center text-xs text-[#7B6B5D] py-8">👋 พิมพ์ข้อความสอบถามแอดมินได้เลยครับ</div>';
+          box.innerHTML = '<div class="text-center text-xs text-[#7B6B5D] py-8">พิมพ์ข้อความสอบถามแอดมินได้เลยครับ</div>';
         });
     }
 
@@ -2692,21 +2480,20 @@
         body: JSON.stringify({ conversationId: app.chatRoom, customerName: app.recentIds[0] || "ลูกค้าหน้าเว็บ", text: txt })
       }, 7500)
         .then(() => loadChatMessages())
-        .catch(() => showToast("⚠️ ส่งข้อความไม่สำเร็จ กรุณาลองอีกครั้งครับ"));
+        .catch(() => showToast("ส่งข้อความไม่สำเร็จ กรุณาลองอีกครั้งครับ"));
     }
 
     // -------------------------------------------------------------------------
-    // 11. เริ่มทำงานทั้งหมดเมื่อโหลดหน้าเสร็จ (Window Onload)
+    // 10. เริ่มทำงานทั้งหมดเมื่อโหลดหน้าเสร็จ
     // -------------------------------------------------------------------------
     window.onload = function () {
       applySiteContentToDom();
       renderRateRail();
       syncStampUi();
       syncCartUi();
-      loadSiteContentFromCloud();
+      loadCloudConfigAndContent();
       loadHeroSlides();
 
-      // ซิงก์เรทราคาล่าสุดจากหลังบ้านก่อน แล้วค่อยโหลดแคตตาล็อกร้าน + LINE Store ให้ราคาตรง 100%
       syncLiveRatesFromCloud().finally(() => {
         fetchJsonT(API_BASE + "/catalog", {}, 8000)
           .then(d => {
@@ -2720,11 +2507,6 @@
             loadCatalogForCurrentCat();
           });
       });
-
-      try {
-        const sp = new URLSearchParams(window.location.search);
-        if (sp.get("edit") === "1") setTimeout(requestCmsAccess, 350);
-      } catch (_) {}
     };
   </script>
 </body>
