@@ -1325,6 +1325,79 @@
       return s ? s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/") : "";
     }
 
+    function isBadPlaceholderImgUrl(u) {
+      const s = String(u || "").trim();
+      if (!s || /^data:image\/gif/i.test(s)) return true;
+      if (/^data:image\/|^blob:/i.test(s)) return false;
+      if (!/^https?:\/\//i.test(s)) return true;
+      return /(?:static\.line-scdn\.net|scdn\.line-apps\.com|vos\.line-scdn\.net\/.*(?:spacer|blank)|spacer\.|blank\.|placeholder|loading\.|\/ico_|icon_new|badge)/i.test(s);
+    }
+
+    function buildProductImgCandidates(catKey, pid) {
+      const id = String(pid || "").trim();
+      if (!id) return [];
+      if (catKey === "emoji") {
+        return [
+          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/iPhone/main.png`,
+          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/LINEStorePC/main.png`,
+          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/android/main.png`,
+          `https://stickershop.line-scdn.net/sticonshop/v1/sticon/${id}/iPhone/001.png`
+        ];
+      }
+      if (catKey === "theme") {
+        const c = id.replace(/[^a-zA-Z0-9]/g, "");
+        if (c.length < 6) return [];
+        const pfx = `https://shop.line-scdn.net/themeshop/v1/products/${c.slice(0, 2)}/${c.slice(2, 4)}/${c.slice(4, 6)}/${id}`;
+        return [
+          `${pfx}/1/WEBSTORE/icon_198x278.png`,
+          `${pfx}/2/WEBSTORE/icon_198x278.png`,
+          `${pfx}/3/WEBSTORE/icon_198x278.png`,
+          `${pfx}/4/WEBSTORE/icon_198x278.png`,
+          `${pfx}/5/WEBSTORE/icon_198x278.png`,
+          `${pfx}/6/WEBSTORE/icon_198x278.png`,
+          `${pfx}/1/WEBSTORE/image_01.png`,
+          `${pfx}/2/WEBSTORE/image_01.png`
+        ];
+      }
+      if (/^\d{3,12}$/.test(id)) {
+        return [
+          `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/LINEStorePC/main.png`,
+          `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/android/main.png`,
+          `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/iPhone/main@2x.png`,
+          `https://stickershop.line-scdn.net/products/0/0/1/${id}/LINEStorePC/main.png`
+        ];
+      }
+      return [];
+    }
+
+    function sanitizeProductImgUrl(rawImg, catKey, pid) {
+      let s = String(rawImg || "").trim().replace(/&amp;/g, "&").replace(/;compress=true$/i, "");
+      if (s.startsWith("//")) s = "https:" + s;
+      s = normalizeEmojiUrl(s);
+      if (s && (/^data:image\/(?!gif)|^blob:/i.test(s) || (!isBadPlaceholderImgUrl(s) && /(?:stickershop|shop|obs)\.line-scdn\.net|placehold\.co/i.test(s)))) {
+        return s;
+      }
+      const cands = buildProductImgCandidates(catKey, pid);
+      return cands[0] || (!isBadPlaceholderImgUrl(s) ? s : FALLBACK_IMG);
+    }
+
+    function onProductImgError(imgEl, catKey, pid) {
+      if (!imgEl) return;
+      const cands = buildProductImgCandidates(catKey, pid);
+      let idx = Number(imgEl.dataset.imgTry || 0);
+      while (idx < cands.length) {
+        const nextUrl = cands[idx++];
+        if (nextUrl && nextUrl !== imgEl.src) {
+          imgEl.dataset.imgTry = String(idx);
+          imgEl.src = nextUrl;
+          return;
+        }
+      }
+      imgEl.onerror = null;
+      imgEl.onload = null;
+      imgEl.src = FALLBACK_IMG;
+    }
+
     function extractPidFromAnyUrl(u) {
       const s = String(u || "");
       const m = s.match(/stickershop\/(?:v1\/)?product\/(\d{3,12})/i) ||
@@ -1384,10 +1457,11 @@
 
     function normalizeItem(raw, fallbackCat, isManualPinned) {
       if (!raw) return null;
-      const img = normalizeEmojiUrl(raw.imgUrl || raw.rawImgUrl || raw.iconUrl || raw.img || "") || FALLBACK_IMG;
+      const rawImgVal = String(raw.imgUrl || raw.rawImgUrl || raw.iconUrl || raw.img || "");
       const lineUrl = String(raw.lineUrl || raw.url || "");
-      const pid = String(raw.productId || raw.id || extractPidFromAnyUrl(lineUrl) || extractPidFromAnyUrl(img) || "").trim();
-      const catKey = normCatKey(raw.cat || raw.category || fallbackCat, lineUrl + " " + img);
+      const pid = String(raw.productId || raw.id || extractPidFromAnyUrl(lineUrl) || extractPidFromAnyUrl(rawImgVal) || "").trim();
+      const catKey = normCatKey(raw.cat || raw.category || fallbackCat, lineUrl + " " + rawImgVal);
+      const img = sanitizeProductImgUrl(rawImgVal, catKey, pid);
       let c = 0, p = 0, web = 0;
       let priceVerified = Boolean(raw.priceVerified || isManualPinned);
 
@@ -1807,7 +1881,7 @@
             <div onclick="openPreviewByList('${listName}',${idx})" class="relative aspect-square rounded-2xl bg-[#F6F1E9] p-2 flex items-center justify-center overflow-hidden cursor-pointer">
               ${tag ? `<span class="absolute top-1.5 left-1.5 z-10 font-head font-bold text-[9.5px] px-2 py-0.5 rounded-full ${tag === "NEW" ? "bg-[#B44B28] text-white" : (it.inShopCatalog ? "bg-[#3E5C3A] text-white" : "bg-[#FFFDF9]/95 text-[#6B4F3B] border border-[#E3D8C6]")}">${esc(tag)}</span>` : ""}
               ${feat ? `<span class="absolute bottom-1.5 right-1.5 z-10 w-5 h-5 rounded-full bg-white/90 border border-[#E3D8C6] text-[10px] flex items-center justify-center text-[#382B22]">${feat}</span>` : ""}
-              <img src="${esc(it.imgUrl || FALLBACK_IMG)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${esc(it.name)}" class="w-full h-full object-contain" />
+              <img src="${esc(it.imgUrl || FALLBACK_IMG)}" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=2&&this.naturalHeight<=2)onProductImgError(this,'${it.catKey}','${esc(it.productId)}')" onerror="onProductImgError(this,'${it.catKey}','${esc(it.productId)}')" alt="${esc(it.name)}" class="w-full h-full object-contain" />
             </div>
             <div onclick="openPreviewByList('${listName}',${idx})" class="font-head font-bold text-[12px] leading-snug text-[#382B22] line-clamp-2 min-h-[32px] pt-0.5 cursor-pointer">
               ${esc(it.name)}
@@ -1843,7 +1917,7 @@
     }
 
     async function fetchFeedPageFromApi(catKey, feedMode, pageNum) {
-      const bsUrl = `${API_BASE}/line-bestsellers?cat=${encodeURIComponent(catKey)}&feed=${encodeURIComponent(feedMode)}&page=${pageNum}&limit=16&sort=POPULAR`;
+      const bsUrl = `${API_BASE}/line-bestsellers?cat=${encodeURIComponent(catKey)}&feed=${encodeURIComponent(feedMode)}&page=${pageNum}&limit=16&sort=POPULAR&v=826`;
       try {
         const d = await fetchJsonT(bsUrl, {}, 9500);
         if (d && Array.isArray(d.items) && d.items.length > 0) return d.items;
