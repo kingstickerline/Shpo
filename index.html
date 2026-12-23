@@ -16108,7 +16108,7 @@
       state.newShelfLoadingKey = activeShelfKey;
       paintItems([], true);
 
-      fetchJsonTimeout(API_BASE + "/line-shelf?key=" + encodeURIComponent(activeShelfKey) + "&page=1&limit=12", {}, 12500)
+      fetchJsonTimeout(API_BASE + "/line-shelf?key=" + encodeURIComponent(activeShelfKey) + "&page=1&limit=30", {}, 12500)
         .then(function (d) {
           var arr = (d && Array.isArray(d.items)) ? d.items : [];
           if (arr.length > 0) {
@@ -16788,7 +16788,7 @@
       setTimeout(function () { scrollToSearchResults(hostEl); }, 60);
     }
 
-    var lim = detectedCat === "melody" ? 40 : 36;
+    var lim = 20;
     var typeParam = (state.searchFilter === "OFFICIAL" || state.searchFilter === "CREATORS") ? state.searchFilter : "ALL";
     var sortParam = state.searchFilter === "NEW" ? "NEW" : "POPULAR";
     var apiUrl = API_BASE + "/line-search?cat=" + encodeURIComponent(detectedCat) +
@@ -17442,6 +17442,7 @@
 
 
 
+
 <!-- KS_PATCH_FIX_V5_START -->
 <style id="ksPatchFixV5Style">
 .ks-v4-hide-nonscan,
@@ -17931,13 +17932,14 @@ function __ksV5RunSafeRenders() { try { if (typeof saveOrderDraft === "function"
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || 'https://kingsticker-api.rarkzaza12346.workers.dev').replace(/\/+$/, '');
   var FALLBACK_IMG = 'https://placehold.co/300x300/FAF8F3/0D3B2C?text=LINE';
-  var META_STORE_KEY = 'ks_v795_item_meta_map';
+  var META_STORE_KEY = 'ks_v796_item_meta_map';
   var ROGUE_TOAST_RE = /กรุณาวางลิงก์\s*LINE|กรุณาวางลิงก์.*กรอกชื่อสินค้า/;
 
-  // ล้างแคชราคาเก่าที่เคยค้างจากเวอร์ชันก่อนหน้าเพื่อให้ราคาตรงทันที
+  // ล้างแคชราคาเก่าทุกเวอร์ชันเพื่อให้ราคาค้นหาและของใหม่ตรงจาก Worker v7.9.6 ทันที
   try {
     sessionStorage.removeItem('ks_v786_price_map');
     sessionStorage.removeItem('ks_v787_price_map');
+    sessionStorage.removeItem('ks_v795_item_meta_map');
     sessionStorage.removeItem('ks_v5_item_meta_map_v1');
     sessionStorage.removeItem('ks_v3_item_meta_map_v1');
   } catch (_) {}
@@ -17945,13 +17947,20 @@ function __ksV5RunSafeRenders() { try { if (typeof saveOrderDraft === "function"
   var TIER_COIN_TO_PRICE = { 50: 20, 70: 35, 85: 38, 100: 40, 120: 50, 130: 55, 150: 60 };
   var TIER_PRICE_TO_COIN = { 20: 50, 30: 70, 35: 70, 38: 85, 40: 100, 48: 120, 50: 120, 52: 130, 55: 130, 60: 150 };
   var WEB_THB_TO_TIER = {
+    30: { coins: 50, price: 20 },
     31: { coins: 50, price: 20 },
+    35: { coins: 50, price: 20 },
     41: { coins: 70, price: 35 },
+    45: { coins: 70, price: 35 },
     55: { coins: 85, price: 38 },
+    59: { coins: 85, price: 38 },
     65: { coins: 100, price: 40 },
+    69: { coins: 100, price: 40 },
     75: { coins: 120, price: 50 },
+    79: { coins: 120, price: 50 },
     85: { coins: 130, price: 55 },
-    99: { coins: 150, price: 60 }
+    99: { coins: 150, price: 60 },
+    105: { coins: 150, price: 60 }
   };
 
   window.__KS_V4_SHOP_ADD_UNTIL = 0;
@@ -18370,7 +18379,10 @@ function __ksV5RunSafeRenders() { try { if (typeof saveOrderDraft === "function"
     var pid = String(it.productId || it.id || extractPidFromUrl(imgUrl) || '').trim();
     var meta = lookupItemMeta(title, imgUrl, pid);
     var cat = (meta && meta.cat) || inferCatFromTextOrUrl(it.cat || it.category || '', imgUrl, title);
-    var res = resolveCoinsAndPrice((meta && meta.coins) || it.coins || it.c, (meta && meta.price) || it.price || it.p, it.storePriceThb, cat, title);
+    // ยึดราคาจริงที่ยืนยันจาก Worker v7.9.6 (it.priceVerified) ก่อนเสมอ ไม่ให้แคชเก่ามาทับ
+    var rawC = it.priceVerified && Number(it.c || it.coins) >= 50 ? Number(it.c || it.coins) : ((meta && meta.coins) || it.coins || it.c);
+    var rawP = it.priceVerified && Number(it.p || it.price) > 0 ? Number(it.p || it.price) : ((meta && meta.price) || it.price || it.p);
+    var res = resolveCoinsAndPrice(rawC, rawP, it.storePriceThb, cat, title);
     var doneSt = (Array.isArray(CFG.statusDoneValues) && CFG.statusDoneValues[0]) || 'done';
     var cKeys = (CFG.coinFields || []).concat(['coins', 'coin', 'c', 'coinCount', 'detectedCoins', 'ocrCoins', 'selectedCoins']);
     var pKeys = (CFG.priceFields || []).concat(['price', 'p', 'thb', 'baht']);
