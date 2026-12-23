@@ -458,7 +458,7 @@
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
             <div class="font-head font-bold text-[13px] text-[#3E5C3A]">แตะเพื่อเลือกรูปแคปหน้าจอ (เลือกได้หลายรูป)</div>
-            <div class="text-[11px] text-[#6A7F66] mt-0.5">สแกนเหรียญอัตโนมัติพร้อม <b>ล็อคราคาตรงตามเรทร้าน</b> (รองรับเพลง LINE Melody 38฿)</div>
+            <div class="text-[11px] text-[#6A7F66] mt-0.5">ระบบจะ <b>สแกนจำนวนเหรียญอัตโนมัติและล็อคราคาตรงตามเรทร้านทันที</b> (รองรับเพลง LINE Melody 38฿)</div>
           </label>
           <div id="scanDraftList" class="space-y-2.5"></div>
         </div>
@@ -1135,6 +1135,8 @@
       orderListOpen: true,
       recentIds: [],
       scanDrafts: [],
+      scanFilesMap: {},
+      ocrWorkerPromise: null,
       quickLinkItem: null,
       audioEl: null,
       chatRoom: ""
@@ -1196,27 +1198,29 @@
 
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = String(msg || "");
       el.classList.remove("hidden");
-      clearTimeout(window.__mujiToastTm);
-      window.__mujiToastTm = setTimeout(() => el.classList.add("hidden"), 2600);
+      clearTimeout(window.__ksMujiToastTm);
+      window.__ksMujiToastTm = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
-    function copyTextSafe(txt, msg) {
+    function copyTextSafe(text, successMsg) {
       try {
         const tmp = document.createElement("textarea");
-        tmp.value = String(txt || "");
+        tmp.value = String(text || "");
         tmp.setAttribute("readonly", "");
         tmp.style.position = "fixed";
         tmp.style.top = "-9999px";
+        tmp.style.left = "-9999px";
         document.body.appendChild(tmp);
         tmp.select();
         tmp.setSelectionRange(0, tmp.value.length);
         const ok = document.execCommand("copy");
         document.body.removeChild(tmp);
-        showToast(ok ? msg : "คัดลอกไม่สำเร็จ");
+        showToast(ok ? (successMsg || "คัดลอกเรียบร้อยแล้ว!") : "คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเองครับ");
       } catch (_) {
-        showToast("คัดลอกไม่สำเร็จ");
+        showToast("คัดลอกไม่สำเร็จ กรุณาคัดลอกด้วยตนเองครับ");
       }
     }
 
@@ -1227,7 +1231,10 @@
 
     function focusMainSearchBox() {
       scrollToEl("secCatalog");
-      setTimeout(() => { const inp = document.getElementById("searchBox"); if (inp) inp.focus(); }, 300);
+      setTimeout(() => {
+        const inp = document.getElementById("searchBox");
+        if (inp) { try { inp.focus(); } catch (_) {} }
+      }, 320);
     }
 
     function closeModal(id) {
@@ -1235,10 +1242,25 @@
       if (el) el.classList.add("hidden");
     }
 
+    function closeAllOverlays() {
+      ["rateModal", "stampModal", "luckyModal", "cartBackdrop", "previewModal", "chatModal", "imageZoomModal"].forEach(closeModal);
+      stopPreviewAudio();
+      const co = document.getElementById("viewCheckout");
+      const sf = document.getElementById("viewStorefront");
+      if (co) co.classList.add("hidden");
+      if (sf) sf.classList.remove("hidden");
+      updateFloatingCartVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function openImageZoom(src) {
       if (!src) return;
-      document.getElementById("imageZoomSrc").src = src;
-      document.getElementById("imageZoomModal").classList.remove("hidden");
+      const im = document.getElementById("imageZoomSrc");
+      const modal = document.getElementById("imageZoomModal");
+      if (im && modal) {
+        im.src = src;
+        modal.classList.remove("hidden");
+      }
     }
 
     function updateFloatingCartVisibility() {
@@ -1249,292 +1271,666 @@
       wrap.classList.toggle("hidden", inCheckout || app.cart.length === 0);
     }
 
-    function closeAllOverlays() {
-      ["rateModal", "stampModal", "luckyModal", "cartBackdrop", "previewModal", "chatModal", "imageZoomModal"].forEach(closeModal);
-      document.getElementById("viewCheckout").classList.add("hidden");
-      document.getElementById("viewStorefront").classList.remove("hidden");
-      updateFloatingCartVisibility();
-    }
-
-    function applyShopLogoSources() {
-      const custom = String(siteContent.logoUrl || "").trim();
-      const first = custom || LOGO_CANDIDATES[0];
-      [["shopLogoImg", "shopLogoFallback"], ["footerLogoImg", "footerLogoFallback"]].forEach(([imgId, fbId]) => {
-        const img = document.getElementById(imgId);
-        const fb = document.getElementById(fbId);
-        if (!img) return;
-        img.dataset.logoIdx = custom ? "-1" : "0";
-        img.classList.remove("hidden");
-        if (fb) fb.classList.add("hidden");
-        img.src = first;
-      });
-    }
-
-    function onShopLogoError(img, fbId) {
-      const nextIdx = Number(img.dataset.logoIdx || 0) + 1;
-      if (nextIdx >= 0 && nextIdx < LOGO_CANDIDATES.length) {
-        img.dataset.logoIdx = String(nextIdx);
-        img.src = LOGO_CANDIDATES[nextIdx];
-        return;
-      }
-      img.onerror = null;
-      img.classList.add("hidden");
-      const fb = document.getElementById(fbId);
-      if (fb) fb.classList.remove("hidden");
-    }
-
-    function updatePaymentQrDisplay() {
-      const img = document.getElementById("promptpayQrImg");
-      const note = document.getElementById("qrFallbackNote");
-      if (!img) return;
-      if (note) note.classList.add("hidden");
-      img.classList.remove("hidden");
-
-      const customQr = String(siteContent.qrImageUrl || "").trim();
-      const ppId = String(siteContent.promptpayId || "").replace(/[^0-9]/g, "");
-      const t = getCartTotals();
-
-      if (customQr) {
-        img.dataset.qrIdx = "-1";
-        img.src = customQr;
-      } else if (ppId.length >= 10) {
-        img.dataset.qrIdx = "-1";
-        img.src = `https://promptpay.io/${ppId}/${t.net.toFixed(2)}.png`;
-      } else {
-        img.dataset.qrIdx = "0";
-        img.src = QR_CANDIDATES[0];
-      }
-
-      const accNum = String(siteContent.bankAccountNumber || "").trim();
-      const accRow = document.getElementById("bankAccRow");
-      if (accRow) accRow.classList.toggle("hidden", !accNum);
-    }
-
-    function onShopQrError(img) {
-      const nextIdx = Number(img.dataset.qrIdx || 0) + 1;
-      if (nextIdx >= 0 && nextIdx < QR_CANDIDATES.length) {
-        img.dataset.qrIdx = String(nextIdx);
-        img.src = QR_CANDIDATES[nextIdx];
-        return;
-      }
-      img.onerror = null;
-      img.classList.add("hidden");
-      const note = document.getElementById("qrFallbackNote");
-      if (note) note.classList.remove("hidden");
-    }
-
-    function downloadShopQr() {
-      const img = document.getElementById("promptpayQrImg");
-      if (!img || !img.src || img.classList.contains("hidden")) return showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ");
-      const a = document.createElement("a");
-      a.href = img.src;
-      a.download = "kingstickerline-qr.png";
-      a.target = "_blank";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => a.remove(), 400);
-      showToast("กำลังบันทึกรูป QR ชำระเงินของร้าน...");
-    }
-
-    // ตัวช่วยซ่อมลิงก์รูปสินค้าไม่ให้พังทุกโหมด
-    function normalizeEmojiUrl(u) {
-      const s = String(u || "").trim();
-      return s ? s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/") : "";
-    }
-
-    function isBadPlaceholderImgUrl(u) {
-      const s = String(u || "").trim();
-      if (!s || /^data:image\/gif/i.test(s)) return true;
-      if (/^data:image\/|^blob:/i.test(s)) return false;
-      if (!/^https?:\/\//i.test(s)) return true;
-      return /(?:static\.line-scdn\.net|scdn\.line-apps\.com|spacer\.|blank\.|placeholder|loading\.|\/ico_|icon_new|badge)/i.test(s);
-    }
-
-    function buildProductImgCandidates(catKey, pid) {
-      const id = String(pid || "").trim();
-      if (!id) return [];
-      if (catKey === "emoji") {
-        return [
-          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/iPhone/main.png`,
-          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/LINEStorePC/main.png`,
-          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/android/main.png`,
-          `https://stickershop.line-scdn.net/sticonshop/v1/sticon/${id}/iPhone/001.png`
-        ];
-      }
-      if (catKey === "theme") {
-        const clean = id.replace(/[^a-zA-Z0-9]/g, "");
-        if (clean.length < 6) return [];
-        const pfx = `https://shop.line-scdn.net/themeshop/v1/products/${clean.slice(0, 2)}/${clean.slice(2, 4)}/${clean.slice(4, 6)}/${id}`;
-        return [1, 2, 3, 4, 5, 6].map(v => `${pfx}/${v}/WEBSTORE/icon_198x278.png`);
-      }
-      return [
-        `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/LINEStorePC/main.png`,
-        `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/android/main.png`,
-        `https://stickershop.line-scdn.net/products/0/0/1/${id}/android/main.png`
-      ];
-    }
-
-    function sanitizeProductImgUrl(catKey, pid, rawImg) {
-      const clean = normalizeEmojiUrl(rawImg).replace(/;compress=true$/i, "");
-      if (!isBadPlaceholderImgUrl(clean)) return clean;
-      const cands = buildProductImgCandidates(catKey, pid);
-      return cands[0] || FALLBACK_IMG;
-    }
-
-    function onProductImgError(imgEl) {
-      const catKey = imgEl.getAttribute("data-cat-key") || "sticker";
-      const pid = imgEl.getAttribute("data-pid") || "";
-      const cands = buildProductImgCandidates(catKey, pid);
-      const nextIdx = Number(imgEl.getAttribute("data-cand-idx") || 0);
-      if (nextIdx < cands.length) {
-        imgEl.setAttribute("data-cand-idx", String(nextIdx + 1));
-        if (imgEl.src !== cands[nextIdx]) { imgEl.src = cands[nextIdx]; return; }
-        if (nextIdx + 1 < cands.length) { imgEl.setAttribute("data-cand-idx", String(nextIdx + 2)); imgEl.src = cands[nextIdx + 1]; return; }
-      }
-      imgEl.onerror = null;
-      imgEl.src = FALLBACK_IMG;
-    }
-
-    function onProductImgLoad(imgEl) {
-      if (imgEl && imgEl.naturalWidth <= 2 && imgEl.naturalHeight <= 2) {
-        onProductImgError(imgEl);
-      }
-    }
-
     function normCatKey(cat, urlHint) {
       const u = String(urlHint || "").toLowerCase();
       if (/sticonshop|emojishop|\/emoji\//.test(u)) return "emoji";
       if (/themeshop|\/theme\//.test(u)) return "theme";
       if (/stickershop|\/sticker\//.test(u)) return "sticker";
+      if (/melody\.line\.me|\/melody\//.test(u)) return "melody";
       const s = String(cat || "").toLowerCase();
-      if (s.includes("เพลง") || s.includes("melody")) return "melody";
+      if (s.includes("เพลง") || s.includes("เมโลดี้") || s.includes("melody")) return "melody";
       if (s.includes("ธีม") || s.includes("theme")) return "theme";
-      if (s.includes("อิโมจิ") || s.includes("emoji") || s.includes("sticon")) return "emoji";
+      if (s.includes("อิโมจิ") || s.includes("อีโมจิ") || s.includes("emoji") || s.includes("sticon")) return "emoji";
       return "sticker";
     }
 
     function catThaiName(catKey) {
-      if (catKey === "melody") return "เพลงไลน์";
       if (catKey === "theme") return "ธีม";
       if (catKey === "emoji") return "อิโมจิ";
+      if (catKey === "melody") return "เพลงไลน์";
       return "สติกเกอร์";
     }
 
-    function coinsToShopPricing(coinsVal, customShopPrice, customWebThb) {
-      const c = Number(coinsVal || 50);
-      const tier = c <= 55 ? 50 : c <= 75 ? 70 : c <= 90 ? 85 : c <= 110 ? 100 : c <= 125 ? 120 : c <= 140 ? 130 : 150;
-      const p = Number(customShopPrice > 0 ? customShopPrice : (LIVE_PRICING.coinToPrice[tier] || 20));
-      const web = Number(customWebThb > 0 ? customWebThb : (LIVE_PRICING.coinToThb[tier] || 31));
-      return { c: tier, p, web };
+    function normalizeEmojiUrl(u) {
+      const s = String(u || "").trim();
+      return s ? s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/") : "";
+    }
+
+    function buildProductImgCandidates(catKey, pid) {
+      const id = String(pid || "").trim();
+      if (!id) return [FALLBACK_IMG];
+      if (catKey === "emoji") {
+        return [
+          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/iPhone/main.png`,
+          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/LINEStorePC/main.png`,
+          `https://stickershop.line-scdn.net/sticonshop/v1/product/${id}/android/main.png`,
+          FALLBACK_IMG
+        ];
+      }
+      if (catKey === "theme") {
+        const clean = id.replace(/[^a-zA-Z0-9]/g, "");
+        if (clean.length >= 6) {
+          const prefix = `https://shop.line-scdn.net/themeshop/v1/products/${clean.slice(0, 2)}/${clean.slice(2, 4)}/${clean.slice(4, 6)}/${id}`;
+          const list = [];
+          for (let v = 1; v <= 6; v++) list.push(`${prefix}/${v}/WEBSTORE/icon_198x278.png`);
+          list.push(FALLBACK_IMG);
+          return list;
+        }
+        return [FALLBACK_IMG];
+      }
+      return [
+        `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/LINEStorePC/main.png`,
+        `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/android/main.png`,
+        `https://stickershop.line-scdn.net/stickershop/v1/product/${id}/iPhone/main.png`,
+        FALLBACK_IMG
+      ];
+    }
+
+    function sanitizeProductImgUrl(rawUrl, catKey, pid) {
+      let s = normalizeEmojiUrl(String(rawUrl || "").trim()).replace(/;compress=true$/i, "");
+      if (s.startsWith("//")) s = "https:" + s;
+      const isJunk = /(?:static\.line-scdn\.net|scdn\.line-apps\.com|spacer|blank|placeholder|loading|\/ico_|icon_new|badge)/i.test(s);
+      if (s && (/^data:image\//i.test(s) || /^blob:/i.test(s))) return s;
+      if (s && /^https?:\/\//i.test(s) && !isJunk) return s;
+      return buildProductImgCandidates(catKey, pid)[0] || FALLBACK_IMG;
+    }
+
+    function onProductImgLoad(img) {
+      if (!img) return;
+      if (img.naturalWidth > 0 && img.naturalWidth <= 2 && img.naturalHeight <= 2) {
+        onProductImgError(img);
+      }
+    }
+
+    function onProductImgError(img) {
+      if (!img) return;
+      const catKey = img.getAttribute("data-cat-key") || "sticker";
+      const pid = img.getAttribute("data-pid") || "";
+      const cands = buildProductImgCandidates(catKey, pid);
+      let idx = Number(img.getAttribute("data-cand-idx") || 0);
+      while (idx < cands.length && cands[idx] === img.getAttribute("src")) idx++;
+      if (idx < cands.length) {
+        img.setAttribute("data-cand-idx", String(idx + 1));
+        img.src = cands[idx];
+      } else {
+        img.onerror = null;
+        img.src = FALLBACK_IMG;
+      }
     }
 
     function normalizeProductItem(raw, fallbackCatKey) {
       if (!raw || typeof raw !== "object") return null;
       const pid = String(raw.productId || raw.id || "").trim();
-      const catKey = normCatKey(raw.cat || raw.category || fallbackCatKey, raw.lineUrl || raw.imgUrl || "");
-      const pr = coinsToShopPricing(raw.c || raw.coins || (catKey === "theme" ? 150 : 50), raw.promoActive ? raw.promoPrice : (raw.p || raw.shopPrice || raw.price), raw.storePriceThb || raw.web);
-      const imgUrl = sanitizeProductImgUrl(catKey, pid, raw.imgUrl || raw.rawImgUrl || raw.iconUrl || raw.image || "");
+      if (!pid) return null;
+      const catKey = normCatKey(raw.cat || raw.category || fallbackCatKey || "sticker", raw.lineUrl || raw.url || raw.imgUrl || raw.rawImgUrl || "");
+      const cp = LIVE_PRICING.coinToPrice;
+      const ct = LIVE_PRICING.coinToThb;
+      const rawC = Number(raw.c || raw.coins || (catKey === "theme" ? 150 : 50));
+      const tier = rawC <= 55 ? 50 : rawC <= 75 ? 70 : rawC <= 90 ? 85 : rawC <= 110 ? 100 : rawC <= 125 ? 120 : rawC <= 140 ? 130 : 150;
+      const regPrice = Number(cp[tier] || 20);
+      const promoP = (raw.promoActive && Number(raw.promoPrice) > 0 && Number(raw.promoPrice) < regPrice) ? Number(raw.promoPrice) : 0;
+      const finalPrice = promoP || (Number(raw.p || raw.price) > 0 && raw.priceVerified ? Number(raw.p || raw.price) : regPrice);
+      const webThb = Number(raw.storePriceThb || raw.web || ct[tier] || 31);
+      const imgUrl = sanitizeProductImgUrl(raw.imgUrl || raw.rawImgUrl || raw.iconUrl || raw.image || "", catKey, pid);
       return {
-        id: pid || ("it_" + Math.random().toString(36).slice(2, 8)),
+        id: pid,
         productId: pid,
         name: String(raw.name || raw.title || (catThaiName(catKey) + " #" + pid)).trim(),
         cat: catThaiName(catKey),
         catKey,
-        c: pr.c,
-        p: pr.p,
-        web: pr.web,
-        imgUrl,
-        lineUrl: String(raw.lineUrl || raw.url || ""),
+        c: tier,
+        p: finalPrice,
+        web: webThb,
         hasAnimation: Boolean(raw.hasAnimation),
         hasSound: Boolean(raw.hasSound),
+        imgUrl,
+        lineUrl: String(raw.lineUrl || raw.url || ""),
         priceVerified: Boolean(raw.priceVerified),
-        priceLocked: Boolean(raw.priceLocked || raw.priceVerified),
         source: String(raw.source || "store")
       };
     }
 
-    // -------------------------------------------------------------------------
-    // 3. โหลด CMS + เรทราคา + สไลด์ + รีวิวจริงจากหลังบ้าน
-    // -------------------------------------------------------------------------
+    // โลโก้ร้าน King และ QR พร้อมเพย์กรุงศรี (ไล่ไฟล์สำรองใน GitHub อัตโนมัติ)
+    function onShopLogoError(imgEl, fallbackId) {
+      if (!imgEl) return;
+      let nextIdx = Number(imgEl.dataset.candIdx || 0);
+      while (nextIdx < LOGO_CANDIDATES.length && LOGO_CANDIDATES[nextIdx] === imgEl.getAttribute("src")) {
+        nextIdx++;
+      }
+      if (nextIdx < LOGO_CANDIDATES.length) {
+        imgEl.dataset.candIdx = String(nextIdx + 1);
+        imgEl.src = LOGO_CANDIDATES[nextIdx];
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.dataset.logoAllFailed = "1";
+      imgEl.classList.add("hidden");
+      const fb = fallbackId ? document.getElementById(fallbackId) : null;
+      if (fb) fb.classList.remove("hidden");
+    }
+
+    function onShopQrError(imgEl) {
+      if (!imgEl) return;
+      let nextIdx = Number(imgEl.dataset.qrCandIdx || 0);
+      while (nextIdx < QR_CANDIDATES.length && QR_CANDIDATES[nextIdx] === imgEl.getAttribute("src")) {
+        nextIdx++;
+      }
+      if (nextIdx < QR_CANDIDATES.length) {
+        imgEl.dataset.qrCandIdx = String(nextIdx + 1);
+        imgEl.src = QR_CANDIDATES[nextIdx];
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.dataset.qrAllFailed = "1";
+      imgEl.classList.add("hidden");
+      const fb = document.getElementById("qrFallbackNote");
+      if (fb) fb.classList.remove("hidden");
+    }
+
+    function updatePaymentQrDisplay() {
+      const img = document.getElementById("promptpayQrImg");
+      const fb = document.getElementById("qrFallbackNote");
+      if (!img) return;
+      const custom = String(siteContent.qrImageUrl || "").trim();
+      const target = custom || QR_CANDIDATES[0];
+      if (!custom && img.dataset.qrAllFailed === "1") return;
+      if (img.dataset.loadedSrc !== target) {
+        img.dataset.loadedSrc = target;
+        img.dataset.qrCandIdx = custom ? "0" : "1";
+        img.dataset.qrAllFailed = "0";
+        img.classList.remove("hidden");
+        if (fb) fb.classList.add("hidden");
+        img.onerror = function () { onShopQrError(img); };
+        img.src = target;
+      }
+    }
+
+    function downloadShopQr() {
+      const img = document.getElementById("promptpayQrImg");
+      const src = img && !img.classList.contains("hidden") ? String(img.currentSrc || img.src || "") : "";
+      if (!src) return showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ กรุณาอัปโหลดใน Telegram /admin หรือวางไฟล์ qr.jpg");
+      try {
+        const a = document.createElement("a");
+        a.href = src;
+        a.download = "kingstickerline-promptpay-qr.jpg";
+        if (!src.startsWith("data:image/")) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 500);
+        showToast(src.startsWith("data:image/") ? "บันทึกรูป QR เรียบร้อยแล้วครับ" : "เปิดรูป QR แล้ว — กดค้างที่รูปเพื่อบันทึกลงเครื่องได้เลยครับ");
+      } catch (_) {
+        showToast("แตะค้างที่รูป QR เพื่อบันทึกลงอัลบั้มได้เลยครับ");
+      }
+    }
+
+    function safeExternalUrl(u, fallback) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : fallback;
+    }
+
     function applySiteContentToDom() {
       document.querySelectorAll("[data-cms-text]").forEach(el => {
-        const k = el.getAttribute("data-cms-text");
-        if (k && siteContent[k] !== undefined) el.textContent = String(siteContent[k]);
+        const key = el.getAttribute("data-cms-text");
+        if (key && siteContent[key] !== undefined && siteContent[key] !== null && String(siteContent[key]).trim() !== "") {
+          el.textContent = String(siteContent[key]);
+        }
       });
-      applyShopLogoSources();
+
+      const shopeeUrl = safeExternalUrl(siteContent.shopeeUrl, "https://shopee.co.th");
+      const lineUrl = safeExternalUrl(siteContent.lineOaUrl, "https://line.me");
+      ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = shopeeUrl;
+      });
+      const lineEl = document.getElementById("footerLineLink");
+      if (lineEl) lineEl.href = lineUrl;
+
+      const bankRow = document.getElementById("bankAccRow");
+      if (bankRow) bankRow.classList.toggle("hidden", !String(siteContent.bankAccountNumber || "").trim());
+
+      const customLogo = String(siteContent.logoUrl || "").trim();
+      [["shopLogoImg", "shopLogoFallback"], ["footerLogoImg", "footerLogoFallback"]].forEach(([imgId, fbId]) => {
+        const im = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        if (!im) return;
+        const target = customLogo || LOGO_CANDIDATES[0];
+        if (!customLogo && im.dataset.logoAllFailed === "1") return;
+        if (im.dataset.loadedLogo !== target) {
+          im.dataset.loadedLogo = target;
+          im.dataset.candIdx = customLogo ? "0" : "1";
+          im.dataset.logoAllFailed = "0";
+          im.classList.remove("hidden");
+          if (fb) fb.classList.add("hidden");
+          im.onerror = function () { onShopLogoError(im, fbId); };
+          im.src = target;
+        }
+      });
+
       updatePaymentQrDisplay();
-
-      const shopeeHref = siteContent.shopeeUrl || "https://shopee.co.th";
-      const sMain = document.getElementById("shopeeMainLink");
-      const sFoot = document.getElementById("footerShopeeLink");
-      const lFoot = document.getElementById("footerLineLink");
-      if (sMain) sMain.href = shopeeHref;
-      if (sFoot) sFoot.href = shopeeHref;
-      if (lFoot) lFoot.href = siteContent.lineOaUrl || "https://line.me";
-
-      const gGrid = document.getElementById("guaranteesGrid");
-      if (gGrid) {
-        gGrid.innerHTML = (siteContent.guarantees || []).map((g, idx) => `
-          <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#EAE0D0] space-y-1">
-            <div class="flex items-center gap-1.5">
-              ${GUARANTEE_SVGS[idx % GUARANTEE_SVGS.length]}
-              <div class="font-head font-bold text-[12px] text-[#382B22]">${esc(g.title)}</div>
-            </div>
-            <div class="text-[10.5px] text-[#7B6B5D] leading-snug">${esc(g.desc)}</div>
-          </div>
-        `).join("");
-      }
-
-      const fList = document.getElementById("faqList");
-      if (fList) {
-        fList.innerHTML = (siteContent.faqs || []).map(fq => `
-          <details class="muji-faq rounded-xl bg-[#FAF6EE] border border-[#E6DCCB] px-3 py-2.5">
-            <summary class="flex items-center justify-between gap-2 font-head font-bold text-[12px] text-[#382B22]">
-              <span>${esc(fq.q)}</span>
-              <span class="faq-chev text-[#7B6B5D] transition-transform">▾</span>
-            </summary>
-            <p class="text-[11.5px] text-[#6B5A4C] mt-2 mb-0 leading-relaxed">${esc(fq.a)}</p>
-          </details>
-        `).join("");
-      }
-
+      renderGuaranteesGrid();
+      renderFaqList();
       renderReviewsRail();
     }
 
-    function renderReviewsRail() {
-      const rail = document.getElementById("reviewsRail");
-      const lbl = document.getElementById("reviewsCountLbl");
-      if (!rail) return;
-
-      const combined = [...(app.realReviews || []), ...(Array.isArray(siteContent.reviews) ? siteContent.reviews : [])];
-      if (!combined.length) {
-        if (lbl) lbl.textContent = app.reviewsLoaded ? "รีวิวจริงจากลูกค้า" : "กำลังโหลดรีวิวจริง...";
-        rail.innerHTML = `
-          <div class="muji-card p-4 w-full text-center text-[11.5px] text-[#7B6B5D]">
-            ${app.reviewsLoaded ? "ยังไม่มีรายการรีวิวในระบบ — สามารถดูรีวิวจริงทั้งหมดได้ที่หน้าร้าน Shopee ของร้านครับ" : "⏳ กำลังโหลดรีวิวจริงจากระบบร้าน..."}
+    function renderGuaranteesGrid() {
+      const host = document.getElementById("guaranteesGrid");
+      if (!host) return;
+      const list = Array.isArray(siteContent.guarantees) ? siteContent.guarantees : DEFAULT_SITE_CONTENT.guarantees;
+      host.innerHTML = list.map((g, idx) => `
+        <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#EAE0D0] space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-white border border-[#E3D8C6] flex items-center justify-center shrink-0">
+              ${GUARANTEE_SVGS[idx % GUARANTEE_SVGS.length]}
+            </span>
+            <div class="font-head font-bold text-[12px] text-[#382B22] leading-tight">${esc(g.title || "")}</div>
           </div>
-        `;
+          <div class="text-[11px] text-[#7B6B5D] leading-snug">${esc(g.desc || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFaqList() {
+      const host = document.getElementById("faqList");
+      if (!host) return;
+      const list = Array.isArray(siteContent.faqs) ? siteContent.faqs : DEFAULT_SITE_CONTENT.faqs;
+      host.innerHTML = list.map(fq => `
+        <details class="muji-faq rounded-xl bg-[#FAF6EE] border border-[#E6DCCB] px-3 py-2.5">
+          <summary class="flex items-center justify-between gap-2 font-head font-bold text-[12px] text-[#382B22]">
+            <span>${esc(fq.q || "")}</span>
+            <svg class="faq-chev w-4 h-4 text-[#7B6B5D] shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="text-[11.5px] text-[#6B5A4C] mt-2 mb-0 leading-relaxed">${esc(fq.a || "")}</p>
+        </details>
+      `).join("");
+    }
+
+    function renderReviewsRail() {
+      const host = document.getElementById("reviewsRail");
+      const cntLbl = document.getElementById("reviewsCountLbl");
+      if (!host) return;
+      const cmsReviews = Array.isArray(siteContent.reviews) ? siteContent.reviews.filter(r => r && (r.text || r.comment || r.imageUrl || r.img)) : [];
+      const merged = [];
+      const seen = new Set();
+      [...app.realReviews, ...cmsReviews].forEach(rv => {
+        if (!rv || typeof rv !== "object") return;
+        const txt = String(rv.text || rv.comment || rv.message || rv.review || rv.content || "").trim();
+        const img = String(rv.imageUrl || rv.imgUrl || rv.image || rv.photo || rv.img || "").trim();
+        if (!txt && !img) return;
+        const name = String(rv.name || rv.author || rv.user || "ลูกค้าจริง").trim();
+        const key = name + "|" + txt + "|" + img;
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push({ name, badge: String(rv.badge || rv.source || "รีวิวจริง ★ 5").trim(), text: txt, img });
+      });
+
+      if (!app.reviewsLoaded && !merged.length) {
+        if (cntLbl) cntLbl.textContent = "กำลังโหลดรีวิวจริง...";
+        host.innerHTML = '<div class="muji-card px-4 py-5 text-[11.5px] text-[#7B6B5D] w-full text-center">⏳ กำลังดึงรีวิวจริงจากฐานข้อมูลของร้าน...</div>';
         return;
       }
 
-      if (lbl) lbl.textContent = combined.length + " รีวิวจริง • เลื่อนอ่าน →";
-      rail.innerHTML = combined.slice(0, 20).map(rv => {
-        const name = rv.name || rv.author || rv.user || "ลูกค้าตัวจริง";
-        const text = rv.text || rv.comment || rv.message || rv.review || "";
-        const img = rv.imageUrl || rv.imgUrl || rv.image || rv.photo || rv.img || "";
-        const badge = rv.badge || (rv.rating ? ("★ " + rv.rating) : "รีวิวจริง ★ 5");
-        return `
-          <article class="muji-card p-3 w-[240px] shrink-0 space-y-2 flex flex-col justify-between">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-head font-bold text-[#382B22] truncate">${esc(name)}</span>
-                <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] shrink-0">${esc(badge)}</span>
+      if (!merged.length) {
+        if (cntLbl) cntLbl.textContent = "ยังไม่มีรีวิวในระบบ";
+        host.innerHTML = '<div class="muji-card px-4 py-5 text-[11.5px] text-[#7B6B5D] w-full text-center">ยังไม่มีรีวิวที่บันทึกไว้ — สามารถเพิ่มรีวิวจริงได้ใน Telegram <b>/admin</b> แท็บแก้ไขหน้าเว็บ</div>';
+        return;
+      }
+
+      if (cntLbl) cntLbl.textContent = `${merged.length} รีวิว • เลื่อนอ่าน →`;
+      host.innerHTML = merged.map(rv => `
+        <article class="muji-card p-3 w-[235px] shrink-0 space-y-2 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-head font-bold text-[#382B22] truncate">${esc(rv.name)}</span>
+            <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] shrink-0">${esc(rv.badge)}</span>
+          </div>
+          ${rv.img ? `<img src="${esc(rv.img)}" onclick="openImageZoom(this.src)" onerror="this.style.display='none'" alt="รีวิวลูกค้า" class="w-full h-28 object-cover rounded-xl border border-[#E3D8C6] cursor-zoom-in" />` : ""}
+          ${rv.text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">${esc(rv.text)}</p>` : ""}
+          <div class="text-[10px] text-[#3E5C3A] font-head font-semibold mt-auto">✓ รีวิวจริงจากลูกค้าของร้าน</div>
+        </article>
+      `).join("");
+    }
+
+    // สแกนรูปแคปหน้าจอด้วย OCR อัตโนมัติ + ล็อคราคาตายตัวห้ามลูกค้าแก้ไข
+    const LINE_COIN_BAHT_PAIRS = [
+      { coins: 50, thbList: [30, 31, 35] },
+      { coins: 70, thbList: [41, 45, 49, 50] },
+      { coins: 85, thbList: [55, 59, 60] },
+      { coins: 100, thbList: [65, 69, 70] },
+      { coins: 120, thbList: [75, 79, 85] },
+      { coins: 130, thbList: [85, 89, 90, 91] },
+      { coins: 150, thbList: [99, 105, 109] }
+    ];
+
+    function ensureTesseractScript() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (window.__ksTessLoadProm) return window.__ksTessLoadProm;
+      window.__ksTessLoadProm = new Promise((resolve, reject) => {
+        const sc = document.createElement("script");
+        sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        sc.async = true;
+        sc.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error("Tesseract unavailable"));
+        sc.onerror = () => reject(new Error("Load OCR failed"));
+        document.head.appendChild(sc);
+      }).catch(err => { window.__ksTessLoadProm = null; throw err; });
+      return window.__ksTessLoadProm;
+    }
+
+    async function getOcrWorker() {
+      if (app.ocrWorkerPromise) return app.ocrWorkerPromise;
+      app.ocrWorkerPromise = (async () => {
+        const T = await ensureTesseractScript();
+        return await T.createWorker("eng", 1, { logger: () => {} });
+      })().catch(err => { app.ocrWorkerPromise = null; throw err; });
+      return app.ocrWorkerPromise;
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+    }
+
+    // ตัดแถบนาฬิกา/แบตเตอรี่ด้านบน (6% แรก) และขยาย+ปรับคอนทราสต์ให้ OCR อ่านตัวเลขแม่นยำ (รองรับโหมดมืด)
+    function buildPreprocessedCropDataUrl(img, yStartRatio, yEndRatio, highContrast) {
+      const sw = img.naturalWidth || img.width;
+      const sh = img.naturalHeight || img.height;
+      const sy = Math.floor(sh * yStartRatio);
+      const cropH = Math.max(20, Math.floor(sh * (yEndRatio - yStartRatio)));
+      const scale = Math.min(2.5, Math.max(1.2, 1100 / Math.max(1, sw)));
+      const cw = Math.round(sw * scale);
+      const ch = Math.round(cropH * scale);
+
+      const cv = document.createElement("canvas");
+      cv.width = cw;
+      cv.height = ch;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, sy, sw, cropH, 0, 0, cw, ch);
+
+      const imgData = ctx.getImageData(0, 0, cw, ch);
+      const d = imgData.data;
+      let lumSum = 0;
+      for (let i = 0; i < d.length; i += 16) {
+        lumSum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      }
+      const avgLum = lumSum / (d.length / 16);
+      const isDarkBg = avgLum < 115;
+
+      for (let i = 0; i < d.length; i += 4) {
+        let g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        if (isDarkBg) g = 255 - g;
+        if (highContrast) {
+          g = g < 168 ? Math.max(0, g * 0.45) : 255;
+        } else {
+          g = Math.max(0, Math.min(255, (g - 128) * 1.35 + 128));
+        }
+        d[i] = d[i + 1] = d[i + 2] = g;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return cv.toDataURL("image/png");
+    }
+
+    // วิเคราะห์ข้อความจากรูปแคปหน้าจอ LINE (แม่นทั้งสติกเกอร์ / อิโมจิ / ธีม / LINE Melody)
+    function parseLineScreenshotOcrText(rawText) {
+      const txt = String(rawText || "").replace(/\s+/g, " ").trim();
+      if (!txt) return null;
+
+      // 1) ตรวจจับเพลง LINE Melody ก่อน (เช่น "LINE MELODY" + "85 (ประมาณ 59 บาท)")
+      const isMelody = /\bLINE\s*MELOD|\bMELODY\b|RINGBACK|RINGTONE/i.test(txt);
+      if (isMelody) {
+        if (/\b50\s*\([^)]{0,18}\b(30|31|35)\b/.test(txt)) {
+          return { tierKey: "50", coins: 50, isMelody: true, label: "เพลง LINE Melody (50 เหรียญ)", matchedText: "LINE MELODY • 50 เหรียญ" };
+        }
+        return { tierKey: "melody", coins: 85, isMelody: true, label: "เพลง LINE Melody", matchedText: "LINE MELODY • 85 เหรียญ" };
+      }
+
+      // 2) จับคู่แม่นยำสูงสุด: "เลขเหรียญ + วงเล็บราคาบาทประมาณในแอป LINE" เช่น "100 (ราว 70 บาท)", "120 (ราว 85 บาท)", "85 (ประมาณ 59 บาท)"
+      for (const pair of LINE_COIN_BAHT_PAIRS) {
+        const thbAlt = pair.thbList.join("|");
+        const pairRe = new RegExp(`(?:^|[^0-9])${pair.coins}\\s*[\\(\\[\\{][^\\)\\]\\}]{0,22}(?:${thbAlt})(?:[^0-9]|$)`);
+        if (pairRe.test(txt)) {
+          return { tierKey: String(pair.coins), coins: pair.coins, isMelody: false, matchedText: `${pair.coins} เหรียญ` };
+        }
+      }
+
+      // 3) จับราคาเว็บ LINE Store (THB / ฿)
+      const webRe = /(?:THB|฿|B)\s*(31|41|55|65|75|85|99)(?:[^0-9]|$)|(?:^|[^0-9])(31|41|55|65|75|85|99)\s*(?:THB|฿)/i;
+      const wm = txt.match(webRe);
+      if (wm) {
+        const thbVal = Number(wm[1] || wm[2]);
+        const mappedCoins = LIVE_PRICING.webThbToCoins[thbVal];
+        if (mappedCoins) {
+          return { tierKey: String(mappedCoins), coins: mappedCoins, isMelody: false, matchedText: `ราคาเว็บ ${thbVal}฿ → ${mappedCoins} เหรียญ` };
+        }
+      }
+
+      // 4) จับตัวเลขเหรียญหน้าเครื่องหมายวงเล็บ "(" หรือคำว่า Coins/Coin (เช่น "100 (" หรือ "150 Coins")
+      const nearParenRe = /(?:^|[^0-9])(150|130|120|100|85|70|50)\s*(?:\(|coins?|c\b)/i;
+      const pm = txt.match(nearParenRe);
+      if (pm) {
+        const cn = Number(pm[1]);
+        return { tierKey: String(cn), coins: cn, isMelody: false, matchedText: `${cn} เหรียญ` };
+      }
+
+      // 5) จับเฉพาะราคาบาทในวงเล็บ กรณี OCR อ่านเลขเหรียญข้างหน้าตกหล่นแต่จับเลขในวงเล็บได้ชัด
+      const approxMap = { 35: 50, 31: 50, 49: 70, 41: 70, 59: 85, 55: 85, 70: 100, 65: 100, 85: 120, 75: 120, 105: 150, 99: 150 };
+      const parenNumM = txt.match(/\([^)]{0,16}\b(31|35|41|49|55|59|65|70|75|85|99|105)\b[^)]{0,16}\)/);
+      if (parenNumM) {
+        const cFromB = approxMap[Number(parenNumM[1])];
+        if (cFromB) {
+          return { tierKey: String(cFromB), coins: cFromB, isMelody: false, matchedText: `ราว ${parenNumM[1]}฿ → ${cFromB} เหรียญ` };
+        }
+      }
+
+      return null;
+    }
+
+    function onScanImagesPick(input) {
+      const files = Array.from((input && input.files) || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = ev.target.result;
+          const draft = {
+            id: "scan_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            file,
+            dataUrl,
+            status: "scanning", // 'scanning' | 'locked' | 'not_found'
+            tierKey: "",
+            cat: "",
+            c: 0,
+            p: 0,
+            web: 0,
+            detectedNote: "⏳ กำลังสแกนหาจำนวนเหรียญจากรูปอัตโนมัติ...",
+            priceLocked: false
+          };
+          app.scanDrafts.unshift(draft);
+          renderScanDrafts();
+          autoScanScreenshotCoins(draft, false);
+        };
+        reader.readAsDataURL(file);
+      });
+      input.value = "";
+    }
+
+    // สแกนจริง 2 ขั้น (Pass 1: ส่วนหัวราคา 7%-42% → Pass 2: ส่วนกลาง/เต็มภาพสำหรับเพลง LINE Melody หรือธีม)
+    async function autoScanScreenshotCoins(draft, deepMode) {
+      if (!draft) return;
+      draft.status = "scanning";
+      draft.priceLocked = false;
+      draft.detectedNote = deepMode
+        ? "⏳ กำลังสแกนละเอียดเพิ่มเติม (ปรับความคมชัดสูง)..."
+        : "⏳ กำลังสแกนหาจำนวนเหรียญจากรูปอัตโนมัติ...";
+      renderScanDrafts();
+
+      try {
+        const img = await loadImageElement(draft.dataUrl);
+        const worker = await getOcrWorker();
+
+        // Pass 1: ครอปบริเวณชื่อและราคาเหรียญด้านบน (ตัดแถบเวลา/แบต 6% บนออก)
+        const cropTop = buildPreprocessedCropDataUrl(img, 0.06, 0.44, Boolean(deepMode));
+        const res1 = await worker.recognize(cropTop);
+        let parsed = parseLineScreenshotOcrText(res1 && res1.data ? res1.data.text : "");
+
+        // Pass 2: หากยังไม่พบ ลองสแกนช่วงกลาง-เต็มภาพ (เช่น หน้า LIST เพลง LINE Melody หรือรูปที่เลื่อนจอมาแล้ว)
+        if (!parsed) {
+          const cropMid = buildPreprocessedCropDataUrl(img, 0.06, 0.88, !deepMode);
+          const res2 = await worker.recognize(cropMid);
+          parsed = parseLineScreenshotOcrText(res2 && res2.data ? res2.data.text : "");
+        }
+
+        // Pass 3 (เฉพาะโหมดสแกนละเอียด): สแกนภาพเต็มแบบคอนทราสต์สูง
+        if (!parsed && deepMode) {
+          const cropFull = buildPreprocessedCropDataUrl(img, 0.0, 1.0, true);
+          const res3 = await worker.recognize(cropFull);
+          parsed = parseLineScreenshotOcrText(res3 && res3.data ? res3.data.text : "");
+        }
+
+        if (parsed && parsed.tierKey) {
+          applyTierToScanDraft(
+            draft,
+            parsed.tierKey,
+            `🔒 สแกนพบ ${parsed.matchedText} — ล็อคราคาอัตโนมัติ (ห้ามแก้ไข)`
+          );
+        } else {
+          draft.status = "not_found";
+          draft.priceLocked = false;
+          draft.c = 0;
+          draft.p = 0;
+          draft.detectedNote = "⚠️ สแกนไม่พบจำนวนเหรียญในรูปนี้";
+          renderScanDrafts();
+        }
+      } catch (_) {
+        draft.status = "not_found";
+        draft.priceLocked = false;
+        draft.detectedNote = "⚠️ โหลดระบบสแกนไม่สำเร็จ กรุณากดลองสแกนใหม่อีกครั้ง";
+        renderScanDrafts();
+      }
+    }
+
+    function rescanDraftDeep(idx) {
+      const d = app.scanDrafts[idx];
+      if (d) autoScanScreenshotCoins(d, true);
+    }
+
+    function applyTierToScanDraft(draft, tierKey, noteText) {
+      const rate = getCoinRatesList().find(r => r.key === String(tierKey)) || getCoinRatesList()[0];
+      draft.status = "locked";
+      draft.tierKey = rate.key;
+      draft.cat = rate.cat;
+      draft.c = rate.coins;
+      draft.p = rate.price;
+      draft.web = rate.web;
+      draft.priceLocked = true;
+      if (noteText) draft.detectedNote = noteText;
+      renderScanDrafts();
+    }
+
+    function addScanDraftToCart(idx) {
+      const d = app.scanDrafts[idx];
+      if (!d || d.status !== "locked" || !d.priceLocked || d.p <= 0) {
+        return showToast("⚠️ ต้องสแกนพบจำนวนเหรียญและล็อคราคาสำเร็จก่อนจึงจะใส่ตะกร้าได้ครับ");
+      }
+      const rate = getCoinRatesList().find(r => r.key === String(d.tierKey)) || getCoinRatesList()[0];
+      if (d.file) app.scanFilesMap[d.id] = d.file;
+      addToCart({
+        id: d.id,
+        productId: d.id,
+        name: d.tierKey === "melody" ? "เพลง LINE Melody (สแกนล็อคราคา)" : `สินค้าจากรูปสแกน (${rate.label})`,
+        cat: rate.cat,
+        catKey: d.tierKey === "melody" ? "melody" : (rate.coins === 150 ? "theme" : "sticker"),
+        c: rate.coins,
+        p: rate.price,
+        web: rate.web,
+        imgUrl: d.dataUrl,
+        priceLocked: true,
+        priceVerified: true,
+        source: "scan",
+        scanImageDataUrl: d.dataUrl
+      });
+      app.scanDrafts.splice(idx, 1);
+      renderScanDrafts();
+    }
+
+    function removeScanDraft(idx) {
+      app.scanDrafts.splice(idx, 1);
+      renderScanDrafts();
+    }
+
+    function renderScanDrafts() {
+      const host = document.getElementById("scanDraftList");
+      if (!host) return;
+      if (!app.scanDrafts.length) { host.innerHTML = ""; return; }
+      host.innerHTML = app.scanDrafts.map((d, idx) => {
+        if (d.status === "scanning") {
+          return `
+            <div class="rounded-2xl p-3 bg-[#FFFDF9] border border-[#DFD3C1] space-y-2">
+              <div class="flex items-center gap-3">
+                <img src="${esc(d.dataUrl)}" onclick="openImageZoom(this.src)" alt="รูปสแกน" class="w-16 h-16 rounded-xl object-cover border border-[#E3D8C6] shrink-0 cursor-zoom-in" />
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="font-head font-bold text-[12px] text-[#6B4F3B]">${esc(d.detectedNote)}</div>
+                  <div class="text-[11px] text-[#7B6B5D]">กรุณารอสักครู่ ระบบกำลังอ่านตัวเลขเหรียญและล็อคราคาอัตโนมัติ...</div>
+                </div>
+                <button type="button" onclick="removeScanDraft(${idx})" class="text-[11px] font-head font-bold text-[#B44B28] shrink-0 cursor-pointer">ลบ</button>
               </div>
-              ${img ? `<img src="${esc(img)}" onclick="openImageZoom(this.src)" alt="รีวิวลูกค้า" class="w-full h-28 object-cover rounded-xl border border-[#E3D8C6] cursor-zoom-in" />` : ""}
-              ${text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">“${esc(text)}”</p>` : ""}
             </div>
-            <div class="text-[10px] text-[#3E5C3A] font-head font-semibold">✓ ยืนยันการสั่งซื้อจริง</div>
-          </article>
+          `;
+        }
+        if (d.status === "locked" && d.priceLocked) {
+          const tierLabel = d.tierKey === "melody" ? "เพลง LINE Melody (85 เหรียญ)" : `${d.cat} • ${d.c} เหรียญ`;
+          return `
+            <div class="rounded-2xl p-3 bg-[#FFFDF9] border-2 border-[#7FA67A] space-y-2.5 shadow-sm">
+              <div class="flex items-start gap-3">
+                <img src="${esc(d.dataUrl)}" onclick="openImageZoom(this.src)" alt="รูปสแกน" class="w-16 h-16 rounded-xl object-cover border border-[#C5D6C0] shrink-0 cursor-zoom-in" />
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-head font-bold text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#EEF3EC] text-[#2F4A2C] border border-[#C5D6C0]">${esc(d.detectedNote)}</span>
+                    <button type="button" onclick="removeScanDraft(${idx})" class="text-[11px] font-head font-bold text-[#B44B28] shrink-0 cursor-pointer">ลบ</button>
+                  </div>
+                  <div class="rounded-xl px-3 py-2 bg-[#FAF6EE] border border-[#E3D8C6] flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-head font-extrabold text-[12.5px] text-[#382B22] truncate">${esc(tierLabel)}</div>
+                      <div class="text-[10.5px] text-[#3E5C3A] font-head font-semibold">🔒 ล็อคราคาตามรูปแล้ว (ไม่สามารถแก้ไขได้)</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      ${d.web > d.p ? `<div class="text-[10px] text-[#9A8B7C] line-through">เว็บ ${d.web}฿</div>` : ""}
+                      <div class="font-head font-black text-[18px] text-[#B44B28] leading-none">${d.p}฿</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" onclick="addScanDraftToCart(${idx})" class="muji-btn-primary w-full font-head font-extrabold text-[12.5px] py-2.5 cursor-pointer">
+                🔒 ล็อคราคา ${d.p}฿ &amp; เพิ่มลงตะกร้า
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <div class="rounded-2xl p-3 bg-[#FFFDF9] border border-[#F5C6C6] space-y-2.5">
+            <div class="flex items-start gap-3">
+              <img src="${esc(d.dataUrl)}" onclick="openImageZoom(this.src)" alt="รูปสแกน" class="w-16 h-16 rounded-xl object-cover border border-[#F5C6C6] shrink-0 cursor-zoom-in" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-head font-bold text-[11px] px-2.5 py-0.5 rounded-full bg-[#FDF2F2] text-[#991B1B] border border-[#F5C6C6]">${esc(d.detectedNote)}</span>
+                  <button type="button" onclick="removeScanDraft(${idx})" class="text-[11px] font-head font-bold text-[#B44B28] shrink-0 cursor-pointer">ลบ</button>
+                </div>
+                <div class="text-[11px] text-[#6B5A4C] leading-snug">
+                  กรุณาแคปหน้าจอจากแอป LINE ให้เห็น <b>จำนวนเหรียญและราคา (เช่น 50 / 85 / 100 / 120 / 150)</b> ชัดเจน หรือวางลิงก์สินค้าแทนครับ
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="rescanDraftDeep(${idx})" class="muji-btn-sage font-head font-bold text-[11.5px] py-2 cursor-pointer">🔄 สแกนละเอียดอีกครั้ง</button>
+              <button type="button" onclick="setQuickTab('link')" class="muji-card font-head font-bold text-[11.5px] py-2 text-[#382B22] cursor-pointer">🔗 สลับไปวางลิงก์</button>
+            </div>
+          </div>
         `;
       }).join("");
     }
@@ -2047,137 +2443,6 @@
           `;
         })
         .catch(() => { box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FDF2F2] text-[#B44B28]">ตรวจสอบลิงก์ไม่สำเร็จ กรุณาลองใหม่ครับ</div>'; });
-    }
-
-    // สแกนรูปแคปหน้าจอ + ล็อคราคาตรงทันทีตามเรทร้าน (ห้ามแก้ราคาคลาดเคลื่อน)
-    function onScanImagesPick(input) {
-      const files = Array.from((input && input.files) || []);
-      if (!files.length) return;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const dataUrl = ev.target.result;
-          const draft = {
-            id: "scan_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            file,
-            dataUrl,
-            tierKey: "50",
-            cat: "สติกเกอร์",
-            c: 50,
-            p: LIVE_PRICING.coinToPrice[50] || 20,
-            web: LIVE_PRICING.coinToThb[50] || 31,
-            scanning: true,
-            detectedNote: "⏳ กำลังสแกนหาจำนวนเหรียญจากรูป...",
-            priceLocked: true
-          };
-          app.scanDrafts.unshift(draft);
-          renderScanDrafts();
-          autoScanScreenshotCoins(draft);
-        };
-        reader.readAsDataURL(file);
-      });
-      input.value = "";
-    }
-
-    // สแกนหาเหรียญจาก Backend (หากมี Endpoint) และล็อคเรทตรงกับตารางร้านทันที
-    function autoScanScreenshotCoins(draft) {
-      const fd = new FormData();
-      fd.append("image", draft.file, draft.file.name || "scan.jpg");
-      fetchJsonT(API_BASE + "/ocr-scan", { method: "POST", body: fd }, 7500)
-        .then(d => {
-          draft.scanning = false;
-          const detCoins = Number((d && (d.coins || d.c)) || 0);
-          const isMel = Boolean(d && (d.isMelody || String(d.cat || "").includes("เพลง")));
-          if (isMel) {
-            applyTierToScanDraft(draft, "melody", "🔒 สแกนพบเพลง LINE Melody — ล็อคราคาตรงแล้ว");
-          } else if (detCoins >= 50) {
-            const tier = detCoins <= 55 ? "50" : detCoins <= 75 ? "70" : detCoins <= 90 ? "85" : detCoins <= 110 ? "100" : detCoins <= 125 ? "120" : detCoins <= 140 ? "130" : "150";
-            applyTierToScanDraft(draft, tier, `🔒 สแกนพบ ${tier} เหรียญ — ล็อคราคาตรงแล้ว`);
-          } else {
-            draft.detectedNote = "🔒 เลือกจำนวนเหรียญตามในรูปเพื่อล็อคราคาตรงก่อนกดใส่ตะกร้า";
-            renderScanDrafts();
-          }
-        })
-        .catch(() => {
-          draft.scanning = false;
-          draft.detectedNote = "🔒 เลือกจำนวนเหรียญตามในรูปเพื่อล็อคราคาตรงก่อนกดใส่ตะกร้า";
-          renderScanDrafts();
-        });
-    }
-
-    function applyTierToScanDraft(draft, tierKey, noteText) {
-      const rate = getCoinRatesList().find(r => r.key === String(tierKey)) || getCoinRatesList()[0];
-      draft.tierKey = rate.key;
-      draft.cat = rate.cat;
-      draft.c = rate.coins;
-      draft.p = rate.price;
-      draft.web = rate.web;
-      draft.priceLocked = true;
-      if (noteText) draft.detectedNote = noteText;
-      renderScanDrafts();
-    }
-
-    function updateScanTier(idx, tierKey) {
-      const d = app.scanDrafts[idx];
-      if (!d) return;
-      applyTierToScanDraft(d, tierKey, `🔒 ล็อคราคาตรงแล้ว: ${tierKey === "melody" ? "เพลงไลน์" : (tierKey + " เหรียญ")} = ${d.p}฿`);
-    }
-
-    function addScanDraftToCart(idx) {
-      const d = app.scanDrafts[idx];
-      if (!d) return;
-      const rate = getCoinRatesList().find(r => r.key === String(d.tierKey)) || getCoinRatesList()[0];
-      addToCart({
-        id: d.id,
-        productId: d.id,
-        name: d.tierKey === "melody" ? "เพลง LINE Melody (จากรูปสแกน)" : `สินค้าจากรูปสแกน (${rate.label})`,
-        cat: rate.cat,
-        catKey: d.tierKey === "melody" ? "melody" : (rate.coins === 150 ? "theme" : "sticker"),
-        c: rate.coins,
-        p: rate.price,
-        web: rate.web,
-        imgUrl: d.dataUrl,
-        priceLocked: true,
-        priceVerified: true,
-        source: "scan",
-        scanImageDataUrl: d.dataUrl
-      });
-      app.scanDrafts.splice(idx, 1);
-      renderScanDrafts();
-    }
-
-    function removeScanDraft(idx) {
-      app.scanDrafts.splice(idx, 1);
-      renderScanDrafts();
-    }
-
-    function renderScanDrafts() {
-      const host = document.getElementById("scanDraftList");
-      if (!host) return;
-      if (!app.scanDrafts.length) { host.innerHTML = ""; return; }
-      const rates = getCoinRatesList();
-      host.innerHTML = app.scanDrafts.map((d, idx) => `
-        <div class="rounded-2xl p-3 bg-[#FFFDF9] border border-[#C5D6C0] space-y-2.5">
-          <div class="flex items-start gap-3">
-            <img src="${esc(d.dataUrl)}" onclick="openImageZoom(this.src)" alt="รูปสแกน" class="w-16 h-16 rounded-xl object-cover border border-[#E3D8C6] shrink-0 cursor-zoom-in" />
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-head font-bold text-[10.5px] px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">${esc(d.detectedNote)}</span>
-                <button type="button" onclick="removeScanDraft(${idx})" class="text-[11px] font-head font-bold text-[#B44B28] cursor-pointer">ลบ</button>
-              </div>
-              <div class="flex items-center gap-2">
-                <select onchange="updateScanTier(${idx}, this.value)" class="flex-1 rounded-xl border border-[#DFD3C1] bg-[#FAF6EE] px-2.5 py-1.5 text-[12px] font-head font-bold text-[#382B22] outline-none">
-                  ${rates.map(r => `<option value="${r.key}" ${r.key === d.tierKey ? "selected" : ""}>${esc(r.label)} → ล็อคราคา ${r.price}฿</option>`).join("")}
-                </select>
-                <span class="font-head font-black text-[17px] text-[#B44B28] shrink-0">${d.p}฿</span>
-              </div>
-            </div>
-          </div>
-          <button type="button" onclick="addScanDraftToCart(${idx})" class="muji-btn-primary w-full font-head font-extrabold text-[12px] py-2 cursor-pointer">
-            🔒 ยืนยันล็อคราคา ${d.p}฿ &amp; ใส่ตะกร้า
-          </button>
-        </div>
-      `).join("");
     }
 
     // -------------------------------------------------------------------------
@@ -2726,6 +2991,11 @@
         }))));
         fd.append("slip", app.slipFile, app.slipFile.name || "slip.jpg");
         if (app.recQrFile) fd.append("recipientQr", app.recQrFile, app.recQrFile.name || "recipient_qr.jpg");
+        // แนบไฟล์รูปสแกนทั้งหมดไปด้วยเพื่อให้แอดมินตรวจซ้ำได้
+        app.cart.forEach((x, idx) => {
+          const sf = app.scanFilesMap && app.scanFilesMap[x.id];
+          if (sf) fd.append("scanImage_" + idx, sf, sf.name || ("scan_" + idx + ".jpg"));
+        });
 
         const res = await fetch(API_BASE + "/order", { method: "POST", body: fd });
         const d = await res.json().catch(() => ({ ok: res.ok }));
