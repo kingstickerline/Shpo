@@ -41,7 +41,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* การ์ดและปุ่มสไตล์ญี่ปุ่นมูจิ */
     .muji-card {
       background: var(--bg-card);
       border: 1px solid var(--border-main);
@@ -70,7 +69,6 @@
       box-shadow: 0 4px 12px rgba(107, 79, 59, 0.22);
     }
 
-    /* กรอบไอคอนหัวข้อมินิมอล */
     .muji-ico-chip {
       width: 28px;
       height: 28px;
@@ -81,14 +79,12 @@
       flex-shrink: 0;
     }
 
-    /* กรอบโลโก้ King โทนดำ-น้ำเงิน ครอบขอบแชมเปญ-ทองให้กลมกลืนกับธีมมูจิ */
     .muji-logo-badge {
       background: radial-gradient(circle at 60% 35%, #162235 0%, #090A0D 78%);
       border: 1.5px solid #C9B393;
       box-shadow: 0 3px 10px rgba(56, 43, 34, 0.18), inset 0 0 0 1px rgba(255, 253, 249, 0.12);
     }
 
-    /* กรอบการ์ดคิวอาร์พร้อมเพย์ (กลมกลืนกับกรอบสีเขียวเข้ม-ครีมของ QR กรุงศรี) */
     .muji-qr-frame {
       background: linear-gradient(180deg, #FAF6EE 0%, #FFFDF9 100%);
       border: 1.5px solid #C5D6C0;
@@ -96,7 +92,6 @@
       box-shadow: 0 6px 18px rgba(62, 92, 58, 0.10);
     }
 
-    /* การ์ดหน้าร้าน Shopee โทนอบอุ่นเข้าธีมมูจิ */
     .muji-shopee-card {
       background: linear-gradient(135deg, #FFF7F4 0%, #FFFDF9 65%, #FFF2EC 100%);
       border: 1.5px solid #F6C5B5;
@@ -113,7 +108,6 @@
     .muji-shopee-btn:hover { filter: brightness(1.06); }
     .muji-shopee-btn:active { transform: scale(0.98); }
 
-    /* แถบปุ่มดูรายการในตะกร้าลอยค้างตลอดเวลาที่เลื่อนจอ */
     .muji-cart-float {
       position: fixed;
       left: 50%;
@@ -125,7 +119,6 @@
       pointer-events: none;
     }
 
-    /* ห้องแชทตัวอย่างสติกเกอร์/อิโมจิ LINE */
     .muji-line-stage {
       background: linear-gradient(180deg, #7494C0 0%, #86A7D3 100%);
       border-radius: 18px;
@@ -155,15 +148,14 @@
 <body class="min-h-screen">
 
   <!-- =========================================================================
-       มุมมอง A: หน้าร้านหลัก (Storefront View — สะอาด 100% ไม่รกปุ่มแก้ไข)
+       มุมมอง A: หน้าร้านหลัก (Storefront View — v8.2.5)
        ========================================================================= -->
   <div id="viewStorefront" class="max-w-3xl mx-auto min-h-screen">
 
-    <!-- 1. Header แถวเดียว + โลโก้ร้านเดิม -->
+    <!-- 1. Header แถวเดียว + โลโก้ King -->
     <header class="sticky top-0 z-30 px-3.5 py-2.5 border-b border-[#E3D8C6]" style="background: rgba(246, 241, 233, 0.94); backdrop-filter: blur(10px);">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- กรอบโลโก้ King ของร้าน (โทนดำ-ฟ้าประกาย ตัดขอบแชมเปญให้กลมกลืนกับมูจิ) -->
           <div class="muji-logo-badge w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
             <img id="shopLogoImg" src="./logo.jpg" alt="โลโก้ร้าน Kingstickerline_sofast" class="w-full h-full object-cover scale-[1.08]" onerror="onShopLogoError(this,'shopLogoFallback')" />
             <svg id="shopLogoFallback" class="hidden w-7 h-7" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -202,7 +194,7 @@
 
     <main class="px-3.5 pt-3.5 pb-32 space-y-4">
 
-      <!-- สไลด์ภาพจากหลังบ้าน (/hero-slides — แสดงอัตโนมัติเมื่อแอดมินเพิ่มภาพใน /admin-v7) -->
+      <!-- สไลด์ภาพจากหลังบ้าน (/hero-slides) -->
       <section id="heroSlidesWrap" class="hidden rounded-[20px] overflow-hidden border border-[#E3D8C6] shadow-sm relative bg-[#382B22]"></section>
 
       <!-- 2. Hero มูจิอบอุ่น + 2 ปุ่มหลัก -->
@@ -223,11 +215,10 @@
             สติกเกอร์ อิโมจิ ธีมไลน์ ราคาประหยัด
           </h1>
           <p data-cms-text="heroSubtitle" class="text-[12px] text-[#7B6B5D] mt-1 mb-0">
-            เลือกง่าย สบายตา ครบทุกลายจาก LINE Store พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม
+            ค้นหาได้ทุกลายที่มีใน LINE Store ทั้งสติกเกอร์ อิโมจิ และธีม พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม
           </p>
         </div>
 
-        <!-- 2 ปุ่มชัดๆ: เลือกซื้อเลย | วางลิงก์ / สแกนรูป -->
         <div class="grid grid-cols-2 gap-2.5 pt-0.5">
           <button type="button" onclick="scrollToEl('secCatalog')" class="muji-btn-primary font-head font-bold text-[12.5px] sm:text-[13px] py-2.5 px-3 flex items-center justify-center gap-2 shadow-sm cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -296,7 +287,7 @@
         </button>
       </section>
 
-      <!-- 5. ไอคอน 3 โหมดเต็มกรอบ (สติกเกอร์ | อิโมจิ | ธีม) + ค้นหา LINE Store สด -->
+      <!-- 5. ไอคอน 3 โหมดเต็มกรอบ + ช่องค้นหาสดจาก LINE STORE + ป้ายย้ำชัดว่าค้นหาได้ทุกลายใน LINE -->
       <section id="secCatalog" class="muji-card p-3.5 space-y-3">
         <div class="grid grid-cols-3 gap-2">
           <button type="button" data-cat="sticker" onclick="setCat('sticker')" class="cat-btn muji-tab-on font-head font-bold text-[12.5px] py-2.5 px-2 rounded-2xl border border-[#E3D8C6] flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
@@ -313,18 +304,29 @@
           </button>
         </div>
 
-        <form onsubmit="event.preventDefault(); runLiveSearch(false);" class="flex items-center gap-2 rounded-2xl px-3 py-1.5 border border-[#E3D8C6] bg-[#F6F1E9]">
-          <svg class="w-4 h-4 text-[#7B6B5D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <form onsubmit="event.preventDefault(); runLiveSearch(false);" class="flex items-center gap-2 rounded-2xl px-3 py-1.5 border border-[#D8CBB8] bg-[#F6F1E9] focus-within:border-[#6B4F3B] focus-within:bg-white transition">
+          <svg class="w-4 h-4 text-[#6B4F3B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input
             id="searchBox"
             type="text"
-            placeholder="พิมพ์ชื่อสติกเกอร์ อิโมจิ ธีม ค้นหาจาก LINE STORE..."
+            placeholder="พิมพ์ชื่อลายที่อยากได้ ค้นหาได้ทุกลายใน LINE STORE..."
             oninput="onSearchInputChanged()"
-            class="flex-1 bg-transparent text-[12.5px] text-[#382B22] outline-none py-1 placeholder:text-[#9A8B7C]"
+            class="flex-1 bg-transparent text-[12.5px] text-[#382B22] outline-none py-1 placeholder:text-[#8E7E6E]"
           />
           <button type="button" id="searchClearBtn" onclick="clearLiveSearch()" class="hidden text-[11px] font-head font-bold text-[#7B6B5D] px-1.5 cursor-pointer">ล้าง</button>
           <button type="submit" class="muji-btn-primary font-head font-bold text-[11.5px] px-3.5 py-1.5 rounded-xl shrink-0 cursor-pointer">ค้นหา</button>
         </form>
+
+        <!-- กล่องย้ำให้ลูกค้าเข้าใจชัดว่า "หน้าเว็บโชว์แค่บางส่วน แต่ค้นหาซื้อได้ทุกลายที่มีใน LINE" -->
+        <div class="rounded-2xl px-3 py-2.5 bg-[#EEF3EC] border border-[#C5D6C0] space-y-2">
+          <div class="flex items-start gap-2 text-[11.5px] text-[#2F4A2C] leading-snug">
+            <svg class="w-4 h-4 text-[#3E5C3A] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>
+              <b class="font-head">หน้าเว็บแสดงเพียงบางส่วนครับ</b> — คุณสามารถ <b>พิมพ์ค้นหาชื่อลายได้ทุกลายที่มีในแอป LINE</b> (สติกเกอร์ • อิโมจิ • ธีม ครบทั้งสโตร์) หรือกดวางลิงก์สั่งซื้อได้เลย
+            </div>
+          </div>
+          <div id="quickSearchChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
       </section>
 
       <!-- โซนผลค้นหาสดจาก LINE STORE -->
@@ -332,7 +334,7 @@
         <div class="muji-card p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div id="searchResTitle" class="font-head font-extrabold text-[13.5px] text-[#382B22] truncate">ผลค้นหา</div>
-            <div id="searchResSub" class="text-[11px] text-[#7B6B5D]">ราคาบาทไทยแท้ตรงเรทร้าน 100%</div>
+            <div id="searchResSub" class="text-[11px] text-[#7B6B5D]">ดึงตรงจาก LINE Store ไทย • ราคาตรงเรทร้าน 100%</div>
           </div>
           <button type="button" onclick="clearLiveSearch()" class="font-head font-bold text-[11.5px] px-3 py-1.5 rounded-full bg-[#FDF2F2] text-[#B44B28] border border-[#F5C6C6] shrink-0 cursor-pointer">
             ← กลับหน้ารวม
@@ -354,7 +356,7 @@
 
       <!-- โซนแคตตาล็อกหลัก -->
       <div id="mainCatalogWrap" class="space-y-4">
-        <!-- 6. แถบสลับ 3 โหมดในคลิกเดียว: 1. มาใหม่ล่าสุด (ข้อแรก) | 2. แนะนำสำหรับคุณ | 3. ขายดี -->
+        <!-- 6. แถบสลับ 3 โหมด: 1. มาใหม่ล่าสุด (ข้อแรก) | 2. แนะนำ | 3. ขายดี -->
         <section class="space-y-3">
           <div class="muji-card p-1.5 grid grid-cols-3 gap-1.5">
             <button type="button" id="feedTabNew" onclick="setFeedTab('new', true)" class="font-head font-bold text-[11.5px] sm:text-[12.5px] py-2.5 px-1.5 sm:px-2.5 rounded-xl text-[#7B6B5D] hover:text-[#382B22] flex items-center justify-center gap-1 transition cursor-pointer">
@@ -373,22 +375,25 @@
           </div>
 
           <div class="flex items-center justify-between px-1 text-[11px] text-[#7B6B5D]">
-            <span id="feedSubNote" class="font-head font-semibold text-[#3E5C3A]">คัดลายน่ารักยอดนิยม อัปเดตเพิ่มได้เรื่อยๆ</span>
-            <span id="feedSourceBadge" class="px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] font-head font-bold text-[10px]">อ้างอิง LINE Store</span>
+            <span id="feedSubNote" class="font-head font-semibold text-[#3E5C3A]">จัดอันดับตาม LINE Store จริง อัปเดตเพิ่มได้เรื่อยๆ</span>
+            <span id="feedSourceBadge" class="px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] font-head font-bold text-[10px]">ตรงตาม LINE Store</span>
           </div>
 
           <div id="feedGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
 
-          <div class="text-center pt-1">
+          <div class="flex flex-col items-center gap-2 pt-1">
             <button type="button" id="feedMoreBtn" onclick="loadMoreActiveFeed()" class="muji-card font-head font-bold text-[12px] px-5 py-2.5 text-[#382B22] inline-flex items-center gap-1.5 cursor-pointer">
               <svg class="w-3.5 h-3.5 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               <span id="feedMoreLbl">โหลดรายการแนะนำเพิ่ม</span>
+            </button>
+            <button type="button" onclick="focusMainSearchBox()" class="text-[11.5px] font-head font-semibold text-[#6B4F3B] underline cursor-pointer">
+              ยังหาลายที่ชอบไม่เจอ? กดค้นหาจากทุกลายใน LINE STORE ได้เลย
             </button>
           </div>
         </section>
       </div>
 
-      <!-- 8. สั่งซื้อด่วน วางลิงก์ / สแกนรูป (2 แท็บสะอาด ไม่รก) -->
+      <!-- 7. สั่งซื้อด่วน วางลิงก์ / สแกนรูป (ดูตัวอย่างได้ทั้งวางลิงก์และรูปสแกน!) -->
       <section id="secQuickOrder" class="muji-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -417,7 +422,7 @@
         <!-- แท็บ 1: วางลิงก์ -->
         <div id="qoPaneLink" class="space-y-2.5">
           <div class="flex gap-1.5">
-            <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="flex-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2.5 text-[12.5px] text-[#382B22] outline-none focus:border-[#6B4F3B]" />
+            <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="flex-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2.5 text-[12.5px] text-[#382B22] outline-none focus:border-[#6B4F3B]" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
             <button type="button" onclick="lookupQuickLink()" class="muji-btn-primary font-head font-bold text-[12px] px-4 shrink-0 cursor-pointer">
               เช็กราคา
             </button>
@@ -432,7 +437,7 @@
           </div>
         </div>
 
-        <!-- แท็บ 2: แนบรูปแคปหน้าจอ -->
+        <!-- แท็บ 2: แนบรูปแคปหน้าจอ (กดดูรูปตัวอย่างขยายได้ + ใส่ชื่อหรือลิงก์เพื่อดูตัวอย่างจาก LINE ได้ด้วย) -->
         <div id="qoPaneScan" class="hidden space-y-3">
           <label class="block rounded-2xl border-2 border-dashed border-[#C5D6C0] bg-[#EEF3EC] p-5 text-center cursor-pointer hover:bg-[#E4EFE1] transition">
             <input id="scanFileInput" type="file" accept="image/*" multiple class="hidden" onchange="onScanImagesPick(this)" />
@@ -440,18 +445,19 @@
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
             <div class="font-head font-bold text-[13px] text-[#3E5C3A]">แตะเพื่อเลือกรูปแคปหน้าจอ (เลือกได้หลายรูป)</div>
-            <div class="text-[11px] text-[#6A7F66] mt-0.5">รองรับ สติกเกอร์ • อิโมจิ • ธีม • เพลง LINE Melody (38฿)</div>
+            <div class="text-[11px] text-[#6A7F66] mt-0.5">รองรับ สติกเกอร์ • อิโมจิ • ธีม • เพลง LINE Melody (38฿) • แตะที่รูปเพื่อดูตัวอย่างขยายได้</div>
           </label>
           <div id="scanDraftList" class="space-y-2"></div>
         </div>
       </section>
 
       <!-- ===============================================================
-           9. โซนสร้างความน่าเชื่อถือ + หน้าร้าน Shopee + รีวิว + FAQ + Footer
+           8. โซนสร้างความน่าเชื่อถือ + หน้าร้าน Shopee + รีวิวจริงจากระบบเดิม + FAQ + Footer
+           (ตัดกล่องสถิติ 15,400+ และอีก 2 ช่องข้างๆ ออกเรียบร้อยแล้ว)
            =============================================================== -->
       <section id="secTrust" class="space-y-3.5 pt-2">
 
-        <!-- 9.1 การ์ดยืนยันหน้าร้านจริงใน Shopee -->
+        <!-- 8.1 การ์ดยืนยันหน้าร้านจริงใน Shopee -->
         <div class="muji-shopee-card p-4 space-y-3">
           <div class="flex items-start justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -474,7 +480,7 @@
             </div>
             <div class="text-right shrink-0">
               <div data-cms-text="shopeeRating" class="font-head font-black text-[15px] text-[#EE4D2D] leading-none">★ 4.9</div>
-              <div data-cms-text="shopeeReviewsCount" class="text-[10.5px] text-[#7B6B5D] mt-0.5">3,800+ รีวิว</div>
+              <div data-cms-text="shopeeReviewsCount" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ร้านค้ายืนยันแล้ว</div>
             </div>
           </div>
 
@@ -501,10 +507,7 @@
           </div>
         </div>
 
-        <!-- 9.2 สถิติความน่าเชื่อถือ 3 ช่อง -->
-        <div id="trustStatsGrid" class="grid grid-cols-3 gap-2"></div>
-
-        <!-- 9.3 คำรับประกัน 4 ข้อ -->
+        <!-- 8.2 คำรับประกัน 4 ข้อ -->
         <div class="muji-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -518,21 +521,21 @@
           <div id="guaranteesGrid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- 9.4 รีวิวลูกค้าจริง (เลื่อนขวา) -->
+        <!-- 8.3 รีวิวจริงจากระบบเดิมของร้าน (ดึงสดจากฐานข้อมูลเดิม ไม่ใช้ข้อความแต่งเอง) -->
         <div id="secReviews" class="space-y-2">
           <div class="flex items-center justify-between px-0.5">
             <div class="flex items-center gap-2">
               <span class="muji-ico-chip bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </span>
-              <h2 data-cms-text="reviewsTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">เสียงรีวิวจากลูกค้าจริง</h2>
+              <h2 data-cms-text="reviewsTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">รีวิวจริงจากลูกค้าของร้าน</h2>
             </div>
-            <span class="text-[10.5px] text-[#7B6B5D]">เลื่อนอ่าน →</span>
+            <span id="reviewsCountLbl" class="text-[10.5px] text-[#7B6B5D]">กำลังโหลดรีวิวจริง...</span>
           </div>
           <div id="reviewsRail" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <!-- 9.5 คำถามที่พบบ่อย (FAQ) -->
+        <!-- 8.4 คำถามที่พบบ่อย (FAQ) -->
         <div class="muji-card p-4 space-y-2.5">
           <div class="flex items-center gap-2">
             <span class="muji-ico-chip bg-[#EFE6D6] text-[#6B4F3B] border border-[#DFD2BE]">
@@ -543,7 +546,7 @@
           <div id="faqList" class="space-y-2"></div>
         </div>
 
-        <!-- 9.6 Footer ข้อมูลร้าน + ช่องทางติดต่อ (ไม่มีปุ่มแก้ไขปะปนบนหน้าร้าน) -->
+        <!-- 8.5 Footer ข้อมูลร้าน -->
         <footer class="rounded-[20px] p-4 bg-[#EFE8DC] border border-[#DFD3C0] text-center space-y-3">
           <div class="flex flex-col items-center space-y-1">
             <div class="flex items-center justify-center gap-2">
@@ -591,7 +594,7 @@
     </main>
   </div>
 
-  <!-- แถบปุ่มดูรายการในตะกร้าลอยค้าง (จะแสดงค้างเฉพาะตอนมีสินค้าในตะกร้าแล้ว) -->
+  <!-- แถบปุ่มดูรายการในตะกร้าลอยค้าง (ค่อยขึ้นเมื่อมีสินค้าในตะกร้าแล้ว) -->
   <div id="floatingCartWrap" class="muji-cart-float hidden anim-sheet">
     <button type="button" onclick="openCartModal()" class="pointer-events-auto muji-btn-primary w-full px-4 py-3 shadow-2xl flex items-center justify-between gap-3 border border-[#F5DEB3]/30 cursor-pointer">
       <div class="flex items-center gap-2.5">
@@ -612,7 +615,7 @@
   </div>
 
   <!-- =========================================================================
-       มุมมอง B: หน้าชำระเงินเต็มรูปแบบ (Muji Full Checkout — 3 ขั้นตอน)
+       มุมมอง B: หน้าชำระเงินเต็มรูปแบบ (3 ขั้นตอน)
        ========================================================================= -->
   <div id="viewCheckout" class="hidden max-w-2xl mx-auto min-h-screen flex flex-col bg-[#F6F1E9] anim-sheet">
     <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur border-b border-[#E3D8C6] px-3.5 py-3 space-y-2.5">
@@ -632,7 +635,7 @@
     </header>
 
     <div class="p-3.5 pb-10 space-y-3.5 flex-1">
-      <!-- STEP 1: ระบุผู้รับ + โค้ดส่วนลด -->
+      <!-- STEP 1 -->
       <div id="coStep1" class="space-y-3.5">
         <div class="muji-card p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -725,7 +728,7 @@
         </div>
       </div>
 
-      <!-- STEP 2: หน้าชำระเงิน (คิวอาร์จ่ายเงินร้านเดิม + คัดลอกยอด/เลขบัญชี + แนบสลิป) -->
+      <!-- STEP 2 -->
       <div id="coStep2" class="hidden space-y-3.5 anim-sheet">
         <div class="rounded-[20px] p-4 bg-[#6B4F3B] text-[#FFFDF9] space-y-2.5 shadow-md">
           <div class="flex items-center justify-between gap-2">
@@ -752,13 +755,12 @@
             <span class="font-head font-extrabold text-[10.5px] px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">PromptPay</span>
           </div>
 
-          <!-- กรอบแสดงคิวอาร์พร้อมเพย์ธนาคารกรุงศรีของร้าน (ปรับสีกรอบให้รับกับสีเขียวเข้ม-ครีมของ QR และธีมมูจิ) -->
           <div class="muji-qr-frame mx-auto max-w-[295px] p-2.5 space-y-2.5">
             <img id="promptpayQrImg" src="./qr.jpg" alt="QR ชำระเงินร้าน น.ส. เสาวนีย์ แก้วแก่นจันทร์" class="w-full h-auto max-h-[360px] mx-auto object-contain rounded-2xl bg-white shadow-sm" onerror="onShopQrError(this)" />
             <div id="qrFallbackNote" class="hidden rounded-2xl bg-[#FFFDF9] border border-[#DFD2BE] p-4 space-y-1.5 text-center">
               <div class="w-10 h-10 rounded-full bg-[#4A3B31] text-[#FACC15] font-head font-extrabold text-sm flex items-center justify-center mx-auto">K</div>
               <div class="font-head font-extrabold text-[13px] text-[#1D4631]">สแกน QR เพื่อโอนเข้าบัญชี</div>
-              <div class="text-[11px] text-[#7B6B5D]">วางไฟล์รูป QR ชื่อ <b>qr.jpg</b> ใน GitHub หรือใส่ลิงก์รูปในหลังบ้าน <b>/admin-v7</b></div>
+              <div class="text-[11px] text-[#7B6B5D]">อัปโหลดรูป QR ใน Telegram <b>/admin</b> หรือวางไฟล์ <b>qr.jpg</b> ใน GitHub</div>
             </div>
             <div class="rounded-xl bg-[#FFFDF9] border border-[#E6DCCB] px-3 py-2 text-center space-y-0.5">
               <div class="text-[10.5px] text-[#7B6B5D]">
@@ -810,7 +812,7 @@
         </button>
       </div>
 
-      <!-- STEP 3: ใบเสร็จสำเร็จ -->
+      <!-- STEP 3 -->
       <div id="coStep3" class="hidden space-y-3.5 anim-sheet">
         <div class="muji-card p-5 text-center space-y-3">
           <div class="w-16 h-16 rounded-full bg-[#EEF3EC] border-2 border-[#7FA67A] text-[#3E5C3A] flex items-center justify-center mx-auto">
@@ -835,7 +837,7 @@
   </div>
 
   <!-- =========================================================================
-       MODALS: เรทเหรียญ / แต้มสะสม / กล่องสุ่ม / ตะกร้า / พรีวิวสินค้า / แชท
+       MODALS: เรทเหรียญ / แต้มสะสม / กล่องสุ่ม / ตะกร้า / พรีวิวสินค้า / แชท / Zoom รูป
        ========================================================================= -->
   <div id="rateModal" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[85vh]">
@@ -925,14 +927,14 @@
     </div>
   </div>
 
-  <div id="previewModal" class="hidden fixed inset-0 z-[65] bg-black/65 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
+  <div id="previewModal" class="hidden fixed inset-0 z-[65] bg-black/65 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5" onclick="if(event.target===this)closePreviewModal()">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-4 py-3 border-b border-[#E3D8C6] flex items-center justify-between gap-2">
         <div id="prevTitle" class="font-head font-extrabold text-[14px] text-[#382B22] truncate">ตัวอย่างสินค้า</div>
         <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm shrink-0 cursor-pointer">✕</button>
       </div>
       <div id="prevBody" class="p-3.5 overflow-y-auto flex-1 bg-[#FFFDF9]"></div>
-      <div class="p-3.5 border-t border-[#E3D8C6] bg-[#FAF6EE] space-y-2">
+      <div id="prevFoot" class="p-3.5 border-t border-[#E3D8C6] bg-[#FAF6EE] space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span id="prevCoinBadge" class="font-head font-bold text-[11.5px] px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]"></span>
           <div class="flex items-baseline gap-2">
@@ -946,6 +948,10 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div id="imageZoomModal" class="hidden fixed inset-0 z-[75] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('imageZoomModal')">
+    <img id="imageZoomSrc" src="" alt="ภาพขยาย" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" />
   </div>
 
   <div id="chatModal" class="hidden fixed inset-0 z-[65] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
@@ -972,20 +978,18 @@
     "use strict";
 
     // =========================================================================
-    // 1. ตั้งค่า API หลัก + เส้นทางไฟล์โลโก้ & QR เดิมของร้าน (ปรับจากหลังบ้าน /admin-v7 ได้ทันที)
+    // 1. ตั้งค่าหลัก + ตารางราคาบาทไทยชุดเดียวทั้งเว็บ
     // =========================================================================
     const API_BASE = String(window.KS_API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
     const FALLBACK_IMG = "https://placehold.co/300x300/F6F1E9/6B4F3B?text=LINE";
-    const LS_CMS_KEY = "ks_muji_cms_v822";
+    const LS_CMS_KEY = "ks_muji_cms_v825";
     const LS_CART_KEY = "ks_muji_cart_v822";
     const LS_RECENTS_KEY = "ks_muji_recent_ids_v822";
     const LS_CHAT_ROOM_KEY = "ks_muji_chat_room_v822";
 
-    // ลำดับไฟล์โลโก้เดิมและ QR จ่ายเงินเดิมใน GitHub Repo (ระบบจะไล่เช็กอัตโนมัติ + อ่านจากหลังบ้าน /admin-v7 ก่อน)
     const LOGO_CANDIDATES = ["./logo.jpg", "./logo.png", "./logo.jfif", "./logo.jpeg", "./logo.webp", "./images/logo.jpg", "./images/logo.png"];
     const QR_CANDIDATES = ["./qr.jpg", "./qr.png", "./qr.jfif", "./qr.jpeg", "./promptpay.jpg", "./promptpay.png", "./payment-qr.jpg", "./images/qr.jpg", "./images/qr.png"];
 
-    // ตารางราคาบาทไทยชุดเดียวทั้งเว็บ (ซิงก์อัปเดตสดจาก /v7/admin/settings)
     const LIVE_PRICING = {
       coinToPrice: { 50: 20, 70: 35, 85: 38, 100: 40, 120: 50, 130: 55, 150: 60 },
       coinToThb: { 50: 31, 70: 41, 85: 55, 100: 65, 120: 75, 130: 85, 150: 99 },
@@ -1007,7 +1011,6 @@
       ];
     }
 
-    // ข้อความและข้อมูลร้านเริ่มต้น (แก้ไขทั้งหมดได้จากระบบหลังบ้าน /admin-v7)
     const DEFAULT_SITE_CONTENT = {
       logoUrl: "",
       qrImageUrl: "",
@@ -1015,7 +1018,7 @@
       shopTagline: "เหรียญแท้ 100% • ส่งเป็นของขวัญ 1–3 นาที",
       heroBadge: "ส่งไว 1–3 นาที • เหรียญแท้ 100%",
       heroTitle: "สติกเกอร์ อิโมจิ ธีมไลน์ ราคาประหยัด",
-      heroSubtitle: "เลือกง่าย สบายตา ครบทุกลายจาก LINE Store พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม",
+      heroSubtitle: "ค้นหาได้ทุกลายที่มีใน LINE Store ทั้งสติกเกอร์ อิโมจิ และธีม พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม",
       btnShopNow: "เลือกซื้อเลย",
       btnQuickOrder: "วางลิงก์ / สแกนรูป",
       rateSectionTitle: "ตารางเรทเหรียญแท้",
@@ -1031,15 +1034,10 @@
       shopeeBadge: "ร้านแนะนำ ✓",
       shopeeShopName: "Kingstickerline_sofast",
       shopeeRating: "★ 4.9",
-      shopeeReviewsCount: "3,800+ รีวิว",
+      shopeeReviewsCount: "ร้านค้ายืนยันแล้ว",
       shopeeDesc: "มั่นใจได้ 100% ไม่โกงแน่นอน: เปิดขายจริงทั้งบน Shopee และหน้าเว็บนี้ — สั่งผ่านเว็บได้ราคาถูกกว่า พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่มครับ",
       shopeeBtnLabel: "ดูหน้าร้านใน Shopee",
       shopeeUrl: "https://shopee.co.th",
-      stats: [
-        { val: "15,400+", label: "ออเดอร์จัดส่งแล้ว" },
-        { val: "4.9 ★", label: "คะแนนรีวิวจริง" },
-        { val: "1–3 นาที", label: "ส่งไวเป็นของขวัญ" }
-      ],
       guaranteesTitle: "รับประกันความมั่นใจทุกออเดอร์",
       guarantees: [
         { title: "เหรียญแท้ 100%", desc: "กดส่งตรงจากระบบ LINE ใช้ได้ถาวร ไม่มีดึงคืนแน่นอน" },
@@ -1047,17 +1045,13 @@
         { title: "การันตีได้ของชัวร์", desc: "ส่งไม่เข้าหรือติดปัญหา ยินดีเปลี่ยนลายหรือคืนเงินเต็มจำนวน" },
         { title: "แอดมินคนไทยดูแล", desc: "เปิดร้านทุกวัน 09:00–24:00 น. ทักสอบถามได้ตลอดเวลา" }
       ],
-      reviewsTitle: "เสียงรีวิวจากลูกค้าจริง",
-      reviews: [
-        { name: "คุณมิ้นท์ • @mi***99", badge: "Shopee ★ 5", text: "เคยซื้อจาก Shopee ร้านนี้บ่อยมาก พอมาสั่งในเว็บถูกกว่าแถมมีสะสมแต้มด้วย โอนไม่ถึง 2 นาทีได้สติกเกอร์แล้วค่ะ" },
-        { name: "คุณบาส • @ba***24", badge: "หน้าเว็บ ★ 5", text: "หน้าเว็บใช้ง่ายมากครับ เลือกลายดูตัวอย่างได้จริง ส่งให้แฟนเป็นของขวัญแค่แนบรูป QR แฟนได้เลย สะดวกสุดๆ" },
-        { name: "คุณพลอย • @pl***07", badge: "Shopee ★ 5", text: "ร้านนี้เหรียญแท้แน่นอน ซื้อมาเกิน 20 ชุดแล้วไม่เคยหายเลย แถมเปิดกล่องสุ่มได้โค้ดลดทุกวัน คุ้มมากค่ะ" }
-      ],
+      reviewsTitle: "รีวิวจริงจากลูกค้าของร้าน",
+      reviews: [],
       faqTitle: "คำถามที่พบบ่อย",
       faqs: [
-        { q: "สั่งในเว็บกับสั่งใน Shopee ต่างกันยังไง?", a: "เป็นร้านเดียวกัน 100% ครับ แต่สั่งหน้าเว็บจะได้ราคาประหยัดกว่า (ไม่มีค่าธรรมเนียมแพลตฟอร์ม) พร้อมเก็บแต้มสะสมครบ 10 ดวงแลกฟรี และเปิดกล่องสุ่มลดเพิ่มได้ทุกวัน" },
-        { q: "เหรียญแท้ไหม ซื้อแล้วสติกเกอร์จะหายไหม?", a: "เหรียญแท้ถูกลิขสิทธิ์ 100% ซื้อผ่านระบบ LINE โดยตรงและส่งให้เป็นของขวัญ ใช้ได้ถาวรตลอดชีพ ไม่มีวันหมดอายุหรือโดนดึงคืนครับ" },
-        { q: "โอนเงินแล้วรอนานไหม มีปัญหาติดต่อทางไหน?", a: "หลังแนบสลิป แอดมินจัดส่งให้ภายใน 1–3 นาทีครับ หากมีคำถามหรือต้องการเปลี่ยนลาย สามารถกดปุ่มแชทด้านบนได้ทันที" }
+        { q: "หาลายที่อยากได้ในหน้าเว็บไม่เจอ สั่งได้ไหม?", a: "สั่งได้ทุกลายที่มีใน LINE Store เลยครับ! หน้าเว็บแสดงเพียงบางส่วน คุณสามารถพิมพ์ชื่อลายลงในช่องค้นหาด้านบน หรือคัดลอกลิงก์จากแอป LINE มาวางสั่งซื้อได้ทันที" },
+        { q: "สั่งในเว็บกับสั่งใน Shopee ต่างกันยังไง?", a: "เป็นร้านเดียวกัน 100% ครับ แต่สั่งหน้าเว็บจะได้ราคาประหยัดกว่า พร้อมเก็บแต้มสะสมครบ 10 ดวงแลกฟรี และเปิดกล่องสุ่มลดเพิ่มได้ทุกวัน" },
+        { q: "เหรียญแท้ไหม ซื้อแล้วสติกเกอร์จะหายไหม?", a: "เหรียญแท้ถูกลิขสิทธิ์ 100% ซื้อผ่านระบบ LINE โดยตรงและส่งให้เป็นของขวัญ ใช้ได้ถาวรตลอดชีพ ไม่มีวันหมดอายุหรือโดนดึงคืนครับ" }
       ],
       promptpayId: "",
       bankName: "พร้อมเพย์ (ธนาคารกรุงศรีอยุธยา)",
@@ -1078,24 +1072,34 @@
       '<svg class="w-4 h-4 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>'
     ];
 
+    // คำค้นสำรอง (ใช้คำที่ LINE Store API ตอบกลับแน่นอน โดยเฉพาะอิโมจิที่คำไทยบางคำไม่คืนผล)
     const BEST_SEEDS = {
       sticker: ["น่ารัก", "แมว", "ทำงาน", "หมี", "กระต่าย", "คำโต", "คู่รัก"],
-      emoji: ["น่ารัก", "หัวใจ", "แมว", "มินิมอล", "ดอกไม้", "หมี"],
-      theme: ["มินิมอล", "แมว", "น่ารัก", "สีครีม", "สนูปปี้", "พาสเทล"]
+      emoji: ["cute", "cat", "heart", "smile", "น่ารัก", "แมว", "bear"],
+      theme: ["มินิมอล", "แมว", "cute", "pastel", "snoopy", "minimal"]
+    };
+
+    const QUICK_SEARCH_CHIPS = {
+      sticker: ["แมว", "ทำงาน", "หมี", "คำโต", "คู่รัก", "กระต่าย"],
+      emoji: ["น่ารัก", "หัวใจ", "cat", "cute", "ดอกไม้", "หมี"],
+      theme: ["มินิมอล", "แมว", "สีครีม", "Snoopy", "Cinnamoroll", "สีดำ"]
     };
 
     let siteContent = JSON.parse(JSON.stringify(DEFAULT_SITE_CONTENT));
 
     const app = {
       cat: "sticker",
-      feedTab: "rec", // มี 3 แท็บ: 1. new (มาใหม่ล่าสุด — ข้อแรก) | 2. rec (แนะนำ) | 3. best (ขายดี)
+      feedTab: "rec",
       userPickedFeedTab: false,
+      feedLoading: { rec: false, best: false },
       shopCatalog: [],
       newItems: [],
       recItems: [],
       bestItems: [],
-      recPage: 0,
-      bestPage: 0,
+      recPage: 1,
+      bestPage: 1,
+      realReviews: [],
+      reviewsLoaded: false,
       searchOpen: false,
       searchQuery: "",
       searchFilter: "POPULAR",
@@ -1121,7 +1125,6 @@
       heroSlideLink: ""
     };
 
-    // โหลดแคชข้อความ, ตะกร้า, ไอดีเก่า และห้องแชท
     try {
       const savedCms = JSON.parse(localStorage.getItem(LS_CMS_KEY) || "null");
       if (savedCms && typeof savedCms === "object") siteContent = mergeSiteContent(DEFAULT_SITE_CONTENT, savedCms);
@@ -1142,7 +1145,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 2. Utilities, โลโก้ร้านเดิม, QR จ่ายเงินเดิม และระบบล็อคราคาบาทไทย 100%
+    // 2. Utilities, โลโก้ King, QR กรุงศรี, ระบบราคาตรง & ดึงรีวิวจริงจากของเก่า
     // -------------------------------------------------------------------------
     function mergeSiteContent(base, incoming) {
       const out = JSON.parse(JSON.stringify(base));
@@ -1150,10 +1153,8 @@
       Object.keys(incoming).forEach(k => {
         if (incoming[k] !== undefined && incoming[k] !== null) out[k] = incoming[k];
       });
-      if (!Array.isArray(out.stats) || !out.stats.length) out.stats = JSON.parse(JSON.stringify(base.stats));
       if (!Array.isArray(out.guarantees) || !out.guarantees.length) out.guarantees = JSON.parse(JSON.stringify(base.guarantees));
-      if (!Array.isArray(out.reviews)) out.reviews = JSON.parse(JSON.stringify(base.reviews));
-      if (!Array.isArray(out.faqs)) out.faqs = JSON.parse(JSON.stringify(base.faqs));
+      if (!Array.isArray(out.faqs) || !out.faqs.length) out.faqs = JSON.parse(JSON.stringify(base.faqs));
       return out;
     }
 
@@ -1205,9 +1206,23 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function focusMainSearchBox() {
+      scrollToEl("secCatalog");
+      setTimeout(() => {
+        const inp = document.getElementById("searchBox");
+        if (inp) inp.focus();
+      }, 300);
+    }
+
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
+    }
+
+    function openImageZoom(src) {
+      if (!src) return;
+      document.getElementById("imageZoomSrc").src = src;
+      document.getElementById("imageZoomModal").classList.remove("hidden");
     }
 
     function updateFloatingCartVisibility() {
@@ -1219,13 +1234,12 @@
     }
 
     function closeAllOverlays() {
-      ["rateModal", "stampModal", "luckyModal", "cartBackdrop", "previewModal", "chatModal"].forEach(closeModal);
+      ["rateModal", "stampModal", "luckyModal", "cartBackdrop", "previewModal", "chatModal", "imageZoomModal"].forEach(closeModal);
       document.getElementById("viewCheckout").classList.add("hidden");
       document.getElementById("viewStorefront").classList.remove("hidden");
       updateFloatingCartVisibility();
     }
 
-    // จัดการโหลดโลโก้ร้านเดิม (ลองจากหลังบ้านก่อน แล้วไล่ลอง logo.png / logo.jpg ใน GitHub)
     function applyShopLogoSources() {
       const custom = String(siteContent.logoUrl || "").trim();
       const first = custom || LOGO_CANDIDATES[0];
@@ -1241,8 +1255,7 @@
     }
 
     function onShopLogoError(img, fbId) {
-      const curIdx = Number(img.dataset.logoIdx || 0);
-      const nextIdx = curIdx + 1;
+      const nextIdx = Number(img.dataset.logoIdx || 0) + 1;
       if (nextIdx >= 0 && nextIdx < LOGO_CANDIDATES.length) {
         img.dataset.logoIdx = String(nextIdx);
         img.src = LOGO_CANDIDATES[nextIdx];
@@ -1254,7 +1267,6 @@
       if (fb) fb.classList.remove("hidden");
     }
 
-    // จัดการโหลด QR จ่ายเงินร้านเดิม (หลังบ้าน qrImageUrl → PromptPay ยอดตรงจาก promptpayId → ไฟล์ qr.png/qr.jpg ใน GitHub)
     function updatePaymentQrDisplay() {
       const img = document.getElementById("promptpayQrImg");
       const note = document.getElementById("qrFallbackNote");
@@ -1267,15 +1279,12 @@
       const t = getCartTotals();
 
       if (customQr) {
-        img.dataset.qrMode = "custom";
         img.dataset.qrIdx = "-1";
         img.src = customQr;
       } else if (ppId.length >= 10) {
-        img.dataset.qrMode = "promptpay";
         img.dataset.qrIdx = "-1";
         img.src = `https://promptpay.io/${ppId}/${t.net.toFixed(2)}.png`;
       } else {
-        img.dataset.qrMode = "repo";
         img.dataset.qrIdx = "0";
         img.src = QR_CANDIDATES[0];
       }
@@ -1286,8 +1295,7 @@
     }
 
     function onShopQrError(img) {
-      const curIdx = Number(img.dataset.qrIdx || 0);
-      const nextIdx = curIdx + 1;
+      const nextIdx = Number(img.dataset.qrIdx || 0) + 1;
       if (nextIdx >= 0 && nextIdx < QR_CANDIDATES.length) {
         img.dataset.qrIdx = String(nextIdx);
         img.src = QR_CANDIDATES[nextIdx];
@@ -1301,10 +1309,7 @@
 
     function downloadShopQr() {
       const img = document.getElementById("promptpayQrImg");
-      if (!img || !img.src || img.classList.contains("hidden")) {
-        showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ");
-        return;
-      }
+      if (!img || !img.src || img.classList.contains("hidden")) return showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ");
       const a = document.createElement("a");
       a.href = img.src;
       a.download = "kingstickerline-qr.png";
@@ -1320,10 +1325,22 @@
       return s ? s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/") : "";
     }
 
+    function extractPidFromAnyUrl(u) {
+      const s = String(u || "");
+      const m = s.match(/stickershop\/(?:v1\/)?product\/(\d{3,12})/i) ||
+        s.match(/line\.me\/S\/sticker\/(\d{3,12})/i) ||
+        s.match(/(?:emojishop|sticonshop)\/(?:v1\/)?(?:product|sticon)\/([a-zA-Z0-9]{10,40})/i) ||
+        s.match(/line\.me\/S\/emoji\/?\?id=([a-zA-Z0-9]{10,40})/i) ||
+        s.match(/themeshop\/(?:v1\/)?(?:product|products\/[^/]+\/[^/]+\/[^/]+)\/([a-zA-Z0-9\-]{10,50})/i) ||
+        s.match(/line\.me\/S\/shop\/theme\/detail\?id=([a-zA-Z0-9\-]{10,50})/i);
+      return m ? m[1] : "";
+    }
+
     function normCatKey(cat, urlHint) {
       const u = String(urlHint || "").toLowerCase();
-      if (/sticonshop|emojishop/.test(u)) return "emoji";
-      if (/themeshop/.test(u)) return "theme";
+      if (/sticonshop|emojishop|\/emoji/.test(u)) return "emoji";
+      if (/themeshop|\/theme/.test(u)) return "theme";
+      if (/stickershop|\/sticker/.test(u)) return "sticker";
       const s = String(cat || "").toLowerCase();
       if (s.includes("ธีม") || s.includes("theme")) return "theme";
       if (s.includes("อิโมจิ") || s.includes("อีโมจิ") || s.includes("emoji") || s.includes("sticon")) return "emoji";
@@ -1344,8 +1361,7 @@
       const val = Math.round(Number(thbVal || 0));
       if (!Number.isFinite(val) || val < 20 || val > 250) return null;
       const tbl = LIVE_PRICING.webThbToCoins;
-      let bestThb = 31;
-      let bestDiff = 999;
+      let bestThb = 31, bestDiff = 999;
       Object.keys(tbl).forEach(k => {
         const num = Number(k);
         const diff = Math.abs(val - num);
@@ -1356,22 +1372,22 @@
 
     function parseThaiBahtFromRawText(rawPriceText) {
       const s = String(rawPriceText || "").trim();
-      if (!s) return null;
-      if (/US\$|\$|USD|JPY|¥|￥|EUR|€|NT\$|TWD|S\$|SGD|KRW|₩/i.test(s)) return null;
+      if (!s || /US\$|\$|USD|JPY|¥|￥|EUR|€|NT\$|TWD|S\$|SGD|KRW|₩/i.test(s)) return null;
       const mCoin = s.match(/(\d{2,3})\s*(?:coins?|เหรียญ|NLC)/i);
       if (mCoin) {
         const tier = snapCoinTier(Number(mCoin[1]));
         return { c: tier, web: LIVE_PRICING.coinToThb[tier] || 31 };
       }
       const mThb = s.match(/(?:฿|THB)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:฿|THB|บาท)/i);
-      if (!mThb) return null;
-      return mapThaiBahtToCoinTier(Number(mThb[1] || mThb[2] || 0));
+      return mThb ? mapThaiBahtToCoinTier(Number(mThb[1] || mThb[2] || 0)) : null;
     }
 
     function normalizeItem(raw, fallbackCat, isManualPinned) {
       if (!raw) return null;
       const img = normalizeEmojiUrl(raw.imgUrl || raw.rawImgUrl || raw.iconUrl || raw.img || "") || FALLBACK_IMG;
-      const catKey = normCatKey(raw.cat || raw.category || fallbackCat, img);
+      const lineUrl = String(raw.lineUrl || raw.url || "");
+      const pid = String(raw.productId || raw.id || extractPidFromAnyUrl(lineUrl) || extractPidFromAnyUrl(img) || "").trim();
+      const catKey = normCatKey(raw.cat || raw.category || fallbackCat, lineUrl + " " + img);
       let c = 0, p = 0, web = 0;
       let priceVerified = Boolean(raw.priceVerified || isManualPinned);
 
@@ -1396,23 +1412,102 @@
       }
 
       return {
-        id: String(raw.productId || raw.id || ("it_" + Math.random().toString(36).slice(2, 8))),
-        productId: String(raw.productId || raw.id || ""),
+        id: pid || ("it_" + Math.random().toString(36).slice(2, 8)),
+        productId: pid,
         name: String(raw.name || raw.title || "สินค้า LINE").trim(),
         catKey,
         cat: thaiCatLabel(catKey),
         c, p, web, priceVerified,
         imgUrl: img,
-        lineUrl: String(raw.lineUrl || raw.url || ""),
+        lineUrl,
         hasAnimation: Boolean(raw.hasAnimation),
         hasSound: Boolean(raw.hasSound),
         isOfficial: Boolean(raw.isOfficial),
         inShopCatalog: Boolean(raw.inShopCatalog),
+        isScannedImage: Boolean(raw.isScannedImage),
         free: Boolean(raw.free)
       };
     }
 
-    // ดึงข้อมูลข้อความ + โลโก้ + QR + บัญชี จากระบบหลังบ้าน (/v7/site-content และ /config เดิม)
+    // แปลงข้อมูลรีวิวจริงจากระบบเดิมให้แสดงสวยงาม (รองรับทุกรูปแบบฟิลด์ของ Worker เก่า)
+    function normalizeRealReview(rv) {
+      if (!rv || typeof rv !== "object") return null;
+      const text = String(rv.text || rv.comment || rv.message || rv.review || rv.content || "").trim();
+      const img = String(rv.imageUrl || rv.imgUrl || rv.image || rv.photo || rv.img || "").trim();
+      if (!text && !img) return null;
+      const rawName = String(rv.name || rv.customerName || rv.author || rv.user || rv.lineId || "ลูกค้าตัวจริง").trim();
+      const starsNum = Math.min(5, Math.max(1, Number(rv.rating || rv.stars || 5)));
+      const badge = String(rv.badge || rv.source || ("★ " + starsNum)).trim();
+      const dateStr = rv.date || rv.time || (rv.at || rv.createdAt ? new Date(Number(rv.at || rv.createdAt)).toLocaleDateString("th-TH") : "");
+      return { name: rawName, badge, text, img, stars: starsNum, date: String(dateStr || "") };
+    }
+
+    function renderRealReviewsSection() {
+      const sec = document.getElementById("secReviews");
+      const rail = document.getElementById("reviewsRail");
+      const lbl = document.getElementById("reviewsCountLbl");
+      if (!sec || !rail) return;
+
+      // รวมรีวิวจริงจากระบบเก่า + รีวิวที่แอดมินบันทึกไว้ในหลังบ้าน (ตัดรีวิวปลอมออกหมด)
+      const list = app.realReviews.length
+        ? app.realReviews
+        : (Array.isArray(siteContent.reviews) ? siteContent.reviews.map(normalizeRealReview).filter(Boolean) : []);
+
+      if (!app.reviewsLoaded && !list.length) {
+        lbl.textContent = "กำลังโหลดรีวิวจริง...";
+        rail.innerHTML = '<div class="muji-card p-4 w-full text-center text-xs text-[#7B6B5D]">กำลังดึงรีวิวจริงจากระบบร้าน...</div>';
+        return;
+      }
+
+      if (!list.length) {
+        sec.classList.add("hidden");
+        return;
+      }
+
+      sec.classList.remove("hidden");
+      lbl.textContent = `รีวิวจริง ${list.length} รายการ • เลื่อนอ่าน →`;
+      rail.innerHTML = list.map(rv => `
+        <article class="muji-card p-3 w-[245px] shrink-0 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-head font-bold text-[#382B22] truncate">${esc(rv.name)}</span>
+            <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] shrink-0">${esc(rv.badge)}</span>
+          </div>
+          ${rv.img ? `<img src="${esc(rv.img)}" loading="lazy" onclick="openImageZoom('${esc(rv.img)}')" class="w-full h-36 object-cover rounded-xl border border-[#E3D8C6] cursor-zoom-in" onerror="this.style.display='none'" />` : ""}
+          ${rv.text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">“${esc(rv.text)}”</p>` : ""}
+          <div class="mt-auto pt-1 flex items-center justify-between text-[10px] text-[#3E5C3A] font-head font-semibold">
+            <span>✓ รีวิวจริงจากลูกค้า</span>
+            ${rv.date ? `<span class="text-[#9A8B7C] font-normal">${esc(rv.date)}</span>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function loadRealReviewsFromBackend() {
+      const endpoints = [
+        API_BASE + "/reviews",
+        API_BASE + "/v7/reviews",
+        API_BASE + "/config"
+      ];
+      Promise.allSettled(endpoints.map(u => fetchJsonT(u, {}, 6500))).then(results => {
+        const merged = [];
+        const seen = new Set();
+        results.forEach(res => {
+          if (res.status !== "fulfilled" || !res.value) return;
+          const d = res.value;
+          const rawArr = Array.isArray(d) ? d : (Array.isArray(d.reviews) ? d.reviews : (Array.isArray(d.items) ? d.items : []));
+          rawArr.forEach(item => {
+            const norm = normalizeRealReview(item);
+            if (!norm) return;
+            const key = norm.name + "|" + norm.text + "|" + norm.img;
+            if (!seen.has(key)) { seen.add(key); merged.push(norm); }
+          });
+        });
+        app.realReviews = merged;
+        app.reviewsLoaded = true;
+        renderRealReviewsSection();
+      });
+    }
+
     function applySiteContentToDom() {
       document.title = (siteContent.shopName || "Kingstickerline_sofast") + " — สติกเกอร์ อิโมจิ ธีมไลน์ เหรียญแท้";
       document.querySelectorAll("[data-cms-text]").forEach(el => {
@@ -1426,14 +1521,6 @@
       document.getElementById("footerShopeeLink").href = shUrl;
       document.getElementById("footerLineLink").href = lnUrl;
 
-      const statColors = ["text-[#6B4F3B]", "text-[#3E5C3A]", "text-[#B44B28]"];
-      document.getElementById("trustStatsGrid").innerHTML = (siteContent.stats || []).slice(0, 3).map((st, idx) => `
-        <div class="muji-card p-3 text-center">
-          <div class="font-head font-black text-[16px] ${statColors[idx % 3]} leading-tight">${esc(st.val)}</div>
-          <div class="text-[10.5px] text-[#7B6B5D] mt-0.5">${esc(st.label)}</div>
-        </div>
-      `).join("");
-
       document.getElementById("guaranteesGrid").innerHTML = (siteContent.guarantees || []).map((g, idx) => `
         <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#EAE0D0] space-y-1.5">
           <div class="flex items-center gap-1.5 font-head font-bold text-[12px] text-[#382B22]">
@@ -1442,17 +1529,6 @@
           </div>
           <div class="text-[10.5px] text-[#7B6B5D] leading-snug">${esc(g.desc)}</div>
         </div>
-      `).join("");
-
-      document.getElementById("reviewsRail").innerHTML = (siteContent.reviews || []).map(rv => `
-        <article class="muji-card p-3 w-[240px] shrink-0 space-y-1.5">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-head font-bold text-[#382B22] truncate">${esc(rv.name)}</span>
-            <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#FFF2EC] text-[#D93F21] shrink-0">${esc(rv.badge)}</span>
-          </div>
-          <p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">“${esc(rv.text)}”</p>
-          <div class="text-[10px] text-[#3E5C3A] font-head font-semibold">✓ ยืนยันการสั่งซื้อจริง</div>
-        </article>
       `).join("");
 
       document.getElementById("faqList").innerHTML = (siteContent.faqs || []).map(fq => `
@@ -1467,10 +1543,10 @@
 
       applyShopLogoSources();
       updatePaymentQrDisplay();
+      renderRealReviewsSection();
     }
 
     function loadCloudConfigAndContent() {
-      // 1) ดึงข้อความ + โลโก้ + QR ที่ตั้งไว้ในหลังบ้าน /admin-v7
       fetchJsonT(API_BASE + "/v7/site-content", {}, 6500)
         .then(d => {
           if (d && d.ok && d.content && typeof d.content === "object") {
@@ -1481,7 +1557,6 @@
         })
         .catch(() => {});
 
-      // 2) ดึงข้อมูลเดิมจาก /config (เผื่อร้านตั้ง promptpay / qr / logo ไว้ใน Worker เดิม)
       fetchJsonT(API_BASE + "/config", {}, 6500)
         .then(d => {
           if (!d || typeof d !== "object") return;
@@ -1490,7 +1565,6 @@
           if (!siteContent.qrImageUrl && (d.qrUrl || d.qrImage || d.paymentQr)) { siteContent.qrImageUrl = d.qrUrl || d.qrImage || d.paymentQr; changed = true; }
           if (!siteContent.promptpayId && (d.promptpay || d.promptpayId)) { siteContent.promptpayId = String(d.promptpay || d.promptpayId); changed = true; }
           if (!siteContent.bankAccountNumber && (d.bankAccount || d.bankNumber)) { siteContent.bankAccountNumber = String(d.bankAccount || d.bankNumber); changed = true; }
-          if (d.bankAccountName && !siteContent.bankAccountName) { siteContent.bankAccountName = String(d.bankAccountName); changed = true; }
           if (changed) applySiteContentToDom();
         })
         .catch(() => {});
@@ -1516,8 +1590,21 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. ตารางเรทเหรียญ + สไลด์ + แคตตาล็อกแบบสลับ 2 โหมด (แนะนำสำหรับคุณ | ขายดี)
+    // 3. ตารางเรทเหรียญ + ชิปค้นหาด่วน + แคตตาล็อก 3 แท็บ (มาใหม่ | แนะนำ | ขายดี)
     // -------------------------------------------------------------------------
+    function renderQuickSearchChips() {
+      const chips = QUICK_SEARCH_CHIPS[app.cat] || QUICK_SEARCH_CHIPS.sticker;
+      document.getElementById("quickSearchChips").innerHTML =
+        '<span class="text-[10.5px] font-head font-bold text-[#3E5C3A] shrink-0">ลองค้นหา:</span>' +
+        chips.map(w => `<button type="button" onclick="triggerQuickSearchChip('${esc(w)}')" class="font-head font-bold text-[11px] px-2.5 py-0.5 rounded-full bg-white text-[#382B22] border border-[#C5D6C0] hover:bg-[#FAF6EE] shrink-0 cursor-pointer">${esc(w)}</button>`).join("");
+    }
+
+    function triggerQuickSearchChip(word) {
+      const inp = document.getElementById("searchBox");
+      if (inp) inp.value = word;
+      runLiveSearch(false);
+    }
+
     function renderRateRail() {
       const list = getCoinRatesList();
       document.getElementById("rateRail").innerHTML = list.map(r => {
@@ -1583,30 +1670,28 @@
     function setCat(catKey) {
       app.cat = catKey;
       app.userPickedFeedTab = false;
-      app.recPage = 0;
-      app.bestPage = 0;
+      app.recPage = 1;
+      app.bestPage = 1;
       app.newItems = [];
       app.recItems = [];
       app.bestItems = [];
       document.querySelectorAll(".cat-btn").forEach(btn => {
         btn.classList.toggle("muji-tab-on", btn.getAttribute("data-cat") === catKey);
       });
-      document.getElementById("bestTabLabel").textContent = "ขายดี";
+      renderQuickSearchChips();
       if (app.searchOpen) { runLiveSearch(false); return; }
       loadManualNewShelf();
       loadCatalogForCurrentCat();
     }
 
-    // สลับ 3 โหมดในคลิกเดียว: 1. มาใหม่ล่าสุด (ข้อแรก) | 2. แนะนำ | 3. ขายดี
     function setFeedTab(tabKey, isUserClick) {
       if (isUserClick) app.userPickedFeedTab = true;
       app.feedTab = (tabKey === "new" || tabKey === "best") ? tabKey : "rec";
-      const tabs = [
+      [
         ["feedTabNew", app.feedTab === "new"],
         ["feedTabRec", app.feedTab === "rec"],
         ["feedTabBest", app.feedTab === "best"]
-      ];
-      tabs.forEach(([id, on]) => {
+      ].forEach(([id, on]) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.className = "font-head font-bold text-[11.5px] sm:text-[12.5px] py-2.5 px-1.5 sm:px-2.5 rounded-xl flex items-center justify-center gap-1 transition cursor-pointer " +
@@ -1624,13 +1709,13 @@
         srcBadge.textContent = app.newItems.length ? ("มาใหม่ " + app.newItems.length + " ชุด") : "อัปเดตจากหลังบ้าน";
         moreBtn.classList.add("hidden");
       } else if (app.feedTab === "best") {
-        subNote.textContent = "รวม" + catLbl + "ขายดีทั้งทางการและครีเอเตอร์";
-        srcBadge.textContent = "อ้างอิง LINE Store";
+        subNote.textContent = catLbl + "ขายดีอันดับต้นๆ ตรงตาม LINE Store";
+        srcBadge.textContent = "ขายดี LINE Store";
         moreBtn.classList.remove("hidden");
         moreLbl.textContent = "ดูสินค้าขายดีเพิ่มอีก";
       } else {
-        subNote.textContent = "คัดลายน่ารักยอดนิยม อัปเดตเพิ่มได้เรื่อยๆ";
-        srcBadge.textContent = "อ้างอิง LINE Store";
+        subNote.textContent = catLbl + "แนะนำและครีเอเตอร์ยอดฮิต ตรงตาม LINE Store";
+        srcBadge.textContent = "แนะนำ LINE Store";
         moreBtn.classList.remove("hidden");
         moreLbl.textContent = "โหลดรายการแนะนำเพิ่ม";
       }
@@ -1643,23 +1728,22 @@
         if (!app.newItems.length) {
           grid.innerHTML = `
             <div class="col-span-2 sm:col-span-3 md:col-span-4 muji-card p-6 text-center space-y-2.5">
-              <div class="w-11 h-11 rounded-2xl bg-[#EFE6D6] text-[#6B4F3B] border border-[#DFD2BE] flex items-center justify-center mx-auto">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-              </div>
               <div class="font-head font-extrabold text-[13.5px] text-[#382B22]">ยังไม่มี${esc(thaiCatLabel(app.cat))}มาใหม่ล่าสุดในตอนนี้</div>
-              <div class="text-[11.5px] text-[#7B6B5D]">รายการมาใหม่จะแสดงที่ช่องนี้ทันทีเมื่อแอดมินเพิ่มลายใหม่เข้าหลังบ้านครับ</div>
+              <div class="text-[11.5px] text-[#7B6B5D]">รายการมาใหม่จะแสดงที่ช่องนี้ทันทีเมื่อแอดมินเพิ่มเข้าหลังบ้านครับ</div>
               <button type="button" onclick="setFeedTab('rec', true)" class="muji-btn-primary font-head font-bold text-[12px] px-4 py-2 cursor-pointer">ดูรายการแนะนำสำหรับคุณ →</button>
             </div>
           `;
           return;
         }
-        renderGrid("feedGrid", app.newItems, "newItems", "");
+        renderGrid("feedGrid", app.newItems, "newItems", "", false);
         return;
       }
+
       const isRec = app.feedTab === "rec";
       const list = isRec ? app.recItems : app.bestItems;
       const listName = isRec ? "recItems" : "bestItems";
-      renderGrid("feedGrid", list, listName, isRec ? "กำลังโหลดรายการแนะนำ..." : "กำลังโหลดสินค้าขายดี...");
+      const isLoading = isRec ? app.feedLoading.rec : app.feedLoading.best;
+      renderGrid("feedGrid", list, listName, isLoading ? (isRec ? "กำลังโหลดรายการแนะนำจาก LINE Store..." : "กำลังโหลดสินค้าขายดีจาก LINE Store...") : "ไม่พบรายการในขณะนี้", !isLoading && !list.length);
     }
 
     function loadManualNewShelf() {
@@ -1668,25 +1752,17 @@
       const badge = document.getElementById("newTabCountBadge");
       if (badge) badge.classList.add("hidden");
 
-      fetchJsonT(API_BASE + "/line-shelf?key=" + encodeURIComponent(shelfKey) + "&limit=30", {}, 8500)
+      fetchJsonT(API_BASE + "/line-shelf?key=" + encodeURIComponent(shelfKey) + "&limit=50", {}, 8500)
         .then(d => {
           if (app.cat !== curCat) return;
           const arr = (d && Array.isArray(d.items)) ? d.items.map(x => normalizeItem(x, curCat, true)).filter(Boolean) : [];
           app.newItems = arr;
           if (badge) {
-            if (arr.length > 0) {
-              badge.textContent = String(arr.length);
-              badge.classList.remove("hidden");
-            } else {
-              badge.classList.add("hidden");
-            }
+            if (arr.length > 0) { badge.textContent = String(arr.length); badge.classList.remove("hidden"); }
+            else badge.classList.add("hidden");
           }
-          // หากแอดมินเพิ่มสินค้ามาใหม่ไว้แล้ว ให้เปิดโชว์แท็บข้อแรก "มาใหม่ล่าสุด" ทันที
-          if (arr.length > 0 && !app.userPickedFeedTab) {
-            setFeedTab("new", false);
-          } else if (app.feedTab === "new") {
-            setFeedTab("new", false);
-          }
+          if (arr.length > 0 && !app.userPickedFeedTab) setFeedTab("new", false);
+          else if (app.feedTab === "new") setFeedTab("new", false);
         })
         .catch(() => {
           if (app.cat !== curCat) return;
@@ -1697,7 +1773,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 4. ระบบโหลดแคตตาล็อก (แนะนำ / ขายดี) + การ์ดสินค้า + ค้นหาสดจาก LINE Store
+    // 4. ระบบโหลดแคตตาล็อกจริงจาก LINE Store (แก้ปัญหาอิโมจิโหมดขายดีไม่โหลด 100%)
     // -------------------------------------------------------------------------
     function openPreviewByList(listName, idx) {
       const arr = app[listName];
@@ -1709,11 +1785,16 @@
       if (Array.isArray(arr) && arr[idx]) addToCart(arr[idx]);
     }
 
-    function renderGrid(gridId, list, listName, emptyText) {
+    function renderGrid(gridId, list, listName, emptyText, showRetryBtn) {
       const grid = document.getElementById(gridId);
       if (!grid) return;
       if (!Array.isArray(list) || !list.length) {
-        grid.innerHTML = `<div class="col-span-2 sm:col-span-3 md:col-span-4 text-center py-8 text-xs text-[#7B6B5D]">${esc(emptyText || "ไม่พบรายการสินค้า")}</div>`;
+        grid.innerHTML = `
+          <div class="col-span-2 sm:col-span-3 md:col-span-4 text-center py-8 space-y-2.5">
+            <div class="text-xs text-[#7B6B5D]">${esc(emptyText || "ไม่พบรายการสินค้า")}</div>
+            ${showRetryBtn ? '<button type="button" onclick="loadCatalogForCurrentCat()" class="muji-btn-sage font-head font-bold text-[12px] px-4 py-2 cursor-pointer">ลองโหลดใหม่อีกครั้ง</button>' : ""}
+          </div>
+        `;
         return;
       }
       grid.innerHTML = list.map((it, idx) => {
@@ -1761,19 +1842,26 @@
       return added;
     }
 
-    function fetchFeedPageFromApi(catKey, pageNum, sortMode) {
-      const seeds = BEST_SEEDS[catKey] || BEST_SEEDS.sticker;
-      const seedQ = seeds[(Math.max(1, pageNum) - 1) % seeds.length];
-      const offset = Math.floor((Math.max(1, pageNum) - 1) / seeds.length) * 16;
-      const bsUrl = `${API_BASE}/line-bestsellers?cat=${encodeURIComponent(catKey)}&page=${pageNum}&limit=16&sort=${encodeURIComponent(sortMode || "POPULAR")}`;
-      const fbUrl = `${API_BASE}/line-search?cat=${encodeURIComponent(catKey)}&q=${encodeURIComponent(seedQ)}&limit=16&offset=${offset}&type=ALL&sort=${encodeURIComponent(sortMode || "POPULAR")}`;
+    async function fetchFeedPageFromApi(catKey, feedMode, pageNum) {
+      const bsUrl = `${API_BASE}/line-bestsellers?cat=${encodeURIComponent(catKey)}&feed=${encodeURIComponent(feedMode)}&page=${pageNum}&limit=16&sort=POPULAR`;
+      try {
+        const d = await fetchJsonT(bsUrl, {}, 9500);
+        if (d && Array.isArray(d.items) && d.items.length > 0) return d.items;
+      } catch (_) {}
 
-      return fetchJsonT(bsUrl, {}, 9000)
-        .then(d => {
-          if (d && Array.isArray(d.items) && d.items.length) return d.items;
-          return fetchJsonT(fbUrl, {}, 9500).then(fd => (fd && Array.isArray(fd.items)) ? fd.items : []);
-        })
-        .catch(() => fetchJsonT(fbUrl, {}, 9500).then(fd => (fd && Array.isArray(fd.items)) ? fd.items : []).catch(() => []));
+      // Fallback อัตโนมัติ (แก้กรณีอิโมจิบางคำค้นไม่คืนผล โดยไล่ลองคำค้นที่การันตีว่ามีของ)
+      const seeds = BEST_SEEDS[catKey] || BEST_SEEDS.sticker;
+      const startIdx = feedMode === "best" ? (pageNum % seeds.length) : ((pageNum - 1) % seeds.length);
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const seedQ = seeds[(startIdx + attempt) % seeds.length];
+        const offset = Math.floor(Math.max(0, pageNum - 1) / seeds.length) * 16;
+        const fbUrl = `${API_BASE}/line-search?cat=${encodeURIComponent(catKey)}&q=${encodeURIComponent(seedQ)}&limit=16&offset=${offset}&type=ALL&sort=POPULAR`;
+        try {
+          const fd = await fetchJsonT(fbUrl, {}, 9000);
+          if (fd && Array.isArray(fd.items) && fd.items.length > 0) return fd.items;
+        } catch (_) {}
+      }
+      return [];
     }
 
     function loadCatalogForCurrentCat() {
@@ -1782,25 +1870,24 @@
       app.bestItems = [];
       app.recPage = 1;
       app.bestPage = 1;
+      app.feedLoading = { rec: true, best: true };
 
-      // เติมสินค้าในร้านที่ตรงหมวดขึ้นก่อนทันที (ถ้ามี)
       const localMatches = (app.shopCatalog || []).filter(x => x && x.catKey === curCat);
-      if (localMatches.length) {
-        mergeUniqueCatalogItems(app.recItems, localMatches.slice(0, 12), curCat);
-      }
+      if (localMatches.length) mergeUniqueCatalogItems(app.recItems, localMatches.slice(0, 12), curCat);
       setFeedTab(app.feedTab, false);
 
-      // ดึงรายการแนะนำ (หน้า 1) และสินค้าขายดี (หน้า 2 เพื่อให้ลายไม่ซ้ำกัน) จาก LINE Store ไทยแท้
       Promise.all([
-        fetchFeedPageFromApi(curCat, 1, "POPULAR"),
-        fetchFeedPageFromApi(curCat, 2, "POPULAR")
+        fetchFeedPageFromApi(curCat, "rec", 1),
+        fetchFeedPageFromApi(curCat, "best", 1)
       ]).then(([recRaw, bestRaw]) => {
         if (app.cat !== curCat) return;
+        app.feedLoading = { rec: false, best: false };
         mergeUniqueCatalogItems(app.recItems, recRaw, curCat);
         mergeUniqueCatalogItems(app.bestItems, bestRaw.length ? bestRaw : recRaw, curCat);
         renderActiveFeedGrid();
       }).catch(() => {
         if (app.cat !== curCat) return;
+        app.feedLoading = { rec: false, best: false };
         renderActiveFeedGrid();
       });
     }
@@ -1814,18 +1901,16 @@
       if (btn) btn.disabled = true;
       if (lbl) lbl.textContent = "กำลังโหลดเพิ่ม...";
 
-      const nextPage = isRec ? (++app.recPage + 1) : (++app.bestPage + 1);
-      fetchFeedPageFromApi(curCat, nextPage, "POPULAR")
+      const nextPage = isRec ? (++app.recPage) : (++app.bestPage);
+      fetchFeedPageFromApi(curCat, isRec ? "rec" : "best", nextPage)
         .then(items => {
           if (app.cat !== curCat) return;
           const target = isRec ? app.recItems : app.bestItems;
           const added = mergeUniqueCatalogItems(target, items, curCat);
           renderActiveFeedGrid();
-          if (!added) showToast("แสดงรายการที่มีทั้งหมดแล้วครับ");
+          if (!added) showToast("แสดงรายการที่มีทั้งหมดแล้วครับ — พิมพ์ค้นหาชื่อลายเพิ่มเติมด้านบนได้เลย");
         })
-        .catch(() => {
-          showToast("โหลดรายการเพิ่มไม่สำเร็จ กรุณาลองอีกครั้งครับ");
-        })
+        .catch(() => { showToast("โหลดรายการเพิ่มไม่สำเร็จ กรุณาลองอีกครั้งครับ"); })
         .finally(() => {
           if (btn) btn.disabled = false;
           if (lbl) lbl.textContent = isRec ? "โหลดรายการแนะนำเพิ่ม" : "ดูสินค้าขายดีเพิ่มอีก";
@@ -1838,21 +1923,15 @@
       const clr = document.getElementById("searchClearBtn");
       if (clr) clr.classList.toggle("hidden", !val);
       clearTimeout(app.searchTimer);
-      if (!val) {
-        if (app.searchOpen) clearLiveSearch();
-        return;
-      }
-      if (val.length >= 2) {
-        app.searchTimer = setTimeout(() => runLiveSearch(false), 600);
-      }
+      if (!val) { if (app.searchOpen) clearLiveSearch(); return; }
+      if (val.length >= 2) app.searchTimer = setTimeout(() => runLiveSearch(false), 600);
     }
 
     function clearLiveSearch() {
       clearTimeout(app.searchTimer);
       const inp = document.getElementById("searchBox");
       if (inp) inp.value = "";
-      const clr = document.getElementById("searchClearBtn");
-      if (clr) clr.classList.add("hidden");
+      document.getElementById("searchClearBtn").classList.add("hidden");
       app.searchOpen = false;
       app.searchQuery = "";
       app.searchItems = [];
@@ -1875,8 +1954,7 @@
 
     function runLiveSearch(append) {
       clearTimeout(app.searchTimer);
-      const inp = document.getElementById("searchBox");
-      const q = String((inp && inp.value) || "").trim();
+      const q = String((document.getElementById("searchBox") || {}).value || "").trim();
       if (!q) { clearLiveSearch(); return; }
 
       const curCat = app.cat;
@@ -1890,28 +1968,27 @@
       const subEl = document.getElementById("searchResSub");
       const moreBtn = document.getElementById("searchMoreBtn");
 
-      // กรณีลูกค้าวางลิงก์ LINE ในช่องค้นหาโดยตรง
       if (/(?:https?:\/\/|store\.line\.me|line\.me\/S\/|lin\.ee\/)/i.test(q)) {
         app.searchItems = [];
         moreBtn.classList.add("hidden");
         titleEl.textContent = "กำลังตรวจสอบลิงก์สินค้า...";
-        renderGrid("searchGrid", [], "searchItems", "กำลังดึงข้อมูลจากลิงก์ LINE...");
+        renderGrid("searchGrid", [], "searchItems", "กำลังดึงข้อมูลจากลิงก์ LINE...", false);
         fetchJsonT(`${API_BASE}/line-lookup?url=${encodeURIComponent(q)}`, {}, 11000)
           .then(d => {
             if (d && d.ok && d.item) {
               const norm = normalizeItem(d.item, "", false);
               app.searchItems = norm ? [norm] : [];
               titleEl.textContent = "พบสินค้าจากลิงก์ที่วาง";
-              subEl.textContent = "ราคาบาทไทยแท้ตรงเรทร้าน 100%";
+              subEl.textContent = "แตะที่รูปเพื่อดูตัวอย่างจริง • ราคาตรงเรทร้าน 100%";
             } else {
               titleEl.textContent = "ไม่พบสินค้าจากลิงก์นี้";
               subEl.textContent = (d && d.error) || "กรุณาตรวจสอบลิงก์อีกครั้งครับ";
             }
-            renderGrid("searchGrid", app.searchItems, "searchItems", "ไม่พบสินค้าจากลิงก์ที่วาง");
+            renderGrid("searchGrid", app.searchItems, "searchItems", "ไม่พบสินค้าจากลิงก์ที่วาง", false);
           })
           .catch(() => {
             titleEl.textContent = "ตรวจสอบลิงก์ไม่สำเร็จ";
-            renderGrid("searchGrid", [], "searchItems", "เชื่อมต่อช้า กรุณาลองอีกครั้งครับ");
+            renderGrid("searchGrid", [], "searchItems", "เชื่อมต่อช้า กรุณาลองอีกครั้งครับ", false);
           });
         return;
       }
@@ -1924,8 +2001,8 @@
           .filter(x => x && x.catKey === curCat && String(x.name || "").toLowerCase().includes(qLow))
           .slice(0, 12);
         titleEl.textContent = `ผลค้นหา "${q}" (${thaiCatLabel(curCat)})`;
-        subEl.textContent = "กำลังค้นหาจาก LINE STORE ไทย...";
-        renderGrid("searchGrid", app.searchItems, "searchItems", "กำลังค้นหาสินค้าจาก LINE STORE...");
+        subEl.textContent = "กำลังค้นหาทุกลายใน LINE STORE ไทย...";
+        renderGrid("searchGrid", app.searchItems, "searchItems", "กำลังค้นหาสินค้าจาก LINE STORE...", false);
       } else {
         moreBtn.disabled = true;
         moreBtn.textContent = "กำลังโหลดเพิ่ม...";
@@ -1943,14 +2020,14 @@
           app.searchItems.sort((a, b) => (b.inShopCatalog ? 1 : 0) - (a.inShopCatalog ? 1 : 0));
           app.searchOffset += incoming.length;
           app.searchHasMore = Boolean(d && d.hasMore && incoming.length > 0);
-          subEl.textContent = `พบ ${app.searchItems.length} รายการ • ราคาบาทไทยแท้ตรงเรทร้าน 100%`;
-          renderGrid("searchGrid", app.searchItems, "searchItems", `ไม่พบ${thaiCatLabel(curCat)}ที่ตรงกับ "${q}"`);
+          subEl.textContent = `พบ ${app.searchItems.length} รายการจาก LINE Store • แตะรูปดูตัวอย่างได้เลย`;
+          renderGrid("searchGrid", app.searchItems, "searchItems", `ไม่พบ${thaiCatLabel(curCat)}ที่ตรงกับ "${q}"`, false);
           moreBtn.classList.toggle("hidden", !app.searchHasMore);
         })
         .catch(() => {
           if (!app.searchOpen || app.searchQuery !== q) return;
           subEl.textContent = "เชื่อมต่อค้นหาช้า กรุณาลองอีกครั้งครับ";
-          renderGrid("searchGrid", app.searchItems, "searchItems", "เชื่อมต่อค้นหาไม่สำเร็จ กรุณากดค้นหาใหม่อีกครั้งครับ");
+          renderGrid("searchGrid", app.searchItems, "searchItems", "เชื่อมต่อค้นหาไม่สำเร็จ กรุณากดค้นหาใหม่อีกครั้งครับ", false);
           moreBtn.classList.add("hidden");
         })
         .finally(() => {
@@ -1960,7 +2037,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. หน้าต่างดูตัวอย่างสินค้าจริงครบ 3 โหมด + ยืนยันราคาจริง 100% ก่อนลงตะกร้า
+    // 5. หน้าต่างดูตัวอย่างสินค้า (รองรับทั้งการ์ด, วางลิงก์, และรูปที่สแกน!)
     // -------------------------------------------------------------------------
     function stopStickerSound() {
       if (app.audioEl) { try { app.audioEl.pause(); app.audioEl.currentTime = 0; } catch (_) {} }
@@ -1983,28 +2060,114 @@
     }
 
     function paintPreviewPriceBar(item) {
+      document.getElementById("prevFoot").classList.remove("hidden");
       document.getElementById("prevCoinBadge").textContent = `${item.cat} • ${item.c} เหรียญ`;
       document.getElementById("prevWebStrike").textContent = item.web > item.p ? `ปกติ ${item.web}฿` : "";
-      document.getElementById("prevPriceBig").textContent = `${item.p} บาท`;
+      document.getElementById("prevPriceBig").textContent = item.free ? "ฟรี 0฿" : `${item.p} บาท`;
       const addBtn = document.getElementById("prevAddBtn");
-      addBtn.textContent = `+ ใส่ตะกร้า (${item.p}฿)`;
+      addBtn.textContent = `+ ใส่ตะกร้า (${item.free ? "0฿" : (item.p + "฿")})`;
       addBtn.onclick = () => { addToCart(item); closePreviewModal(); };
     }
 
-    function openProductPreview(item) {
+    async function fetchStickerMetaFallbackClient(pid) {
+      if (!/^\d{3,12}$/.test(String(pid || ""))) return null;
+      const urls = [
+        `https://stickershop.line-scdn.net/products/0/0/1/${pid}/android/productInfo.meta`,
+        `https://stickershop.line-scdn.net/stickershop/v1/product/${pid}/LINEStorePC/productInfo.meta`
+      ];
+      for (const u of urls) {
+        try {
+          const meta = await fetchJsonT(u, {}, 5500);
+          if (meta && Array.isArray(meta.stickers) && meta.stickers.length) {
+            const rt = String(meta.stickerResourceType || "").toUpperCase();
+            const hasAnimation = Boolean(meta.hasAnimation || /ANIMATION|POPUP|EFFECT/.test(rt));
+            const hasSound = Boolean(meta.hasSound || /SOUND/.test(rt));
+            const isPopup = /POPUP/.test(rt);
+            return {
+              ok: true,
+              hasAnimation,
+              hasSound,
+              isPopup,
+              items: meta.stickers.slice(0, 48).map(s => {
+                const sid = String(s.id || "");
+                const rawSnd = hasSound ? `https://stickershop.line-scdn.net/stickershop/v1/sticker/${sid}/IOS/sticker_sound.m4a` : "";
+                return {
+                  id: sid,
+                  imgUrl: `https://stickershop.line-scdn.net/stickershop/v1/sticker/${sid}/android/sticker.png`,
+                  animUrl: hasAnimation ? `https://stickershop.line-scdn.net/stickershop/v1/sticker/${sid}/IOS/sticker_animation@2x.png` : "",
+                  popupUrl: isPopup ? `https://stickershop.line-scdn.net/stickershop/v1/sticker/${sid}/IOS/sticker_popup.png` : "",
+                  rawSoundUrl: rawSnd,
+                  soundUrl: rawSnd ? `${API_BASE}/media-proxy?url=${encodeURIComponent(rawSnd)}` : ""
+                };
+              })
+            };
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function buildClientFallbackList(catKey, pid, imgHint) {
+      if (catKey === "emoji" && pid) {
+        const arr = [];
+        for (let i = 1; i <= 40; i++) {
+          const code = String(i).padStart(3, "0");
+          arr.push({
+            id: code,
+            imgUrl: `https://stickershop.line-scdn.net/sticonshop/v1/sticon/${pid}/iPhone/${code}.png`,
+            animUrl: `https://stickershop.line-scdn.net/sticonshop/v1/sticon/${pid}/iPhone/${code}_animation.png`,
+            isProbed: true
+          });
+        }
+        return arr;
+      }
+      if (catKey === "theme" && pid) {
+        let base = "";
+        const bm = String(imgHint || "").match(/^(https?:\/\/shop\.line-scdn\.net\/themeshop\/v1\/products\/[^?]+?\/WEBSTORE\/)/i);
+        if (bm && bm[1]) base = bm[1];
+        else {
+          const c = pid.replace(/[^a-zA-Z0-9]/g, "");
+          if (c.length >= 6) base = `https://shop.line-scdn.net/themeshop/v1/products/${c.slice(0,2)}/${c.slice(2,4)}/${c.slice(4,6)}/${pid}/1/WEBSTORE/`;
+        }
+        if (base) {
+          return [1, 2, 3, 4, 5].map(n => ({ id: String(n), imgUrl: `${base}image_0${n}.png`, url: `${base}image_0${n}.png` }));
+        }
+      }
+      return [];
+    }
+
+    function openProductPreview(item, hideAddButton) {
       if (!item) return;
       stopStickerSound();
-      document.getElementById("prevTitle").textContent = item.name;
-      paintPreviewPriceBar(item);
-
+      document.getElementById("prevTitle").textContent = item.name || "ตัวอย่างสินค้า";
       const body = document.getElementById("prevBody");
+      const foot = document.getElementById("prevFoot");
+
+      // กรณีเป็นรูปที่ลูกค้าแคปหน้าจออัปโหลดสแกนเอง
+      if (item.isScannedImage || /^data:image\/|^blob:/i.test(String(item.imgUrl || ""))) {
+        body.innerHTML = `
+          <div class="space-y-3 text-center">
+            <img src="${esc(item.imgUrl)}" onclick="openImageZoom('${esc(item.imgUrl)}')" class="w-full max-h-[58vh] object-contain rounded-2xl border border-[#E3D8C6] bg-[#F6F1E9] p-1 cursor-zoom-in mx-auto" />
+            <div class="text-[11.5px] text-[#7B6B5D]">รูปแคปหน้าจอที่คุณอัปโหลด (แตะที่รูปเพื่อขยายเต็มจอ)</div>
+          </div>
+        `;
+        if (hideAddButton) foot.classList.add("hidden");
+        else paintPreviewPriceBar(item);
+        document.getElementById("previewModal").classList.remove("hidden");
+        return;
+      }
+
+      if (hideAddButton) foot.classList.add("hidden");
+      else paintPreviewPriceBar(item);
+
       body.innerHTML = `<div class="text-center py-10 text-xs text-[#7B6B5D]">กำลังโหลดตัวอย่าง${esc(item.cat)}จริงจาก LINE...</div>`;
       document.getElementById("previewModal").classList.remove("hidden");
 
-      const pid = item.productId || item.id;
+      const pid = String(item.productId || extractPidFromAnyUrl(item.lineUrl) || extractPidFromAnyUrl(item.imgUrl) || item.id || "").trim();
+      const catKey = item.catKey || normCatKey(item.cat, (item.lineUrl || "") + " " + (item.imgUrl || ""));
 
       if (!item.priceVerified && pid) {
-        fetchJsonT(`${API_BASE}/line-price?id=${encodeURIComponent(pid)}&cat=${encodeURIComponent(item.catKey)}&title=${encodeURIComponent(item.name)}`, {}, 7000)
+        fetchJsonT(`${API_BASE}/line-price?id=${encodeURIComponent(pid)}&cat=${encodeURIComponent(catKey)}&title=${encodeURIComponent(item.name)}`, {}, 7000)
           .then(pd => {
             if (pd && pd.ok && pd.priceVerified && Number(pd.coins) >= 50) {
               const tier = snapCoinTier(pd.coins);
@@ -2012,87 +2175,105 @@
               item.p = Number(LIVE_PRICING.coinToPrice[tier] || pd.shopPrice || item.p);
               item.web = Number(pd.storePriceThb || LIVE_PRICING.coinToThb[tier] || item.web);
               item.priceVerified = true;
-              paintPreviewPriceBar(item);
+              if (!hideAddButton) paintPreviewPriceBar(item);
             }
           })
           .catch(() => {});
       }
 
-      fetchJsonT(`${API_BASE}/line-product-detail?cat=${encodeURIComponent(item.catKey)}&id=${encodeURIComponent(pid)}`, {}, 9500)
-        .then(d => {
-          let list = (d && Array.isArray(d.items)) ? d.items : [];
-          if (!list.length && item.catKey === "emoji") {
-            for (let i = 1; i <= 40; i++) {
-              const code = String(i).padStart(3, "0");
-              list.push({ id: code, imgUrl: `https://stickershop.line-scdn.net/sticonshop/v1/sticon/${pid}/iPhone/${code}.png`, animUrl: `https://stickershop.line-scdn.net/sticonshop/v1/sticon/${pid}/iPhone/${code}_animation.png`, isProbed: true });
-            }
-          }
-          if (!list.length) {
-            body.innerHTML = `<div class="text-center py-6"><img src="${esc(item.imgUrl)}" class="w-36 h-36 object-contain mx-auto" /><div class="text-xs text-[#7B6B5D] mt-2">ไม่พบภาพตัวอย่างเพิ่มเติมในขณะนี้</div></div>`;
-            return;
-          }
-          if (item.catKey === "theme") {
-            body.innerHTML = `
-              <div class="font-head font-bold text-[12px] text-[#3E5C3A] mb-2">ตัวอย่างหน้าจอธีมจริง (${list.length} หน้า)</div>
-              <div class="grid grid-cols-2 gap-2">
-                ${list.map(sc => `<img src="${esc(sc.imgUrl || sc.url)}" loading="lazy" class="w-full rounded-xl border border-[#E3D8C6]" onerror="this.style.display='none'" />`).join("")}
-              </div>
-            `;
-            return;
-          }
-
-          const hasSnd = Boolean(d && d.hasSound);
-          const hasAnim = Boolean(d && d.hasAnimation);
-          const now = new Date();
-          const tm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      function renderLoadedPreview(d) {
+        let list = (d && Array.isArray(d.items)) ? d.items : [];
+        if (!list.length) list = buildClientFallbackList(catKey, pid, item.imgUrl);
+        if (!list.length) {
           body.innerHTML = `
-            <div class="muji-line-stage mb-3">
-              <div class="flex items-center justify-between text-[11px] font-head font-bold mb-2">
-                <span>ตัวอย่าง${item.catKey === "emoji" ? "อิโมจิ" : "สติกเกอร์"}ในแชท LINE</span>
-                <span class="bg-black/25 px-2.5 py-0.5 rounded-full text-[10px]">${hasSnd ? "แตะฟังเสียง" : (hasAnim ? "แตะดูขยับ" : "แตะขยาย")}</span>
-              </div>
-              <div class="flex items-end justify-end gap-2">
-                <div class="text-[10px] text-right opacity-90">อ่านแล้ว<br/>${tm}</div>
-                <div id="mujiStageImgWrap" class="w-32 h-32 rounded-2xl bg-white/25 p-2 flex items-center justify-center cursor-pointer"></div>
-              </div>
-            </div>
-            <div id="mujiPrevGrid" class="grid grid-cols-4 gap-1.5">
-              ${list.map((st, idx) => `
-                <button type="button" data-pidx="${idx}" class="prev-cell rounded-xl bg-white border ${idx === 0 ? "border-[#6B4F3B] bg-[#FAF6EE]" : "border-[#E3D8C6]"} p-1.5 flex flex-col items-center cursor-pointer">
-                  <img src="${esc(normalizeEmojiUrl(st.imgUrl || st.animUrl))}" loading="lazy" class="w-full aspect-square object-contain" ${st.isProbed ? 'onerror="this.closest(\'button\').style.display=\'none\'"' : ""} />
-                  <span class="text-[9.5px] text-[#7B6B5D] mt-0.5">#${idx + 1}</span>
-                </button>
-              `).join("")}
+            <div class="text-center py-6 space-y-2">
+              <img src="${esc(item.imgUrl)}" class="w-36 h-36 object-contain mx-auto rounded-2xl bg-[#F6F1E9] p-2" />
+              <div class="text-xs text-[#7B6B5D]">แสดงภาพหลักของสินค้า</div>
             </div>
           `;
+          return;
+        }
+        if (catKey === "theme") {
+          body.innerHTML = `
+            <div class="font-head font-bold text-[12px] text-[#3E5C3A] mb-2">ตัวอย่างหน้าจอธีมจริง (${list.length} หน้า • แตะภาพเพื่อขยาย)</div>
+            <div class="grid grid-cols-2 gap-2">
+              ${list.map(sc => {
+                const su = sc.imgUrl || sc.url || "";
+                return `<img src="${esc(su)}" loading="lazy" onclick="openImageZoom('${esc(su)}')" class="w-full rounded-xl border border-[#E3D8C6] cursor-zoom-in" onerror="this.style.display='none'" />`;
+              }).join("")}
+            </div>
+          `;
+          return;
+        }
 
-          function selectPrev(idx, playNow) {
-            const st = list[idx];
-            if (!st) return;
-            const sw = document.getElementById("mujiStageImgWrap");
-            const srcAnim = normalizeEmojiUrl(st.popupUrl || st.animUrl || "");
-            const srcBase = normalizeEmojiUrl(st.imgUrl || FALLBACK_IMG);
-            sw.innerHTML = `<img src="${esc(srcAnim ? (srcAnim + "?t=" + Date.now()) : srcBase)}" onerror="this.onerror=null;this.src='${esc(srcBase)}'" class="max-w-full max-h-full object-contain" />`;
-            sw.onclick = () => selectPrev(idx, true);
-            body.querySelectorAll(".prev-cell").forEach((c, ci) => {
-              c.classList.toggle("border-[#6B4F3B]", ci === idx);
-              c.classList.toggle("bg-[#FAF6EE]", ci === idx);
-            });
-            if (playNow && (st.rawSoundUrl || st.soundUrl)) playStickerSound(st.rawSoundUrl || st.soundUrl, st.soundUrl);
+        const hasSnd = Boolean(d && d.hasSound);
+        const hasAnim = Boolean((d && d.hasAnimation) || (catKey === "emoji" && list.some(x => Boolean(x && x.animUrl))));
+        const now = new Date();
+        const tm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        body.innerHTML = `
+          <div class="muji-line-stage mb-3">
+            <div class="flex items-center justify-between text-[11px] font-head font-bold mb-2">
+              <span>ตัวอย่าง${catKey === "emoji" ? "อิโมจิ" : "สติกเกอร์"}ในแชท LINE</span>
+              <span class="bg-black/25 px-2.5 py-0.5 rounded-full text-[10px]">${hasSnd ? "แตะฟังเสียง" : (hasAnim ? "แตะดูขยับ" : "แตะขยาย")}</span>
+            </div>
+            <div class="flex items-end justify-end gap-2">
+              <div class="text-[10px] text-right opacity-90">อ่านแล้ว<br/>${tm}</div>
+              <div id="mujiStageImgWrap" class="w-32 h-32 rounded-2xl bg-white/25 p-2 flex items-center justify-center cursor-pointer"></div>
+            </div>
+          </div>
+          <div id="mujiPrevGrid" class="grid grid-cols-4 gap-1.5">
+            ${list.map((st, idx) => `
+              <button type="button" data-pidx="${idx}" class="prev-cell rounded-xl bg-white border ${idx === 0 ? "border-[#6B4F3B] bg-[#FAF6EE]" : "border-[#E3D8C6]"} p-1.5 flex flex-col items-center cursor-pointer">
+                <img src="${esc(normalizeEmojiUrl(st.imgUrl || st.animUrl))}" loading="lazy" class="w-full aspect-square object-contain" ${st.isProbed ? 'onerror="this.closest(\'button\').style.display=\'none\'"' : ""} />
+                <span class="text-[9.5px] text-[#7B6B5D] mt-0.5">#${idx + 1}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+
+        function selectPrev(idx, playNow) {
+          const st = list[idx];
+          if (!st) return;
+          const sw = document.getElementById("mujiStageImgWrap");
+          const srcAnim = normalizeEmojiUrl(st.popupUrl || st.animUrl || "");
+          const srcBase = normalizeEmojiUrl(st.imgUrl || FALLBACK_IMG);
+          sw.innerHTML = `<img src="${esc(srcAnim ? (srcAnim + "?t=" + Date.now()) : srcBase)}" onerror="this.onerror=null;this.src='${esc(srcBase)}'" class="max-w-full max-h-full object-contain" />`;
+          sw.onclick = () => selectPrev(idx, true);
+          body.querySelectorAll(".prev-cell").forEach((c, ci) => {
+            c.classList.toggle("border-[#6B4F3B]", ci === idx);
+            c.classList.toggle("bg-[#FAF6EE]", ci === idx);
+          });
+          if (playNow && (st.rawSoundUrl || st.soundUrl)) playStickerSound(st.rawSoundUrl || st.soundUrl, st.soundUrl);
+        }
+        selectPrev(0, false);
+        document.getElementById("mujiPrevGrid").onclick = ev => {
+          const btn = ev.target.closest("[data-pidx]");
+          if (btn) selectPrev(Number(btn.getAttribute("data-pidx")), true);
+        };
+      }
+
+      fetchJsonT(`${API_BASE}/line-product-detail?cat=${encodeURIComponent(catKey)}&id=${encodeURIComponent(pid)}`, {}, 9500)
+        .then(async d => {
+          if (d && Array.isArray(d.items) && d.items.length) { renderLoadedPreview(d); return; }
+          if (catKey === "sticker") {
+            const fb = await fetchStickerMetaFallbackClient(pid);
+            renderLoadedPreview(fb || d);
+          } else {
+            renderLoadedPreview(d);
           }
-          selectPrev(0, false);
-          document.getElementById("mujiPrevGrid").onclick = ev => {
-            const btn = ev.target.closest("[data-pidx]");
-            if (btn) selectPrev(Number(btn.getAttribute("data-pidx")), true);
-          };
         })
-        .catch(() => {
-          body.innerHTML = `<div class="text-center py-6"><img src="${esc(item.imgUrl)}" class="w-32 h-32 object-contain mx-auto" /><div class="text-xs text-[#B44B28] mt-2">โหลดตัวอย่างช้า กรุณาลองแตะเปิดใหม่อีกครั้งครับ</div></div>`;
+        .catch(async () => {
+          if (catKey === "sticker") {
+            const fb = await fetchStickerMetaFallbackClient(pid);
+            renderLoadedPreview(fb);
+          } else {
+            renderLoadedPreview({ hasAnimation: catKey === "emoji", hasSound: false, items: [] });
+          }
         });
     }
 
     // -------------------------------------------------------------------------
-    // 6. สั่งซื้อด่วน: วางลิงก์ LINE / แนบรูปแคปหน้าจอ
+    // 6. สั่งซื้อด่วน: วางลิงก์ LINE (ดูตัวอย่างได้จริง) / สแกนรูปแคปหน้าจอ (ดูรูปขยายได้)
     // -------------------------------------------------------------------------
     function setQuickTab(tab) {
       const isLink = tab === "link";
@@ -2103,23 +2284,30 @@
     }
 
     function lookupQuickLink() {
-      const raw = String(document.getElementById("quickLinkInput").value || "").trim();
+      const rawText = String(document.getElementById("quickLinkInput").value || "").trim();
       const box = document.getElementById("quickLinkResult");
-      if (!raw) { box.innerHTML = '<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">กรุณาวางลิงก์สินค้าจาก LINE ก่อนครับ</div>'; return; }
-      if (/melody\.line\.me|\/melody\//i.test(raw)) {
+      if (!rawText) {
+        box.innerHTML = '<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">กรุณาวางลิงก์สินค้าจาก LINE ก่อนครับ</div>';
+        return;
+      }
+      const mUrl = rawText.match(/https?:\/\/[^\s"'<>]+/i);
+      const cleanUrl = mUrl ? mUrl[0] : rawText;
+
+      if (/melody\.line\.me|\/melody\//i.test(cleanUrl)) {
         box.innerHTML = "";
         showToast("เพลงไลน์วางลิงก์ไม่ได้ — สลับไปแท็บสแกนรูปให้แล้วครับ");
         setQuickTab("scan");
         return;
       }
-      box.innerHTML = '<div class="rounded-xl p-3 bg-[#EEF3EC] text-[#3E5C3A] text-xs font-head font-bold text-center">กำลังตรวจสอบลิงก์และดึงราคาจริง...</div>';
-      fetchJsonT(API_BASE + "/line-lookup?url=" + encodeURIComponent(raw), {}, 12000)
+
+      box.innerHTML = '<div class="rounded-xl p-3 bg-[#EEF3EC] text-[#3E5C3A] text-xs font-head font-bold text-center">กำลังตรวจสอบลิงก์และดึงข้อมูลสินค้า...</div>';
+      fetchJsonT(API_BASE + "/line-lookup?url=" + encodeURIComponent(cleanUrl), {}, 12000)
         .then(d => {
           if (!d || !d.ok || !d.item) {
-            box.innerHTML = `<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">${esc((d && d.error) || "ไม่สามารถอ่านลิงก์นี้ได้")}</div>`;
+            box.innerHTML = `<div class="rounded-xl p-2.5 bg-[#FDF2F2] border border-[#F5C6C6] text-[#B44B28] text-xs font-bold">${esc((d && d.error) || "ไม่สามารถอ่านลิงก์นี้ได้ กรุณาวางลิงก์จากแอป LINE")}</div>`;
             return;
           }
-          const it = normalizeItem(d.item, "", false);
+          const it = normalizeItem({ ...d.item, lineUrl: d.item.lineUrl || cleanUrl }, "", false);
           window.__lastLinkItem = it;
           box.innerHTML = `
             <div class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#C5D6C0] space-y-2.5">
@@ -2127,7 +2315,7 @@
                 <img src="${esc(it.imgUrl)}" onclick="openProductPreview(window.__lastLinkItem)" class="w-16 h-16 rounded-xl bg-white border border-[#E3D8C6] object-contain p-1 cursor-pointer shrink-0" />
                 <div class="min-w-0 flex-1">
                   <div class="inline-block text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A]">${esc(it.cat)} • ${it.c} เหรียญ</div>
-                  <div class="font-head font-bold text-[13px] text-[#382B22] truncate mt-0.5">${esc(it.name)}</div>
+                  <div onclick="openProductPreview(window.__lastLinkItem)" class="font-head font-bold text-[13px] text-[#382B22] truncate mt-0.5 cursor-pointer">${esc(it.name)}</div>
                   <div class="flex items-baseline gap-1.5 mt-0.5">
                     ${it.web > it.p ? `<s class="text-[11px] text-[#9A8B7C]">เว็บ ${it.web}฿</s>` : ""}
                     <span class="font-head font-black text-[16px] text-[#B44B28]">${it.p} บาท</span>
@@ -2135,7 +2323,7 @@
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="openProductPreview(window.__lastLinkItem)" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer">ดูตัวอย่าง</button>
+                <button type="button" onclick="openProductPreview(window.__lastLinkItem)" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer">ดูตัวอย่างสินค้า</button>
                 <button type="button" onclick="addToCart(window.__lastLinkItem)" class="muji-btn-primary font-head font-bold text-[12px] py-2 cursor-pointer">+ ใส่ตะกร้า (${it.p}฿)</button>
               </div>
             </div>
@@ -2165,11 +2353,28 @@
       input.value = "";
     }
 
+    function previewScanDraft(idx) {
+      const dr = app.scanDrafts[idx];
+      if (!dr) return;
+      const [cStr, pStr, catLabel] = dr.tier.split(":");
+      const c = snapCoinTier(Number(cStr || 85));
+      const p = Number(pStr || LIVE_PRICING.coinToPrice[c] || 38);
+      openProductPreview({
+        id: dr.id,
+        name: dr.name,
+        cat: catLabel,
+        c, p,
+        web: LIVE_PRICING.coinToThb[c] || p,
+        imgUrl: dr.dataUrl,
+        isScannedImage: true
+      }, true);
+    }
+
     function renderScanDrafts() {
       const cp = LIVE_PRICING.coinToPrice;
       document.getElementById("scanDraftList").innerHTML = app.scanDrafts.map((dr, idx) => `
         <div class="rounded-2xl p-2.5 bg-[#FAF6EE] border border-[#E3D8C6] flex items-center gap-2.5">
-          <img src="${dr.dataUrl}" class="w-14 h-14 rounded-xl object-cover border border-[#E3D8C6] shrink-0" />
+          <img src="${dr.dataUrl}" onclick="previewScanDraft(${idx})" class="w-16 h-16 rounded-xl object-cover border border-[#E3D8C6] shrink-0 cursor-zoom-in" title="แตะดูรูปขยาย" />
           <div class="flex-1 min-w-0 space-y-1.5">
             <select onchange="app.scanDrafts[${idx}].tier=this.value" class="w-full rounded-lg border border-[#DFD3C1] bg-white px-2 py-1 text-[11.5px] font-head font-bold text-[#382B22] outline-none">
               <option value="50:${cp[50]}:สติกเกอร์/อิโมจิ" ${dr.tier.startsWith("50:") ? "selected" : ""}>50 เหรียญ → ${cp[50]} บาท</option>
@@ -2181,7 +2386,8 @@
               <option value="150:${cp[150]}:ธีม" ${dr.tier.startsWith("150:") ? "selected" : ""}>150 เหรียญ (ธีม) → ${cp[150]} บาท</option>
             </select>
             <div class="flex gap-1.5">
-              <button type="button" onclick="confirmAddScanDraft(${idx})" class="muji-btn-primary flex-1 font-head font-bold text-[11px] py-1.5 cursor-pointer">+ เพิ่มลงตะกร้า</button>
+              <button type="button" onclick="previewScanDraft(${idx})" class="muji-btn-sage font-head font-bold text-[11px] px-2.5 py-1.5 cursor-pointer">ดูรูป</button>
+              <button type="button" onclick="confirmAddScanDraft(${idx})" class="muji-btn-primary flex-1 font-head font-bold text-[11px] py-1.5 cursor-pointer">+ ใส่ตะกร้า</button>
               <button type="button" onclick="app.scanDrafts.splice(${idx},1);renderScanDrafts();" class="font-head font-bold text-[11px] px-2.5 rounded-xl bg-[#FDF2F2] text-[#B44B28] border border-[#F5C6C6] cursor-pointer">ลบ</button>
             </div>
           </div>
@@ -2195,7 +2401,18 @@
       const [cStr, pStr, catLabel] = dr.tier.split(":");
       const c = snapCoinTier(Number(cStr || 85));
       const p = Number(pStr || LIVE_PRICING.coinToPrice[c] || 38);
-      addToCart({ id: dr.id, productId: dr.id, name: dr.name, cat: catLabel, catKey: c === 150 ? "theme" : "sticker", c, p, web: LIVE_PRICING.coinToThb[c] || p, priceVerified: true, imgUrl: dr.dataUrl });
+      addToCart({
+        id: dr.id,
+        productId: dr.id,
+        name: dr.name,
+        cat: catLabel,
+        catKey: c === 150 ? "theme" : "sticker",
+        c, p,
+        web: LIVE_PRICING.coinToThb[c] || p,
+        priceVerified: true,
+        isScannedImage: true,
+        imgUrl: dr.dataUrl
+      });
       app.scanDrafts.splice(idx, 1);
       renderScanDrafts();
     }
@@ -2220,6 +2437,7 @@
         web: Number(item.web || LIVE_PRICING.coinToThb[Number(item.c || 50)] || Number(item.p || 20)),
         imgUrl: String(item.imgUrl || FALLBACK_IMG),
         lineUrl: String(item.lineUrl || ""),
+        isScannedImage: Boolean(item.isScannedImage || /^data:image\/|^blob:/i.test(String(item.imgUrl || ""))),
         free: Boolean(item.free),
         priceVerified: true
       };
@@ -2233,6 +2451,11 @@
       app.cart.splice(idx, 1);
       persistCart();
       syncCartUi();
+    }
+
+    function previewCartItem(idx) {
+      const it = app.cart[idx];
+      if (it) openProductPreview(it, true);
     }
 
     function getCartTotals() {
@@ -2262,9 +2485,9 @@
 
       document.getElementById("cartItemsList").innerHTML = t.cnt ? app.cart.map((it, i) => `
         <div class="muji-card p-2.5 flex items-center gap-3">
-          <img src="${esc(it.imgUrl || FALLBACK_IMG)}" onerror="this.src='${FALLBACK_IMG}'" class="w-12 h-12 rounded-xl bg-[#F6F1E9] border border-[#E3D8C6] object-contain p-1 shrink-0" />
+          <img src="${esc(it.imgUrl || FALLBACK_IMG)}" onclick="previewCartItem(${i})" onerror="this.src='${FALLBACK_IMG}'" class="w-12 h-12 rounded-xl bg-[#F6F1E9] border border-[#E3D8C6] object-contain p-1 shrink-0 cursor-pointer" title="แตะดูตัวอย่าง" />
           <div class="min-w-0 flex-1">
-            <div class="font-head font-bold text-[12.5px] text-[#382B22] truncate">${esc(it.name)}</div>
+            <div onclick="previewCartItem(${i})" class="font-head font-bold text-[12.5px] text-[#382B22] truncate cursor-pointer">${esc(it.name)}</div>
             <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full text-[10.5px] font-head font-bold bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">
               <span>${esc(it.cat)} • ${it.c} เหรียญ</span>
               <span class="text-[#B44B28]">${it.p === 0 ? "ฟรี 0฿" : (it.p + "฿")}</span>
@@ -2313,7 +2536,7 @@
           syncStampUi();
           showToast(`คุณ ${id} มีแต้มสะสม ${app.stamps} / 10 ดวง`);
         })
-        .catch(() => { showToast("เชื่อมต่อระบบแต้มไม่สำเร็จ กรุณาลองอีกครั้งครับ"); });
+        .catch(() => showToast("เชื่อมต่อระบบแต้มไม่สำเร็จ กรุณาลองอีกครั้งครับ"));
     }
 
     function redeemFreeSticker() {
@@ -2371,7 +2594,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. หน้าชำระเงิน 3 ขั้นตอน + QR จ่ายเงินร้าน + ส่งออเดอร์เข้าหลังบ้าน
+    // 8. หน้าชำระเงิน 3 ขั้นตอน + แชทลูกค้า
     // -------------------------------------------------------------------------
     function openCheckoutView(stepNum) {
       if (!app.cart.length) return showToast("กรุณาเลือกสินค้าลงตะกร้าก่อนครับ");
@@ -2618,18 +2841,13 @@
           goCheckoutStep(3);
           showToast(`ส่งออเดอร์ ${oid} สำเร็จ!`);
         })
-        .catch(() => {
-          showToast("ส่งออเดอร์ไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้งครับ");
-        })
+        .catch(() => showToast("ส่งออเดอร์ไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้งครับ"))
         .finally(() => {
           btn.disabled = false;
           btn.textContent = "ยืนยันแจ้งโอน & ส่งออเดอร์";
         });
     }
 
-    // -------------------------------------------------------------------------
-    // 9. ระบบแชทลูกค้า (เชื่อม /v7/chat/messages & /v7/chat/send)
-    // -------------------------------------------------------------------------
     function openChatModal() {
       document.getElementById("chatModal").classList.remove("hidden");
       loadChatMessages();
@@ -2673,15 +2891,17 @@
     }
 
     // -------------------------------------------------------------------------
-    // 10. เริ่มทำงานทั้งหมดเมื่อโหลดหน้าเสร็จ
+    // 9. เริ่มต้นทำงานทั้งหมดเมื่อโหลดหน้าเสร็จ
     // -------------------------------------------------------------------------
     window.onload = function () {
       applySiteContentToDom();
       renderRateRail();
+      renderQuickSearchChips();
       syncStampUi();
       syncCartUi();
       loadCloudConfigAndContent();
       loadHeroSlides();
+      loadRealReviewsFromBackend();
 
       syncLiveRatesFromCloud().finally(() => {
         fetchJsonT(API_BASE + "/catalog", {}, 8000)
