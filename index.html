@@ -591,8 +591,8 @@
     </main>
   </div>
 
-  <!-- แถบปุ่มดูรายการในตะกร้าลอยค้างตลอดเวลาที่เลื่อนหน้าจอ (Fixed Bottom Bar) -->
-  <div id="floatingCartWrap" class="muji-cart-float">
+  <!-- แถบปุ่มดูรายการในตะกร้าลอยค้าง (จะแสดงค้างเฉพาะตอนมีสินค้าในตะกร้าแล้ว) -->
+  <div id="floatingCartWrap" class="muji-cart-float hidden anim-sheet">
     <button type="button" onclick="openCartModal()" class="pointer-events-auto muji-btn-primary w-full px-4 py-3 shadow-2xl flex items-center justify-between gap-3 border border-[#F5DEB3]/30 cursor-pointer">
       <div class="flex items-center gap-2.5">
         <span class="relative w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -1210,11 +1210,19 @@
       if (el) el.classList.add("hidden");
     }
 
+    function updateFloatingCartVisibility() {
+      const wrap = document.getElementById("floatingCartWrap");
+      const checkoutView = document.getElementById("viewCheckout");
+      if (!wrap) return;
+      const inCheckout = checkoutView && !checkoutView.classList.contains("hidden");
+      wrap.classList.toggle("hidden", inCheckout || app.cart.length === 0);
+    }
+
     function closeAllOverlays() {
       ["rateModal", "stampModal", "luckyModal", "cartBackdrop", "previewModal", "chatModal"].forEach(closeModal);
       document.getElementById("viewCheckout").classList.add("hidden");
       document.getElementById("viewStorefront").classList.remove("hidden");
-      document.getElementById("floatingCartWrap").classList.remove("hidden");
+      updateFloatingCartVisibility();
     }
 
     // จัดการโหลดโลโก้ร้านเดิม (ลองจากหลังบ้านก่อน แล้วไล่ลอง logo.png / logo.jpg ใน GitHub)
@@ -2241,6 +2249,7 @@
       document.getElementById("cartCountBadge").textContent = t.cnt;
       document.getElementById("cartTotalBar").textContent = t.net + "฿";
       document.getElementById("cartSaveHint").textContent = t.saved > 0 ? `ประหยัดรวม ${t.saved} บาท` : "เลือกสินค้าเพิ่มลงตะกร้าได้เลย";
+      updateFloatingCartVisibility();
       document.getElementById("modalCartCnt").textContent = t.cnt;
       document.getElementById("modalTotalTxt").textContent = t.net + "฿";
       document.getElementById("modalSavePill").textContent = t.saved > 0 ? `ประหยัดรวม ${t.saved} บาท` : "เหรียญแท้ 100%";
