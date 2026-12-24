@@ -301,12 +301,12 @@
 </script>
 <!-- KS_V842_HEAD_END -->
 
-<!-- KS_PATCH_V854_HEAD_START -->
-<script id="ksPatchV854Head">
+<!-- KS_PATCH_V859_HEAD_START -->
+<script id="ksPatchV859Head">
 (function () {
   "use strict";
-  if (window.__KS_V854_HEAD_LOADED__) return;
-  window.__KS_V854_HEAD_LOADED__ = true;
+  if (window.__KS_V859_HEAD_LOADED__) return;
+  window.__KS_V859_HEAD_LOADED__ = true;
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LOGO_CANDS = ["./logo.jpg", "./logo.png", "./logo.jfif", "./logo.jpeg", "./logo.webp", "./images/logo.jpg", "./images/logo.png"];
@@ -343,7 +343,7 @@
       var hex = cleanPid.replace(/[^a-zA-Z0-9]/g, "");
       if (hex.length >= 6) {
         var base = "https://shop.line-scdn.net/themeshop/v1/products/" + hex.slice(0, 2) + "/" + hex.slice(2, 4) + "/" + hex.slice(4, 6) + "/" + cleanPid;
-        for (var v = 1; v <= 5; v++) addU(base + "/" + v + "/WEBSTORE/icon_198x278.png");
+        for (var v = 1; v <= 6; v++) addU(base + "/" + v + "/WEBSTORE/icon_198x278.png");
       }
     }
     if (out.length > 0 && isLineImgHost(out[0])) {
@@ -419,7 +419,7 @@
   };
 })();
 </script>
-<!-- KS_PATCH_V854_HEAD_END -->
+<!-- KS_PATCH_V859_HEAD_END -->
 </head>
 <body class="min-h-screen">
 
@@ -4390,12 +4390,12 @@
 </script>
 <!-- KS_V842_BODY_END -->
 
-<!-- KS_PATCH_V854_BODY_START -->
-<script id="ksPatchV854Body">
+<!-- KS_PATCH_V859_BODY_START -->
+<script id="ksPatchV859Body">
 (function () {
   "use strict";
-  if (window.__KS_V854_PATCH_LOADED__) return;
-  window.__KS_V854_PATCH_LOADED__ = true;
+  if (window.__KS_V859_PATCH_LOADED__) return;
+  window.__KS_V859_PATCH_LOADED__ = true;
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LUCKY_LS_KEY = "ks_v841_lucky_record";
@@ -4441,6 +4441,14 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  function safeLsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (_) { return null; }
+  }
+
+  function safeLsSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (_) {}
+  }
+
   function notifyUser(msg) {
     if (typeof window.showToast === "function") {
       try { window.showToast(msg); return; } catch (_) {}
@@ -4473,16 +4481,15 @@
   }
 
   function getDeviceIdClient() {
-    var id = "";
-    try { id = localStorage.getItem(DEVICE_LS_KEY) || ""; } catch (_) {}
+    var id = safeLsGet(DEVICE_LS_KEY) || "";
     if (!id) id = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
-    try { localStorage.setItem(DEVICE_LS_KEY, id); } catch (_) {}
+    safeLsSet(DEVICE_LS_KEY, id);
     return id;
   }
 
   function readLocalLuckyLock() {
     try {
-      var raw = localStorage.getItem(LUCKY_LS_KEY);
+      var raw = safeLsGet(LUCKY_LS_KEY);
       if (!raw) return null;
       var rec = JSON.parse(raw);
       if (rec && rec.day === getThaiDateStrClient() && rec.code) return rec;
@@ -4491,11 +4498,11 @@
   }
 
   function saveLocalLuckyLock(rec) {
-    try { localStorage.setItem(LUCKY_LS_KEY, JSON.stringify(rec)); } catch (_) {}
+    try { safeLsSet(LUCKY_LS_KEY, JSON.stringify(rec)); } catch (_) {}
   }
 
   function hasAnyOpenOverlay() {
-    var ids = ["previewModal", "cartBackdrop", "rateModal", "stampModal", "luckyModal", "chatModal", "imageZoomModal", "ksV840ShopClosedOverlay", "ksV852TrackModal"];
+    var ids = ["previewModal", "ksV859PreviewModal", "cartBackdrop", "rateModal", "stampModal", "luckyModal", "chatModal", "imageZoomModal", "ksV840ShopClosedOverlay", "ksV852TrackModal"];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (el && !el.classList.contains("hidden") && el.style.display !== "none") return true;
@@ -4509,8 +4516,8 @@
   // SECTION 2A: Global LINE CDN Image Recovery via /v7/img-proxy
   // --------------------------------------------------------------------------
   function installGlobalLineImgRecovery() {
-    if (window.__KS_V854_IMG_RECOVERY__) return;
-    window.__KS_V854_IMG_RECOVERY__ = true;
+    if (window.__KS_V859_IMG_RECOVERY__) return;
+    window.__KS_V859_IMG_RECOVERY__ = true;
     document.addEventListener("error", function (ev) {
       var el = ev && ev.target;
       if (!el || el.tagName !== "IMG") return;
@@ -4529,6 +4536,49 @@
   // SECTION 2B: Universal 3-Mode Product Preview Modal (Sticker / Emoji / Theme)
   // --------------------------------------------------------------------------
   var pvState = { item: null, audio: null, reqId: 0 };
+
+  function fixBrokenStickerPreviewUrl(u) {
+    var s = String(u || "").trim();
+    if (!s) return "";
+    if (s.indexOf("//") === 0) s = "https:" + s;
+    if (s.indexOf("http://") === 0) s = "https://" + s.slice(7);
+    return s.replace(/(\/stickershop\/v1\/sticker\/\d+)\/LINEStorePC\/sticker\.png/i, "$1/android/sticker.png");
+  }
+
+  function ensurePreviewModalDom() {
+    var modal = document.getElementById("previewModal");
+    var bodyEl = document.getElementById("pvBody");
+    if (modal && bodyEl) return { modal: modal, bodyEl: bodyEl, isFallback: false };
+
+    modal = document.getElementById("ksV859PreviewModal");
+    if (!modal && document.body) {
+      modal = document.createElement("div");
+      modal.id = "ksV859PreviewModal";
+      modal.className = "hidden";
+      modal.style.cssText = "position:fixed;inset:0;z-index:99985;background:rgba(0,0,0,0.65);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:10px;";
+      modal.innerHTML =
+        '<div style="width:100%;max-width:460px;max-height:90vh;background:#FFFDF9;border:1.5px solid #D5BC94;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;">' +
+          '<div style="padding:12px 14px;border-bottom:1px solid #E3D8C6;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<div id="ksPvTitleFb" style="font-family:Prompt,sans-serif;font-weight:800;font-size:14px;color:#382B22;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ตัวอย่างสินค้า</div>' +
+            '<button type="button" id="ksPvCloseFb" style="width:32px;height:32px;border-radius:999px;border:none;background:#EFE8DC;color:#382B22;font-weight:800;cursor:pointer;">✕</button>' +
+          '</div>' +
+          '<div id="ksPvBodyFb" style="padding:12px;overflow-y:auto;flex:1;"></div>' +
+          '<div style="padding:12px 14px;border-top:1px solid #E3D8C6;background:#FAF6EE;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span id="ksPvPriceFb" style="font-family:Prompt,sans-serif;font-weight:900;font-size:18px;color:#B44B28;">20 บาท</span>' +
+            '<button type="button" id="ksPvAddFb" style="border:none;border-radius:12px;padding:10px 18px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer;">+ ใส่ตะกร้า</button>' +
+          '</div>' +
+        '</div>';
+      modal.addEventListener("click", function (ev) { if (ev.target === modal) window.closePreviewModal(); });
+      document.body.appendChild(modal);
+      document.getElementById("ksPvCloseFb").onclick = function () { window.closePreviewModal(); };
+      document.getElementById("ksPvAddFb").onclick = function () { window.addPreviewItemToCart(); };
+    }
+    return {
+      modal: modal,
+      bodyEl: document.getElementById("ksPvBodyFb"),
+      isFallback: true
+    };
+  }
 
   function stopPvAudio() {
     try {
@@ -4553,18 +4603,29 @@
 
   function normPreviewCat(item) {
     var k = String((item && (item.catKey || item.cat || item.category)) || "").toLowerCase();
-    var u = String((item && (item.lineUrl || item.url || item.imgUrl)) || "").toLowerCase();
+    var u = String((item && (item.lineUrl || item.url || item.imgUrl || item.rawImgUrl)) || "").toLowerCase();
     var pid = String((item && (item.productId || item.id)) || "").trim();
     if (k.indexOf("theme") >= 0 || k.indexOf("ธีม") >= 0 || u.indexOf("themeshop") >= 0 || /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(pid)) return "theme";
     if (k.indexOf("emoji") >= 0 || k.indexOf("sticon") >= 0 || k.indexOf("อิโมจิ") >= 0 || k.indexOf("อีโมจิ") >= 0 || u.indexOf("emojishop") >= 0 || u.indexOf("sticonshop") >= 0 || /^[0-9a-f]{24}$/i.test(pid)) return "emoji";
     return "sticker";
   }
 
-  function renderStickerOrEmojiPreview(bodyEl, catKey, list, hasAnim, hasSound) {
+  function renderStickerOrEmojiPreview(bodyEl, catKey, rawList, hasAnim, hasSound) {
     var isEmoji = catKey === "emoji";
+    var list = rawList.map(function (st) {
+      return {
+        id: st.id || "",
+        staticUrl: fixBrokenStickerPreviewUrl(st.staticUrl || st.url || st.imgUrl || ""),
+        animationUrl: fixBrokenStickerPreviewUrl(st.animationUrl || st.animUrl || ""),
+        soundUrl: String(st.soundUrl || "").replace(/^http:\/\//i, "https://")
+      };
+    }).filter(function (st) { return Boolean(st.staticUrl || st.animationUrl); });
+    if (!list.length) return false;
+
     var first = list[0];
-    var stageImgUrl = (first && (first.animationUrl || first.staticUrl || first.url)) || "";
-    var stageSoundUrl = (first && first.soundUrl) || "";
+    var stageStaticUrl = first.staticUrl || first.animationUrl;
+    var stageImgUrl = first.animationUrl || stageStaticUrl;
+    var stageSoundUrl = first.soundUrl || "";
     var badgeRow = [];
     if (hasAnim) badgeRow.push("✨ ขยับได้");
     if (hasSound) badgeRow.push("🔊 มีเสียง");
@@ -4581,7 +4642,7 @@
         '<div style="display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;">' +
           '<span style="font-size:10px;color:#fff;opacity:0.9;">อ่านแล้ว 10:42</span>' +
           '<div style="background:rgba(255,255,255,0.2);border-radius:16px;padding:8px;min-width:116px;min-height:116px;display:flex;align-items:center;justify-content:center;">' +
-            '<img id="ksPvStageImg" src="' + escHtml(stageImgUrl) + '" referrerpolicy="no-referrer" style="max-width:' + (isEmoji ? '76px' : '128px') + ';max-height:' + (isEmoji ? '76px' : '128px') + ';object-fit:contain;display:block;" />' +
+            '<img id="ksPvStageImg" src="' + escHtml(stageImgUrl) + '" data-fallback="' + escHtml(stageStaticUrl) + '" referrerpolicy="no-referrer" style="max-width:' + (isEmoji ? '76px' : '128px') + ';max-height:' + (isEmoji ? '76px' : '128px') + ';object-fit:contain;display:block;" />' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -4591,11 +4652,23 @@
       '<div id="ksPvGrid" style="display:grid;' + gridCols + 'gap:6px;">' +
         list.map(function (st, idx) {
           return '<button type="button" data-pv-idx="' + idx + '" style="border:1.5px solid ' + (idx === 0 ? '#6B4F3B' : '#E3D8C6') + ';border-radius:12px;background:#FFFDF9;padding:5px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;">' +
-            '<img src="' + escHtml(st.staticUrl || st.url) + '" referrerpolicy="no-referrer" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" />' +
+            '<img src="' + escHtml(st.staticUrl) + '" referrerpolicy="no-referrer" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" />' +
             (st.soundUrl ? '<span style="position:absolute;top:2px;right:3px;font-size:9px;">🔊</span>' : '') +
           '</button>';
         }).join("") +
       '</div>';
+
+    var stageEl = document.getElementById("ksPvStageImg");
+    if (stageEl) {
+      stageEl.onerror = function () {
+        var fb = stageEl.getAttribute("data-fallback") || "";
+        if (fb && stageEl.src.indexOf(fb) === -1 && stageEl.getAttribute("data-fb-used") !== "1") {
+          stageEl.setAttribute("data-fb-used", "1");
+          stageEl.removeAttribute("data-ks-px-tried");
+          stageEl.src = fb;
+        }
+      };
+    }
 
     var soundBtn = document.getElementById("ksPvSoundBtn");
     if (soundBtn) {
@@ -4611,17 +4684,19 @@
         if (!chosen) return;
         grid.querySelectorAll("[data-pv-idx]").forEach(function (b) { b.style.borderColor = "#E3D8C6"; });
         btn.style.borderColor = "#6B4F3B";
-        var stage = document.getElementById("ksPvStageImg");
-        if (stage) {
-          var nextSrc = chosen.animationUrl || chosen.staticUrl || chosen.url;
-          stage.removeAttribute("data-ks-px-tried");
-          stage.src = nextSrc + (nextSrc.indexOf("?") >= 0 ? "&" : "?") + "_t=" + Date.now();
+        if (stageEl) {
+          var nextSrc = chosen.animationUrl || chosen.staticUrl;
+          stageEl.setAttribute("data-fallback", chosen.staticUrl);
+          stageEl.removeAttribute("data-fb-used");
+          stageEl.removeAttribute("data-ks-px-tried");
+          stageEl.src = nextSrc + (nextSrc.indexOf("?") >= 0 ? "&" : "?") + "_t=" + Date.now();
         }
         stageSoundUrl = chosen.soundUrl || "";
         if (soundBtn) soundBtn.style.display = stageSoundUrl ? "inline-flex" : "none";
         if (stageSoundUrl) playPvSound(stageSoundUrl);
       });
     }
+    return true;
   }
 
   function renderThemePreview(bodyEl, images, title) {
@@ -4661,19 +4736,16 @@
     }
   }
 
-  function openUniversalPreviewModal(item) {
+  function openUniversalPreviewModal(item, forceRefresh) {
     if (!item) return;
     stopPvAudio();
     pvState.item = item;
     var ha = getHostApp();
     if (ha) ha.previewItem = item;
 
-    var modal = document.getElementById("previewModal");
-    var titleEl = document.getElementById("pvTitle");
-    var bodyEl = document.getElementById("pvBody");
-    var coinEl = document.getElementById("pvCoinBadge");
-    var webEl = document.getElementById("pvWebPrice");
-    var shopEl = document.getElementById("pvShopPrice");
+    var dom = ensurePreviewModalDom();
+    var modal = dom.modal;
+    var bodyEl = dom.bodyEl;
     if (!modal || !bodyEl) return;
 
     var catKey = normPreviewCat(item);
@@ -4682,16 +4754,29 @@
     var coins = Number(item.c || item.coins || (catKey === "theme" ? 150 : 50));
     var price = Number(item.p || item.price || 20);
     var webP = Number(item.web || item.storePriceThb || 0);
+    var imgHint = String(item.imgUrl || item.rawImgUrl || "").trim();
 
-    if (titleEl) titleEl.textContent = name;
-    if (coinEl) coinEl.textContent = (catKey === "theme" ? "ธีม • " : (catKey === "emoji" ? "อิโมจิ • " : "สติกเกอร์ • ")) + coins + " เหรียญ";
-    if (webEl) webEl.textContent = webP > price ? ("ปกติ " + webP + "฿") : "";
-    if (shopEl) shopEl.textContent = price + " บาท";
+    if (dom.isFallback) {
+      var tFb = document.getElementById("ksPvTitleFb");
+      var pFb = document.getElementById("ksPvPriceFb");
+      if (tFb) tFb.textContent = name;
+      if (pFb) pFb.textContent = price + " บาท";
+      modal.style.display = "flex";
+    } else {
+      var titleEl = document.getElementById("pvTitle");
+      var coinEl = document.getElementById("pvCoinBadge");
+      var webEl = document.getElementById("pvWebPrice");
+      var shopEl = document.getElementById("pvShopPrice");
+      if (titleEl) titleEl.textContent = name;
+      if (coinEl) coinEl.textContent = (catKey === "theme" ? "ธีม • " : (catKey === "emoji" ? "อิโมจิ • " : "สติกเกอร์ • ")) + coins + " เหรียญ";
+      if (webEl) webEl.textContent = webP > price ? ("ปกติ " + webP + "฿") : "";
+      if (shopEl) shopEl.textContent = price + " บาท";
+    }
 
     bodyEl.innerHTML =
       '<div style="text-align:center;padding:28px 12px;color:#6B4F3B;font-family:Prompt,sans-serif;font-weight:700;font-size:13px;">' +
         '<div style="margin-bottom:8px;">⏳ กำลังดึงภาพตัวอย่างจริงจาก LINE Store...</div>' +
-        (item.imgUrl ? ('<img src="' + escHtml(item.imgUrl) + '" referrerpolicy="no-referrer" style="width:96px;height:96px;object-fit:contain;margin:0 auto;border-radius:14px;background:#FAF6EE;padding:6px;border:1px solid #E3D8C6;" />') : '') +
+        (imgHint ? ('<img src="' + escHtml(imgHint) + '" referrerpolicy="no-referrer" style="width:96px;height:96px;object-fit:contain;margin:0 auto;border-radius:14px;background:#FAF6EE;padding:6px;border:1px solid #E3D8C6;" />') : '') +
       '</div>';
 
     modal.classList.remove("hidden");
@@ -4701,7 +4786,9 @@
     var detailUrl = API_BASE + "/line-product-detail?cat=" + encodeURIComponent(catKey) +
       "&id=" + encodeURIComponent(pid) +
       "&productId=" + encodeURIComponent(pid) +
-      (item.lineUrl ? ("&url=" + encodeURIComponent(item.lineUrl)) : "");
+      (item.lineUrl ? ("&url=" + encodeURIComponent(item.lineUrl)) : "") +
+      (imgHint && imgHint.indexOf("http") === 0 ? ("&img=" + encodeURIComponent(imgHint)) : "") +
+      (forceRefresh ? "&refresh=1" : "");
 
     fetch(detailUrl)
       .then(function (r) { return r.json(); })
@@ -4723,19 +4810,17 @@
           renderThemePreview(bodyEl, imgList, name);
           return;
         }
-        if (stList.length) {
-          renderStickerOrEmojiPreview(bodyEl, catKey, stList, Boolean(d && d.hasAnimation), Boolean(d && d.hasSound));
+        if (stList.length && renderStickerOrEmojiPreview(bodyEl, catKey, stList, Boolean(d && d.hasAnimation), Boolean(d && d.hasSound))) {
           return;
         }
         if (imgList.length) {
           var mapped = imgList.map(function (u, i) { return { id: String(i + 1), staticUrl: u, animationUrl: "", soundUrl: "" }; });
-          renderStickerOrEmojiPreview(bodyEl, catKey, mapped, false, false);
-          return;
+          if (renderStickerOrEmojiPreview(bodyEl, catKey, mapped, false, false)) return;
         }
 
         bodyEl.innerHTML =
           '<div style="text-align:center;padding:18px 10px;">' +
-            (item.imgUrl ? ('<img src="' + escHtml(item.imgUrl) + '" referrerpolicy="no-referrer" style="width:140px;height:140px;object-fit:contain;margin:0 auto 10px;border-radius:16px;background:#FAF6EE;padding:8px;border:1px solid #E3D8C6;" />') : '') +
+            (imgHint ? ('<img src="' + escHtml(imgHint) + '" referrerpolicy="no-referrer" style="width:140px;height:140px;object-fit:contain;margin:0 auto 10px;border-radius:16px;background:#FAF6EE;padding:8px;border:1px solid #E3D8C6;" />') : '') +
             '<div style="font-family:Prompt,sans-serif;font-weight:700;font-size:12.5px;color:#563E2E;margin-bottom:8px;">โหลดภาพตัวอย่างชุดนี้ช้ากว่าปกติ กดลองใหม่หรือเปิดดูบน LINE Store ได้เลยครับ</div>' +
             '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
               '<button type="button" id="ksPvRetryBtn" style="border:none;border-radius:12px;padding:8px 14px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">🔄 โหลดตัวอย่างใหม่</button>' +
@@ -4743,7 +4828,7 @@
             '</div>' +
           '</div>';
         var rBtn = document.getElementById("ksPvRetryBtn");
-        if (rBtn) rBtn.onclick = function () { openUniversalPreviewModal(item); };
+        if (rBtn) rBtn.onclick = function () { openUniversalPreviewModal(item, true); };
       })
       .catch(function () {
         if (myReq !== pvState.reqId) return;
@@ -4753,22 +4838,27 @@
             '<button type="button" id="ksPvRetryErrBtn" style="border:none;border-radius:12px;padding:8px 16px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">🔄 ลองโหลดใหม่อีกครั้ง</button>' +
           '</div>';
         var eb = document.getElementById("ksPvRetryErrBtn");
-        if (eb) eb.onclick = function () { openUniversalPreviewModal(item); };
+        if (eb) eb.onclick = function () { openUniversalPreviewModal(item, true); };
       });
   }
 
   function installUniversalPreviewHooks() {
-    window.openPreviewModal = openUniversalPreviewModal;
+    window.openPreviewModal = function (item) { openUniversalPreviewModal(item, false); };
+    window.openPreview = window.openPreviewModal;
+    window.showPreview = window.openPreviewModal;
+    window.openProductPreview = window.openPreviewModal;
     window.openPreviewByList = function (listKey, idx) {
       var ha = getHostApp();
       if (ha && Array.isArray(ha[listKey]) && ha[listKey][idx]) {
-        openUniversalPreviewModal(ha[listKey][idx]);
+        openUniversalPreviewModal(ha[listKey][idx], false);
       }
     };
     window.closePreviewModal = function () {
       stopPvAudio();
       var modal = document.getElementById("previewModal");
       if (modal) modal.classList.add("hidden");
+      var fbModal = document.getElementById("ksV859PreviewModal");
+      if (fbModal) { fbModal.classList.add("hidden"); fbModal.style.display = "none"; }
       updateBackToTopVisibility();
     };
     window.addPreviewItemToCart = function () {
@@ -4837,7 +4927,6 @@
               ctx.fillStyle = "#FFFFFF";
               ctx.fillRect(0, 0, W, H);
 
-              // แถบหัว Thai QR Payment
               var grad = ctx.createLinearGradient(0, 0, W, 0);
               grad.addColorStop(0, "#103A5C");
               grad.addColorStop(1, "#1D5B8C");
@@ -4853,10 +4942,8 @@
               ctx.font = "bold 22px Prompt, sans-serif";
               ctx.fillText("ยอดโอน " + String(amountText || "0.00") + " บาท", W / 2, 63);
 
-              // วาด QR ตรงกลาง
               ctx.drawImage(qrCanvas, (W - 340) / 2, 92, 340, 340);
 
-              // กรอบล่างแจ้งชื่อบัญชี
               ctx.fillStyle = "#EEF3EC";
               ctx.fillRect(24, 444, W - 48, 68);
               ctx.strokeStyle = "#C5D6C0";
@@ -5015,8 +5102,8 @@
   }
 
   function installCheckoutAndQrHooks() {
-    if (typeof window.proceedToPaymentStep === "function" && !window.__KS_V854_PROCEED_WRAPPED__) {
-      window.__KS_V854_PROCEED_WRAPPED__ = true;
+    if (typeof window.proceedToPaymentStep === "function" && !window.__KS_V859_PROCEED_WRAPPED__) {
+      window.__KS_V859_PROCEED_WRAPPED__ = true;
       var origProceed = window.proceedToPaymentStep;
       window.proceedToPaymentStep = function () {
         var args = arguments;
@@ -5027,8 +5114,8 @@
       };
     }
 
-    if (typeof window.goCheckoutStep === "function" && !window.__KS_V854_GOSTEP_WRAPPED__) {
-      window.__KS_V854_GOSTEP_WRAPPED__ = true;
+    if (typeof window.goCheckoutStep === "function" && !window.__KS_V859_GOSTEP_WRAPPED__) {
+      window.__KS_V859_GOSTEP_WRAPPED__ = true;
       var origGoStep = window.goCheckoutStep;
       window.goCheckoutStep = function (step) {
         var res = origGoStep.apply(this, arguments);
@@ -5039,8 +5126,8 @@
       };
     }
 
-    if (typeof window.applySiteContentToDom === "function" && !window.__KS_V854_CMS_WRAPPED__) {
-      window.__KS_V854_CMS_WRAPPED__ = true;
+    if (typeof window.applySiteContentToDom === "function" && !window.__KS_V859_CMS_WRAPPED__) {
+      window.__KS_V859_CMS_WRAPPED__ = true;
       var origCms = window.applySiteContentToDom;
       window.applySiteContentToDom = function () {
         var res = origCms.apply(this, arguments);
@@ -5078,7 +5165,7 @@
   // --------------------------------------------------------------------------
   function readSavedOrderHistory() {
     try {
-      var arr = JSON.parse(localStorage.getItem(ORDERS_LS_KEY) || "[]");
+      var arr = JSON.parse(safeLsGet(ORDERS_LS_KEY) || "[]");
       return Array.isArray(arr) ? arr : [];
     } catch (_) { return []; }
   }
@@ -5088,7 +5175,7 @@
     if (!oid) return;
     var list = readSavedOrderHistory().filter(function (x) { return x && x.id !== oid; });
     list.unshift({ id: oid, lineId: normalizeLineIdClient(lineId || ""), at: Date.now() });
-    try { localStorage.setItem(ORDERS_LS_KEY, JSON.stringify(list.slice(0, 30))); } catch (_) {}
+    safeLsSet(ORDERS_LS_KEY, JSON.stringify(list.slice(0, 30)));
   }
 
   function ensureTrackOrderModal() {
@@ -5464,8 +5551,8 @@
   }
 
   function installFetchInterceptor() {
-    if (typeof window.fetch !== "function" || window.__KS_V854_FETCH_HOOKED__) return;
-    window.__KS_V854_FETCH_HOOKED__ = true;
+    if (typeof window.fetch !== "function" || window.__KS_V859_FETCH_HOOKED__) return;
+    window.__KS_V859_FETCH_HOOKED__ = true;
     var origFetch = window.fetch;
     window.fetch = function (input, init) {
       var u = typeof input === "string" ? input : (input && input.url ? String(input.url) : "");
@@ -5507,7 +5594,7 @@
     try { fn(); } catch (_) {}
   }
 
-  function bootV854() {
+  function bootV859() {
     var isStorefrontPage = Boolean(document.getElementById("viewStorefront") || document.getElementById("secCatalog"));
     safeRun(installGlobalLineImgRecovery);
     safeRun(installUniversalPreviewHooks);
@@ -5542,6 +5629,7 @@
 
   var exportedUtils = {
     getHostApp: getHostApp,
+    fixBrokenStickerPreviewUrl: fixBrokenStickerPreviewUrl,
     parseOcrLinePrice: parseOcrLinePrice,
     normalizeLineIdClient: normalizeLineIdClient,
     isValidLineIdClient: isValidLineIdClient,
@@ -5552,17 +5640,17 @@
     openTrackOrderModal: openTrackOrderModal,
     scrollToCatalogTop: scrollToCatalogTop
   };
+  window.__KS_V859_UTILS__ = exportedUtils;
+  window.__KS_V856_UTILS__ = exportedUtils;
   window.__KS_V854_UTILS__ = exportedUtils;
-  window.__KS_V853_UTILS__ = exportedUtils;
-  window.__KS_V852_UTILS__ = exportedUtils;
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootV854);
+    document.addEventListener("DOMContentLoaded", bootV859);
   } else {
-    bootV854();
+    bootV859();
   }
 })();
 </script>
-<!-- KS_PATCH_V854_BODY_END -->
+<!-- KS_PATCH_V859_BODY_END -->
 </body>
 </html>
