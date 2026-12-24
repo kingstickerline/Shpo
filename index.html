@@ -301,14 +301,20 @@
 </script>
 <!-- KS_V842_HEAD_END -->
 
-<!-- KS_PATCH_V852_HEAD_START -->
-<script id="ksPatchV852Head">
+<!-- KS_PATCH_V854_HEAD_START -->
+<script id="ksPatchV854Head">
 (function () {
   "use strict";
+  if (window.__KS_V854_HEAD_LOADED__) return;
+  window.__KS_V854_HEAD_LOADED__ = true;
+
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LOGO_CANDS = ["./logo.jpg", "./logo.png", "./logo.jfif", "./logo.jpeg", "./logo.webp", "./images/logo.jpg", "./images/logo.png"];
   var QR_CANDS = ["./qr.jpg", "./qr.png", "./qr.jfif", "./qr.jpeg", "./promptpay.jpg", "./promptpay.png", "./payment-qr.jpg", "./images/qr.jpg", "./images/qr.png"];
   var PLACEHOLDER_PRODUCT = "https://placehold.co/240x240/F6F1E9/6B4F3B?text=LINE";
+
+  window._ksLogoCandidates = LOGO_CANDS;
+  window._ksQrCandidates = QR_CANDS;
 
   function isLineImgHost(u) {
     return /^https?:\/\/[a-z0-9.-]+\.(?:line-scdn\.net|line\.naver\.jp)\//i.test(String(u || "").trim());
@@ -350,7 +356,11 @@
     try {
       if (!imgEl) return;
       var cur = String(imgEl.getAttribute("src") || imgEl.src || "").trim();
-      var list = window._ksBuildProductImgFallbacks(imgEl.getAttribute("data-cat-key"), imgEl.getAttribute("data-pid"), imgEl.getAttribute("data-raw-img"));
+      var list = window._ksBuildProductImgFallbacks(
+        imgEl.getAttribute("data-cat-key"),
+        imgEl.getAttribute("data-pid"),
+        imgEl.getAttribute("data-raw-img")
+      );
       if (cur && cur.indexOf("/v7/img-proxy") === -1 && isLineImgHost(cur)) {
         var px = API_BASE + "/v7/img-proxy?url=" + encodeURIComponent(cur.replace(/^http:\/\//i, "https://"));
         if (list.indexOf(px) === -1) list.unshift(px);
@@ -409,7 +419,7 @@
   };
 })();
 </script>
-<!-- KS_PATCH_V852_HEAD_END -->
+<!-- KS_PATCH_V854_HEAD_END -->
 </head>
 <body class="min-h-screen">
 
@@ -4380,12 +4390,12 @@
 </script>
 <!-- KS_V842_BODY_END -->
 
-<!-- KS_PATCH_V852_BODY_START -->
-<script id="ksPatchV852Body">
+<!-- KS_PATCH_V854_BODY_START -->
+<script id="ksPatchV854Body">
 (function () {
   "use strict";
-  if (window.__KS_V852_PATCH_LOADED__) return;
-  window.__KS_V852_PATCH_LOADED__ = true;
+  if (window.__KS_V854_PATCH_LOADED__) return;
+  window.__KS_V854_PATCH_LOADED__ = true;
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LUCKY_LS_KEY = "ks_v841_lucky_record";
@@ -4408,7 +4418,7 @@
   };
 
   // --------------------------------------------------------------------------
-  // 1. เข้าถึงตัวแปร const app ของหน้าเว็บหลักได้จริง 100% + Helpers
+  // SECTION 1: Host App Accessors & Safe Utilities
   // --------------------------------------------------------------------------
   function getHostApp() {
     try {
@@ -4496,11 +4506,11 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. ซ่อมภาพตัวอย่างทุกโหมด (Global Proxy Fallback สำหรับรูป LINE CDN ที่โหลดตรงไม่ขึ้น)
+  // SECTION 2A: Global LINE CDN Image Recovery via /v7/img-proxy
   // --------------------------------------------------------------------------
   function installGlobalLineImgRecovery() {
-    if (window.__KS_V852_IMG_RECOVERY__) return;
-    window.__KS_V852_IMG_RECOVERY__ = true;
+    if (window.__KS_V854_IMG_RECOVERY__) return;
+    window.__KS_V854_IMG_RECOVERY__ = true;
     document.addEventListener("error", function (ev) {
       var el = ev && ev.target;
       if (!el || el.tagName !== "IMG") return;
@@ -4516,376 +4526,555 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3. วาดภาพ QR Dynamic ล็อคยอดสุทธิเป็น PNG สดในเครื่อง (ส่องติด 100% + บันทึกลงเครื่องได้ 100%)
+  // SECTION 2B: Universal 3-Mode Product Preview Modal (Sticker / Emoji / Theme)
+  // --------------------------------------------------------------------------
+  var pvState = { item: null, audio: null, reqId: 0 };
+
+  function stopPvAudio() {
+    try {
+      if (pvState.audio) {
+        pvState.audio.pause();
+        pvState.audio.currentTime = 0;
+        pvState.audio = null;
+      }
+    } catch (_) {}
+  }
+
+  function playPvSound(soundUrl) {
+    stopPvAudio();
+    if (!soundUrl) return;
+    try {
+      var proxied = API_BASE + "/media-proxy?url=" + encodeURIComponent(soundUrl);
+      var au = new Audio(proxied);
+      pvState.audio = au;
+      au.play().catch(function () {});
+    } catch (_) {}
+  }
+
+  function normPreviewCat(item) {
+    var k = String((item && (item.catKey || item.cat || item.category)) || "").toLowerCase();
+    var u = String((item && (item.lineUrl || item.url || item.imgUrl)) || "").toLowerCase();
+    var pid = String((item && (item.productId || item.id)) || "").trim();
+    if (k.indexOf("theme") >= 0 || k.indexOf("ธีม") >= 0 || u.indexOf("themeshop") >= 0 || /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(pid)) return "theme";
+    if (k.indexOf("emoji") >= 0 || k.indexOf("sticon") >= 0 || k.indexOf("อิโมจิ") >= 0 || k.indexOf("อีโมจิ") >= 0 || u.indexOf("emojishop") >= 0 || u.indexOf("sticonshop") >= 0 || /^[0-9a-f]{24}$/i.test(pid)) return "emoji";
+    return "sticker";
+  }
+
+  function renderStickerOrEmojiPreview(bodyEl, catKey, list, hasAnim, hasSound) {
+    var isEmoji = catKey === "emoji";
+    var first = list[0];
+    var stageImgUrl = (first && (first.animationUrl || first.staticUrl || first.url)) || "";
+    var stageSoundUrl = (first && first.soundUrl) || "";
+    var badgeRow = [];
+    if (hasAnim) badgeRow.push("✨ ขยับได้");
+    if (hasSound) badgeRow.push("🔊 มีเสียง");
+    badgeRow.push("ทั้งหมด " + list.length + " ตัว");
+
+    var gridCols = isEmoji ? "grid-template-columns:repeat(5,minmax(0,1fr));" : "grid-template-columns:repeat(4,minmax(0,1fr));";
+
+    bodyEl.innerHTML =
+      '<div style="border-radius:16px;padding:12px;background:#8CABD9;border:1px solid #7A9AC9;margin-bottom:10px;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">' +
+          '<span style="font-family:Prompt,sans-serif;font-weight:700;font-size:11px;color:#fff;background:rgba(0,0,0,0.22);padding:3px 9px;border-radius:999px;">💬 ห้องแชทจำลอง LINE • แตะลายด้านล่างเพื่อลองส่ง</span>' +
+          '<button type="button" id="ksPvSoundBtn" style="display:' + (stageSoundUrl ? 'inline-flex' : 'none') + ';align-items:center;gap:4px;border:none;border-radius:999px;padding:3px 9px;background:#FFFDF9;color:#382B22;font-family:Prompt,sans-serif;font-weight:700;font-size:11px;cursor:pointer;">🔊 ฟังเสียง</button>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;">' +
+          '<span style="font-size:10px;color:#fff;opacity:0.9;">อ่านแล้ว 10:42</span>' +
+          '<div style="background:rgba(255,255,255,0.2);border-radius:16px;padding:8px;min-width:116px;min-height:116px;display:flex;align-items:center;justify-content:center;">' +
+            '<img id="ksPvStageImg" src="' + escHtml(stageImgUrl) + '" referrerpolicy="no-referrer" style="max-width:' + (isEmoji ? '76px' : '128px') + ';max-height:' + (isEmoji ? '76px' : '128px') + ';object-fit:contain;display:block;" />' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+        badgeRow.map(function (t) { return '<span style="font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#EEF3EC;color:#2F472C;border:1px solid #C5D6C0;">' + escHtml(t) + '</span>'; }).join("") +
+      '</div>' +
+      '<div id="ksPvGrid" style="display:grid;' + gridCols + 'gap:6px;">' +
+        list.map(function (st, idx) {
+          return '<button type="button" data-pv-idx="' + idx + '" style="border:1.5px solid ' + (idx === 0 ? '#6B4F3B' : '#E3D8C6') + ';border-radius:12px;background:#FFFDF9;padding:5px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;">' +
+            '<img src="' + escHtml(st.staticUrl || st.url) + '" referrerpolicy="no-referrer" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;" />' +
+            (st.soundUrl ? '<span style="position:absolute;top:2px;right:3px;font-size:9px;">🔊</span>' : '') +
+          '</button>';
+        }).join("") +
+      '</div>';
+
+    var soundBtn = document.getElementById("ksPvSoundBtn");
+    if (soundBtn) {
+      soundBtn.onclick = function () { if (stageSoundUrl) playPvSound(stageSoundUrl); };
+    }
+    var grid = document.getElementById("ksPvGrid");
+    if (grid) {
+      grid.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-pv-idx]") : null;
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-pv-idx") || 0);
+        var chosen = list[idx];
+        if (!chosen) return;
+        grid.querySelectorAll("[data-pv-idx]").forEach(function (b) { b.style.borderColor = "#E3D8C6"; });
+        btn.style.borderColor = "#6B4F3B";
+        var stage = document.getElementById("ksPvStageImg");
+        if (stage) {
+          var nextSrc = chosen.animationUrl || chosen.staticUrl || chosen.url;
+          stage.removeAttribute("data-ks-px-tried");
+          stage.src = nextSrc + (nextSrc.indexOf("?") >= 0 ? "&" : "?") + "_t=" + Date.now();
+        }
+        stageSoundUrl = chosen.soundUrl || "";
+        if (soundBtn) soundBtn.style.display = stageSoundUrl ? "inline-flex" : "none";
+        if (stageSoundUrl) playPvSound(stageSoundUrl);
+      });
+    }
+  }
+
+  function renderThemePreview(bodyEl, images, title) {
+    var activeUrl = images[0] || "";
+    bodyEl.innerHTML =
+      '<div style="text-align:center;background:#F6F1E9;border:1px solid #E3D8C6;border-radius:16px;padding:10px;margin-bottom:10px;">' +
+        '<img id="ksPvThemeMain" src="' + escHtml(activeUrl) + '" referrerpolicy="no-referrer" style="max-height:310px;max-width:100%;border-radius:12px;margin:0 auto;display:block;cursor:pointer;box-shadow:0 8px 22px rgba(56,43,34,0.14);" />' +
+        '<div style="font-size:11px;color:#7B6B5D;margin-top:6px;">แตะที่ภาพหน้าจอเพื่อขยายใหญ่ • เลือกดูครบทั้ง ' + images.length + ' หน้าด้านล่าง</div>' +
+      '</div>' +
+      '<div id="ksPvThemeThumbs" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;">' +
+        images.map(function (u, idx) {
+          return '<button type="button" data-th-idx="' + idx + '" style="border:2px solid ' + (idx === 0 ? '#6B4F3B' : '#E3D8C6') + ';border-radius:10px;padding:2px;background:#fff;overflow:hidden;cursor:pointer;">' +
+            '<img src="' + escHtml(u) + '" referrerpolicy="no-referrer" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px;display:block;" />' +
+          '</button>';
+        }).join("") +
+      '</div>';
+
+    var mainImg = document.getElementById("ksPvThemeMain");
+    if (mainImg) {
+      mainImg.onclick = function () {
+        if (typeof window.openImageZoom === "function") window.openImageZoom(mainImg.src, title || "ตัวอย่างธีม LINE");
+      };
+    }
+    var thumbs = document.getElementById("ksPvThemeThumbs");
+    if (thumbs) {
+      thumbs.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-th-idx]") : null;
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-th-idx") || 0);
+        var u = images[idx];
+        if (!u || !mainImg) return;
+        thumbs.querySelectorAll("[data-th-idx]").forEach(function (b) { b.style.borderColor = "#E3D8C6"; });
+        btn.style.borderColor = "#6B4F3B";
+        mainImg.removeAttribute("data-ks-px-tried");
+        mainImg.src = u;
+      });
+    }
+  }
+
+  function openUniversalPreviewModal(item) {
+    if (!item) return;
+    stopPvAudio();
+    pvState.item = item;
+    var ha = getHostApp();
+    if (ha) ha.previewItem = item;
+
+    var modal = document.getElementById("previewModal");
+    var titleEl = document.getElementById("pvTitle");
+    var bodyEl = document.getElementById("pvBody");
+    var coinEl = document.getElementById("pvCoinBadge");
+    var webEl = document.getElementById("pvWebPrice");
+    var shopEl = document.getElementById("pvShopPrice");
+    if (!modal || !bodyEl) return;
+
+    var catKey = normPreviewCat(item);
+    var pid = String(item.productId || item.id || "").trim();
+    var name = String(item.name || item.title || "ตัวอย่างสินค้า").trim();
+    var coins = Number(item.c || item.coins || (catKey === "theme" ? 150 : 50));
+    var price = Number(item.p || item.price || 20);
+    var webP = Number(item.web || item.storePriceThb || 0);
+
+    if (titleEl) titleEl.textContent = name;
+    if (coinEl) coinEl.textContent = (catKey === "theme" ? "ธีม • " : (catKey === "emoji" ? "อิโมจิ • " : "สติกเกอร์ • ")) + coins + " เหรียญ";
+    if (webEl) webEl.textContent = webP > price ? ("ปกติ " + webP + "฿") : "";
+    if (shopEl) shopEl.textContent = price + " บาท";
+
+    bodyEl.innerHTML =
+      '<div style="text-align:center;padding:28px 12px;color:#6B4F3B;font-family:Prompt,sans-serif;font-weight:700;font-size:13px;">' +
+        '<div style="margin-bottom:8px;">⏳ กำลังดึงภาพตัวอย่างจริงจาก LINE Store...</div>' +
+        (item.imgUrl ? ('<img src="' + escHtml(item.imgUrl) + '" referrerpolicy="no-referrer" style="width:96px;height:96px;object-fit:contain;margin:0 auto;border-radius:14px;background:#FAF6EE;padding:6px;border:1px solid #E3D8C6;" />') : '') +
+      '</div>';
+
+    modal.classList.remove("hidden");
+    updateBackToTopVisibility();
+
+    var myReq = ++pvState.reqId;
+    var detailUrl = API_BASE + "/line-product-detail?cat=" + encodeURIComponent(catKey) +
+      "&id=" + encodeURIComponent(pid) +
+      "&productId=" + encodeURIComponent(pid) +
+      (item.lineUrl ? ("&url=" + encodeURIComponent(item.lineUrl)) : "");
+
+    fetch(detailUrl)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (myReq !== pvState.reqId) return;
+        var stList = [];
+        if (d && Array.isArray(d.stickers) && d.stickers.length) stList = d.stickers;
+        else if (d && Array.isArray(d.sticons) && d.sticons.length) stList = d.sticons;
+        else if (d && Array.isArray(d.emojis) && d.emojis.length) stList = d.emojis;
+        else if (d && Array.isArray(d.items) && d.items.length) stList = d.items;
+
+        var imgList = [];
+        if (d && Array.isArray(d.themeImages) && d.themeImages.length) imgList = d.themeImages;
+        else if (d && Array.isArray(d.images) && d.images.length) imgList = d.images;
+        else if (d && Array.isArray(d.previews) && d.previews.length) imgList = d.previews;
+        else if (stList.length) imgList = stList.map(function (x) { return x.staticUrl || x.url || x.imgUrl || ""; }).filter(Boolean);
+
+        if (catKey === "theme" && imgList.length) {
+          renderThemePreview(bodyEl, imgList, name);
+          return;
+        }
+        if (stList.length) {
+          renderStickerOrEmojiPreview(bodyEl, catKey, stList, Boolean(d && d.hasAnimation), Boolean(d && d.hasSound));
+          return;
+        }
+        if (imgList.length) {
+          var mapped = imgList.map(function (u, i) { return { id: String(i + 1), staticUrl: u, animationUrl: "", soundUrl: "" }; });
+          renderStickerOrEmojiPreview(bodyEl, catKey, mapped, false, false);
+          return;
+        }
+
+        bodyEl.innerHTML =
+          '<div style="text-align:center;padding:18px 10px;">' +
+            (item.imgUrl ? ('<img src="' + escHtml(item.imgUrl) + '" referrerpolicy="no-referrer" style="width:140px;height:140px;object-fit:contain;margin:0 auto 10px;border-radius:16px;background:#FAF6EE;padding:8px;border:1px solid #E3D8C6;" />') : '') +
+            '<div style="font-family:Prompt,sans-serif;font-weight:700;font-size:12.5px;color:#563E2E;margin-bottom:8px;">โหลดภาพตัวอย่างชุดนี้ช้ากว่าปกติ กดลองใหม่หรือเปิดดูบน LINE Store ได้เลยครับ</div>' +
+            '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" id="ksPvRetryBtn" style="border:none;border-radius:12px;padding:8px 14px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">🔄 โหลดตัวอย่างใหม่</button>' +
+              (item.lineUrl ? ('<a href="' + escHtml(item.lineUrl) + '" target="_blank" rel="noopener noreferrer" style="border:1px solid #C5D6C0;border-radius:12px;padding:8px 14px;background:#EEF3EC;color:#2F472C;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;text-decoration:none;">ดูบน LINE Store ↗</a>') : '') +
+            '</div>' +
+          '</div>';
+        var rBtn = document.getElementById("ksPvRetryBtn");
+        if (rBtn) rBtn.onclick = function () { openUniversalPreviewModal(item); };
+      })
+      .catch(function () {
+        if (myReq !== pvState.reqId) return;
+        bodyEl.innerHTML =
+          '<div style="text-align:center;padding:22px 12px;">' +
+            '<div style="font-family:Prompt,sans-serif;font-weight:700;font-size:12.5px;color:#B44B28;margin-bottom:8px;">เชื่อมต่อเซิร์ฟเวอร์ตัวอย่างไม่สำเร็จชั่วคราว</div>' +
+            '<button type="button" id="ksPvRetryErrBtn" style="border:none;border-radius:12px;padding:8px 16px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">🔄 ลองโหลดใหม่อีกครั้ง</button>' +
+          '</div>';
+        var eb = document.getElementById("ksPvRetryErrBtn");
+        if (eb) eb.onclick = function () { openUniversalPreviewModal(item); };
+      });
+  }
+
+  function installUniversalPreviewHooks() {
+    window.openPreviewModal = openUniversalPreviewModal;
+    window.openPreviewByList = function (listKey, idx) {
+      var ha = getHostApp();
+      if (ha && Array.isArray(ha[listKey]) && ha[listKey][idx]) {
+        openUniversalPreviewModal(ha[listKey][idx]);
+      }
+    };
+    window.closePreviewModal = function () {
+      stopPvAudio();
+      var modal = document.getElementById("previewModal");
+      if (modal) modal.classList.add("hidden");
+      updateBackToTopVisibility();
+    };
+    window.addPreviewItemToCart = function () {
+      if (pvState.item && typeof window.addToCart === "function") {
+        window.addToCart(pvState.item);
+        window.closePreviewModal();
+      }
+    };
+  }
+
+  // --------------------------------------------------------------------------
+  // SECTION 3: Locked PromptPay QR PNG Generator + Strict Promo Check + Save QR
   // --------------------------------------------------------------------------
   function ensureQrLibLoaded() {
-    if (typeof window.qrcode === "function") return Promise.resolve(window.qrcode);
+    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+      return Promise.resolve(window.QRCode);
+    }
     if (qrLibPromise) return qrLibPromise;
     qrLibPromise = new Promise(function (resolve) {
-      var sc = document.createElement("script");
-      sc.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
-      sc.onload = function () { resolve(typeof window.qrcode === "function" ? window.qrcode : null); };
-      sc.onerror = function () { resolve(null); };
-      document.head.appendChild(sc);
+      var urls = [
+        "https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js",
+        "https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"
+      ];
+      var idx = 0;
+      function tryNext() {
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          return resolve(window.QRCode);
+        }
+        if (idx >= urls.length) return resolve(null);
+        var sc = document.createElement("script");
+        sc.src = urls[idx++];
+        sc.async = true;
+        sc.onload = function () {
+          if (window.QRCode && typeof window.QRCode.toCanvas === "function") resolve(window.QRCode);
+          else tryNext();
+        };
+        sc.onerror = tryNext;
+        (document.head || document.documentElement).appendChild(sc);
+      }
+      tryNext();
     });
     return qrLibPromise;
   }
 
-  function renderBrandedLockedQrPng(emvPayload, amountStr, accountName) {
-    return ensureQrLibLoaded().then(function (qrFn) {
-      if (!qrFn || !emvPayload) return "";
-      try {
-        var qr = qrFn(0, "M");
-        qr.addData(emvPayload);
-        qr.make();
-        var count = qr.getModuleCount();
-        var cell = 8;
-        var qrSize = count * cell;
-        var pad = 28;
-        var headH = 66;
-        var footH = 54;
-        var W = qrSize + pad * 2;
-        var H = headH + qrSize + pad + footH;
+  function renderBrandedLockedQrPng(payload, amountText, accountName) {
+    if (!payload) return Promise.resolve("");
+    return ensureQrLibLoaded().then(function (QRLib) {
+      if (!QRLib || typeof QRLib.toCanvas !== "function") return "";
+      return new Promise(function (resolve) {
+        try {
+          var qrCanvas = document.createElement("canvas");
+          QRLib.toCanvas(qrCanvas, String(payload), {
+            width: 340,
+            margin: 2,
+            errorCorrectionLevel: "M",
+            color: { dark: "#111827", light: "#FFFFFF" }
+          }, function (err) {
+            if (err) return resolve("");
+            try {
+              var W = 420, H = 530;
+              var c = document.createElement("canvas");
+              c.width = W;
+              c.height = H;
+              var ctx = c.getContext("2d");
 
-        var cv = document.createElement("canvas");
-        cv.width = W;
-        cv.height = H;
-        var ctx = cv.getContext("2d");
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, W, H);
 
-        // พื้นขาวสะอาด
-        ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, W, H);
+              // แถบหัว Thai QR Payment
+              var grad = ctx.createLinearGradient(0, 0, W, 0);
+              grad.addColorStop(0, "#103A5C");
+              grad.addColorStop(1, "#1D5B8C");
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, W, 76);
 
-        // แถบหัว PromptPay ล็อคยอด
-        ctx.fillStyle = "#1E3A5F";
-        ctx.fillRect(0, 0, W, headH);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 20px Prompt, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("Thai QR PromptPay", W / 2, 29);
-        ctx.fillStyle = "#FDE68A";
-        ctx.font = "bold 17px Prompt, sans-serif";
-        ctx.fillText("ล็อคยอดโอนสุทธิ " + amountStr + " บาท", W / 2, 54);
+              ctx.fillStyle = "#FEF08A";
+              ctx.font = "bold 20px Prompt, sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText("THAI QR PAYMENT • ล็อคยอดสุทธิ", W / 2, 34);
 
-        // วาดโมดูล QR คมชัด 100%
-        ctx.fillStyle = "#000000";
-        var qx = pad;
-        var qy = headH + Math.round(pad * 0.65);
-        for (var r = 0; r < count; r++) {
-          for (var c = 0; c < count; c++) {
-            if (qr.isDark(r, c)) {
-              ctx.fillRect(qx + c * cell, qy + r * cell, cell, cell);
+              ctx.fillStyle = "#FFFFFF";
+              ctx.font = "bold 22px Prompt, sans-serif";
+              ctx.fillText("ยอดโอน " + String(amountText || "0.00") + " บาท", W / 2, 63);
+
+              // วาด QR ตรงกลาง
+              ctx.drawImage(qrCanvas, (W - 340) / 2, 92, 340, 340);
+
+              // กรอบล่างแจ้งชื่อบัญชี
+              ctx.fillStyle = "#EEF3EC";
+              ctx.fillRect(24, 444, W - 48, 68);
+              ctx.strokeStyle = "#C5D6C0";
+              ctx.lineWidth = 2;
+              ctx.strokeRect(24, 444, W - 48, 68);
+
+              ctx.fillStyle = "#2F472C";
+              ctx.font = "bold 16px Prompt, sans-serif";
+              ctx.fillText(String(accountName || "Kingstickerline_sofast"), W / 2, 473);
+              ctx.fillStyle = "#526E4D";
+              ctx.font = "13px Sarabun, sans-serif";
+              ctx.fillText("สแกนได้ทุกธนาคาร • ยอดโอนล็อคอัตโนมัติไม่ต้องกรอกเอง", W / 2, 497);
+
+              resolve(c.toDataURL("image/png"));
+            } catch (_) {
+              resolve("");
             }
-          }
+          });
+        } catch (_) {
+          resolve("");
         }
-
-        // ชื่อบัญชีด้านล่าง
-        ctx.fillStyle = "#382B22";
-        ctx.font = "bold 16px Prompt, sans-serif";
-        ctx.fillText(accountName || "Kingstickerline_sofast", W / 2, H - 28);
-        ctx.fillStyle = "#3E5C3A";
-        ctx.font = "bold 13px Sarabun, sans-serif";
-        ctx.fillText("สแกนได้ทุกธนาคาร • ยอดเงินล็อคอัตโนมัติ", W / 2, H - 9);
-
-        return cv.toDataURL("image/png");
-      } catch (_) {
-        return "";
-      }
+      });
     });
   }
 
-  function showQrLoadingUi(isLoading, msgText) {
-    var qrImg = document.getElementById("shopQrImg");
-    var qrFb = document.getElementById("shopQrFallback");
-    var badge = document.getElementById("ksV852LockedAmtTag");
-    if (!badge && qrImg && qrImg.parentElement) {
-      badge = document.createElement("div");
-      badge.id = "ksV852LockedAmtTag";
-      badge.style.cssText = "font-family:Prompt,sans-serif;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 12px;display:inline-block;margin-bottom:8px;";
-      qrImg.parentElement.insertBefore(badge, qrImg);
-    }
-    if (isLoading) {
-      if (qrImg) {
-        qrImg.style.opacity = "0.18";
-        qrImg.style.filter = "blur(5px)";
-      }
-      if (qrFb) qrFb.classList.add("hidden");
-      if (badge) {
-        badge.style.background = "#FEF3C7";
-        badge.style.color = "#92400E";
-        badge.style.border = "1.5px solid #F59E0B";
-        badge.textContent = msgText || "⏳ กำลังสร้าง QR ล็อคยอดสุทธิจริง...";
-      }
-    } else {
-      if (qrImg) {
-        qrImg.style.opacity = "1";
-        qrImg.style.filter = "none";
-      }
-    }
-  }
-
-  function applyLockedQrToDom(imgUrl, amountStr, emvPayload, accountName) {
-    var qrImg = document.getElementById("shopQrImg");
-    var qrFb = document.getElementById("shopQrFallback");
-    var badge = document.getElementById("ksV852LockedAmtTag");
-    liveState.lockedQrDataUrl = imgUrl;
-    liveState.lockedQrAmount = amountStr;
-    liveState.lockedQrPayload = emvPayload || "";
-    liveState.lockedQrAccount = accountName || "";
-
-    showQrLoadingUi(false);
-    if (qrImg) {
-      qrImg.setAttribute("data-ks-locked-qr", "1");
-      qrImg.setAttribute("data-ks-locked-amt", amountStr);
-      qrImg.onerror = function () {
-        if (emvPayload && qrImg.getAttribute("data-ks-qr-fb") !== "1") {
-          qrImg.setAttribute("data-ks-qr-fb", "1");
-          qrImg.src = "https://quickchart.io/qr?size=340&margin=2&text=" + encodeURIComponent(emvPayload);
-        }
-      };
-      qrImg.src = imgUrl;
-      qrImg.classList.remove("hidden");
-    }
-    if (qrFb) qrFb.classList.add("hidden");
-    if (badge) {
-      badge.style.background = "#EEF3EC";
-      badge.style.color = "#2F472C";
-      badge.style.border = "1.5px solid #3E5C3A";
-      badge.textContent = "🔒 QR ล็อคยอดสุทธิ " + amountStr + " บาท (สแกนหรือกดบันทึกได้เลย)";
-    }
-  }
-
-  function showPromoWarnBanner(step2, msg) {
-    var warn = document.getElementById("ksV852PromoWarn");
-    if (!msg) {
-      if (warn) warn.remove();
-      return;
-    }
-    if (!warn && step2) {
-      warn = document.createElement("div");
-      warn.id = "ksV852PromoWarn";
-      warn.style.cssText = "border-radius:14px;padding:10px 12px;background:#FDF2F2;border:1.5px solid #F5C6C6;color:#991B1B;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:700;line-height:1.45;margin-bottom:8px;";
-      step2.insertBefore(warn, step2.firstChild);
-    }
-    if (warn) warn.textContent = "🚨 " + msg;
-  }
-
-  function isStep2Visible() {
-    var coView = document.getElementById("viewCheckout");
-    var step2 = document.getElementById("coStep2");
-    if (!step2 || step2.classList.contains("hidden") || step2.style.display === "none") return false;
-    if (coView && (coView.classList.contains("hidden") || coView.style.display === "none")) return false;
-    return true;
-  }
-
-  function readVerifiedCartContext() {
+  function computeCartTotals() {
     var ha = getHostApp();
-    var subTotal = 0;
+    var sub = 0;
+    var disc = 0;
     if (ha && Array.isArray(ha.cart) && ha.cart.length > 0) {
       for (var i = 0; i < ha.cart.length; i++) {
-        var it = ha.cart[i];
-        if (!it || it.free === true || Number(it.p) === 0) continue;
-        subTotal += Number(it.p || it.price || 0);
+        sub += Number((ha.cart[i] && (ha.cart[i].p || ha.cart[i].price)) || 0);
       }
-    }
-    if (subTotal <= 0) {
-      var amtEl = document.getElementById("s2PayAmount");
-      var parsed = Number(String((amtEl && amtEl.textContent) || "0").replace(/[^\d.]/g, ""));
-      if (Number.isFinite(parsed) && parsed > 0) subTotal = parsed;
-    }
-
-    var promoCode = "";
-    if (ha && ha.appliedPromo && ha.appliedPromo.code) {
-      promoCode = String(ha.appliedPromo.code).trim().toUpperCase();
-    } else {
-      var appliedBar = document.getElementById("coPromoAppliedBar");
-      var promoInp = document.getElementById("coPromoInput");
-      if (appliedBar && !appliedBar.classList.contains("hidden") && promoInp && promoInp.value.trim()) {
-        promoCode = promoInp.value.trim().toUpperCase();
+      if (ha.appliedPromo && Number(ha.appliedPromo.discount) > 0) {
+        disc = Math.min(sub, Number(ha.appliedPromo.discount || 0));
       }
+      return { subtotal: sub, discount: disc, net: Math.max(0, sub - disc) };
     }
+    var payEl = document.getElementById("s2PayAmount") || document.getElementById("s1NetTotal");
+    var m = payEl ? String(payEl.textContent || "").match(/(\d+(?:\.\d{1,2})?)/) : null;
+    var parsed = m ? Number(m[1]) : 0;
+    return { subtotal: parsed, discount: 0, net: parsed };
+  }
 
+  function verifyPromoBeforeCheckout() {
+    var ha = getHostApp();
+    if (!ha || !ha.appliedPromo || !ha.appliedPromo.code) return Promise.resolve(true);
+
+    var totals = computeCartTotals();
+    var code = String(ha.appliedPromo.code || "").trim().toUpperCase();
     var coIdEl = document.getElementById("coLineId");
     var byIdEl = document.getElementById("coBuyerId");
     var lid = normalizeLineIdClient((coIdEl && coIdEl.value) || "");
     var bid = normalizeLineIdClient((byIdEl && byIdEl.value) || "");
-    return { ha: ha, subTotal: subTotal, promoCode: promoCode, lid: lid, bid: bid };
+
+    var url = API_BASE + "/promo/check?code=" + encodeURIComponent(code) +
+      "&subtotal=" + encodeURIComponent(totals.subtotal) +
+      (lid ? ("&lineId=" + encodeURIComponent(lid)) : "") +
+      (bid ? ("&buyerId=" + encodeURIComponent(bid)) : "");
+
+    return fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || Number(d.discount || 0) <= 0) {
+          ha.appliedPromo = null;
+          var bar1 = document.getElementById("coPromoAppliedBar");
+          var bar2 = document.getElementById("cartPromoRow");
+          if (bar1) bar1.classList.add("hidden");
+          if (bar2) bar2.classList.add("hidden");
+          if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (_) {}
+          if (typeof window.renderCheckoutStep1 === "function") try { window.renderCheckoutStep1(); } catch (_) {}
+          if (typeof window.renderCheckoutStep2 === "function") try { window.renderCheckoutStep2(); } catch (_) {}
+          var s2Amt = document.getElementById("s2PayAmount");
+          if (s2Amt) s2Amt.textContent = totals.subtotal.toFixed(2) + " ฿";
+          var s1Amt = document.getElementById("s1NetTotal");
+          if (s1Amt) s1Amt.textContent = totals.subtotal.toFixed(2) + " บาท";
+          notifyUser("⚠️ โค้ด " + code + " ไม่ผ่านเงื่อนไข (" + ((d && d.error) || "ไอดีไม่ตรง/หมดสิทธิ์") + ") ระบบปรับเป็นยอดเต็ม " + totals.subtotal + "฿ แล้ว");
+          return false;
+        }
+        ha.appliedPromo.discount = Number(d.discount || 0);
+        return true;
+      })
+      .catch(function () { return true; });
+  }
+
+  function applyLockedQrToDom(imgSrc, amountStr, accountName) {
+    var qrImg = document.getElementById("shopQrImg");
+    var qrFb = document.getElementById("shopQrFallback");
+    if (!qrImg || !imgSrc) return;
+
+    qrImg.setAttribute("data-ks-locked-qr", "1");
+    qrImg.src = imgSrc;
+    qrImg.classList.remove("hidden");
+    if (qrFb) qrFb.classList.add("hidden");
+
+    var badge = document.getElementById("ksLockedQrBadge");
+    if (!badge && qrImg.parentElement) {
+      badge = document.createElement("div");
+      badge.id = "ksLockedQrBadge";
+      badge.style.cssText = "margin-top:6px;padding:6px 10px;border-radius:10px;background:#EEF3EC;border:1px solid #C5D6C0;color:#2F472C;font-family:Prompt,sans-serif;font-weight:700;font-size:11px;text-align:center;";
+      qrImg.parentElement.insertBefore(badge, qrImg.nextSibling);
+    }
+    if (badge) {
+      badge.textContent = "🔒 ล็อคยอดโอนสุทธิ " + amountStr + " บาทแล้ว (สแกนได้ทุกธนาคาร)";
+    }
+    var accEl = document.getElementById("txtBankAccountName");
+    if (accEl && accountName && !accEl.textContent.trim()) {
+      accEl.textContent = accountName;
+    }
   }
 
   function syncLockedPromptPayQr(forceRefresh) {
-    if (!isStep2Visible()) return;
-    var step2 = document.getElementById("coStep2");
-    var qrImg = document.getElementById("shopQrImg");
-    var ctx = readVerifiedCartContext();
-    if (!Number.isFinite(ctx.subTotal) || ctx.subTotal <= 0) return;
+    try {
+      var coView = document.getElementById("viewCheckout");
+      var step2 = document.getElementById("coStep2");
+      var onStep2 = Boolean(coView && !coView.classList.contains("hidden") && step2 && !step2.classList.contains("hidden"));
+      if (!onStep2 && !forceRefresh) return;
 
-    var key = ctx.subTotal.toFixed(2) + "|" + ctx.promoCode + "|" + ctx.lid + "|" + ctx.bid;
-    var alreadyApplied = Boolean(
-      qrImg &&
-      qrImg.getAttribute("data-ks-locked-qr") === "1" &&
-      liveState.lockedQrDataUrl &&
-      qrImg.src === liveState.lockedQrDataUrl &&
-      liveState.lastQrKey === key
-    );
-    if (!forceRefresh && alreadyApplied) return;
+      var totals = computeCartTotals();
+      if (!totals.net || totals.net <= 0) return;
+      var amtStr = Number(totals.net).toFixed(2);
 
-    // ถ้ามีภาพล็อคยอดเดิมสำหรับคีย์เดียวกันแต่โดนหน้าเว็บเขียนทับกลับเป็น ./qr.jpg ให้เขียนกลับทันที!
-    if (!forceRefresh && liveState.lastQrKey === key && liveState.lockedQrDataUrl && liveState.lockedQrAmount) {
-      applyLockedQrToDom(liveState.lockedQrDataUrl, liveState.lockedQrAmount, liveState.lockedQrPayload, liveState.lockedQrAccount);
-      return;
-    }
+      var s2Amt = document.getElementById("s2PayAmount");
+      if (s2Amt) s2Amt.textContent = amtStr + " ฿";
 
-    liveState.lastQrKey = key;
-    var mySeq = ++liveState.qrReqSeq;
-    showQrLoadingUi(true, "⏳ กำลังตรวจสอบยอดและสร้าง QR ล็อคยอด...");
+      if (!forceRefresh && liveState.lastQrKey === amtStr && liveState.lockedQrDataUrl) {
+        applyLockedQrToDom(liveState.lockedQrDataUrl, amtStr, liveState.lockedQrAccount);
+        return;
+      }
 
-    function buildLockedQrForNet(verifiedNet) {
-      if (mySeq !== liveState.qrReqSeq) return;
-      var netStr = Number(verifiedNet || 0).toFixed(2);
-      var amtEl = document.getElementById("s2PayAmount");
-      if (amtEl) amtEl.textContent = netStr + " ฿";
-      var s1Net = document.getElementById("s1NetTotal");
-      if (s1Net) s1Net.textContent = netStr + " บาท";
+      liveState.lastQrKey = amtStr;
+      var mySeq = ++liveState.qrReqSeq;
 
-      fetch(API_BASE + "/v7/promptpay-qr?amount=" + encodeURIComponent(netStr))
+      fetch(API_BASE + "/v7/promptpay-qr?amount=" + encodeURIComponent(amtStr))
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (mySeq !== liveState.qrReqSeq) return;
-          if (!d || !d.ok || !d.payload) {
-            showQrLoadingUi(false);
-            var badge = document.getElementById("ksV852LockedAmtTag");
-            if (badge) {
-              badge.style.background = "#FDF2F2";
-              badge.style.color = "#991B1B";
-              badge.style.border = "1.5px solid #F5C6C6";
-              badge.textContent = "⚠️ ยังไม่ได้ตั้งค่ารหัส QR ในหลังบ้าน — กรุณาโอนตรงยอด " + netStr + " บาท";
-            }
-            return;
-          }
-          var acct = d.accountName || (document.getElementById("txtBankAccountName") && document.getElementById("txtBankAccountName").textContent) || "Kingstickerline_sofast";
-          renderBrandedLockedQrPng(d.payload, d.amount || netStr, acct).then(function (pngDataUrl) {
+          if (!d || !d.ok || !d.payload) return;
+          var finalAmt = String(d.amount || amtStr);
+          var accName = String(d.accountName || (document.getElementById("txtBankAccountName") && document.getElementById("txtBankAccountName").textContent) || "Kingstickerline_sofast");
+          liveState.lockedQrPayload = d.payload;
+          liveState.lockedQrAmount = finalAmt;
+          liveState.lockedQrAccount = accName;
+
+          return renderBrandedLockedQrPng(d.payload, finalAmt, accName).then(function (pngUrl) {
             if (mySeq !== liveState.qrReqSeq) return;
-            var finalUrl = pngDataUrl || d.qrImgUrl;
-            applyLockedQrToDom(finalUrl, d.amount || netStr, d.payload, acct);
+            var bestSrc = pngUrl || d.qrImgUrl || "";
+            if (bestSrc) {
+              liveState.lockedQrDataUrl = bestSrc;
+              applyLockedQrToDom(bestSrc, finalAmt, accName);
+            }
           });
         })
-        .catch(function () {
-          if (mySeq === liveState.qrReqSeq) showQrLoadingUi(false);
-        });
-    }
-
-    if (ctx.promoCode) {
-      var pUrl = API_BASE + "/promo/check?code=" + encodeURIComponent(ctx.promoCode) +
-        (ctx.lid ? ("&lineId=" + encodeURIComponent(ctx.lid)) : "") +
-        (ctx.bid ? ("&buyerId=" + encodeURIComponent(ctx.bid)) : "");
-      fetch(pUrl)
-        .then(function (r) { return r.json(); })
-        .then(function (pr) {
-          if (mySeq !== liveState.qrReqSeq) return;
-          if (pr && pr.ok && Number(pr.discount) > 0) {
-            showPromoWarnBanner(step2, "");
-            var disc = Math.min(ctx.subTotal, Number(pr.discount || 0));
-            if (ctx.ha && ctx.ha.appliedPromo) ctx.ha.appliedPromo.discount = disc;
-            buildLockedQrForNet(Math.max(0, ctx.subTotal - disc));
-          } else {
-            if (ctx.ha) ctx.ha.appliedPromo = null;
-            var bar = document.getElementById("coPromoAppliedBar");
-            if (bar) bar.classList.add("hidden");
-            if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (_) {}
-            showPromoWarnBanner(step2, "โค้ด " + ctx.promoCode + " ใช้ไม่ได้ (" + ((pr && pr.error) || "ไม่ตรงเงื่อนไข") + ") — ระบบปรับกลับเป็นยอดเต็ม " + ctx.subTotal.toFixed(2) + " บาทและล็อค QR ให้แล้วครับ");
-            buildLockedQrForNet(ctx.subTotal);
-          }
-        })
-        .catch(function () {
-          if (mySeq !== liveState.qrReqSeq) return;
-          showPromoWarnBanner(step2, "");
-          buildLockedQrForNet(ctx.subTotal);
-        });
-    } else {
-      showPromoWarnBanner(step2, "");
-      buildLockedQrForNet(ctx.subTotal);
-    }
+        .catch(function () {});
+    } catch (_) {}
   }
 
-  // ครอบปุ่ม "บันทึกรูป QR" ให้ดาวน์โหลดภาพ QR ที่ล็อคยอดแล้วเสมอ (ห้ามเซฟ ./qr.jpg เดิม!)
   function installCheckoutAndQrHooks() {
-    ["goCheckoutStep", "proceedToPaymentStep", "openCheckoutView"].forEach(function (fnName) {
-      var orig = window[fnName];
-      if (typeof orig === "function" && !orig.__ksV852Wrapped) {
-        var wrapped = function () {
-          var res = orig.apply(this, arguments);
-          setTimeout(function () { syncLockedPromptPayQr(true); }, 30);
-          setTimeout(function () { syncLockedPromptPayQr(false); }, 350);
-          return res;
-        };
-        wrapped.__ksV852Wrapped = true;
-        window[fnName] = wrapped;
-      }
-    });
+    if (typeof window.proceedToPaymentStep === "function" && !window.__KS_V854_PROCEED_WRAPPED__) {
+      window.__KS_V854_PROCEED_WRAPPED__ = true;
+      var origProceed = window.proceedToPaymentStep;
+      window.proceedToPaymentStep = function () {
+        var args = arguments;
+        verifyPromoBeforeCheckout().then(function () {
+          origProceed.apply(window, args);
+          setTimeout(function () { syncLockedPromptPayQr(true); }, 80);
+        });
+      };
+    }
 
-    // กัน applySiteContentToDom เขียนทับรูป QR ล็อคยอดตอนโหลดข้อมูลหลังบ้านเสร็จทีหลัง
-    if (typeof window.applySiteContentToDom === "function" && !window.applySiteContentToDom.__ksV852Wrapped) {
-      var origApply = window.applySiteContentToDom;
-      var wrappedApply = function () {
-        var res = origApply.apply(this, arguments);
-        if (isStep2Visible() && liveState.lockedQrDataUrl && liveState.lockedQrAmount) {
-          applyLockedQrToDom(liveState.lockedQrDataUrl, liveState.lockedQrAmount, liveState.lockedQrPayload, liveState.lockedQrAccount);
+    if (typeof window.goCheckoutStep === "function" && !window.__KS_V854_GOSTEP_WRAPPED__) {
+      window.__KS_V854_GOSTEP_WRAPPED__ = true;
+      var origGoStep = window.goCheckoutStep;
+      window.goCheckoutStep = function (step) {
+        var res = origGoStep.apply(this, arguments);
+        if (Number(step) === 2) {
+          verifyPromoBeforeCheckout().then(function () { syncLockedPromptPayQr(true); });
         }
         return res;
       };
-      wrappedApply.__ksV852Wrapped = true;
-      window.applySiteContentToDom = wrappedApply;
     }
 
-    // แทนที่ downloadShopQr ให้เซฟรูป QR ล็อคยอดสุทธิจริงลงเครื่องลูกค้า
-    window.downloadShopQr = function () {
-      var qrImg = document.getElementById("shopQrImg");
-      var src = (liveState.lockedQrDataUrl) || (qrImg && qrImg.src) || "";
-      if (!src) return notifyUser("กำลังเตรียมรูป QR กรุณารอสักครู่ครับ");
-      var fname = "PromptPay_Lock_" + (liveState.lockedQrAmount || "QR").replace(/[^0-9.]/g, "") + "THB.png";
+    if (typeof window.applySiteContentToDom === "function" && !window.__KS_V854_CMS_WRAPPED__) {
+      window.__KS_V854_CMS_WRAPPED__ = true;
+      var origCms = window.applySiteContentToDom;
+      window.applySiteContentToDom = function () {
+        var res = origCms.apply(this, arguments);
+        if (liveState.lockedQrDataUrl) {
+          var step2 = document.getElementById("coStep2");
+          if (step2 && !step2.classList.contains("hidden")) {
+            applyLockedQrToDom(liveState.lockedQrDataUrl, liveState.lockedQrAmount, liveState.lockedQrAccount);
+          }
+        }
+        return res;
+      };
+    }
 
-      if (src.indexOf("data:image/") === 0) {
+    window.downloadShopQr = function () {
+      var src = liveState.lockedQrDataUrl || (document.getElementById("shopQrImg") && document.getElementById("shopQrImg").src) || "./qr.jpg";
+      var fname = "Kingsticker-QR-" + (liveState.lockedQrAmount || "payment") + "-THB.png";
+      try {
         var a = document.createElement("a");
         a.href = src;
         a.download = fname;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        notifyUser("✅ บันทึกรูป QR ล็อคยอด " + (liveState.lockedQrAmount || "") + " บาทแล้ว!");
-        return;
-      }
-
-      fetch(src)
-        .then(function (r) { return r.blob(); })
-        .then(function (blob) {
-          var u = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = u;
-          a.download = fname;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
-          notifyUser("✅ บันทึกรูป QR ล็อคยอดแล้ว!");
-        })
-        .catch(function () {
-          if (typeof window.openImageZoom === "function") {
-            window.openImageZoom(src, "กดค้างที่รูปเพื่อบันทึกรูป QR ล็อคยอด " + (liveState.lockedQrAmount || "") + " บาท");
-          }
-          notifyUser("แตะค้างที่รูป QR เพื่อบันทึกลงอัลบั้มได้เลยครับ");
-        });
-    };
-
-    window.copyPayAmount = function () {
-      var amt = liveState.lockedQrAmount || String((document.getElementById("s2PayAmount") || {}).textContent || "").replace(/[^\d.]/g, "");
-      if (typeof window.copyTextSafe === "function") {
-        window.copyTextSafe(amt, "✅ คัดลอกยอดโอนสุทธิ " + amt + " บาทแล้ว!");
+        notifyUser(liveState.lockedQrAmount ? ("💾 บันทึกรูป QR ล็อคยอด " + liveState.lockedQrAmount + "฿ แล้ว!") : "💾 บันทึกรูป QR แล้ว!");
+      } catch (_) {
+        if (typeof window.openImageZoom === "function") {
+          window.openImageZoom(src, "กดค้างที่รูปเพื่อบันทึก QR ล็อคยอดลงเครื่อง");
+        }
       }
     };
   }
 
   // --------------------------------------------------------------------------
-  // 4. ระบบติดตามสถานะ & ประวัติการสั่งซื้อ + รูปหลักฐานส่งของ + วิธีรับในแอป LINE
+  // SECTION 4: Order Tracking & History + Delivery Proof + LINE Gift Guide
   // --------------------------------------------------------------------------
   function readSavedOrderHistory() {
     try {
@@ -5077,7 +5266,7 @@
   window.openTrackOrderModal = openTrackOrderModal;
 
   // --------------------------------------------------------------------------
-  // 5. สถานะเปิด/ปรับปรุง/ปิดร้าน + ซิงก์ตารางเรทเหรียญสดจาก Worker
+  // SECTION 5: Shop Status Overlay & Live Coin Pricing Sync
   // --------------------------------------------------------------------------
   function syncShopStatusAndRates() {
     fetch(API_BASE + "/v7/shop-status")
@@ -5088,7 +5277,6 @@
         liveState.statusMessage = String(d.message || "");
         if (d.newBadgeText) liveState.newBadgeLabel = String(d.newBadgeText);
 
-        // ซิงก์ตารางเรทเหรียญจากหลังบ้านเข้าหน้าเว็บทันที
         var lp = getHostPricing();
         if (lp && d.pricing && typeof d.pricing === "object") {
           [50, 70, 85, 100, 120, 130, 150].forEach(function (c) {
@@ -5124,8 +5312,32 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. กล่องสุ่มล็อค LINE ID 100% + OCR หน้าวงเล็บอันแรก + ปุ่ม ↑ บนสุดสินค้า
+  // SECTION 6: Lucky Box (LINE ID Locked) + OCR Helper + Back-to-Top Button
   // --------------------------------------------------------------------------
+  function showLuckyResultUi(code, disc, lineId, alreadySpun) {
+    var titleEl = document.getElementById("luckyResultTitle");
+    var descEl = document.getElementById("luckyResultDesc");
+    var codeBox = document.getElementById("luckyCodeBox");
+    var codeVal = document.getElementById("luckyCodeVal");
+    var btn = document.getElementById("luckyActionBtn");
+    if (titleEl) titleEl.textContent = alreadySpun ? ("วันนี้คุณได้ส่วนลด " + disc + " บาทแล้ว!") : ("🎉 ยินดีด้วย! ได้โค้ดลด " + disc + " บาท!");
+    if (descEl) descEl.textContent = "ล็อคสิทธิ์สำหรับ LINE ID: " + lineId + " (ใช้ได้วันนี้เท่านั้น)";
+    if (codeVal) codeVal.textContent = code;
+    if (codeBox) codeBox.classList.remove("hidden");
+    if (btn) {
+      btn.textContent = "คัดลอก & ใช้โค้ด " + code + " ในตะกร้า";
+      btn.onclick = function () {
+        var ha = getHostApp();
+        if (ha) ha.appliedPromo = { code: code, discount: Number(disc || 0) };
+        var pInp = document.getElementById("coPromoInput");
+        if (pInp) pInp.value = code;
+        if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (_) {}
+        if (typeof window.copyTextSafe === "function") window.copyTextSafe(code, "✅ ใช้โค้ด " + code + " (ลด " + disc + "฿) แล้ว!");
+        if (typeof window.closeModal === "function") window.closeModal("luckyModal");
+      };
+    }
+  }
+
   function installLuckyAntiTrollHooks() {
     window.spinLuckyBox = function () {
       var idInp = document.getElementById("luckyLineIdInput");
@@ -5167,30 +5379,6 @@
     };
   }
 
-  function showLuckyResultUi(code, disc, lineId, alreadySpun) {
-    var titleEl = document.getElementById("luckyResultTitle");
-    var descEl = document.getElementById("luckyResultDesc");
-    var codeBox = document.getElementById("luckyCodeBox");
-    var codeVal = document.getElementById("luckyCodeVal");
-    var btn = document.getElementById("luckyActionBtn");
-    if (titleEl) titleEl.textContent = alreadySpun ? ("วันนี้คุณได้ส่วนลด " + disc + " บาทแล้ว!") : ("🎉 ยินดีด้วย! ได้โค้ดลด " + disc + " บาท!");
-    if (descEl) descEl.textContent = "ล็อคสิทธิ์สำหรับ LINE ID: " + lineId + " (ใช้ได้วันนี้เท่านั้น)";
-    if (codeVal) codeVal.textContent = code;
-    if (codeBox) codeBox.classList.remove("hidden");
-    if (btn) {
-      btn.textContent = "คัดลอก & ใช้โค้ด " + code + " ในตะกร้า";
-      btn.onclick = function () {
-        var ha = getHostApp();
-        if (ha) ha.appliedPromo = { code: code, discount: Number(disc || 0) };
-        var pInp = document.getElementById("coPromoInput");
-        if (pInp) pInp.value = code;
-        if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (_) {}
-        if (typeof window.copyTextSafe === "function") window.copyTextSafe(code, "✅ ใช้โค้ด " + code + " (ลด " + disc + "฿) แล้ว!");
-        if (typeof window.closeModal === "function") window.closeModal("luckyModal");
-      };
-    }
-  }
-
   function parseOcrLinePrice(rawText) {
     var txt = String(rawText || "").replace(/\s+/g, " ").trim();
     var m1 = txt.match(/(?:[©C0O6]\s*)?(150|130|120|100|85|70|50)\s*\(\s*(?:ราว|ประมาณ|~)?\s*(\d{2,3})/);
@@ -5208,6 +5396,7 @@
 
   function ensureBackToTopButton() {
     if (!document.body || document.getElementById("ksV844BackTopBtn")) return;
+    if (!document.getElementById("secCatalog")) return;
     var btn = document.createElement("button");
     btn.id = "ksV844BackTopBtn";
     btn.type = "button";
@@ -5225,7 +5414,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 7. ดัก POST /order (แนบไฟล์ครบไม่ซ้ำ + เก็บประวัติออเดอร์) และ GET /promo/check
+  // SECTION 7: Fetch Interceptor (/order attachments + order history + /promo/check)
   // --------------------------------------------------------------------------
   function dataUrlToBlobClient(dataUrl) {
     try {
@@ -5275,8 +5464,8 @@
   }
 
   function installFetchInterceptor() {
-    if (typeof window.fetch !== "function" || window.__KS_V852_FETCH_HOOKED__) return;
-    window.__KS_V852_FETCH_HOOKED__ = true;
+    if (typeof window.fetch !== "function" || window.__KS_V854_FETCH_HOOKED__) return;
+    window.__KS_V854_FETCH_HOOKED__ = true;
     var origFetch = window.fetch;
     window.fetch = function (input, init) {
       var u = typeof input === "string" ? input : (input && input.url ? String(input.url) : "");
@@ -5312,54 +5501,68 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. Boot & Observer
+  // SECTION 8: Safe Boot (Isolated try/catch per module — Never Crashes Page)
   // --------------------------------------------------------------------------
-  function bootV852() {
-    installGlobalLineImgRecovery();
-    installFetchInterceptor();
-    installCheckoutAndQrHooks();
-    installLuckyAntiTrollHooks();
-    ensureBackToTopButton();
-    injectTrackButtonsOnStorefront();
-    updateBackToTopVisibility();
-    syncShopStatusAndRates();
+  function safeRun(fn) {
+    try { fn(); } catch (_) {}
+  }
 
-    window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
-    window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
+  function bootV854() {
+    var isStorefrontPage = Boolean(document.getElementById("viewStorefront") || document.getElementById("secCatalog"));
+    safeRun(installGlobalLineImgRecovery);
+    safeRun(installUniversalPreviewHooks);
+    safeRun(installFetchInterceptor);
+    safeRun(installCheckoutAndQrHooks);
+    safeRun(installLuckyAntiTrollHooks);
 
-    if (typeof MutationObserver !== "undefined" && document.body) {
-      var tm = null;
-      var mo = new MutationObserver(function () {
-        if (tm) return;
-        tm = setTimeout(function () {
-          tm = null;
-          syncLockedPromptPayQr(false);
-          injectTrackButtonsOnStorefront();
-          updateBackToTopVisibility();
-        }, 120);
-      });
-      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+    if (isStorefrontPage) {
+      safeRun(ensureBackToTopButton);
+      safeRun(injectTrackButtonsOnStorefront);
+      safeRun(updateBackToTopVisibility);
+      safeRun(syncShopStatusAndRates);
+
+      window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+      window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
+
+      if (typeof MutationObserver !== "undefined" && document.body) {
+        var tm = null;
+        var mo = new MutationObserver(function () {
+          if (tm) return;
+          tm = setTimeout(function () {
+            tm = null;
+            safeRun(function () { syncLockedPromptPayQr(false); });
+            safeRun(injectTrackButtonsOnStorefront);
+            safeRun(updateBackToTopVisibility);
+          }, 150);
+        });
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+      }
     }
   }
 
-  window.__KS_V852_UTILS__ = {
+  var exportedUtils = {
     getHostApp: getHostApp,
     parseOcrLinePrice: parseOcrLinePrice,
     normalizeLineIdClient: normalizeLineIdClient,
     isValidLineIdClient: isValidLineIdClient,
     syncLockedPromptPayQr: syncLockedPromptPayQr,
     renderBrandedLockedQrPng: renderBrandedLockedQrPng,
+    verifyPromoBeforeCheckout: verifyPromoBeforeCheckout,
+    openUniversalPreviewModal: openUniversalPreviewModal,
     openTrackOrderModal: openTrackOrderModal,
     scrollToCatalogTop: scrollToCatalogTop
   };
+  window.__KS_V854_UTILS__ = exportedUtils;
+  window.__KS_V853_UTILS__ = exportedUtils;
+  window.__KS_V852_UTILS__ = exportedUtils;
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootV852);
+    document.addEventListener("DOMContentLoaded", bootV854);
   } else {
-    bootV852();
+    bootV854();
   }
 })();
 </script>
-<!-- KS_PATCH_V852_BODY_END -->
+<!-- KS_PATCH_V854_BODY_END -->
 </body>
 </html>
