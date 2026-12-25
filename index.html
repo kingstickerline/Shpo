@@ -301,12 +301,30 @@
 </script>
 <!-- KS_V842_HEAD_END -->
 
-<!-- KS_PATCH_V859_HEAD_START -->
-<script id="ksPatchV859Head">
+<!-- KS_PATCH_V892_HEAD_START -->
+<script id="ksPatchV892Head">
 (function () {
   "use strict";
-  if (window.__KS_V859_HEAD_LOADED__) return;
-  window.__KS_V859_HEAD_LOADED__ = true;
+  if (window.__KS_V892_HEAD_LOADED__) return;
+  window.__KS_V892_HEAD_LOADED__ = true;
+
+  // Strict 1:1 logo anti-distortion CSS covering all header layouts
+  try {
+    var st = document.createElement("style");
+    st.id = "ksV892LogoFixCss";
+    st.textContent =
+      "#shopLogoImg, header img[id*='logo' i], header img[alt*='logo' i], header img[alt*='โลโก้'], header img[src*='logo' i] {" +
+      "  width: 44px !important; height: 44px !important;" +
+      "  min-width: 44px !important; min-height: 44px !important;" +
+      "  max-width: 44px !important; max-height: 44px !important;" +
+      "  aspect-ratio: 1 / 1 !important;" +
+      "  object-fit: cover !important; object-position: center !important;" +
+      "  flex-shrink: 0 !important; flex-grow: 0 !important;" +
+      "  border-radius: 14px !important;" +
+      "}" +
+      "#shopLogoFallback { width: 44px !important; height: 44px !important; min-width: 44px !important; aspect-ratio: 1 / 1 !important; flex-shrink: 0 !important; }";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LOGO_CANDS = ["./logo.jpg", "./logo.png", "./logo.jfif", "./logo.jpeg", "./logo.webp", "./images/logo.jpg", "./images/logo.png"];
@@ -374,7 +392,7 @@
       }
       imgEl.onerror = null;
       imgEl.src = PLACEHOLDER_PRODUCT;
-    } catch (_) {
+    } catch (e) {
       if (imgEl) { imgEl.onerror = null; imgEl.src = PLACEHOLDER_PRODUCT; }
     }
   };
@@ -384,7 +402,7 @@
       if (imgEl && imgEl.naturalWidth > 0 && imgEl.naturalWidth <= 2 && imgEl.naturalHeight <= 2) {
         window.onProductImgError(imgEl);
       }
-    } catch (_) {}
+    } catch (e) {}
   };
 
   window.onShopLogoError = function (imgEl) {
@@ -399,7 +417,7 @@
       imgEl.classList.add("hidden");
       var fb = document.getElementById("shopLogoFallback");
       if (fb) fb.classList.remove("hidden");
-    } catch (_) {}
+    } catch (e) {}
   };
 
   window.onShopQrError = function (imgEl) {
@@ -415,11 +433,11 @@
       imgEl.classList.add("hidden");
       var fb = document.getElementById("shopQrFallback");
       if (fb) fb.classList.remove("hidden");
-    } catch (_) {}
+    } catch (e) {}
   };
 })();
 </script>
-<!-- KS_PATCH_V859_HEAD_END -->
+<!-- KS_PATCH_V892_HEAD_END -->
 </head>
 <body class="min-h-screen">
 
@@ -4390,17 +4408,18 @@
 </script>
 <!-- KS_V842_BODY_END -->
 
-<!-- KS_PATCH_V859_BODY_START -->
-<script id="ksPatchV859Body">
+<!-- KS_PATCH_V892_BODY_START -->
+<script id="ksPatchV892Body">
 (function () {
   "use strict";
-  if (window.__KS_V859_PATCH_LOADED__) return;
-  window.__KS_V859_PATCH_LOADED__ = true;
+  if (window.__KS_V892_PATCH_LOADED__) return;
+  window.__KS_V892_PATCH_LOADED__ = true;
 
   var API_BASE = String(window.KS_API_BASE || window.API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
   var LUCKY_LS_KEY = "ks_v841_lucky_record";
   var DEVICE_LS_KEY = "ks_v830_device_id";
   var ORDERS_LS_KEY = "ks_v852_my_orders";
+  var POPUP_SS_KEY = "ks_v891_popup_seen";
 
   var qrLibPromise = null;
   var trackPollTimer = null;
@@ -4409,6 +4428,7 @@
     status: "open",
     statusMessage: "",
     newBadgeLabel: "ใหม่จริง! ✨",
+    cms: {},
     lockedQrDataUrl: "",
     lockedQrAmount: "",
     lockedQrPayload: "",
@@ -4417,21 +4437,14 @@
     qrReqSeq: 0
   };
 
-  // --------------------------------------------------------------------------
-  // SECTION 1: Host App Accessors & Safe Utilities
-  // --------------------------------------------------------------------------
   function getHostApp() {
-    try {
-      if (typeof app !== "undefined" && app && typeof app === "object") return app;
-    } catch (_) {}
+    try { if (typeof app !== "undefined" && app && typeof app === "object") return app; } catch (e) {}
     if (window.app && typeof window.app === "object") return window.app;
     return null;
   }
 
   function getHostPricing() {
-    try {
-      if (typeof LIVE_PRICING !== "undefined" && LIVE_PRICING) return LIVE_PRICING;
-    } catch (_) {}
+    try { if (typeof LIVE_PRICING !== "undefined" && LIVE_PRICING) return LIVE_PRICING; } catch (e) {}
     return window.LIVE_PRICING || null;
   }
 
@@ -4441,17 +4454,12 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function safeLsGet(key) {
-    try { return window.localStorage.getItem(key); } catch (_) { return null; }
-  }
-
-  function safeLsSet(key, val) {
-    try { window.localStorage.setItem(key, val); } catch (_) {}
-  }
+  function safeLsGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function safeLsSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
 
   function notifyUser(msg) {
     if (typeof window.showToast === "function") {
-      try { window.showToast(msg); return; } catch (_) {}
+      try { window.showToast(msg); return; } catch (e) {}
     }
     var el = document.getElementById("toast");
     if (el) {
@@ -4472,12 +4480,8 @@
   }
 
   function getThaiDateStrClient() {
-    try {
-      var d = new Date(Date.now() + 7 * 3600 * 1000);
-      return d.toISOString().slice(0, 10);
-    } catch (_) {
-      return new Date().toISOString().slice(0, 10);
-    }
+    try { return new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
   }
 
   function getDeviceIdClient() {
@@ -4493,16 +4497,14 @@
       if (!raw) return null;
       var rec = JSON.parse(raw);
       if (rec && rec.day === getThaiDateStrClient() && rec.code) return rec;
-    } catch (_) {}
+    } catch (e) {}
     return null;
   }
 
-  function saveLocalLuckyLock(rec) {
-    try { safeLsSet(LUCKY_LS_KEY, JSON.stringify(rec)); } catch (_) {}
-  }
+  function saveLocalLuckyLock(rec) { try { safeLsSet(LUCKY_LS_KEY, JSON.stringify(rec)); } catch (e) {} }
 
   function hasAnyOpenOverlay() {
-    var ids = ["previewModal", "ksV859PreviewModal", "cartBackdrop", "rateModal", "stampModal", "luckyModal", "chatModal", "imageZoomModal", "ksV840ShopClosedOverlay", "ksV852TrackModal"];
+    var ids = ["previewModal", "ksV871PreviewModal", "cartBackdrop", "rateModal", "stampModal", "luckyModal", "chatModal", "imageZoomModal", "ksV840ShopClosedOverlay", "ksV852TrackModal", "ksV891PopupModal"];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (el && !el.classList.contains("hidden") && el.style.display !== "none") return true;
@@ -4512,12 +4514,40 @@
     return false;
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 2A: Global LINE CDN Image Recovery via /v7/img-proxy
-  // --------------------------------------------------------------------------
+  // Enforce clean 1:1 non-squished logo and wrapper inside any <header>
+  function enforceShopLogoNotDistorted() {
+    try {
+      var logos = [];
+      var byId = document.getElementById("shopLogoImg");
+      if (byId) logos.push(byId);
+      document.querySelectorAll("header img").forEach(function (img) {
+        if (logos.indexOf(img) === -1) {
+          var s = String(img.getAttribute("src") || "") + " " + String(img.getAttribute("alt") || "") + " " + String(img.id || "");
+          if (/logo|โลโก้|king/i.test(s) || (img.clientWidth > 0 && img.clientWidth <= 72)) logos.push(img);
+        }
+      });
+      logos.forEach(function (logo) {
+        logo.style.width = "44px";
+        logo.style.height = "44px";
+        logo.style.minWidth = "44px";
+        logo.style.minHeight = "44px";
+        logo.style.maxWidth = "44px";
+        logo.style.maxHeight = "44px";
+        logo.style.aspectRatio = "1 / 1";
+        logo.style.objectFit = "cover";
+        logo.style.objectPosition = "center";
+        logo.style.flexShrink = "0";
+        logo.style.flexGrow = "0";
+        if (logo.parentElement && logo.parentElement.tagName !== "HEADER") {
+          logo.parentElement.style.flexShrink = "0";
+        }
+      });
+    } catch (e) {}
+  }
+
   function installGlobalLineImgRecovery() {
-    if (window.__KS_V859_IMG_RECOVERY__) return;
-    window.__KS_V859_IMG_RECOVERY__ = true;
+    if (window.__KS_V892_IMG_RECOVERY__) return;
+    window.__KS_V892_IMG_RECOVERY__ = true;
     document.addEventListener("error", function (ev) {
       var el = ev && ev.target;
       if (!el || el.tagName !== "IMG") return;
@@ -4532,9 +4562,6 @@
     }, true);
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 2B: Universal 3-Mode Product Preview Modal (Sticker / Emoji / Theme)
-  // --------------------------------------------------------------------------
   var pvState = { item: null, audio: null, reqId: 0 };
 
   function fixBrokenStickerPreviewUrl(u) {
@@ -4550,10 +4577,10 @@
     var bodyEl = document.getElementById("pvBody");
     if (modal && bodyEl) return { modal: modal, bodyEl: bodyEl, isFallback: false };
 
-    modal = document.getElementById("ksV859PreviewModal");
+    modal = document.getElementById("ksV871PreviewModal");
     if (!modal && document.body) {
       modal = document.createElement("div");
-      modal.id = "ksV859PreviewModal";
+      modal.id = "ksV871PreviewModal";
       modal.className = "hidden";
       modal.style.cssText = "position:fixed;inset:0;z-index:99985;background:rgba(0,0,0,0.65);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:10px;";
       modal.innerHTML =
@@ -4573,32 +4600,23 @@
       document.getElementById("ksPvCloseFb").onclick = function () { window.closePreviewModal(); };
       document.getElementById("ksPvAddFb").onclick = function () { window.addPreviewItemToCart(); };
     }
-    return {
-      modal: modal,
-      bodyEl: document.getElementById("ksPvBodyFb"),
-      isFallback: true
-    };
+    return { modal: modal, bodyEl: document.getElementById("ksPvBodyFb"), isFallback: true };
   }
 
   function stopPvAudio() {
     try {
-      if (pvState.audio) {
-        pvState.audio.pause();
-        pvState.audio.currentTime = 0;
-        pvState.audio = null;
-      }
-    } catch (_) {}
+      if (pvState.audio) { pvState.audio.pause(); pvState.audio.currentTime = 0; pvState.audio = null; }
+    } catch (e) {}
   }
 
   function playPvSound(soundUrl) {
     stopPvAudio();
     if (!soundUrl) return;
     try {
-      var proxied = API_BASE + "/media-proxy?url=" + encodeURIComponent(soundUrl);
-      var au = new Audio(proxied);
+      var au = new Audio(API_BASE + "/media-proxy?url=" + encodeURIComponent(soundUrl));
       pvState.audio = au;
       au.play().catch(function () {});
-    } catch (_) {}
+    } catch (e) {}
   }
 
   function normPreviewCat(item) {
@@ -4671,9 +4689,7 @@
     }
 
     var soundBtn = document.getElementById("ksPvSoundBtn");
-    if (soundBtn) {
-      soundBtn.onclick = function () { if (stageSoundUrl) playPvSound(stageSoundUrl); };
-    }
+    if (soundBtn) soundBtn.onclick = function () { if (stageSoundUrl) playPvSound(stageSoundUrl); };
     var grid = document.getElementById("ksPvGrid");
     if (grid) {
       grid.addEventListener("click", function (ev) {
@@ -4744,8 +4760,7 @@
     if (ha) ha.previewItem = item;
 
     var dom = ensurePreviewModalDom();
-    var modal = dom.modal;
-    var bodyEl = dom.bodyEl;
+    var modal = dom.modal, bodyEl = dom.bodyEl;
     if (!modal || !bodyEl) return;
 
     var catKey = normPreviewCat(item);
@@ -4784,8 +4799,7 @@
 
     var myReq = ++pvState.reqId;
     var detailUrl = API_BASE + "/line-product-detail?cat=" + encodeURIComponent(catKey) +
-      "&id=" + encodeURIComponent(pid) +
-      "&productId=" + encodeURIComponent(pid) +
+      "&id=" + encodeURIComponent(pid) + "&productId=" + encodeURIComponent(pid) +
       (item.lineUrl ? ("&url=" + encodeURIComponent(item.lineUrl)) : "") +
       (imgHint && imgHint.indexOf("http") === 0 ? ("&img=" + encodeURIComponent(imgHint)) : "") +
       (forceRefresh ? "&refresh=1" : "");
@@ -4806,13 +4820,8 @@
         else if (d && Array.isArray(d.previews) && d.previews.length) imgList = d.previews;
         else if (stList.length) imgList = stList.map(function (x) { return x.staticUrl || x.url || x.imgUrl || ""; }).filter(Boolean);
 
-        if (catKey === "theme" && imgList.length) {
-          renderThemePreview(bodyEl, imgList, name);
-          return;
-        }
-        if (stList.length && renderStickerOrEmojiPreview(bodyEl, catKey, stList, Boolean(d && d.hasAnimation), Boolean(d && d.hasSound))) {
-          return;
-        }
+        if (catKey === "theme" && imgList.length) { renderThemePreview(bodyEl, imgList, name); return; }
+        if (stList.length && renderStickerOrEmojiPreview(bodyEl, catKey, stList, Boolean(d && d.hasAnimation), Boolean(d && d.hasSound))) return;
         if (imgList.length) {
           var mapped = imgList.map(function (u, i) { return { id: String(i + 1), staticUrl: u, animationUrl: "", soundUrl: "" }; });
           if (renderStickerOrEmojiPreview(bodyEl, catKey, mapped, false, false)) return;
@@ -4849,15 +4858,13 @@
     window.openProductPreview = window.openPreviewModal;
     window.openPreviewByList = function (listKey, idx) {
       var ha = getHostApp();
-      if (ha && Array.isArray(ha[listKey]) && ha[listKey][idx]) {
-        openUniversalPreviewModal(ha[listKey][idx], false);
-      }
+      if (ha && Array.isArray(ha[listKey]) && ha[listKey][idx]) openUniversalPreviewModal(ha[listKey][idx], false);
     };
     window.closePreviewModal = function () {
       stopPvAudio();
       var modal = document.getElementById("previewModal");
       if (modal) modal.classList.add("hidden");
-      var fbModal = document.getElementById("ksV859PreviewModal");
+      var fbModal = document.getElementById("ksV871PreviewModal");
       if (fbModal) { fbModal.classList.add("hidden"); fbModal.style.display = "none"; }
       updateBackToTopVisibility();
     };
@@ -4869,32 +4876,18 @@
     };
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 3: Locked PromptPay QR PNG Generator + Strict Promo Check + Save QR
-  // --------------------------------------------------------------------------
   function ensureQrLibLoaded() {
-    if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      return Promise.resolve(window.QRCode);
-    }
+    if (window.QRCode && typeof window.QRCode.toCanvas === "function") return Promise.resolve(window.QRCode);
     if (qrLibPromise) return qrLibPromise;
     qrLibPromise = new Promise(function (resolve) {
-      var urls = [
-        "https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js",
-        "https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"
-      ];
+      var urls = ["https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js", "https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"];
       var idx = 0;
       function tryNext() {
-        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-          return resolve(window.QRCode);
-        }
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") return resolve(window.QRCode);
         if (idx >= urls.length) return resolve(null);
         var sc = document.createElement("script");
-        sc.src = urls[idx++];
-        sc.async = true;
-        sc.onload = function () {
-          if (window.QRCode && typeof window.QRCode.toCanvas === "function") resolve(window.QRCode);
-          else tryNext();
-        };
+        sc.src = urls[idx++]; sc.async = true;
+        sc.onload = function () { if (window.QRCode && typeof window.QRCode.toCanvas === "function") resolve(window.QRCode); else tryNext(); };
         sc.onerror = tryNext;
         (document.head || document.documentElement).appendChild(sc);
       }
@@ -4910,76 +4903,40 @@
       return new Promise(function (resolve) {
         try {
           var qrCanvas = document.createElement("canvas");
-          QRLib.toCanvas(qrCanvas, String(payload), {
-            width: 340,
-            margin: 2,
-            errorCorrectionLevel: "M",
-            color: { dark: "#111827", light: "#FFFFFF" }
-          }, function (err) {
+          QRLib.toCanvas(qrCanvas, String(payload), { width: 340, margin: 2, errorCorrectionLevel: "M", color: { dark: "#111827", light: "#FFFFFF" } }, function (err) {
             if (err) return resolve("");
             try {
-              var W = 420, H = 530;
-              var c = document.createElement("canvas");
-              c.width = W;
-              c.height = H;
+              var W = 420, H = 530, c = document.createElement("canvas");
+              c.width = W; c.height = H;
               var ctx = c.getContext("2d");
-
-              ctx.fillStyle = "#FFFFFF";
-              ctx.fillRect(0, 0, W, H);
-
+              ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
               var grad = ctx.createLinearGradient(0, 0, W, 0);
-              grad.addColorStop(0, "#103A5C");
-              grad.addColorStop(1, "#1D5B8C");
-              ctx.fillStyle = grad;
-              ctx.fillRect(0, 0, W, 76);
-
-              ctx.fillStyle = "#FEF08A";
-              ctx.font = "bold 20px Prompt, sans-serif";
-              ctx.textAlign = "center";
+              grad.addColorStop(0, "#103A5C"); grad.addColorStop(1, "#1D5B8C");
+              ctx.fillStyle = grad; ctx.fillRect(0, 0, W, 76);
+              ctx.fillStyle = "#FEF08A"; ctx.font = "bold 20px Prompt, sans-serif"; ctx.textAlign = "center";
               ctx.fillText("THAI QR PAYMENT • ล็อคยอดสุทธิ", W / 2, 34);
-
-              ctx.fillStyle = "#FFFFFF";
-              ctx.font = "bold 22px Prompt, sans-serif";
+              ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 22px Prompt, sans-serif";
               ctx.fillText("ยอดโอน " + String(amountText || "0.00") + " บาท", W / 2, 63);
-
               ctx.drawImage(qrCanvas, (W - 340) / 2, 92, 340, 340);
-
-              ctx.fillStyle = "#EEF3EC";
-              ctx.fillRect(24, 444, W - 48, 68);
-              ctx.strokeStyle = "#C5D6C0";
-              ctx.lineWidth = 2;
-              ctx.strokeRect(24, 444, W - 48, 68);
-
-              ctx.fillStyle = "#2F472C";
-              ctx.font = "bold 16px Prompt, sans-serif";
+              ctx.fillStyle = "#EEF3EC"; ctx.fillRect(24, 444, W - 48, 68);
+              ctx.strokeStyle = "#C5D6C0"; ctx.lineWidth = 2; ctx.strokeRect(24, 444, W - 48, 68);
+              ctx.fillStyle = "#2F472C"; ctx.font = "bold 16px Prompt, sans-serif";
               ctx.fillText(String(accountName || "Kingstickerline_sofast"), W / 2, 473);
-              ctx.fillStyle = "#526E4D";
-              ctx.font = "13px Sarabun, sans-serif";
+              ctx.fillStyle = "#526E4D"; ctx.font = "13px Sarabun, sans-serif";
               ctx.fillText("สแกนได้ทุกธนาคาร • ยอดโอนล็อคอัตโนมัติไม่ต้องกรอกเอง", W / 2, 497);
-
               resolve(c.toDataURL("image/png"));
-            } catch (_) {
-              resolve("");
-            }
+            } catch (e) { resolve(""); }
           });
-        } catch (_) {
-          resolve("");
-        }
+        } catch (e) { resolve(""); }
       });
     });
   }
 
   function computeCartTotals() {
-    var ha = getHostApp();
-    var sub = 0;
-    var disc = 0;
+    var ha = getHostApp(), sub = 0, disc = 0;
     if (ha && Array.isArray(ha.cart) && ha.cart.length > 0) {
-      for (var i = 0; i < ha.cart.length; i++) {
-        sub += Number((ha.cart[i] && (ha.cart[i].p || ha.cart[i].price)) || 0);
-      }
-      if (ha.appliedPromo && Number(ha.appliedPromo.discount) > 0) {
-        disc = Math.min(sub, Number(ha.appliedPromo.discount || 0));
-      }
+      for (var i = 0; i < ha.cart.length; i++) sub += Number((ha.cart[i] && (ha.cart[i].p || ha.cart[i].price)) || 0);
+      if (ha.appliedPromo && Number(ha.appliedPromo.discount) > 0) disc = Math.min(sub, Number(ha.appliedPromo.discount || 0));
       return { subtotal: sub, discount: disc, net: Math.max(0, sub - disc) };
     }
     var payEl = document.getElementById("s2PayAmount") || document.getElementById("s1NetTotal");
@@ -4991,185 +4948,129 @@
   function verifyPromoBeforeCheckout() {
     var ha = getHostApp();
     if (!ha || !ha.appliedPromo || !ha.appliedPromo.code) return Promise.resolve(true);
-
     var totals = computeCartTotals();
     var code = String(ha.appliedPromo.code || "").trim().toUpperCase();
-    var coIdEl = document.getElementById("coLineId");
-    var byIdEl = document.getElementById("coBuyerId");
+    var coIdEl = document.getElementById("coLineId"), byIdEl = document.getElementById("coBuyerId");
     var lid = normalizeLineIdClient((coIdEl && coIdEl.value) || "");
     var bid = normalizeLineIdClient((byIdEl && byIdEl.value) || "");
-
-    var url = API_BASE + "/promo/check?code=" + encodeURIComponent(code) +
-      "&subtotal=" + encodeURIComponent(totals.subtotal) +
-      (lid ? ("&lineId=" + encodeURIComponent(lid)) : "") +
-      (bid ? ("&buyerId=" + encodeURIComponent(bid)) : "");
-
-    return fetch(url)
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d || !d.ok || Number(d.discount || 0) <= 0) {
-          ha.appliedPromo = null;
-          var bar1 = document.getElementById("coPromoAppliedBar");
-          var bar2 = document.getElementById("cartPromoRow");
-          if (bar1) bar1.classList.add("hidden");
-          if (bar2) bar2.classList.add("hidden");
-          if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (_) {}
-          if (typeof window.renderCheckoutStep1 === "function") try { window.renderCheckoutStep1(); } catch (_) {}
-          if (typeof window.renderCheckoutStep2 === "function") try { window.renderCheckoutStep2(); } catch (_) {}
-          var s2Amt = document.getElementById("s2PayAmount");
-          if (s2Amt) s2Amt.textContent = totals.subtotal.toFixed(2) + " ฿";
-          var s1Amt = document.getElementById("s1NetTotal");
-          if (s1Amt) s1Amt.textContent = totals.subtotal.toFixed(2) + " บาท";
-          notifyUser("⚠️ โค้ด " + code + " ไม่ผ่านเงื่อนไข (" + ((d && d.error) || "ไอดีไม่ตรง/หมดสิทธิ์") + ") ระบบปรับเป็นยอดเต็ม " + totals.subtotal + "฿ แล้ว");
-          return false;
-        }
-        ha.appliedPromo.discount = Number(d.discount || 0);
-        return true;
-      })
-      .catch(function () { return true; });
+    var url = API_BASE + "/promo/check?code=" + encodeURIComponent(code) + "&subtotal=" + encodeURIComponent(totals.subtotal) +
+      (lid ? ("&lineId=" + encodeURIComponent(lid)) : "") + (bid ? ("&buyerId=" + encodeURIComponent(bid)) : "");
+    return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || Number(d.discount || 0) <= 0) {
+        ha.appliedPromo = null;
+        var bar1 = document.getElementById("coPromoAppliedBar"), bar2 = document.getElementById("cartPromoRow");
+        if (bar1) bar1.classList.add("hidden");
+        if (bar2) bar2.classList.add("hidden");
+        if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (e) {}
+        if (typeof window.renderCheckoutStep1 === "function") try { window.renderCheckoutStep1(); } catch (e) {}
+        if (typeof window.renderCheckoutStep2 === "function") try { window.renderCheckoutStep2(); } catch (e) {}
+        var s2Amt = document.getElementById("s2PayAmount"), s1Amt = document.getElementById("s1NetTotal");
+        if (s2Amt) s2Amt.textContent = totals.subtotal.toFixed(2) + " ฿";
+        if (s1Amt) s1Amt.textContent = totals.subtotal.toFixed(2) + " บาท";
+        notifyUser("⚠️ โค้ด " + code + " ไม่ผ่านเงื่อนไข (" + ((d && d.error) || "ไอดีไม่ตรง/หมดสิทธิ์") + ") ระบบปรับเป็นยอดเต็ม " + totals.subtotal + "฿ แล้ว");
+        return false;
+      }
+      ha.appliedPromo.discount = Number(d.discount || 0);
+      return true;
+    }).catch(function () { return true; });
   }
 
   function applyLockedQrToDom(imgSrc, amountStr, accountName) {
-    var qrImg = document.getElementById("shopQrImg");
-    var qrFb = document.getElementById("shopQrFallback");
+    var qrImg = document.getElementById("shopQrImg"), qrFb = document.getElementById("shopQrFallback");
     if (!qrImg || !imgSrc) return;
-
     qrImg.setAttribute("data-ks-locked-qr", "1");
-    qrImg.src = imgSrc;
-    qrImg.classList.remove("hidden");
+    qrImg.src = imgSrc; qrImg.classList.remove("hidden");
     if (qrFb) qrFb.classList.add("hidden");
-
     var badge = document.getElementById("ksLockedQrBadge");
     if (!badge && qrImg.parentElement) {
-      badge = document.createElement("div");
-      badge.id = "ksLockedQrBadge";
+      badge = document.createElement("div"); badge.id = "ksLockedQrBadge";
       badge.style.cssText = "margin-top:6px;padding:6px 10px;border-radius:10px;background:#EEF3EC;border:1px solid #C5D6C0;color:#2F472C;font-family:Prompt,sans-serif;font-weight:700;font-size:11px;text-align:center;";
       qrImg.parentElement.insertBefore(badge, qrImg.nextSibling);
     }
-    if (badge) {
-      badge.textContent = "🔒 ล็อคยอดโอนสุทธิ " + amountStr + " บาทแล้ว (สแกนได้ทุกธนาคาร)";
-    }
+    if (badge) badge.textContent = "🔒 ล็อคยอดโอนสุทธิ " + amountStr + " บาทแล้ว (สแกนได้ทุกธนาคาร)";
     var accEl = document.getElementById("txtBankAccountName");
-    if (accEl && accountName && !accEl.textContent.trim()) {
-      accEl.textContent = accountName;
-    }
+    if (accEl && accountName && !accEl.textContent.trim()) accEl.textContent = accountName;
   }
 
   function syncLockedPromptPayQr(forceRefresh) {
     try {
-      var coView = document.getElementById("viewCheckout");
-      var step2 = document.getElementById("coStep2");
+      var coView = document.getElementById("viewCheckout"), step2 = document.getElementById("coStep2");
       var onStep2 = Boolean(coView && !coView.classList.contains("hidden") && step2 && !step2.classList.contains("hidden"));
       if (!onStep2 && !forceRefresh) return;
-
       var totals = computeCartTotals();
       if (!totals.net || totals.net <= 0) return;
       var amtStr = Number(totals.net).toFixed(2);
-
       var s2Amt = document.getElementById("s2PayAmount");
       if (s2Amt) s2Amt.textContent = amtStr + " ฿";
-
       if (!forceRefresh && liveState.lastQrKey === amtStr && liveState.lockedQrDataUrl) {
-        applyLockedQrToDom(liveState.lockedQrDataUrl, amtStr, liveState.lockedQrAccount);
-        return;
+        applyLockedQrToDom(liveState.lockedQrDataUrl, amtStr, liveState.lockedQrAccount); return;
       }
-
       liveState.lastQrKey = amtStr;
       var mySeq = ++liveState.qrReqSeq;
-
       fetch(API_BASE + "/v7/promptpay-qr?amount=" + encodeURIComponent(amtStr))
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (mySeq !== liveState.qrReqSeq) return;
-          if (!d || !d.ok || !d.payload) return;
+          if (mySeq !== liveState.qrReqSeq || !d || !d.ok || !d.payload) return;
           var finalAmt = String(d.amount || amtStr);
           var accName = String(d.accountName || (document.getElementById("txtBankAccountName") && document.getElementById("txtBankAccountName").textContent) || "Kingstickerline_sofast");
-          liveState.lockedQrPayload = d.payload;
-          liveState.lockedQrAmount = finalAmt;
-          liveState.lockedQrAccount = accName;
-
+          liveState.lockedQrPayload = d.payload; liveState.lockedQrAmount = finalAmt; liveState.lockedQrAccount = accName;
           return renderBrandedLockedQrPng(d.payload, finalAmt, accName).then(function (pngUrl) {
             if (mySeq !== liveState.qrReqSeq) return;
             var bestSrc = pngUrl || d.qrImgUrl || "";
-            if (bestSrc) {
-              liveState.lockedQrDataUrl = bestSrc;
-              applyLockedQrToDom(bestSrc, finalAmt, accName);
-            }
+            if (bestSrc) { liveState.lockedQrDataUrl = bestSrc; applyLockedQrToDom(bestSrc, finalAmt, accName); }
           });
-        })
-        .catch(function () {});
-    } catch (_) {}
+        }).catch(function () {});
+    } catch (e) {}
   }
 
   function installCheckoutAndQrHooks() {
-    if (typeof window.proceedToPaymentStep === "function" && !window.__KS_V859_PROCEED_WRAPPED__) {
-      window.__KS_V859_PROCEED_WRAPPED__ = true;
+    if (typeof window.proceedToPaymentStep === "function" && !window.__KS_V892_PROCEED_WRAPPED__) {
+      window.__KS_V892_PROCEED_WRAPPED__ = true;
       var origProceed = window.proceedToPaymentStep;
       window.proceedToPaymentStep = function () {
         var args = arguments;
-        verifyPromoBeforeCheckout().then(function () {
-          origProceed.apply(window, args);
-          setTimeout(function () { syncLockedPromptPayQr(true); }, 80);
-        });
+        verifyPromoBeforeCheckout().then(function () { origProceed.apply(window, args); setTimeout(function () { syncLockedPromptPayQr(true); }, 80); });
       };
     }
-
-    if (typeof window.goCheckoutStep === "function" && !window.__KS_V859_GOSTEP_WRAPPED__) {
-      window.__KS_V859_GOSTEP_WRAPPED__ = true;
+    if (typeof window.goCheckoutStep === "function" && !window.__KS_V892_GOSTEP_WRAPPED__) {
+      window.__KS_V892_GOSTEP_WRAPPED__ = true;
       var origGoStep = window.goCheckoutStep;
       window.goCheckoutStep = function (step) {
         var res = origGoStep.apply(this, arguments);
-        if (Number(step) === 2) {
-          verifyPromoBeforeCheckout().then(function () { syncLockedPromptPayQr(true); });
-        }
+        if (Number(step) === 2) verifyPromoBeforeCheckout().then(function () { syncLockedPromptPayQr(true); });
         return res;
       };
     }
-
-    if (typeof window.applySiteContentToDom === "function" && !window.__KS_V859_CMS_WRAPPED__) {
-      window.__KS_V859_CMS_WRAPPED__ = true;
+    if (typeof window.applySiteContentToDom === "function" && !window.__KS_V892_CMS_WRAPPED__) {
+      window.__KS_V892_CMS_WRAPPED__ = true;
       var origCms = window.applySiteContentToDom;
       window.applySiteContentToDom = function () {
         var res = origCms.apply(this, arguments);
+        enforceShopLogoNotDistorted();
+        renameOfficialCreatorTabs();
         if (liveState.lockedQrDataUrl) {
           var step2 = document.getElementById("coStep2");
-          if (step2 && !step2.classList.contains("hidden")) {
-            applyLockedQrToDom(liveState.lockedQrDataUrl, liveState.lockedQrAmount, liveState.lockedQrAccount);
-          }
+          if (step2 && !step2.classList.contains("hidden")) applyLockedQrToDom(liveState.lockedQrDataUrl, liveState.lockedQrAmount, liveState.lockedQrAccount);
         }
         return res;
       };
     }
-
     window.downloadShopQr = function () {
       var src = liveState.lockedQrDataUrl || (document.getElementById("shopQrImg") && document.getElementById("shopQrImg").src) || "./qr.jpg";
       var fname = "Kingsticker-QR-" + (liveState.lockedQrAmount || "payment") + "-THB.png";
       try {
-        var a = document.createElement("a");
-        a.href = src;
-        a.download = fname;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        var a = document.createElement("a"); a.href = src; a.download = fname;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         notifyUser(liveState.lockedQrAmount ? ("💾 บันทึกรูป QR ล็อคยอด " + liveState.lockedQrAmount + "฿ แล้ว!") : "💾 บันทึกรูป QR แล้ว!");
-      } catch (_) {
-        if (typeof window.openImageZoom === "function") {
-          window.openImageZoom(src, "กดค้างที่รูปเพื่อบันทึก QR ล็อคยอดลงเครื่อง");
-        }
+      } catch (e) {
+        if (typeof window.openImageZoom === "function") window.openImageZoom(src, "กดค้างที่รูปเพื่อบันทึก QR ล็อคยอดลงเครื่อง");
       }
     };
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 4: Order Tracking & History + Delivery Proof + LINE Gift Guide
-  // --------------------------------------------------------------------------
   function readSavedOrderHistory() {
-    try {
-      var arr = JSON.parse(safeLsGet(ORDERS_LS_KEY) || "[]");
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) { return []; }
+    try { var arr = JSON.parse(safeLsGet(ORDERS_LS_KEY) || "[]"); return Array.isArray(arr) ? arr : []; } catch (e) { return []; }
   }
-
   function rememberPlacedOrder(orderId, lineId) {
     var oid = String(orderId || "").trim().replace(/^#+/, "").toUpperCase();
     if (!oid) return;
@@ -5182,10 +5083,7 @@
     if (!document.body) return null;
     var modal = document.getElementById("ksV852TrackModal");
     if (modal) return modal;
-
-    modal = document.createElement("div");
-    modal.id = "ksV852TrackModal";
-    modal.className = "hidden";
+    modal = document.createElement("div"); modal.id = "ksV852TrackModal"; modal.className = "hidden";
     modal.style.cssText = "position:fixed;inset:0;z-index:99980;background:rgba(0,0,0,0.62);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:10px;";
     modal.innerHTML =
       '<div style="width:100%;max-width:460px;max-height:88vh;background:#FFFDF9;border:1.5px solid #D5BC94;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,0.35);">' +
@@ -5193,21 +5091,16 @@
           '<div><div style="font-family:Prompt,sans-serif;font-weight:800;font-size:15px;">📦 ติดตามสถานะ &amp; ประวัติสั่งซื้อ</div><div style="font-size:11px;opacity:0.9;">เช็กสถานะจัดส่ง ดูรูปหลักฐาน และวิธีรับของขวัญในแอป LINE</div></div>' +
           '<button type="button" id="ksTrackCloseBtn" style="width:32px;height:32px;border-radius:999px;border:none;background:rgba(255,255,255,0.2);color:#FFFDF9;font-weight:800;cursor:pointer;">✕</button>' +
         '</div>' +
-        '<div style="padding:12px 14px;border-bottom:1px solid #E3D8C6;background:#FAF6EE;">' +
-          '<div style="display:flex;gap:6px;">' +
-            '<input id="ksTrackSearchIn" type="text" placeholder="ใส่เลขออเดอร์ (เช่น KS938158) หรือ LINE ID..." style="flex:1;border:1px solid #DFD3C1;border-radius:12px;padding:9px 11px;font-size:12.5px;background:#fff;outline:none;" />' +
-            '<button type="button" id="ksTrackSearchBtn" style="border:none;border-radius:12px;padding:9px 14px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">ค้นหา</button>' +
-          '</div>' +
-        '</div>' +
+        '<div style="padding:12px 14px;border-bottom:1px solid #E3D8C6;background:#FAF6EE;"><div style="display:flex;gap:6px;">' +
+          '<input id="ksTrackSearchIn" type="text" placeholder="ใส่เลขออเดอร์ (เช่น KS938158) หรือ LINE ID..." style="flex:1;border:1px solid #DFD3C1;border-radius:12px;padding:9px 11px;font-size:12.5px;background:#fff;outline:none;" />' +
+          '<button type="button" id="ksTrackSearchBtn" style="border:none;border-radius:12px;padding:9px 14px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">ค้นหา</button>' +
+        '</div></div>' +
         '<div id="ksTrackBody" style="padding:12px 14px;overflow-y:auto;flex:1;background:#F6F1E9;"></div>' +
         '<div style="padding:10px 14px;border-top:1px solid #E3D8C6;background:#FFFDF9;display:flex;gap:8px;">' +
           '<button type="button" id="ksTrackRefreshBtn" style="flex:1;border:1px solid #C5D6C0;border-radius:12px;padding:9px;background:#EEF3EC;color:#2F472C;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer;">🔄 รีเฟรชสถานะล่าสุด</button>' +
-        '</div>' +
-      '</div>';
-
+        '</div></div>';
     modal.addEventListener("click", function (e) { if (e.target === modal) closeTrackOrderModal(); });
     document.body.appendChild(modal);
-
     document.getElementById("ksTrackCloseBtn").addEventListener("click", closeTrackOrderModal);
     document.getElementById("ksTrackSearchBtn").addEventListener("click", function () { runOrderTrackQuery(true); });
     document.getElementById("ksTrackRefreshBtn").addEventListener("click", function () { runOrderTrackQuery(false); });
@@ -5218,129 +5111,99 @@
   function closeTrackOrderModal() {
     var modal = document.getElementById("ksV852TrackModal");
     if (modal) { modal.classList.add("hidden"); modal.style.display = "none"; }
-    clearInterval(trackPollTimer);
-    trackPollTimer = null;
-    updateBackToTopVisibility();
+    clearInterval(trackPollTimer); trackPollTimer = null; updateBackToTopVisibility();
   }
 
   function renderOrderTrackCardHtml(o) {
     var isDone = o.status === "done";
-    var badgeBg = isDone ? "#EEF3EC" : "#FEF3C7";
-    var badgeCol = isDone ? "#2F472C" : "#92400E";
+    var badgeBg = isDone ? "#EEF3EC" : "#FEF3C7", badgeCol = isDone ? "#2F472C" : "#92400E";
     var badgeTxt = isDone ? "✅ จัดส่งสำเร็จแล้ว" : "⏳ กำลังตรวจสอบและจัดส่ง (1–3 นาที)";
     var itemsHtml = (Array.isArray(o.items) ? o.items : []).map(function (it, i) {
       return '<div style="font-size:11.5px;color:#563E2E;">' + (i + 1) + ". " + escHtml(it.name) + " (" + Number(it.c || 50) + " เหรียญ) = <b>" + Number(it.p || 0) + "฿</b></div>";
     }).join("");
-
     var proofHtml = "";
     if (isDone) {
-      var guideHtml = (Array.isArray(o.receiveGuide) ? o.receiveGuide : [
+      var cmsGuide = liveState.cms && liveState.cms.receiveGuideText ? String(liveState.cms.receiveGuideText).split(/\r?\n/).filter(Boolean) : null;
+      var guideArr = (Array.isArray(o.receiveGuide) && o.receiveGuide.length) ? o.receiveGuide : (cmsGuide && cmsGuide.length ? cmsGuide : [
         "1. เปิดแอป LINE ของบัญชีผู้รับของขวัญ",
         "2. แตะแจ้งเตือนของขวัญจาก LINE หรือไปที่ ตั้งค่า (⚙️) → สติกเกอร์ / อิโมจิ / ธีม → กล่องของขวัญ",
         "3. แตะรายการที่ได้รับแล้วกดปุ่ม 'ดาวน์โหลด' ใช้งานได้ถาวรตลอดชีพทันที"
-      ]).map(function (step) { return '<div>' + escHtml(step) + '</div>'; }).join("");
-
+      ]);
+      var guideHtml = guideArr.map(function (step) { return '<div>' + escHtml(step) + '</div>'; }).join("");
       proofHtml =
         '<div style="margin-top:8px;padding:10px;border-radius:14px;background:#EEF3EC;border:1.5px solid #C5D6C0;">' +
           '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:12px;color:#2F472C;margin-bottom:6px;">🎉 ร้านจัดส่งของขวัญให้ผู้รับเรียบร้อยแล้ว!</div>' +
-          (o.proofImgUrl
-            ? ('<div style="margin-bottom:8px;text-align:center;"><img src="' + escHtml(o.proofImgUrl) + '" alt="หลักฐานจัดส่ง" onclick="if(typeof openImageZoom===\'function\')openImageZoom(this.src,\'รูปหลักฐานจัดส่ง #' + escHtml(o.id) + '\')" style="max-height:220px;max-width:100%;border-radius:12px;border:1px solid #C5D6C0;background:#fff;cursor:pointer;display:inline-block;" /><div style="font-size:10.5px;color:#526E4D;margin-top:3px;">แตะที่รูปเพื่อขยายดูหลักฐานการจัดส่ง</div></div>')
-            : '') +
+          (o.proofImgUrl ? ('<div style="margin-bottom:8px;text-align:center;"><img src="' + escHtml(o.proofImgUrl) + '" alt="หลักฐานจัดส่ง" data-proof-oid="' + escHtml(o.id) + '" class="ks-proof-zoom-img" style="max-height:220px;max-width:100%;border-radius:12px;border:1px solid #C5D6C0;background:#fff;cursor:pointer;display:inline-block;" /><div style="font-size:10.5px;color:#526E4D;margin-top:3px;">แตะที่รูปเพื่อขยายดูหลักฐานการจัดส่ง</div></div>') : '') +
           '<div style="background:#FFFDF9;border:1px solid #C5D6C0;border-radius:11px;padding:8px 10px;font-size:11px;color:#382B22;line-height:1.55;">' +
-            '<div style="font-family:Prompt,sans-serif;font-weight:800;color:#6B4F3B;margin-bottom:3px;">🎁 วิธีรับสินค้าในแอป LINE:</div>' +
-            guideHtml +
-          '</div>' +
-        '</div>';
+            '<div style="font-family:Prompt,sans-serif;font-weight:800;color:#6B4F3B;margin-bottom:3px;">🎁 วิธีรับสินค้าในแอป LINE:</div>' + guideHtml + '</div></div>';
     }
-
-    return (
-      '<div style="background:#FFFDF9;border:1px solid #E3D8C6;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(56,43,34,0.05);">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">' +
-          '<span style="font-family:Prompt,sans-serif;font-weight:800;font-size:13.5px;color:#382B22;">ออเดอร์ #' + escHtml(o.id) + '</span>' +
-          '<span style="font-family:Prompt,sans-serif;font-weight:700;font-size:10.5px;padding:3px 9px;border-radius:999px;background:' + badgeBg + ';color:' + badgeCol + ';">' + badgeTxt + '</span>' +
-        '</div>' +
-        '<div style="font-size:12px;color:#382B22;margin-bottom:5px;">' + (o.isGiftOrder ? '🎁 ส่งให้เพื่อน: ' : '👤 ผู้รับ: ') + '<b>' + escHtml(o.recipient || "-") + '</b></div>' +
-        (itemsHtml ? ('<div style="padding:6px 8px;border-radius:10px;background:#FAF6EE;margin-bottom:6px;">' + itemsHtml + '</div>') : '') +
-        '<div style="display:flex;justify-content:space-between;font-size:12px;font-family:Prompt,sans-serif;font-weight:700;color:#B44B28;">' +
-          '<span>ยอดสุทธิ</span><span>' + Number(o.verifiedNet || 0) + ' บาท</span>' +
-        '</div>' +
-        proofHtml +
-      '</div>'
-    );
+    return '<div style="background:#FFFDF9;border:1px solid #E3D8C6;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(56,43,34,0.05);">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">' +
+        '<span style="font-family:Prompt,sans-serif;font-weight:800;font-size:13.5px;color:#382B22;">ออเดอร์ #' + escHtml(o.id) + '</span>' +
+        '<span style="font-family:Prompt,sans-serif;font-weight:700;font-size:10.5px;padding:3px 9px;border-radius:999px;background:' + badgeBg + ';color:' + badgeCol + ';">' + badgeTxt + '</span>' +
+      '</div>' +
+      '<div style="font-size:12px;color:#382B22;margin-bottom:5px;">' + (o.isGiftOrder ? '🎁 ส่งให้เพื่อน: ' : '👤 ผู้รับ: ') + '<b>' + escHtml(o.recipient || "-") + '</b></div>' +
+      (itemsHtml ? ('<div style="padding:6px 8px;border-radius:10px;background:#FAF6EE;margin-bottom:6px;">' + itemsHtml + '</div>') : '') +
+      '<div style="display:flex;justify-content:space-between;font-size:12px;font-family:Prompt,sans-serif;font-weight:700;color:#B44B28;"><span>ยอดสุทธิ</span><span>' + Number(o.verifiedNet || 0) + ' บาท</span></div>' +
+      proofHtml + '</div>';
   }
 
   function runOrderTrackQuery(showLoading) {
-    var body = document.getElementById("ksTrackBody");
-    var inp = document.getElementById("ksTrackSearchIn");
+    var body = document.getElementById("ksTrackBody"), inp = document.getElementById("ksTrackSearchIn");
     if (!body) return;
     var q = String((inp && inp.value) || "").trim();
     if (showLoading) body.innerHTML = '<div style="text-align:center;padding:24px;font-size:12.5px;color:#6B4F3B;font-family:Prompt,sans-serif;font-weight:700;">⏳ กำลังดึงสถานะออเดอร์ล่าสุด...</div>';
-
-    var saved = readSavedOrderHistory();
-    var savedIds = saved.map(function (x) { return x.id; }).filter(Boolean);
+    var saved = readSavedOrderHistory(), savedIds = saved.map(function (x) { return x.id; }).filter(Boolean);
     var url = "";
-    var isSingleOrderId = /^#?KS[A-Z0-9\-]{4,14}$/i.test(q);
-    if (isSingleOrderId) {
-      url = API_BASE + "/v7/order-track?id=" + encodeURIComponent(q.replace(/^#+/, "").toUpperCase());
-    } else if (q) {
-      url = API_BASE + "/v7/order-history?lineId=" + encodeURIComponent(normalizeLineIdClient(q)) + (savedIds.length ? ("&ids=" + encodeURIComponent(savedIds.join(","))) : "");
-    } else if (savedIds.length) {
-      url = API_BASE + "/v7/order-history?ids=" + encodeURIComponent(savedIds.join(","));
-    } else {
-      body.innerHTML = '<div style="text-align:center;padding:26px 14px;font-size:12.5px;color:#7B6B5D;">ยังไม่มีประวัติการสั่งซื้อในเครื่องนี้<br/>พิมพ์ <b>เลขออเดอร์ (#KS...)</b> หรือ <b>LINE ID</b> ด้านบนเพื่อตรวจสอบได้เลยครับ</div>';
-      return;
-    }
-
-    fetch(url)
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var list = [];
-        if (d && d.ok && d.order) list = [d.order];
-        else if (d && d.ok && Array.isArray(d.items)) list = d.items;
-        if (!list.length) {
-          body.innerHTML = '<div style="text-align:center;padding:22px 12px;font-size:12.5px;color:#B44B28;">ไม่พบออเดอร์ที่ค้นหา กรุณาตรวจเลขออเดอร์หรือ LINE ID อีกครั้งครับ</div>';
-          return;
-        }
-        body.innerHTML = list.map(renderOrderTrackCardHtml).join("");
-      })
-      .catch(function () {
-        body.innerHTML = '<div style="text-align:center;padding:22px;font-size:12px;color:#B44B28;">เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณากดรีเฟรชอีกครั้งครับ</div>';
+    if (/^#?KS[A-Z0-9\-]{4,14}$/i.test(q)) url = API_BASE + "/v7/order-track?id=" + encodeURIComponent(q.replace(/^#+/, "").toUpperCase());
+    else if (q) url = API_BASE + "/v7/order-history?lineId=" + encodeURIComponent(normalizeLineIdClient(q)) + (savedIds.length ? ("&ids=" + encodeURIComponent(savedIds.join(","))) : "");
+    else if (savedIds.length) url = API_BASE + "/v7/order-history?ids=" + encodeURIComponent(savedIds.join(","));
+    else { body.innerHTML = '<div style="text-align:center;padding:26px 14px;font-size:12.5px;color:#7B6B5D;">ยังไม่มีประวัติการสั่งซื้อในเครื่องนี้<br/>พิมพ์ <b>เลขออเดอร์ (#KS...)</b> หรือ <b>LINE ID</b> ด้านบนเพื่อตรวจสอบได้เลยครับ</div>'; return; }
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var list = (d && d.ok && d.order) ? [d.order] : ((d && d.ok && Array.isArray(d.items)) ? d.items : []);
+      if (!list.length) { body.innerHTML = '<div style="text-align:center;padding:22px 12px;font-size:12.5px;color:#B44B28;">ไม่พบออเดอร์ที่ค้นหา กรุณาตรวจเลขออเดอร์หรือ LINE ID อีกครั้งครับ</div>'; return; }
+      body.innerHTML = list.map(renderOrderTrackCardHtml).join("");
+      body.querySelectorAll(".ks-proof-zoom-img").forEach(function (img) {
+        img.addEventListener("click", function () {
+          if (typeof window.openImageZoom === "function") window.openImageZoom(img.src, "รูปหลักฐานจัดส่ง #" + (img.getAttribute("data-proof-oid") || ""));
+        });
       });
+    }).catch(function () {
+      body.innerHTML = '<div style="text-align:center;padding:22px;font-size:12px;color:#B44B28;">เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณากดรีเฟรชอีกครั้งครับ</div>';
+    });
   }
 
   function openTrackOrderModal(presetQuery) {
-    var modal = ensureTrackOrderModal();
-    if (!modal) return;
+    var modal = ensureTrackOrderModal(); if (!modal) return;
     var inp = document.getElementById("ksTrackSearchIn");
     if (inp && presetQuery) inp.value = String(presetQuery);
-    modal.classList.remove("hidden");
-    modal.style.display = "flex";
+    modal.classList.remove("hidden"); modal.style.display = "flex";
     runOrderTrackQuery(true);
-    clearInterval(trackPollTimer);
-    trackPollTimer = setInterval(function () { runOrderTrackQuery(false); }, 12000);
+    clearInterval(trackPollTimer); trackPollTimer = setInterval(function () { runOrderTrackQuery(false); }, 12000);
     updateBackToTopVisibility();
   }
 
   function injectTrackButtonsOnStorefront() {
-    var header = document.querySelector("#viewStorefront header");
+    if (liveState.cms && liveState.cms.trackOrderEnabled === false) {
+      var oldBtn = document.getElementById("ksHeaderTrackBtn");
+      if (oldBtn) oldBtn.style.display = "none";
+      return;
+    }
+    var header = document.querySelector("#viewStorefront header") || document.querySelector("header");
     if (header && !document.getElementById("ksHeaderTrackBtn")) {
-      var btnGroup = header.querySelector("div.flex.items-center.gap-1\\.5, div.flex.items-center.shrink-0") || header.lastElementChild;
+      var btnGroup = header.querySelector("div.flex.items-center.shrink-0") || header.lastElementChild;
       if (btnGroup) {
-        var b = document.createElement("button");
-        b.id = "ksHeaderTrackBtn";
-        b.type = "button";
-        b.className = "muji-card font-head text-[11px] font-bold px-2.5 py-1.5 text-[#382B22] inline-flex items-center gap-1 cursor-pointer";
+        var b = document.createElement("button"); b.id = "ksHeaderTrackBtn"; b.type = "button";
+        b.className = "muji-card font-head text-[11px] font-bold px-2.5 py-1.5 text-[#382B22] inline-flex items-center gap-1 cursor-pointer shrink-0";
         b.innerHTML = '<span>📦 สถานะ</span>';
         b.addEventListener("click", function () { openTrackOrderModal(""); });
         btnGroup.insertBefore(b, btnGroup.firstChild);
       }
     }
-
     var step3 = document.getElementById("coStep3");
     if (step3 && !document.getElementById("ksStep3TrackBtn")) {
       var s3Card = step3.querySelector(".muji-card") || step3;
-      var wrap = document.createElement("div");
-      wrap.style.cssText = "margin-top:10px;";
+      var wrap = document.createElement("div"); wrap.style.cssText = "margin-top:10px;";
       wrap.innerHTML = '<button id="ksStep3TrackBtn" type="button" style="width:100%;border:1.5px solid #3E5C3A;border-radius:14px;padding:11px;background:#EEF3EC;color:#2F472C;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer;">📦 ติดตามสถานะ / ดูรูปหลักฐานส่งของ &amp; วิธีรับใน LINE</button>';
       s3Card.appendChild(wrap);
       document.getElementById("ksStep3TrackBtn").addEventListener("click", function () {
@@ -5349,42 +5212,101 @@
       });
     }
   }
-
   window.openTrackOrderModal = openTrackOrderModal;
 
-  // --------------------------------------------------------------------------
-  // SECTION 5: Shop Status Overlay & Live Coin Pricing Sync
-  // --------------------------------------------------------------------------
+  function applyCmsFromWorker(d) {
+    if (!d || typeof d !== "object") return;
+    liveState.cms = d;
+    try {
+      if (d.logoUrl) {
+        var logo = document.getElementById("shopLogoImg");
+        if (logo && logo.src !== d.logoUrl) {
+          logo.src = d.logoUrl;
+          logo.classList.remove("hidden");
+          var fb = document.getElementById("shopLogoFallback");
+          if (fb) fb.classList.add("hidden");
+        }
+      }
+      enforceShopLogoNotDistorted();
+
+      var annBar = document.getElementById("ksV891AnnBar");
+      if (d.announcementEnabled !== false && d.announcement && String(d.announcement).trim()) {
+        if (!annBar && document.body) {
+          annBar = document.createElement("div");
+          annBar.id = "ksV891AnnBar";
+          annBar.style.cssText = "width:100%;background:#563E2E;color:#FEF08A;text-align:center;padding:6px 12px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;";
+          document.body.insertBefore(annBar, document.body.firstChild);
+        }
+        if (annBar) {
+          annBar.textContent = "📣 " + String(d.announcement).trim();
+          annBar.style.display = "block";
+        }
+      } else if (annBar) {
+        annBar.style.display = "none";
+      }
+
+      if (d.themeBg && /^#[0-9a-f]{6}$/i.test(d.themeBg) && d.themeBg.toUpperCase() !== "#F6F1E9") {
+        document.body.style.backgroundColor = d.themeBg;
+      }
+
+      if (d.popupEnabled && (d.popupTitle || d.popupBody)) {
+        var seenPop = false;
+        try { seenPop = sessionStorage.getItem(POPUP_SS_KEY) === "1"; } catch (e) {}
+        if (!seenPop && !document.getElementById("ksV891PopupModal") && document.body) {
+          try { sessionStorage.setItem(POPUP_SS_KEY, "1"); } catch (e) {}
+          var pm = document.createElement("div");
+          pm.id = "ksV891PopupModal";
+          pm.style.cssText = "position:fixed;inset:0;z-index:99975;background:rgba(0,0,0,0.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;";
+          pm.innerHTML =
+            '<div style="max-width:380px;width:100%;background:#FFFDF9;border:2px solid #D5BC94;border-radius:22px;padding:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
+              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:16px;color:#382B22;margin-bottom:8px;">🔔 ' + escHtml(d.popupTitle || "ข่าวสารจากร้าน") + '</div>' +
+              '<div style="font-size:13px;color:#563E2E;line-height:1.55;white-space:pre-line;margin-bottom:14px;">' + escHtml(d.popupBody || "") + '</div>' +
+              '<button type="button" id="ksPopOkBtn" style="width:100%;border:none;border-radius:12px;padding:10px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer;">รับทราบ</button>' +
+            '</div>';
+          pm.addEventListener("click", function (ev) { if (ev.target === pm) pm.remove(); });
+          document.body.appendChild(pm);
+          document.getElementById("ksPopOkBtn").onclick = function () { pm.remove(); };
+        }
+      }
+
+      if (d.trackOrderEnabled === false) {
+        var tb = document.getElementById("ksHeaderTrackBtn");
+        if (tb) tb.style.display = "none";
+      }
+      if (d.luckyEnabled === false) {
+        var lb = document.querySelector("[onclick*='luckyModal'], [onclick*='openLucky']");
+        if (lb) lb.style.display = "none";
+      }
+      if (d.chatEnabled === false) {
+        var cb = document.querySelector("[onclick*='chatModal'], [onclick*='openChat']");
+        if (cb) cb.style.display = "none";
+      }
+    } catch (e) {}
+  }
+
   function syncShopStatusAndRates() {
-    fetch(API_BASE + "/v7/shop-status")
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d || !d.ok) return;
-        liveState.status = String(d.status || "open");
-        liveState.statusMessage = String(d.message || "");
-        if (d.newBadgeText) liveState.newBadgeLabel = String(d.newBadgeText);
-
-        var lp = getHostPricing();
-        if (lp && d.pricing && typeof d.pricing === "object") {
-          [50, 70, 85, 100, 120, 130, 150].forEach(function (c) {
-            var v = Number(d.pricing["c" + c] || 0);
-            if (v > 0 && lp.coinToPrice) lp.coinToPrice[c] = v;
-          });
-          if (Number(d.pricing.melody) > 0) lp.melodyPrice = Number(d.pricing.melody);
-          if (typeof window.renderRateRail === "function") try { window.renderRateRail(); } catch (_) {}
-        }
-
-        if (liveState.status === "maintenance" || liveState.status === "closed") {
-          showShopClosedOverlay(liveState.status, liveState.statusMessage);
-        }
-      })
-      .catch(function () {});
+    fetch(API_BASE + "/v7/shop-status").then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) return;
+      liveState.status = String(d.status || "open");
+      liveState.statusMessage = String(d.message || "");
+      if (d.newBadgeText) liveState.newBadgeLabel = String(d.newBadgeText);
+      applyCmsFromWorker(d);
+      var lp = getHostPricing();
+      if (lp && d.pricing && typeof d.pricing === "object") {
+        [50, 70, 85, 100, 120, 130, 150].forEach(function (c) {
+          var v = Number(d.pricing["c" + c] || 0);
+          if (v > 0 && lp.coinToPrice) lp.coinToPrice[c] = v;
+        });
+        if (Number(d.pricing.melody) > 0) lp.melodyPrice = Number(d.pricing.melody);
+        if (typeof window.renderRateRail === "function") try { window.renderRateRail(); } catch (e) {}
+      }
+      if (liveState.status === "maintenance" || liveState.status === "closed") showShopClosedOverlay(liveState.status, liveState.statusMessage);
+    }).catch(function () {});
   }
 
   function showShopClosedOverlay(status, msg) {
     if (!document.body || document.getElementById("ksV840ShopClosedOverlay")) return;
-    var ov = document.createElement("div");
-    ov.id = "ksV840ShopClosedOverlay";
+    var ov = document.createElement("div"); ov.id = "ksV840ShopClosedOverlay";
     ov.style.cssText = "position:fixed;inset:0;z-index:99970;background:rgba(56,43,34,0.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;";
     var isMaint = status === "maintenance";
     ov.innerHTML =
@@ -5398,14 +5320,9 @@
     document.getElementById("ksClosedTrackBtn").addEventListener("click", function () { openTrackOrderModal(""); });
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 6: Lucky Box (LINE ID Locked) + OCR Helper + Back-to-Top Button
-  // --------------------------------------------------------------------------
   function showLuckyResultUi(code, disc, lineId, alreadySpun) {
-    var titleEl = document.getElementById("luckyResultTitle");
-    var descEl = document.getElementById("luckyResultDesc");
-    var codeBox = document.getElementById("luckyCodeBox");
-    var codeVal = document.getElementById("luckyCodeVal");
+    var titleEl = document.getElementById("luckyResultTitle"), descEl = document.getElementById("luckyResultDesc");
+    var codeBox = document.getElementById("luckyCodeBox"), codeVal = document.getElementById("luckyCodeVal");
     var btn = document.getElementById("luckyActionBtn");
     if (titleEl) titleEl.textContent = alreadySpun ? ("วันนี้คุณได้ส่วนลด " + disc + " บาทแล้ว!") : ("🎉 ยินดีด้วย! ได้โค้ดลด " + disc + " บาท!");
     if (descEl) descEl.textContent = "ล็อคสิทธิ์สำหรับ LINE ID: " + lineId + " (ใช้ได้วันนี้เท่านั้น)";
@@ -5414,11 +5331,9 @@
     if (btn) {
       btn.textContent = "คัดลอก & ใช้โค้ด " + code + " ในตะกร้า";
       btn.onclick = function () {
-        var ha = getHostApp();
-        if (ha) ha.appliedPromo = { code: code, discount: Number(disc || 0) };
-        var pInp = document.getElementById("coPromoInput");
-        if (pInp) pInp.value = code;
-        if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (_) {}
+        var ha = getHostApp(); if (ha) ha.appliedPromo = { code: code, discount: Number(disc || 0) };
+        var pInp = document.getElementById("coPromoInput"); if (pInp) pInp.value = code;
+        if (typeof window.syncCartUi === "function") try { window.syncCartUi(); } catch (e) {}
         if (typeof window.copyTextSafe === "function") window.copyTextSafe(code, "✅ ใช้โค้ด " + code + " (ลด " + disc + "฿) แล้ว!");
         if (typeof window.closeModal === "function") window.closeModal("luckyModal");
       };
@@ -5430,39 +5345,19 @@
       var idInp = document.getElementById("luckyLineIdInput");
       var lineId = normalizeLineIdClient((idInp && idInp.value) || "");
       var existing = readLocalLuckyLock();
-      if (existing) {
-        showLuckyResultUi(existing.code, existing.discount, existing.lineId, true);
-        return;
-      }
-      if (!isValidLineIdClient(lineId)) {
-        notifyUser("⚠️ กรุณากรอก LINE ID จริง (ภาษาอังกฤษ/ตัวเลข 3 ตัวขึ้นไป) ก่อนเปิดกล่องครับ");
-        if (idInp) idInp.focus();
-        return;
-      }
+      if (existing) { showLuckyResultUi(existing.code, existing.discount, existing.lineId, true); return; }
+      if (!isValidLineIdClient(lineId)) { notifyUser("⚠️ กรุณากรอก LINE ID จริง (ภาษาอังกฤษ/ตัวเลข 3 ตัวขึ้นไป) ก่อนเปิดกล่องครับ"); if (idInp) idInp.focus(); return; }
       var btn = document.getElementById("luckyActionBtn");
       if (btn) { btn.disabled = true; btn.textContent = "⏳ กำลังเปิดกล่องสุ่ม..."; }
-
-      fetch(API_BASE + "/v7/lucky-spin", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lineId: lineId, deviceId: getDeviceIdClient() })
-      })
+      fetch(API_BASE + "/v7/lucky-spin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lineId: lineId, deviceId: getDeviceIdClient() }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (btn) btn.disabled = false;
-          if (!d || !d.ok || !d.code) {
-            if (btn) btn.textContent = "เปิดกล่องสุ่มส่วนลดเลย!";
-            notifyUser("⚠️ " + ((d && d.error) || "เปิดกล่องไม่สำเร็จ กรุณาลองใหม่"));
-            return;
-          }
+          if (!d || !d.ok || !d.code) { if (btn) btn.textContent = "เปิดกล่องสุ่มส่วนลดเลย!"; notifyUser("⚠️ " + ((d && d.error) || "เปิดกล่องไม่สำเร็จ กรุณาลองใหม่")); return; }
           var rec = { code: d.code, discount: Number(d.discount || 1), lineId: d.lineId || lineId, day: d.day || getThaiDateStrClient() };
           saveLocalLuckyLock(rec);
           showLuckyResultUi(rec.code, rec.discount, rec.lineId, Boolean(d.alreadySpun));
-        })
-        .catch(function () {
-          if (btn) { btn.disabled = false; btn.textContent = "เปิดกล่องสุ่มส่วนลดเลย!"; }
-          notifyUser("เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
-        });
+        }).catch(function () { if (btn) btn.disabled = false; if (btn) btn.textContent = "เปิดกล่องสุ่มส่วนลดเลย!"; notifyUser("เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"); });
     };
   }
 
@@ -5481,12 +5376,86 @@
     else window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Deep rename for แนะนำ → ทางการ and ขายดี → ครีเอเตอร์ across ALL nested <span> inside buttons & section headers
+  function renameOfficialCreatorTabs() {
+    try {
+      var root = document.getElementById("viewStorefront") || document.body;
+      if (!root) return;
+
+      var mapExact = {
+        "แนะนำสำหรับคุณ": "ทางการ",
+        "สินค้าแนะนำ": "สินค้าทางการ",
+        "สติกเกอร์แนะนำ": "สติกเกอร์ทางการ",
+        "อิโมจิแนะนำ": "อิโมจิทางการ",
+        "ธีมแนะนำ": "ธีมทางการ",
+        "แนะนำ": "ทางการ",
+        "สินค้าขายดี": "สินค้าครีเอเตอร์",
+        "สติกเกอร์ขายดี": "สติกเกอร์ครีเอเตอร์",
+        "อิโมจิขายดี": "อิโมจิครีเอเตอร์",
+        "ธีมขายดี": "ธีมครีเอเตอร์",
+        "ยอดฮิต": "ครีเอเตอร์",
+        "ยอดนิยม": "ครีเอเตอร์",
+        "ขายดี": "ครีเอเตอร์"
+      };
+
+      var mapPhrase = [
+        ["สินค้าแนะนำที่ทางร้านคัดเลือก", "สินค้าทางการ (Official) ค่ายดังแท้"],
+        ["สินค้าขายดีที่ทางร้านคัดเลือก", "สินค้าครีเอเตอร์ (Creators) ยอดฮิต"],
+        ["สินค้าแนะนำสำหรับคุณ", "สินค้าทางการ (Official) ค่ายดังแท้"],
+        ["สินค้าขายดีประจำร้าน", "สินค้าครีเอเตอร์ (Creators) ยอดฮิต"],
+        ["สินค้าแนะนำ", "สินค้าทางการ (Official)"],
+        ["สินค้าขายดี", "สินค้าครีเอเตอร์ (Creators)"],
+        ["สติกเกอร์แนะนำ", "สติกเกอร์ทางการ"],
+        ["สติกเกอร์ขายดี", "สติกเกอร์ครีเอเตอร์"],
+        ["อิโมจิแนะนำ", "อิโมจิทางการ"],
+        ["อิโมจิขายดี", "อิโมจิครีเอเตอร์"],
+        ["ธีมแนะนำ", "ธีมทางการ"],
+        ["ธีมขายดี", "ธีมครีเอเตอร์"]
+      ];
+
+      // 1) Walk ALL descendant text nodes inside buttons / tabs (handles <button><svg/><span>แนะนำ</span></button>)
+      var controls = root.querySelectorAll("button, [role='tab'], .feed-tab");
+      controls.forEach(function (ctrl) {
+        if (ctrl.closest && ctrl.closest(".product-card, [data-pid], [data-product-id]")) return;
+        var walker = document.createTreeWalker(ctrl, NodeFilter.SHOW_TEXT, null, false);
+        var nd;
+        while ((nd = walker.nextNode())) {
+          var raw = String(nd.nodeValue || "");
+          var trimmed = raw.trim();
+          if (!trimmed) continue;
+          var clean = trimmed.replace(/^[^\u0E00-\u0E7FA-Za-z0-9]+\s*/, "").replace(/\s*\(\d+\)\s*$/, "").trim();
+          if (mapExact[clean]) {
+            var leadSpace = /^\s/.test(raw) ? " " : "";
+            var trailSpace = /\s$/.test(raw) ? " " : "";
+            nd.nodeValue = leadSpace + mapExact[clean] + trailSpace;
+          }
+        }
+      });
+
+      // 2) Update section subtitle / heading lines outside product cards
+      var headings = root.querySelectorAll("h2, h3, h4, p, div, span");
+      headings.forEach(function (el) {
+        if (!el || el.children.length > 0) return;
+        if (el.closest && el.closest("button, .product-card, [data-pid], [data-product-id], #previewModal, #ksV852TrackModal")) return;
+        var txt = String(el.textContent || "").trim();
+        if (!txt || txt.length > 90) return;
+        if (mapExact[txt]) {
+          el.textContent = mapExact[txt];
+          return;
+        }
+        for (var i = 0; i < mapPhrase.length; i++) {
+          if (txt.indexOf(mapPhrase[i][0]) >= 0) {
+            el.textContent = txt.split(mapPhrase[i][0]).join(mapPhrase[i][1]);
+            break;
+          }
+        }
+      });
+    } catch (e) {}
+  }
+
   function ensureBackToTopButton() {
-    if (!document.body || document.getElementById("ksV844BackTopBtn")) return;
-    if (!document.getElementById("secCatalog")) return;
-    var btn = document.createElement("button");
-    btn.id = "ksV844BackTopBtn";
-    btn.type = "button";
+    if (!document.body || document.getElementById("ksV844BackTopBtn") || !document.getElementById("secCatalog")) return;
+    var btn = document.createElement("button"); btn.id = "ksV844BackTopBtn"; btn.type = "button";
     btn.textContent = "↑ บนสุดสินค้า";
     btn.style.cssText = "position:fixed;right:14px;bottom:84px;z-index:44;display:none;border:1.5px solid #D5BC94;border-radius:999px;padding:8px 13px;background:#563E2E;color:#FEF08A;font-family:Prompt,sans-serif;font-weight:800;font-size:11.5px;box-shadow:0 6px 20px rgba(56,43,34,0.28);cursor:pointer;";
     btn.addEventListener("click", scrollToCatalogTop);
@@ -5496,22 +5465,17 @@
   function updateBackToTopVisibility() {
     var btn = document.getElementById("ksV844BackTopBtn");
     if (!btn) return;
-    var show = !hasAnyOpenOverlay() && window.scrollY > 420;
-    btn.style.display = show ? "inline-flex" : "none";
+    btn.style.display = (!hasAnyOpenOverlay() && window.scrollY > 420) ? "inline-flex" : "none";
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 7: Fetch Interceptor (/order attachments + order history + /promo/check)
-  // --------------------------------------------------------------------------
   function dataUrlToBlobClient(dataUrl) {
     try {
       var m = String(dataUrl || "").trim().match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=\r\n]+)$/);
       if (!m) return null;
-      var bin = atob(m[2].replace(/\s+/g, ""));
-      var arr = new Uint8Array(bin.length);
+      var bin = atob(m[2].replace(/\s+/g, "")), arr = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       return new Blob([arr], { type: m[1] });
-    } catch (_) { return null; }
+    } catch (e) { return null; }
   }
 
   function enrichOrderRequestBeforeSend(initObj) {
@@ -5519,8 +5483,7 @@
     if (!ha || !initObj || !initObj.body) return initObj;
     try {
       if (typeof FormData !== "undefined" && initObj.body instanceof FormData) {
-        var fd = initObj.body;
-        var hasSlip = false, hasQr = false, hasScan = false;
+        var fd = initObj.body, hasSlip = false, hasQr = false, hasScan = false;
         fd.forEach(function (val, key) {
           if (val && typeof val === "object" && typeof val.size === "number") {
             var kl = String(key || "").toLowerCase();
@@ -5537,40 +5500,31 @@
           var idx = 0, seen = {};
           ha.cart.forEach(function (it) {
             var dUrl = it && (it.scanDataUrl || (typeof it.imgUrl === "string" && it.imgUrl.indexOf("data:image/") === 0 ? it.imgUrl : ""));
-            if (dUrl && !seen[dUrl]) {
-              seen[dUrl] = true;
-              idx++;
-              var scb = dataUrlToBlobClient(dUrl);
-              if (scb) fd.append("scan_" + idx, scb, "scan_" + idx + ".jpg");
-            }
+            if (dUrl && !seen[dUrl]) { seen[dUrl] = true; idx++; var scb = dataUrlToBlobClient(dUrl); if (scb) fd.append("scan_" + idx, scb, "scan_" + idx + ".jpg"); }
           });
         }
       }
-    } catch (_) {}
+    } catch (e) {}
     return initObj;
   }
 
   function installFetchInterceptor() {
-    if (typeof window.fetch !== "function" || window.__KS_V859_FETCH_HOOKED__) return;
-    window.__KS_V859_FETCH_HOOKED__ = true;
+    if (typeof window.fetch !== "function" || window.__KS_V892_FETCH_HOOKED__) return;
+    window.__KS_V892_FETCH_HOOKED__ = true;
     var origFetch = window.fetch;
     window.fetch = function (input, init) {
       var u = typeof input === "string" ? input : (input && input.url ? String(input.url) : "");
       var m = String((init && init.method) || "GET").toUpperCase();
       var isOrderPost = (m === "POST" && /\/(?:api\/)?orders?(?:\?|$)/i.test(u));
       if (isOrderPost) init = enrichOrderRequestBeforeSend(init);
-
       if (/\/promo\/check\b/i.test(u) && u.indexOf("lineId=") === -1) {
-        var coId = document.getElementById("coLineId");
-        var byId = document.getElementById("coBuyerId");
-        var lk = readLocalLuckyLock();
+        var coId = document.getElementById("coLineId"), byId = document.getElementById("coBuyerId"), lk = readLocalLuckyLock();
         var lid = normalizeLineIdClient((coId && coId.value) || (lk && lk.lineId) || "");
         var bid = normalizeLineIdClient((byId && byId.value) || "");
         var sep = u.indexOf("?") >= 0 ? "&" : "?";
         var extra = (lid ? ("lineId=" + encodeURIComponent(lid)) : "") + (bid ? ("&buyerId=" + encodeURIComponent(bid)) : "");
         if (extra) input = u + sep + extra.replace(/^&/, "");
       }
-
       var p = origFetch.call(this, input, init);
       if (isOrderPost) {
         p.then(function (resp) {
@@ -5580,22 +5534,18 @@
               var coIdEl = document.getElementById("coLineId");
               if (oid) rememberPlacedOrder(oid, coIdEl ? coIdEl.value : "");
             }).catch(function () {});
-          } catch (_) {}
+          } catch (e) {}
         }).catch(function () {});
       }
       return p;
     };
   }
 
-  // --------------------------------------------------------------------------
-  // SECTION 8: Safe Boot (Isolated try/catch per module — Never Crashes Page)
-  // --------------------------------------------------------------------------
-  function safeRun(fn) {
-    try { fn(); } catch (_) {}
-  }
+  function safeRun(fn) { try { fn(); } catch (e) {} }
 
-  function bootV859() {
+  function bootV892() {
     var isStorefrontPage = Boolean(document.getElementById("viewStorefront") || document.getElementById("secCatalog"));
+    safeRun(enforceShopLogoNotDistorted);
     safeRun(installGlobalLineImgRecovery);
     safeRun(installUniversalPreviewHooks);
     safeRun(installFetchInterceptor);
@@ -5605,30 +5555,33 @@
     if (isStorefrontPage) {
       safeRun(ensureBackToTopButton);
       safeRun(injectTrackButtonsOnStorefront);
+      safeRun(renameOfficialCreatorTabs);
       safeRun(updateBackToTopVisibility);
       safeRun(syncShopStatusAndRates);
-
       window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
       window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
-
       if (typeof MutationObserver !== "undefined" && document.body) {
         var tm = null;
         var mo = new MutationObserver(function () {
           if (tm) return;
           tm = setTimeout(function () {
             tm = null;
+            safeRun(enforceShopLogoNotDistorted);
             safeRun(function () { syncLockedPromptPayQr(false); });
             safeRun(injectTrackButtonsOnStorefront);
+            safeRun(renameOfficialCreatorTabs);
             safeRun(updateBackToTopVisibility);
-          }, 150);
+          }, 120);
         });
-        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+        mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style"] });
       }
     }
   }
 
   var exportedUtils = {
     getHostApp: getHostApp,
+    enforceShopLogoNotDistorted: enforceShopLogoNotDistorted,
+    applyCmsFromWorker: applyCmsFromWorker,
     fixBrokenStickerPreviewUrl: fixBrokenStickerPreviewUrl,
     parseOcrLinePrice: parseOcrLinePrice,
     normalizeLineIdClient: normalizeLineIdClient,
@@ -5638,19 +5591,17 @@
     verifyPromoBeforeCheckout: verifyPromoBeforeCheckout,
     openUniversalPreviewModal: openUniversalPreviewModal,
     openTrackOrderModal: openTrackOrderModal,
+    renameOfficialCreatorTabs: renameOfficialCreatorTabs,
     scrollToCatalogTop: scrollToCatalogTop
   };
-  window.__KS_V859_UTILS__ = exportedUtils;
-  window.__KS_V856_UTILS__ = exportedUtils;
-  window.__KS_V854_UTILS__ = exportedUtils;
+  window.__KS_V892_UTILS__ = exportedUtils;
+  window.__KS_V891_UTILS__ = exportedUtils;
+  window.__KS_V871_UTILS__ = exportedUtils;
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootV859);
-  } else {
-    bootV859();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV892);
+  else bootV892();
 })();
 </script>
-<!-- KS_PATCH_V859_BODY_END -->
+<!-- KS_PATCH_V892_BODY_END -->
 </body>
 </html>
