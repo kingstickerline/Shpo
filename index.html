@@ -1220,8 +1220,8 @@
 
     const LIVE_PRICING = {
       coinToPrice: { 50: 20, 70: 35, 85: 38, 100: 40, 120: 50, 130: 55, 150: 60 },
-      coinToThb: { 50: 31, 70: 41, 85: 55, 100: 65, 120: 75, 130: 85, 150: 99 },
-      webThbToCoins: { 31: 50, 41: 70, 55: 85, 65: 100, 75: 120, 85: 130, 99: 150 }
+      coinToThb: { 50: 31, 70: 44, 85: 55, 100: 65, 120: 79, 130: 85, 150: 99 },
+      webThbToCoins: { 30: 50, 31: 50, 32: 50, 35: 50, 40: 70, 41: 70, 44: 70, 45: 70, 50: 85, 55: 85, 59: 85, 65: 100, 69: 100, 75: 120, 79: 120, 85: 130, 89: 130, 99: 150, 100: 150 }
     };
 
     function getThaiDateStr() {
@@ -1837,13 +1837,13 @@
 
     // สแกนรูปแคปหน้าจอด้วย OCR อัตโนมัติ + ล็อคราคาตายตัวห้ามลูกค้าแก้ไข
     const LINE_COIN_BAHT_PAIRS = [
-      { coins: 50, thbList: [30, 31, 35] },
-      { coins: 70, thbList: [41, 45, 49, 50] },
+      { coins: 50, thbList: [30, 31, 32, 35] },
+      { coins: 70, thbList: [41, 44, 45, 49, 50] },
       { coins: 85, thbList: [55, 59, 60] },
       { coins: 100, thbList: [65, 69, 70] },
-      { coins: 120, thbList: [75, 79, 85] },
+      { coins: 120, thbList: [75, 79, 84, 85] },
       { coins: 130, thbList: [85, 89, 90, 91] },
-      { coins: 150, thbList: [99, 105, 109] }
+      { coins: 150, thbList: [99, 100, 105, 109] }
     ];
 
     function ensureTesseractScript() {
@@ -1921,39 +1921,45 @@
 
     // วิเคราะห์ข้อความจากรูปแคปหน้าจอ LINE (แม่นทั้งสติกเกอร์ / อิโมจิ / ธีม / LINE Melody)
     function parseLineScreenshotOcrText(rawText) {
-      const txt = String(rawText || "").replace(/\s+/g, " ").trim();
+      // ตัดเปอร์เซ็นต์แบตเตอรี่ (เช่น 100%, 85%, 50%) และเวลา (เช่น 12:30) ออกก่อนกันสแกนผิดเรท
+      const txt = String(rawText || "")
+        .replace(/\b\d{1,3}\s*%/g, " ")
+        .replace(/\b\d{1,2}\s*:\s*\d{2}\b/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
       if (!txt) return null;
 
-      // 1) ตรวจจับเพลง LINE Melody ก่อน (เช่น "LINE MELODY" + "85 (ประมาณ 59 บาท)")
+      // 1) ตรวจจับเพลง LINE Melody ก่อน (รองรับทั้ง 50 เหรียญ = 20฿ และ 85 เหรียญ = 38฿)
       const isMelody = /\bLINE\s*MELOD|\bMELODY\b|RINGBACK|RINGTONE/i.test(txt);
       if (isMelody) {
-        if (/\b50\s*\([^)]{0,18}\b(30|31|35)\b/.test(txt)) {
+        if (/\b50\s*[\(\[\{][^0-9]{0,16}(?:30|31|35)\b/.test(txt) || /(?:THB|฿)\s*(?:30|31|35)\b/i.test(txt)) {
           return { tierKey: "50", coins: 50, isMelody: true, label: "เพลง LINE Melody (50 เหรียญ)", matchedText: "LINE MELODY • 50 เหรียญ" };
         }
-        return { tierKey: "melody", coins: 85, isMelody: true, label: "เพลง LINE Melody", matchedText: "LINE MELODY • 85 เหรียญ" };
+        return { tierKey: "melody", coins: 85, isMelody: true, label: "เพลง LINE Melody (85 เหรียญ)", matchedText: "LINE MELODY • 85 เหรียญ" };
       }
 
-      // 2) จับคู่แม่นยำสูงสุด: "เลขเหรียญ + วงเล็บราคาบาทประมาณในแอป LINE" เช่น "100 (ราว 70 บาท)", "120 (ราว 85 บาท)", "85 (ประมาณ 59 บาท)"
-      for (const pair of LINE_COIN_BAHT_PAIRS) {
+      // 2) จับคู่แม่นยำสูงสุด: "เลขเหรียญ + วงเล็บราคาบาทประมาณในแอป LINE" (เรียงจากเหรียญสูง->ต่ำ กันเลขซ้อน)
+      const orderedPairs = [...LINE_COIN_BAHT_PAIRS].reverse();
+      for (const pair of orderedPairs) {
         const thbAlt = pair.thbList.join("|");
-        const pairRe = new RegExp(`(?:^|[^0-9])${pair.coins}\\s*[\\(\\[\\{][^\\)\\]\\}]{0,22}(?:${thbAlt})(?:[^0-9]|$)`);
+        const pairRe = new RegExp(`(?:^|[^0-9])${pair.coins}\\s*[\\(\\[\\{][^\\)\\]\\}]{0,26}(?:${thbAlt})(?:[^0-9]|$)`);
         if (pairRe.test(txt)) {
           return { tierKey: String(pair.coins), coins: pair.coins, isMelody: false, matchedText: `${pair.coins} เหรียญ` };
         }
       }
 
-      // 3) จับราคาเว็บ LINE Store (THB / ฿)
-      const webRe = /(?:THB|฿|B)\s*(31|41|55|65|75|85|99)(?:[^0-9]|$)|(?:^|[^0-9])(31|41|55|65|75|85|99)\s*(?:THB|฿)/i;
+      // 3) จับราคาเว็บ LINE Store ไทย (THB / ฿) — รองรับครบ 31/41/44/55/65/69/75/79/85/99/100
+      const webRe = /(?:THB|฿|B)\s*(30|31|32|35|40|41|44|45|50|55|59|65|69|75|79|85|89|99|100)(?:[^0-9]|$)|(?:^|[^0-9])(30|31|32|35|40|41|44|45|50|55|59|65|69|75|79|85|89|99|100)\s*(?:THB|฿)/i;
       const wm = txt.match(webRe);
       if (wm) {
         const thbVal = Number(wm[1] || wm[2]);
         const mappedCoins = LIVE_PRICING.webThbToCoins[thbVal];
         if (mappedCoins) {
-          return { tierKey: String(mappedCoins), coins: mappedCoins, isMelody: false, matchedText: `ราคาเว็บ ${thbVal}฿ → ${mappedCoins} เหรียญ` };
+          return { tierKey: String(mappedCoins), coins: mappedCoins, isMelody: false, matchedText: `ราคาเว็บ LINE Store ฿${thbVal} → ${mappedCoins} เหรียญ` };
         }
       }
 
-      // 4) จับตัวเลขเหรียญหน้าเครื่องหมายวงเล็บ "(" หรือคำว่า Coins/Coin (เช่น "100 (" หรือ "150 Coins")
+      // 4) จับตัวเลขเหรียญหน้าเครื่องหมายวงเล็บ "(" หรือคำว่า Coins/Coin
       const nearParenRe = /(?:^|[^0-9])(150|130|120|100|85|70|50)\s*(?:\(|coins?|c\b)/i;
       const pm = txt.match(nearParenRe);
       if (pm) {
@@ -1961,9 +1967,9 @@
         return { tierKey: String(cn), coins: cn, isMelody: false, matchedText: `${cn} เหรียญ` };
       }
 
-      // 5) จับเฉพาะราคาบาทในวงเล็บ กรณี OCR อ่านเลขเหรียญข้างหน้าตกหล่นแต่จับเลขในวงเล็บได้ชัด
-      const approxMap = { 35: 50, 31: 50, 49: 70, 41: 70, 59: 85, 55: 85, 70: 100, 65: 100, 85: 120, 75: 120, 105: 150, 99: 150 };
-      const parenNumM = txt.match(/\([^)]{0,16}\b(31|35|41|49|55|59|65|70|75|85|99|105)\b[^)]{0,16}\)/);
+      // 5) จับเฉพาะราคาบาทในวงเล็บ (กรณี OCR อ่านเลขเหรียญข้างหน้าตกหล่น) — 85 ในวงเล็บ = ราว 85 บาท (120 เหรียญ)
+      const approxMap = { 35: 50, 31: 50, 49: 70, 44: 70, 41: 70, 59: 85, 55: 85, 70: 100, 69: 100, 65: 100, 85: 120, 79: 120, 75: 120, 91: 130, 105: 150, 99: 150 };
+      const parenNumM = txt.match(/\([^)]{0,18}\b(31|35|41|44|49|55|59|65|69|70|75|79|85|91|99|105)\b[^)]{0,18}\)/);
       if (parenNumM) {
         const cFromB = approxMap[Number(parenNumM[1])];
         if (cFromB) {
@@ -2894,8 +2900,10 @@
         c: Number(item.c || 50),
         p: Math.max(0, Number(item.p !== undefined ? item.p : 20)),
         web: Math.max(0, Number(item.web || item.storePriceThb || item.p || 31)),
-        imgUrl: String(item.imgUrl || FALLBACK_IMG),
-        lineUrl: String(item.lineUrl || ""),
+        imgUrl: String(item.imgUrl || item.img || FALLBACK_IMG),
+        rawImg: String(item.rawImg || ""),
+        type: String(item.type || ""),
+        lineUrl: String(item.lineUrl || item.url || ""),
         priceLocked: true,
         priceVerified: true,
         source: String(item.source || "store")
@@ -3227,18 +3235,74 @@
         fd.append("amount", String(t.net));
         fd.append("expectedAmount", String(t.net));
         fd.append("priceBreakdown", breakdownText);
-        fd.append("items", JSON.stringify(app.cart.map(x => ({
-          id: x.id, productId: x.productId, name: x.name, cat: x.cat,
-          c: x.c, coins: x.c, p: x.p, price: x.p, web: x.web,
-          lineUrl: x.lineUrl, priceLocked: true, source: x.source
-        }))));
-        fd.append("slip", app.slipFile, app.slipFile.name || "slip.jpg");
-        if (app.recQrFile) fd.append("recipientQr", app.recQrFile, app.recQrFile.name || "recipient_qr.jpg");
-        // แนบไฟล์รูปสแกนทั้งหมดไปด้วยเพื่อให้แอดมินตรวจซ้ำได้
-        app.cart.forEach((x, idx) => {
-          const sf = app.scanFilesMap && app.scanFilesMap[x.id];
-          if (sf) fd.append("scanImage_" + idx, sf, sf.name || ("scan_" + idx + ".jpg"));
+        const compressOrderFile = (fileObj, maxSide) => new Promise(resolve => {
+          if (!fileObj || typeof fileObj !== "object") return resolve(null);
+          try {
+            const rd = new FileReader();
+            rd.onerror = () => resolve(fileObj);
+            rd.onload = ev => {
+              const im = new Image();
+              im.onerror = () => resolve(fileObj);
+              im.onload = () => {
+                try {
+                  const limit = maxSide || 1200;
+                  let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+                  if (Math.max(w, h) > limit) {
+                    const sc = limit / Math.max(w, h);
+                    w = Math.max(1, Math.round(w * sc));
+                    h = Math.max(1, Math.round(h * sc));
+                  }
+                  const cv = document.createElement("canvas");
+                  cv.width = w; cv.height = h;
+                  const cx = cv.getContext("2d");
+                  cx.fillStyle = "#FFFFFF";
+                  cx.fillRect(0, 0, w, h);
+                  cx.drawImage(im, 0, 0, w, h);
+                  cv.toBlob(b => resolve(b || fileObj), "image/jpeg", 0.85);
+                } catch (_) { resolve(fileObj); }
+              };
+              im.src = String((ev && ev.target && ev.target.result) || "");
+            };
+            rd.readAsDataURL(fileObj);
+          } catch (_) { resolve(fileObj); }
         });
+
+        const orderChannel = app.cart.some(x => x.source === "scan")
+          ? "scan"
+          : (app.cart.some(x => x.source === "link") ? "link" : "catalog");
+        fd.append("channel", orderChannel);
+        fd.append("items", JSON.stringify(app.cart.map(x => {
+          const normType = (x.catKey === "emoji" || x.type === "sticon" || /อิโมจิ|emoji|sticon/i.test(String(x.cat || "")))
+            ? "sticon"
+            : ((x.catKey === "theme" || x.type === "theme" || /ธีม|theme/i.test(String(x.cat || ""))) ? "theme" : "sticker");
+          const isScan = x.source === "scan" || String(x.id || "").startsWith("scan_");
+          const safeImg = isScan ? "" : String(x.rawImg || x.imgUrl || x.img || "");
+          return {
+            id: x.id, productId: x.productId || x.id,
+            type: normType, catKey: x.catKey || (normType === "sticon" ? "emoji" : normType),
+            name: x.name, title: x.name, cat: x.cat,
+            c: x.c, coins: x.c, p: x.p, price: x.p, web: x.web,
+            img: safeImg, imgUrl: safeImg, rawImg: x.rawImg || "",
+            url: x.lineUrl || x.url || "", lineUrl: x.lineUrl || x.url || "",
+            priceLocked: true, source: x.source || "store"
+          };
+        })));
+
+        const compSlip = await compressOrderFile(app.slipFile, 1200);
+        fd.append("slip", compSlip || app.slipFile, "slip.jpg");
+        if (app.recQrFile) {
+          const compQr = await compressOrderFile(app.recQrFile, 1000);
+          fd.append("recipientQr", compQr || app.recQrFile, "recipient_qr.jpg");
+        }
+        // แนบไฟล์รูปสแกนทั้งหมดไปด้วยเพื่อให้แอดมินตรวจซ้ำได้ (บีบอัดเป็น JPEG ส่งเข้า Telegram ได้ 100%)
+        for (let idx = 0; idx < app.cart.length; idx++) {
+          const x = app.cart[idx];
+          const sf = app.scanFilesMap && app.scanFilesMap[x.id];
+          if (sf) {
+            const compScan = await compressOrderFile(sf, 1200);
+            fd.append("scanImage_" + idx, compScan || sf, "scan_" + idx + ".jpg");
+          }
+        }
 
         const res = await fetch(API_BASE + "/order", { method: "POST", body: fd });
         const d = await res.json().catch(() => ({ ok: res.ok }));
@@ -4907,7 +4971,7 @@
         capturedScanPhotos = enriched.scanPhotos || [];
       }
       var p = origFetch.call(this, input, init);
-      if (isOrderPost && capturedScanPhotos.length) {
+      if (false && isOrderPost && capturedScanPhotos.length) {
         p.then(function (resp) {
           try {
             if (!resp || typeof resp.clone !== "function") return;
@@ -5004,9 +5068,9 @@
 <script>
 
 (function(){
-  const APP_VER = "v9.1.7";
-  if(window.__KS_STOREFRONT_V917_ACTIVE__) return;
-  window.__KS_STOREFRONT_V917_ACTIVE__ = true;
+  const APP_VER = "v9.1.8";
+  if(window.__KS_STOREFRONT_V918_ACTIVE__) return;
+  window.__KS_STOREFRONT_V918_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5140,18 +5204,24 @@
     if((m = s.match(/sticonshop\/v1\/sticon\/([a-f0-9]{24})/i))) return { type: "sticon", id: m[1] };
     if((m = s.match(/themeshop\/v1\/products\/[^/]+\/[^/]+\/[^/]+\/([a-f0-9-]{20,45})/i))) return { type: "theme", id: m[1] };
     if((m = s.match(/store\.line\.me\/stickershop\/product\/(\d+)/i))) return { type: "sticker", id: m[1] };
-    if((m = s.match(/store\.line\.me\/emojishop\/product\/([a-f0-9]{24})/i))) return { type: "sticon", id: m[1] };
+    if((m = s.match(/store\.line\.me\/(?:emojishop|sticonshop)\/product\/([a-f0-9]{16,32})/i))) return { type: "sticon", id: m[1] };
     if((m = s.match(/store\.line\.me\/themeshop\/product\/([a-f0-9-]{20,45})/i))) return { type: "theme", id: m[1] };
-    if((m = s.match(/line\.me\/S\/sticker\/(\d+)/i))) return { type: "sticker", id: m[1] };
-    if((m = s.match(/line\.me\/S\/emoji\/?\?[^#\s]*id=([a-f0-9]{24})/i))) return { type: "sticon", id: m[1] };
-    if((m = s.match(/line\.me\/S\/shop\/theme\/detail\/?\?[^#\s]*id=([a-f0-9-]{20,45})/i))) return { type: "theme", id: m[1] };
-    if((m = s.match(/line\.me\/S\/theme\/([a-f0-9-]{20,45})/i))) return { type: "theme", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/sticker\/(\d+)/i))) return { type: "sticker", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/shop\/sticker\/detail\/?\?[^#\s]*id=(\d+)/i))) return { type: "sticker", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/(?:emoji|sticon)\/?\?[^#\s]*id=([a-f0-9]{16,32})/i))) return { type: "sticon", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/(?:emoji|sticon)\/([a-f0-9]{16,32})/i))) return { type: "sticon", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/shop\/(?:emoji|sticon)\/detail\/?\?[^#\s]*id=([a-f0-9]{16,32})/i))) return { type: "sticon", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/shop\/theme\/detail\/?\?[^#\s]*id=([a-f0-9-]{20,45})/i))) return { type: "theme", id: m[1] };
+    if((m = s.match(/line\.me\/[SR]\/theme\/([a-f0-9-]{20,45})/i))) return { type: "theme", id: m[1] };
     return null;
   }
 
   function extractRawLineLink(txt){
-    const m = String(txt || "").match(/https?:\/\/(?:store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
-    return m ? m[0] : "";
+    const s = String(txt || "");
+    const m = s.match(/https?:\/\/(?:store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
+    if(m) return m[0].replace(/[).,;]+$/, "");
+    const b = s.match(/(?:store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
+    return b ? ("https://" + b[0].replace(/[).,;]+$/, "")) : "";
   }
 
   // =========================================================================
@@ -5609,26 +5679,29 @@
     }
     box.innerHTML = '<div class="rounded-xl p-3 text-center text-[12px] bg-[#EEF3EC] text-[#3E5C3A] font-head font-bold">⏳ กำลังอ่านลิงก์และดึงราคาจริงจาก LINE Store ไทย...</div>';
     try{
-      const r = await origFetch(WORKER_BASE + "/v7/line-lookup?url=" + encodeURIComponent(raw));
+      const cleanLink = extractRawLineLink(raw) || raw;
+      const r = await origFetch(WORKER_BASE + "/v7/line-lookup?url=" + encodeURIComponent(cleanLink));
       const d = await r.json();
       if(!d || !d.ok || !d.item){
-        box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FDF2F2] text-[#B44B28] border border-[#F5C6C6]">ไม่พบสินค้าจากลิงก์นี้ กรุณาตรวจสอบลิงก์อีกครั้งครับ</div>';
+        box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FDF2F2] text-[#B44B28] border border-[#F5C6C6]">ไม่พบสินค้าจากลิงก์นี้ กรุณาวางลิงก์จากแอป LINE หรือเว็บ LINE Store (store.line.me) ครับ</div>';
         return;
       }
       const rawIt = d.item;
       const catKey = (rawIt.type === "sticon" || rawIt.type === "emoji") ? "emoji" : (rawIt.type === "theme" ? "theme" : "sticker");
       const catTh = catKey === "emoji" ? "อิโมจิ" : (catKey === "theme" ? "ธีม" : "สติกเกอร์");
-      const c = Number(rawIt.coins || rawIt.c) || 50;
-      const p = Number(rawIt.price || rawIt.p) || coinPrice(c);
-      const web = Number(rawIt.storeThb || APP_PRICE_HINT[c]) || Math.round(p * 1.6);
-      const img = toProxyUrl(rawIt.img || rawIt.imgUrl, rawIt.type, rawIt.id);
+      const c = Number(rawIt.coins || rawIt.c) || (catKey === "theme" ? 150 : 50);
+      const p = coinPrice(c);
+      const STORE_WEB_THB = { 50:31, 70:44, 85:55, 100:65, 120:79, 130:85, 150:99 };
+      const web = Number(rawIt.storeThb || rawIt.web || STORE_WEB_THB[c]) || Math.round(p * 1.6);
+      const img = toProxyUrl(rawIt.rawImg || rawIt.img || rawIt.imgUrl, rawIt.type, rawIt.id);
       const it = {
         id: String(rawIt.id), productId: String(rawIt.id),
         name: rawIt.title || rawIt.name || ("สินค้า #" + rawIt.id),
         title: rawIt.title || rawIt.name || ("สินค้า #" + rawIt.id),
-        cat: catTh, catKey, type: rawIt.type || "sticker",
+        cat: catTh, catKey, type: rawIt.type || (catKey === "emoji" ? "sticon" : catKey),
         c, coins: c, p, price: p, web,
-        imgUrl: img, img, lineUrl: rawIt.url || raw, url: rawIt.url || raw,
+        imgUrl: img, img, rawImg: String(rawIt.rawImg || ""),
+        lineUrl: rawIt.url || cleanLink, url: rawIt.url || cleanLink,
         source: "link", priceLocked: true, priceVerified: true
       };
       lastLinkItem = it;
@@ -5740,6 +5813,7 @@
       c, coins: c, p, price: p,
       web: Number(item.web || item.storeThb || APP_PRICE_HINT[c]) || Math.round(p * 1.6),
       imgUrl: toProxyUrl(item.imgUrl || item.img, item.type || activeCat, item.id),
+      rawImg: String(item.rawImg || ""),
       lineUrl: item.lineUrl || item.url || "",
       source: item.source || "store",
       priceLocked: true, priceVerified: true
@@ -6221,7 +6295,15 @@
         const d = await cfgRes.json();
         if(d && d.ok){
           pubConfig = d; window.KS_PUBLIC_CONFIG = d;
-          if(d.rates) window.KS_RATES = Object.assign({}, DEFAULT_RATES, d.rates);
+          if(d.rates){
+            window.KS_RATES = Object.assign({}, DEFAULT_RATES, d.rates);
+            try{
+              if(typeof LIVE_PRICING !== "undefined" && LIVE_PRICING && LIVE_PRICING.coinToPrice){
+                Object.keys(window.KS_RATES).forEach(k => { if(Number(window.KS_RATES[k]) > 0) LIVE_PRICING.coinToPrice[Number(k)] = Number(window.KS_RATES[k]); });
+                if(typeof renderRateRail === "function") renderRateRail();
+              }
+            }catch(e){}
+          }
           applyLiveCmsFromConfig(d);
           applyCheckoutQrOnly();
         }
