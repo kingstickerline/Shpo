@@ -1179,7 +1179,7 @@
     </div>
   </div>
 
-  <div id="imageZoomModal" class="hidden fixed inset-0 z-[75] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('imageZoomModal')">
+  <div id="imageZoomModal" class="hidden fixed inset-0 z-[1000010] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('imageZoomModal')">
     <img id="imageZoomSrc" src="" alt="ภาพขยาย" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" />
   </div>
 
@@ -2150,7 +2150,7 @@
           return `
             <div class="rounded-2xl p-3 bg-[#FFFDF9] border-2 border-[#7FA67A] space-y-2.5 shadow-sm">
               <div class="flex items-start gap-3">
-                <img src="${esc(d.dataUrl)}" onclick="openImageZoom(this.src)" alt="รูปสแกน" class="w-16 h-16 rounded-xl object-cover border border-[#C5D6C0] shrink-0 cursor-zoom-in" />
+                <div onclick="openImageZoom(this.querySelector('img').src)" class="relative ${d.c === 150 ? 'w-14 h-24 rounded-2xl border-2 border-[#382B22] bg-[#1F1A17] p-0.5 shadow-sm' : 'w-16 h-16 rounded-xl border border-[#C5D6C0]'} overflow-hidden shrink-0 cursor-zoom-in"><img src="${esc(d.dataUrl)}" alt="รูปสแกน" class="w-full h-full object-cover ${d.c === 150 ? 'rounded-[11px]' : ''}" /><span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded-full bg-black/70 text-white text-[9px] font-head font-bold">ขยาย</span></div>
                 <div class="min-w-0 flex-1 space-y-1.5">
                   <div class="flex items-center justify-between gap-1">
                     <span class="font-head font-bold text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#EEF3EC] text-[#2F4A2C] border border-[#C5D6C0]">${esc(d.detectedNote)}</span>
@@ -2604,7 +2604,10 @@
             return;
           }
           if (item.catKey === "theme") {
-            body.innerHTML = `<div class="grid grid-cols-2 gap-2">${list.map(sc => `<img src="${esc(sc.imgUrl || sc.url)}" onclick="openImageZoom(this.src)" class="w-full rounded-xl border border-[#E3D8C6] cursor-zoom-in" loading="lazy" />`).join("")}</div>`;
+            const top4 = (typeof window.KS_SELECT_MAIN_THEME_PREVIEWS === "function")
+              ? window.KS_SELECT_MAIN_THEME_PREVIEWS(list, 4)
+              : list.slice(0, 4);
+            body.innerHTML = `<div class="grid grid-cols-2 gap-2.5">${top4.map((sc, ti) => `<div class="relative rounded-2xl overflow-hidden border-2 border-[#382B22] bg-[#1F1A17] shadow-md"><span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/70 text-[#FEF08A] font-head font-bold text-[10px]">${ti + 1}/${top4.length}</span><img src="${esc(sc.imgUrl || sc.url)}" onclick="openImageZoom(this.src)" class="w-full aspect-[9/16] object-cover block cursor-zoom-in" loading="lazy" /></div>`).join("")}</div>`;
             return;
           }
           const hasSound = Boolean(d.hasSound);
@@ -5081,9 +5084,9 @@
 <script>
 
 (function(){
-  const APP_VER = "v9.1.12";
-  if(window.__KS_STOREFRONT_V9112_ACTIVE__) return;
-  window.__KS_STOREFRONT_V9112_ACTIVE__ = true;
+  const APP_VER = "v9.1.13";
+  if(window.__KS_STOREFRONT_V9113_ACTIVE__) return;
+  window.__KS_STOREFRONT_V9113_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5731,6 +5734,73 @@
     return null;
   }
 
+  function unwrapProxyRawUrl(u){
+    const s = String(u || "").trim();
+    if(!s) return "";
+    if(s.includes("/img-proxy")){
+      try{
+        const parsed = new URL(s, window.location.origin);
+        const inner = parsed.searchParams.get("url");
+        if(inner) return inner.trim();
+      }catch(e){}
+    }
+    return s;
+  }
+
+  function selectMainThemePreviews(list, maxCount){
+    const limit = Number(maxCount) > 0 ? Number(maxCount) : 4;
+    const arr = Array.isArray(list) ? list : [];
+    const cands = [];
+    const seenRaw = new Set();
+    arr.forEach((entry, idx) => {
+      const origUrl = typeof entry === "string" ? entry : (entry && (entry.imgUrl || entry.url) || "");
+      if(!origUrl) return;
+      const raw = unwrapProxyRawUrl(origUrl);
+      if(!raw || seenRaw.has(raw)) return;
+      seenRaw.add(raw);
+      const low = raw.toLowerCase();
+      if(/favicon|ogp_default|line_logo|spacer|blank|btn_|ico_/i.test(low)) return;
+      const isIcon = /(?:icon_\d+x\d+|\/icon\.|\/main\.|thumbnail|thumb_|_thumb|tab_|banner)/i.test(low);
+      let slot = null;
+      const mSlot = low.match(/(?:preview|image|screen|img|shot)[_-]?0*(\d{1,2})\b/)
+        || (!isIcon ? low.match(/\/0*(\d{1,2})(?:_\d+x\d+)?\.(?:png|jpg|jpeg|webp)(?:\?|$)/) : null);
+      if(mSlot) slot = parseInt(mSlot[1], 10);
+      let score = isIcon ? 0 : 100;
+      if(low.includes("preview") || low.includes("image_")) score += 40;
+      if(low.includes("/th/")) score += 25;
+      else if(low.includes("/en/")) score += 15;
+      if(low.includes("/android/")) score += 14;
+      else if(low.includes("/ios/")) score += 12;
+      else if(low.includes("/webstore/")) score += 10;
+      const mDim = low.match(/(\d{3,4})x(\d{3,4})/);
+      if(mDim){
+        const w = parseInt(mDim[1], 10), h = parseInt(mDim[2], 10);
+        if(w < 300) score -= 45;
+        else score += Math.min(50, Math.floor((w * h) / 20000));
+      }
+      cands.push({ entry, isIcon, slot, score, idx });
+    });
+    const nonIcons = cands.filter(c => !c.isIcon);
+    const pool = nonIcons.length ? nonIcons : cands;
+    const bySlot = new Map();
+    const unslotted = [];
+    pool.forEach(c => {
+      if(c.slot !== null && !isNaN(c.slot)){
+        const prev = bySlot.get(c.slot);
+        if(!prev || c.score > prev.score) bySlot.set(c.slot, c);
+      } else {
+        unslotted.push(c);
+      }
+    });
+    const ordered = Array.from(bySlot.keys()).sort((a, b) => a - b).map(k => bySlot.get(k));
+    if(ordered.length < limit && unslotted.length){
+      unslotted.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+      ordered.push(...unslotted);
+    }
+    return ordered.slice(0, limit).map(x => x.entry);
+  }
+  window.KS_SELECT_MAIN_THEME_PREVIEWS = selectMainThemePreviews;
+
   async function fetchProductDetailSmart(cat, id){
     const normCat = (cat === "emoji" || cat === "sticon") ? "sticon" : (cat === "theme" ? "theme" : "sticker");
     const sid = String(id || "").trim();
@@ -5835,8 +5905,9 @@
           const r2 = await origFetch(WORKER_BASE + "/v7/product-preview?cat=" + encodeURIComponent(normCat) + "&id=" + encodeURIComponent(sid));
           if(r2 && r2.ok){
             const d2 = await r2.json();
-            const imgs = (d2 && Array.isArray(d2.images) ? d2.images : []).map(u => toProxyUrl(u, normCat, sid));
-            const items = imgs.map(u => ({ imgUrl: u, animUrl: "", animFallbackUrl: "", popupUrl: "", soundUrl: "", rawSoundUrl: "", proxySoundUrl: "", isProbed: false }));
+            const rawImgs = (d2 && Array.isArray(d2.images) ? d2.images : []).map(u => toProxyUrl(u, normCat, sid));
+            let items = rawImgs.map(u => ({ imgUrl: u, animUrl: "", animFallbackUrl: "", popupUrl: "", soundUrl: "", rawSoundUrl: "", proxySoundUrl: "", isProbed: false }));
+            if(normCat === "theme") items = selectMainThemePreviews(items, 4);
             const flags = detectMetaFlags(d2, items, normCat);
             result = Object.assign({ ok: items.length > 0, cat: normCat, id: sid, items, storeUrl: (d2 && d2.storeUrl) || defaultStoreUrl }, flags);
           }
@@ -5936,7 +6007,7 @@
     return bg;
   }
 
-  window.KS_OPEN_PREVIEW = async function(type, id, title, itemObj){
+  window.KS_OPEN_PREVIEW = async function(type, id, title, itemObj, startIdx){
     stopPvAudio();
     const bg = ensurePreviewLightbox();
     const cat = (type === "emoji" || type === "sticon") ? "sticon" : (type === "theme" ? "theme" : "sticker");
@@ -5946,6 +6017,7 @@
     const badgesBox = document.getElementById("ks-v916-pv-badges");
     const foot = document.getElementById("ks-v916-pv-foot");
     zoomBox.style.display = "none";
+    stageBox.className = "ks916-pv-stage";
     stageBox.style.display = "none";
     stageBox.innerHTML = "";
     badgesBox.style.display = "none";
@@ -5990,7 +6062,8 @@
       if(det.hasSound) bParts.push('<span class="ks916-fx-pill ks916-fx-sound" style="font-size:11px;padding:3.5px 10px">' + SVG_ICONS.sound + ' มีเสียง (แตะเพื่อฟัง)</span>');
       if(det.hasPopup) bParts.push('<span class="ks916-fx-pill ks916-fx-popup" style="font-size:11px;padding:3.5px 10px">💥 ป๊อปอัปเต็มจอ</span>');
       if(!bParts.length){
-        bParts.push('<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3.5px 10px;border-radius:999px;background:#F3EDE2;color:#6B4F3B;border:1px solid #DFD2BE">' + (isTheme ? "🎨 ตัวอย่างหน้าจอธีมไลน์" : "🖼️ ภาพนิ่ง") + '</span>');
+        const themeDispCnt = isTheme ? Math.min(4, selectMainThemePreviews(list, 4).length || list.length) : list.length;
+        bParts.push('<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3.5px 10px;border-radius:999px;background:#F3EDE2;color:#6B4F3B;border:1px solid #DFD2BE">' + (isTheme ? ("🎨 ธีมไลน์ • " + themeDispCnt + " ตัวอย่างหลัก") : "🖼️ ภาพนิ่ง") + '</span>');
       }
       badgesBox.innerHTML = bParts.join("");
       badgesBox.style.display = "flex";
@@ -6001,17 +6074,88 @@
       }
 
       if(isTheme){
-        document.getElementById("ks-v916-pv-status").innerHTML = 'พบภาพตัวอย่างธีม <b>' + list.length + ' ภาพ</b> (แตะภาพเพื่อขยาย) • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">เปิดหน้า LINE Store ↗</a>';
-        grid.innerHTML = list.map(sc =>
-          '<div class="ks916-pv-tile" style="min-height:160px;cursor:zoom-in">' +
-            '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(sc.imgUrl) + '" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:6px" onerror="this.parentElement.style.display=\'none\'">' +
-          '</div>'
+        const themeScreens = selectMainThemePreviews(list, 4);
+        const totalScreens = themeScreens.length;
+        let curIdx = Math.max(0, Math.min(totalScreens - 1, Number(startIdx) || 0));
+
+        document.getElementById("ks-v916-pv-status").innerHTML =
+          'แสดง <b>' + totalScreens + ' ตัวอย่างหลัก</b> • ปัดซ้าย-ขวา หรือแตะภาพย่อด้านล่าง • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">LINE Store ↗</a>';
+
+        stageBox.className = "ks916-theme-stage";
+        stageBox.style.display = "block";
+        stageBox.innerHTML =
+          '<div class="ks916-theme-bar">' +
+            '<span id="ks-v916-theme-counter" class="ks916-theme-pill">ตัวอย่างที่ ' + (curIdx + 1) + ' / ' + totalScreens + '</span>' +
+            '<button type="button" id="ks-v916-theme-zoom-btn" class="ks916-theme-zoom">🔍 แตะภาพเพื่อขยายเต็มจอ</button>' +
+          '</div>' +
+          '<div class="ks916-theme-viewport" id="ks-v916-theme-vp">' +
+            (totalScreens > 1 ? '<button type="button" id="ks-v916-theme-prev" class="ks916-theme-arrow left" aria-label="ภาพก่อนหน้า">‹</button>' : '') +
+            '<div class="ks916-phone-mockup">' +
+              '<div class="ks916-phone-notch"></div>' +
+              '<div class="ks916-phone-screen">' +
+                '<img id="ks-v916-theme-main" referrerpolicy="no-referrer" src="' + esc(themeScreens[curIdx].imgUrl) + '" alt="ตัวอย่างธีมไลน์">' +
+              '</div>' +
+            '</div>' +
+            (totalScreens > 1 ? '<button type="button" id="ks-v916-theme-next" class="ks916-theme-arrow right" aria-label="ภาพถัดไป">›</button>' : '') +
+          '</div>';
+
+        grid.style.gridTemplateColumns = "repeat(" + Math.min(4, Math.max(1, totalScreens)) + ", 1fr)";
+        grid.style.gap = "8px";
+        grid.innerHTML = themeScreens.map((sc, ti) =>
+          '<button type="button" class="ks916-theme-thumb' + (ti === curIdx ? ' active' : '') + '" data-tidx="' + ti + '">' +
+            '<span class="ks916-theme-tnum">' + (ti + 1) + '</span>' +
+            '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(sc.imgUrl) + '" alt="ตัวอย่างที่ ' + (ti + 1) + '">' +
+          '</button>'
         ).join("");
-        grid.querySelectorAll("img").forEach(im => im.onclick = () => {
-          document.getElementById("ks-v916-pv-zoom-img").src = im.src;
-          zoomBox.style.display = "block";
-          zoomBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        const showThemeIdx = (nextI) => {
+          if(!totalScreens) return;
+          curIdx = ((nextI % totalScreens) + totalScreens) % totalScreens;
+          const mainIm = document.getElementById("ks-v916-theme-main");
+          const cntEl = document.getElementById("ks-v916-theme-counter");
+          if(mainIm) mainIm.src = themeScreens[curIdx].imgUrl;
+          if(cntEl) cntEl.textContent = "ตัวอย่างที่ " + (curIdx + 1) + " / " + totalScreens;
+          grid.querySelectorAll(".ks916-theme-thumb").forEach((el, i) => el.classList.toggle("active", i === curIdx));
+        };
+
+        const openThemeZoom = () => {
+          const u = themeScreens[curIdx] && themeScreens[curIdx].imgUrl;
+          if(!u) return;
+          if(typeof window.openImageZoom === "function"){
+            window.openImageZoom(u);
+          } else {
+            document.getElementById("ks-v916-pv-zoom-img").src = u;
+            zoomBox.style.display = "block";
+          }
+        };
+
+        const mainImgEl = document.getElementById("ks-v916-theme-main");
+        if(mainImgEl) mainImgEl.onclick = openThemeZoom;
+        const zoomBtnEl = document.getElementById("ks-v916-theme-zoom-btn");
+        if(zoomBtnEl) zoomBtnEl.onclick = openThemeZoom;
+        const prevBtnEl = document.getElementById("ks-v916-theme-prev");
+        if(prevBtnEl) prevBtnEl.onclick = () => showThemeIdx(curIdx - 1);
+        const nextBtnEl = document.getElementById("ks-v916-theme-next");
+        if(nextBtnEl) nextBtnEl.onclick = () => showThemeIdx(curIdx + 1);
+        grid.querySelectorAll("[data-tidx]").forEach(btn => {
+          btn.onclick = () => showThemeIdx(Number(btn.dataset.tidx));
         });
+
+        const vp = document.getElementById("ks-v916-theme-vp");
+        if(vp && totalScreens > 1){
+          let sx = 0, sy = 0;
+          vp.addEventListener("touchstart", ev => {
+            if(ev.touches && ev.touches[0]){ sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; }
+          }, { passive: true });
+          vp.addEventListener("touchend", ev => {
+            if(!ev.changedTouches || !ev.changedTouches[0]) return;
+            const dx = ev.changedTouches[0].clientX - sx;
+            const dy = ev.changedTouches[0].clientY - sy;
+            if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)){
+              showThemeIdx(dx < 0 ? (curIdx + 1) : (curIdx - 1));
+            }
+          }, { passive: true });
+        }
         return;
       }
 
@@ -6119,7 +6263,8 @@
     if(!clean) return;
     const direct = extractProductFromUrl(clean);
     if(direct){
-      window.KS_OPEN_PREVIEW(direct.type, direct.id, (lastLinkItem && lastLinkItem.id === direct.id) ? lastLinkItem.title : "");
+      const matched = (lastLinkItem && String(lastLinkItem.id) === String(direct.id)) ? lastLinkItem : null;
+      window.KS_OPEN_PREVIEW(direct.type, direct.id, matched ? (matched.title || matched.name) : "", matched);
       return;
     }
     const bg = ensurePreviewLightbox();
@@ -6234,6 +6379,29 @@
           const fxEl = document.getElementById("ks-v916-ql-fx");
           if(fxEl && det){ const h = buildFxBadgesHtml(det); if(h) fxEl.innerHTML = h; }
         }).catch(() => {});
+      } else {
+        const qlCard = box.firstElementChild;
+        if(qlCard){
+          const strip = document.createElement("div");
+          strip.id = "ks-v916-ql-theme-strip";
+          strip.className = "ks916-ql-theme-strip";
+          strip.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:11px;color:#7B6B5D;padding:6px">⏳ กำลังโหลด 4 ตัวอย่างหน้าจอธีม...</div>';
+          qlCard.insertBefore(strip, qlCard.lastElementChild);
+          fetchProductDetailSmart("theme", it.id).then(det => {
+            const screens = selectMainThemePreviews((det && det.items) || [], 4);
+            if(!screens.length){ strip.remove(); return; }
+            strip.style.gridTemplateColumns = "repeat(" + Math.min(4, screens.length) + ", 1fr)";
+            strip.innerHTML = screens.map((sc, ti) =>
+              '<button type="button" class="ks916-theme-thumb" data-qltidx="' + ti + '">' +
+                '<span class="ks916-theme-tnum">' + (ti + 1) + '</span>' +
+                '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(sc.imgUrl) + '" alt="ตัวอย่างธีม ' + (ti + 1) + '">' +
+              '</button>'
+            ).join("");
+            strip.querySelectorAll("[data-qltidx]").forEach(b => {
+              b.onclick = () => window.KS_OPEN_PREVIEW("theme", it.id, it.name, it, Number(b.dataset.qltidx));
+            });
+          }).catch(() => { strip.remove(); });
+        }
       }
     }catch(e){
       box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FDF2F2] text-[#B44B28]">ตรวจสอบลิงก์ไม่สำเร็จ กรุณาลองใหม่ครับ</div>';
@@ -6327,7 +6495,24 @@
       ".ks916-pv-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}",
       ".ks916-pv-stage{background:linear-gradient(180deg,#7494C0 0%,#86A7D3 100%);border-radius:14px;padding:11px 12px;margin-bottom:10px;color:#fff}",
       ".ks916-pv-tile{background:#faf7f2;border:1.5px solid #e6dfd3;border-radius:11px;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.12s}",
-      ".ks916-pv-tile.active{border-color:#6B4F3B;background:#FDF5E6;box-shadow:0 0 0 2px rgba(107,79,59,.22)}"
+      ".ks916-pv-tile.active{border-color:#6B4F3B;background:#FDF5E6;box-shadow:0 0 0 2px rgba(107,79,59,.22)}",
+      ".ks916-theme-stage{background:linear-gradient(180deg,#F7F1E7 0%,#ECE1CF 100%);border:1px solid #E2D4BE;border-radius:16px;padding:12px 10px 14px;margin-bottom:10px}",
+      ".ks916-theme-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:0 2px}",
+      ".ks916-theme-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3.5px 10px;border-radius:999px;background:#382B22;color:#FEF08A}",
+      ".ks916-theme-zoom{border:1px solid #D5C3A6;background:#FFFDF9;color:#5C3D28;border-radius:999px;padding:3.5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}",
+      ".ks916-theme-viewport{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:pan-y}",
+      ".ks916-phone-mockup{position:relative;width:228px;max-width:68vw;background:#231D19;border-radius:26px;padding:7px;box-shadow:0 14px 30px rgba(44,29,18,.28),inset 0 0 0 1.5px rgba(255,255,255,.14)}",
+      ".ks916-phone-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:54px;height:11px;border-radius:999px;background:rgba(20,16,13,.88);z-index:3;pointer-events:none}",
+      ".ks916-phone-screen{width:100%;aspect-ratio:9/16;max-height:405px;border-radius:20px;overflow:hidden;background:#161311;display:flex;align-items:center;justify-content:center}",
+      ".ks916-phone-screen img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}",
+      ".ks916-theme-arrow{width:34px;height:34px;border-radius:999px;border:1.5px solid #D6C2A3;background:rgba(255,253,249,.95);color:#382B22;font-size:21px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(44,29,18,.16);flex-shrink:0}",
+      ".ks916-theme-arrow:active{transform:scale(.92)}",
+      ".ks916-theme-thumb{position:relative;border:2px solid #E3D6C3;background:#231D19;border-radius:12px;padding:2.5px;overflow:hidden;cursor:pointer;aspect-ratio:9/15.5;transition:transform .14s,border-color .14s,box-shadow .14s}",
+      ".ks916-theme-thumb img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}",
+      ".ks916-theme-thumb.active{border-color:#6B4F3B;box-shadow:0 4px 12px rgba(107,79,59,.3),0 0 0 2px rgba(226,184,87,.55);transform:translateY(-2px)}",
+      ".ks916-theme-tnum{position:absolute;top:5px;left:5px;z-index:2;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(35,29,25,.82);color:#FEF08A;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}",
+      ".ks916-theme-thumb.active .ks916-theme-tnum{background:#6B4F3B;color:#fff}",
+      ".ks916-ql-theme-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;background:#FAF6EE;border:1px solid #E6DAC8;border-radius:12px}"
     ].join("\n");
     document.head.appendChild(st);
   }
