@@ -4975,5 +4975,299 @@
 })();
 </script>
 <!-- KS_PATCH_V894_BODY_END -->
+
+<!-- KS_STOREFRONT_PATCH_START -->
+<script>
+
+(function(){
+  if(window.__KS_STOREFRONT_V909_ACTIVE__) return;
+  window.__KS_STOREFRONT_V909_ACTIVE__ = true;
+
+  const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev".replace(/\/+$/, "");
+  const DEFAULT_RATES = { 50:20, 70:35, 85:38, 100:40, 120:50, 130:55, 150:60 };
+  window.KS_WORKER_BASE = WORKER_BASE;
+  window.KS_RATES = Object.assign({}, DEFAULT_RATES, window.KS_RATES || {});
+
+  let pubConfig = null;
+  let lastScanDataUrl = "";
+  let lastSlipDataUrl = "";
+  let activeUiCat = ""; // tracks 'sticker' | 'sticon' | 'theme' from user tab clicks
+
+  function detectCatFromText(txt){
+    const s = String(txt || "").trim().toLowerCase();
+    if(!s) return "";
+    if(s.includes("ธีม") || s === "theme" || s === "themes") return "theme";
+    if(s.includes("อิโมจิ") || s.includes("อีโมจิ") || s === "emoji" || s === "sticon") return "sticon";
+    if(s.includes("สติกเกอร์") || s.includes("สติ๊กเกอร์") || s === "sticker" || s === "stickers") return "sticker";
+    return "";
+  }
+
+  // Track which category tab (สติกเกอร์ / อิโมจิ / ธีม) the customer clicked
+  document.addEventListener("click", function(ev){
+    const btn = ev.target && ev.target.closest ? ev.target.closest("button, [role='tab'], .tab, .cat-btn, a") : null;
+    if(!btn) return;
+    const t = btn.textContent || "";
+    if(t.length <= 24){
+      const c = detectCatFromText(t);
+      if(c) activeUiCat = c;
+    }
+  }, true);
+
+  function toProxyUrl(rawUrl, type, id){
+    let u = String(rawUrl || "").trim();
+    if(!u) return "";
+    if(u.startsWith("data:")) return u;
+    if(u.startsWith("//")) u = "https:" + u;
+    if(u.startsWith("/v7/")) return WORKER_BASE + u;
+    if(u.startsWith(WORKER_BASE + "/v7/img-proxy")) return u;
+    if(/line-scdn\.net|line\.me|line\.naver\.jp/i.test(u)){
+      return WORKER_BASE + "/v7/img-proxy?url=" + encodeURIComponent(u) +
+        (type ? "&type=" + encodeURIComponent(type) : "") +
+        (id ? "&id=" + encodeURIComponent(id) : "");
+    }
+    return u;
+  }
+  window.KS_PROXY_IMG = toProxyUrl;
+
+  // 1. Load Public Config (QR + Rates + CMS) from Worker v9.0.9
+  async function loadPublicConfig(){
+    try{
+      const r = await origFetch(WORKER_BASE + "/v7/public-config", { cache: "no-store" });
+      if(!r.ok) return;
+      const d = await r.json();
+      if(d && d.ok){
+        pubConfig = d;
+        window.KS_PUBLIC_CONFIG = d;
+        if(d.rates) window.KS_RATES = Object.assign({}, DEFAULT_RATES, d.rates);
+        applyQrToVisibleCheckout();
+      }
+    }catch(e){}
+  }
+
+  // 2. Auto-rescue broken LINE images & preview images via /v7/img-proxy
+  function rescueBrokenImg(img){
+    if(!img || img.tagName !== "IMG" || img.dataset.ksProxied === "1") return;
+    const src = img.getAttribute("src") || "";
+    if(/line-scdn\.net|line\.me|line\.naver\.jp/i.test(src) || src.startsWith("/v7/")){
+      img.dataset.ksProxied = "1";
+      img.referrerPolicy = "no-referrer";
+      img.src = toProxyUrl(src, img.dataset.type || img.dataset.cat || activeUiCat || "", img.dataset.id || "");
+    }
+  }
+  document.addEventListener("error", function(ev){ rescueBrokenImg(ev.target); }, true);
+
+  // 3. Smart fetch wrapper:
+  //    - Rewrites relative /v7/ to WORKER_BASE
+  //    - Ensures activeUiCat (theme / sticon) is passed on live search if storefront omitted it
+  //    - Normalizes /product-preview images to absolute Worker proxy URLs
+  const origFetch = window.fetch;
+  window.fetch = async function(input, init){
+    let urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    let changed = false;
+
+    if(urlStr.startsWith("/v7/")){
+      urlStr = WORKER_BASE + urlStr;
+      changed = true;
+    }
+
+    if(urlStr.startsWith(WORKER_BASE) && /\/(?:v7\/)?(?:line-search|search)\b/i.test(urlStr)){
+      try{
+        const u = new URL(urlStr);
+        const hasExplicitCat = u.searchParams.get("cat") || u.searchParams.get("category") || u.searchParams.get("kind");
+        const curType = (u.searchParams.get("type") || "").toLowerCase();
+        const typeIsSub = curType === "official" || curType === "creators" || curType === "creator" || curType === "all" || curType === "";
+        if(activeUiCat && !hasExplicitCat && (typeIsSub || (activeUiCat !== "sticker" && curType === "sticker"))){
+          u.searchParams.set("cat", activeUiCat);
+          urlStr = u.toString();
+          changed = true;
+        }
+      }catch(e){}
+    }
+
+    if(changed){
+      input = typeof input === "string" ? urlStr : new Request(urlStr, input);
+    }
+
+    const res = await origFetch.call(this, input, init);
+
+    if(/\/(?:v7\/)?(?:product-preview|line-preview|preview)\b/i.test(urlStr)){
+      try{
+        const data = await res.clone().json();
+        if(data && Array.isArray(data.images)){
+          data.images = data.images.map(u => toProxyUrl(u, data.type || data.cat, data.id));
+          if(Array.isArray(data.previews)) data.previews = data.images.slice();
+          return new Response(JSON.stringify(data), { status: res.status, headers: { "Content-Type": "application/json" } });
+        }
+      }catch(e){}
+    }
+    return res;
+  };
+
+  // 4. Universal Lightbox Preview Helper for Storefront (All 3 Categories)
+  function ensurePreviewModal(){
+    let bg = document.getElementById("ks-v909-pv-modal");
+    if(bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "ks-v909-pv-modal";
+    bg.style.cssText = "position:fixed;inset:0;background:rgba(15,12,10,.72);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px";
+    bg.innerHTML =
+      '<div style="background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,Noto Sans Thai,sans-serif">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:10px">' +
+          '<b id="ks-v909-pv-title" style="font-size:15px;color:#2c1d12">🔍 ตัวอย่างสินค้า</b>' +
+          '<button id="ks-v909-pv-close" style="border:none;background:#eee;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700">✕ ปิด</button>' +
+        '</div>' +
+        '<div id="ks-v909-pv-status" style="font-size:12.5px;color:#666;margin-bottom:8px"></div>' +
+        '<div id="ks-v909-pv-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px"></div>' +
+      '</div>';
+    bg.addEventListener("click", e => { if(e.target === bg) bg.style.display = "none"; });
+    document.body.appendChild(bg);
+    document.getElementById("ks-v909-pv-close").onclick = () => { bg.style.display = "none"; };
+    return bg;
+  }
+
+  window.KS_OPEN_PREVIEW = async function(type, id, title){
+    const bg = ensurePreviewModal();
+    const cat = type || activeUiCat || "sticker";
+    document.getElementById("ks-v909-pv-title").textContent = "🔍 ตัวอย่าง: " + (title || id);
+    document.getElementById("ks-v909-pv-status").textContent = "⏳ กำลังโหลดภาพตัวอย่างจริงจาก LINE CDN...";
+    document.getElementById("ks-v909-pv-grid").innerHTML = "";
+    bg.style.display = "flex";
+    try{
+      const r = await origFetch(WORKER_BASE + "/v7/product-preview?cat=" + encodeURIComponent(cat) + "&id=" + encodeURIComponent(id));
+      const d = await r.json();
+      const imgs = (d && Array.isArray(d.images) ? d.images : []).map(u => toProxyUrl(u, cat, id));
+      if(!imgs.length){
+        document.getElementById("ks-v909-pv-status").textContent = "ไม่พบภาพตัวอย่างย่อย";
+        return;
+      }
+      document.getElementById("ks-v909-pv-status").textContent = "แสดงภาพตัวอย่างทั้งหมด " + imgs.length + " ภาพ";
+      document.getElementById("ks-v909-pv-grid").innerHTML = imgs.map(u =>
+        '<div style="background:#faf7f2;border:1px solid #e6dfd3;border-radius:10px;padding:6px;display:flex;align-items:center;justify-content:center;min-height:92px">' +
+          '<img referrerpolicy="no-referrer" loading="lazy" src="' + u + '" style="max-width:100%;max-height:110px;object-fit:contain">' +
+        '</div>'
+      ).join("");
+    }catch(e){
+      document.getElementById("ks-v909-pv-status").textContent = "โหลดภาพไม่สำเร็จ กรุณาลองใหม่";
+    }
+  };
+
+  // 5. Payment QR Code Display Guarantee (replaces img/canvas/svg AND injects fallback card)
+  function isVisible(el){
+    if(!el) return false;
+    const st = window.getComputedStyle(el);
+    return st.display !== "none" && st.visibility !== "hidden" && st.opacity !== "0" && (el.offsetWidth > 0 || el.offsetHeight > 0);
+  }
+
+  function buildQrCardHtml(qrUrl, cfg){
+    const bank = cfg.bankName ? ('<div style="font-size:12.5px;color:#5c3d28;font-weight:700">' + cfg.bankName + '</div>') : '';
+    const acc = cfg.accountName ? ('<div style="font-size:13px;color:#231f1a;font-weight:800">' + cfg.accountName + '</div>') : '';
+    return '<div class="ks-v909-qr-card" style="background:#fff;border:2px solid #c9963b;border-radius:14px;padding:12px;text-align:center;margin:10px auto;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.08)">' +
+      '<div style="font-size:13px;font-weight:800;color:#1f6f4a;margin-bottom:6px">📲 สแกนคิวอาร์โค้ดเพื่อชำระเงิน</div>' +
+      '<img src="' + qrUrl + '" alt="Payment QR Code" style="width:210px;max-width:100%;height:auto;border-radius:10px;border:1px solid #eee;display:block;margin:0 auto 8px">' +
+      bank + acc +
+      '<a href="' + qrUrl + '" download="kingsticker-qr.jpg" target="_blank" style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;background:#5c3d28;color:#fff;font-size:12px;font-weight:700;text-decoration:none">⬇️ บันทึกรูป QR ลงเครื่อง</a>' +
+    '</div>';
+  }
+
+  function applyQrToVisibleCheckout(){
+    if(!pubConfig || !pubConfig.hasQrImage || pubConfig.qrMode === "promptpay") return;
+    const qrUrl = WORKER_BASE + "/v7/qr-image?t=" + (pubConfig.qrUpdatedAt || 1);
+    let replacedCount = 0;
+
+    document.querySelectorAll("img, canvas, svg").forEach(el => {
+      if(el.closest(".ks-v909-qr-card")) return;
+      const sig = ((el.id || "") + " " + (typeof el.className === "string" ? el.className : "") + " " + (el.getAttribute("alt") || "")).toLowerCase();
+      if(/(?:^|[^a-z])(qr|qrcode|promptpay|payqr|payment-qr)(?:[^a-z]|$)/i.test(sig)){
+        if(el.tagName === "IMG"){
+          if(el.dataset.ksQrSrc !== qrUrl){
+            el.dataset.ksQrSrc = qrUrl;
+            el.src = qrUrl;
+            el.style.display = "block";
+            el.style.maxWidth = "240px";
+            el.style.margin = "8px auto";
+          }
+          replacedCount++;
+        }else if(isVisible(el)){
+          const holder = el.parentElement;
+          if(holder && !holder.querySelector(".ks-v909-qr-card")){
+            el.style.display = "none";
+            const wrap = document.createElement("div");
+            wrap.innerHTML = buildQrCardHtml(qrUrl, pubConfig);
+            holder.insertBefore(wrap.firstChild, el);
+          }
+          replacedCount++;
+        }
+      }
+    });
+
+    if(replacedCount === 0){
+      const candidates = document.querySelectorAll('[id*="pay" i], [id*="checkout" i], [id*="qr" i], [class*="pay" i], [class*="checkout" i], [class*="modal" i]');
+      for(const box of candidates){
+        if(!isVisible(box) || box.querySelector(".ks-v909-qr-card")) continue;
+        if(/ชำระเงิน|สแกนจ่าย|โอนเงิน|พร้อมเพย์|แนบสลิป|QR/i.test(box.textContent || "")){
+          const wrap = document.createElement("div");
+          wrap.innerHTML = buildQrCardHtml(qrUrl, pubConfig);
+          box.prepend(wrap.firstChild);
+          break;
+        }
+      }
+    }
+  }
+
+  // 6. Capture uploaded scan images & payment slips for Telegram binary upload
+  document.addEventListener("change", function(ev){
+    const inp = ev.target;
+    if(!inp || inp.tagName !== "INPUT" || inp.type !== "file") return;
+    const f = inp.files && inp.files[0];
+    if(!f || !/^image\//i.test(f.type)) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const sig = ((inp.id || "") + " " + (inp.name || "") + " " + (inp.className || "")).toLowerCase();
+      if(/slip|transfer|receipt|pay/i.test(sig)){
+        lastSlipDataUrl = reader.result;
+        window.__KS_LAST_SLIP_IMG__ = lastSlipDataUrl;
+      }else{
+        lastScanDataUrl = reader.result;
+        window.__KS_LAST_SCAN_IMG__ = lastScanDataUrl;
+      }
+    };
+    reader.readAsDataURL(f);
+  }, true);
+
+  window.KS_NOTIFY_ORDER_V909 = async function(orderPayload){
+    const payload = Object.assign({
+      sendTelegram: true,
+      scanImage: lastScanDataUrl || "",
+      slipImage: lastSlipDataUrl || ""
+    }, orderPayload || {});
+    const res = await origFetch(WORKER_BASE + "/v7/order-notify-complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  };
+
+  let qrTimer = null;
+  const observer = new MutationObserver(() => {
+    clearTimeout(qrTimer);
+    qrTimer = setTimeout(() => {
+      applyQrToVisibleCheckout();
+      document.querySelectorAll("img").forEach(img => {
+        if(img.complete && img.naturalWidth === 0) rescueBrokenImg(img);
+      });
+    }, 180);
+  });
+
+  function boot(){
+    loadPublicConfig();
+    if(document.body) observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+<!-- KS_STOREFRONT_PATCH_END -->
 </body>
 </html>
