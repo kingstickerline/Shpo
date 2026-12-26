@@ -5068,9 +5068,9 @@
 <script>
 
 (function(){
-  const APP_VER = "v9.1.9";
-  if(window.__KS_STOREFRONT_V919_ACTIVE__) return;
-  window.__KS_STOREFRONT_V919_ACTIVE__ = true;
+  const APP_VER = "v9.1.10";
+  if(window.__KS_STOREFRONT_V9110_ACTIVE__) return;
+  window.__KS_STOREFRONT_V9110_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5127,7 +5127,9 @@
     creator: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
     eye: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-    chat: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+    chat: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    motion: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+    sound: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
   };
 
   const QUICK_CHIPS = {
@@ -5514,6 +5516,185 @@
   // =========================================================================
   // 3. 100% 3-MODE PRODUCT PREVIEW LIGHTBOX + PASTE-LINK PREVIEW (FIXES IMAGE #3!)
   // =========================================================================
+  const productDetailCache = {};
+  const productDetailInflight = {};
+  let pvAudioEl = null;
+
+  function stopPvAudio(){
+    if(pvAudioEl){ try{ pvAudioEl.pause(); pvAudioEl.currentTime = 0; }catch(e){} }
+    if(typeof stopPreviewAudio === "function"){ try{ stopPreviewAudio(); }catch(e){} }
+  }
+
+  function normalizeMediaUrl(u){
+    let s = String(u || "").trim();
+    if(!s) return "";
+    if(s.startsWith("//")) s = "https:" + s;
+    if(s.startsWith("/")) s = WORKER_BASE + s;
+    return s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/");
+  }
+
+  function playPvSoundUrl(primaryUrl, fallbackUrl){
+    const u1 = normalizeMediaUrl(primaryUrl);
+    const u2 = normalizeMediaUrl(fallbackUrl);
+    const target = u1 || u2;
+    if(!target) return;
+    stopPvAudio();
+    try{
+      if(!pvAudioEl) pvAudioEl = document.createElement("audio");
+      pvAudioEl.playsInline = true;
+      pvAudioEl.onerror = () => {
+        if(u2 && pvAudioEl.src !== u2){
+          pvAudioEl.onerror = null;
+          pvAudioEl.src = u2;
+          pvAudioEl.play().catch(() => {});
+        }
+      };
+      pvAudioEl.src = target;
+      pvAudioEl.play().catch(() => {
+        if(u2 && target !== u2){
+          pvAudioEl.src = u2;
+          pvAudioEl.play().catch(() => {});
+        }
+      });
+    }catch(e){}
+  }
+
+  function detectMetaFlags(d, items, cat){
+    const rt = String((d && (d.stickerResourceType || d.resourceType || d.type)) || "").toUpperCase();
+    const list = Array.isArray(items) ? items : [];
+    const hasPopup = Boolean((d && (d.hasPopup || /POPUP/.test(rt))) || list.some(x => x && x.popupUrl));
+    const hasSound = Boolean((d && (d.hasSound || /SOUND/.test(rt))) || list.some(x => x && (x.soundUrl || x.rawSoundUrl)));
+    const hasAnimation = Boolean((d && (d.hasAnimation || /ANIMATION|POPUP/.test(rt))) || hasPopup || list.some(x => x && (x.animUrl || x.popupUrl)));
+    return { hasAnimation, hasSound, hasPopup, cat };
+  }
+
+  function buildFxBadgesHtml(flags){
+    if(!flags) return "";
+    const parts = [];
+    if(flags.hasAnimation) parts.push('<span class="ks916-fx-pill ks916-fx-anim">' + SVG_ICONS.motion + ' ขยับได้</span>');
+    if(flags.hasSound) parts.push('<span class="ks916-fx-pill ks916-fx-sound">' + SVG_ICONS.sound + ' มีเสียง</span>');
+    if(flags.hasPopup) parts.push('<span class="ks916-fx-pill ks916-fx-popup">💥 เต็มจอ</span>');
+    return parts.join("");
+  }
+
+  async function fetchProductDetailSmart(cat, id){
+    const normCat = (cat === "emoji" || cat === "sticon") ? "sticon" : (cat === "theme" ? "theme" : "sticker");
+    const detailCat = normCat === "sticon" ? "emoji" : normCat;
+    const key = normCat + ":" + String(id || "");
+    if(productDetailCache[key]) return productDetailCache[key];
+    if(productDetailInflight[key]) return productDetailInflight[key];
+
+    const shopPath = normCat === "sticon" ? "emojishop" : (normCat === "theme" ? "themeshop" : "stickershop");
+    const defaultStoreUrl = "https://store.line.me/" + shopPath + "/product/" + encodeURIComponent(id) + "/th";
+
+    productDetailInflight[key] = (async () => {
+      let result = null;
+      // 1) Try /line-product-detail first (returns hasAnimation, hasSound, animUrl, popupUrl, soundUrl!)
+      try{
+        const r1 = await origFetch(WORKER_BASE + "/line-product-detail?cat=" + encodeURIComponent(detailCat) + "&id=" + encodeURIComponent(id));
+        if(r1.ok){
+          const d1 = await r1.json();
+          const rawItems = (d1 && Array.isArray(d1.items)) ? d1.items : [];
+          if(rawItems.length){
+            const items = rawItems.map(st => {
+              const baseImg = normalizeMediaUrl(st.imgUrl || st.url || st.animUrl || "");
+              const animImg = normalizeMediaUrl(st.animUrl || "");
+              const popImg = normalizeMediaUrl(st.popupUrl || "");
+              return {
+                imgUrl: baseImg ? toProxyUrl(baseImg, normCat, id) : "",
+                animUrl: animImg ? toProxyUrl(animImg, normCat, id) : "",
+                popupUrl: popImg ? toProxyUrl(popImg, normCat, id) : "",
+                soundUrl: normalizeMediaUrl(st.soundUrl || ""),
+                rawSoundUrl: normalizeMediaUrl(st.rawSoundUrl || ""),
+                isProbed: Boolean(st.isProbed)
+              };
+            }).filter(x => x.imgUrl || x.animUrl || x.popupUrl);
+            if(items.length){
+              const flags = detectMetaFlags(d1, items, normCat);
+              result = Object.assign({ ok: true, cat: normCat, id, items, storeUrl: (d1 && d1.storeUrl) || defaultStoreUrl }, flags);
+            }
+          }
+        }
+      }catch(e){}
+
+      // 2) Fallback to /v7/product-preview if /line-product-detail had no items
+      if(!result){
+        try{
+          const r2 = await origFetch(WORKER_BASE + "/v7/product-preview?cat=" + encodeURIComponent(normCat) + "&id=" + encodeURIComponent(id));
+          if(r2.ok){
+            const d2 = await r2.json();
+            const imgs = (d2 && Array.isArray(d2.images) ? d2.images : []).map(u => toProxyUrl(u, normCat, id));
+            const items = imgs.map(u => ({ imgUrl: u, animUrl: "", popupUrl: "", soundUrl: "", rawSoundUrl: "", isProbed: false }));
+            const flags = detectMetaFlags(d2, items, normCat);
+            result = Object.assign({ ok: items.length > 0, cat: normCat, id, items, storeUrl: (d2 && d2.storeUrl) || defaultStoreUrl }, flags);
+          }
+        }catch(e){}
+      }
+
+      if(!result) result = { ok: false, cat: normCat, id, items: [], hasAnimation: false, hasSound: false, hasPopup: false, storeUrl: defaultStoreUrl };
+      productDetailCache[key] = result;
+      delete productDetailInflight[key];
+      return result;
+    })();
+    return productDetailInflight[key];
+  }
+
+  // Lazy background badge hydrator for visible cards (checks Motion/Sound across ALL modes smoothly!)
+  let fxObserver = null;
+  let fxActiveCount = 0;
+  const fxQueue = [];
+
+  function runFxQueue(){
+    while(fxActiveCount < 3 && fxQueue.length){
+      const job = fxQueue.shift();
+      if(!job || !job.el || !document.body.contains(job.el)) continue;
+      fxActiveCount++;
+      fetchProductDetailSmart(job.cat, job.id).then(det => {
+        const badgeBox = job.el.querySelector(".ks916-fx-row");
+        if(badgeBox && det){
+          const html = buildFxBadgesHtml(det);
+          if(html) badgeBox.innerHTML = html;
+        }
+      }).catch(() => {}).finally(() => {
+        fxActiveCount--;
+        runFxQueue();
+      });
+    }
+  }
+
+  function hydrateVisibleCardFxBadges(hub){
+    if(!hub) return;
+    if(fxObserver){ try{ fxObserver.disconnect(); }catch(e){} }
+    const boxes = hub.querySelectorAll(".ks916-imgbox[data-fx-cat][data-fx-id]");
+    if(!boxes.length) return;
+    if(typeof IntersectionObserver === "undefined"){
+      boxes.forEach(el => {
+        const cat = el.dataset.fxCat, id = el.dataset.fxId;
+        if(cat && id){ fxQueue.push({ el, cat, id }); }
+      });
+      runFxQueue();
+      return;
+    }
+    fxObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(!en.isIntersecting) return;
+        const el = en.target;
+        fxObserver.unobserve(el);
+        const cat = el.dataset.fxCat, id = el.dataset.fxId;
+        if(!cat || !id) return;
+        const cached = productDetailCache[cat + ":" + id];
+        if(cached){
+          const b = el.querySelector(".ks916-fx-row");
+          if(b){ const h = buildFxBadgesHtml(cached); if(h) b.innerHTML = h; }
+        } else {
+          fxQueue.push({ el, cat, id });
+          runFxQueue();
+        }
+      });
+    }, { rootMargin: "120px" });
+    boxes.forEach(el => fxObserver.observe(el));
+  }
+
   function ensurePreviewLightbox(){
     let bg = document.getElementById("ks-v916-pv-modal");
     if(bg) return bg;
@@ -5526,29 +5707,38 @@
           '<b id="ks-v916-pv-title" style="font-size:15.5px;color:#2c1d12">ตัวอย่างสินค้า</b>' +
           '<button id="ks-v916-pv-close" style="border:none;background:#efe9df;color:#2c1d12;border-radius:9px;padding:6px 12px;cursor:pointer;font-weight:700">✕ ปิด</button>' +
         '</div>' +
+        '<div id="ks-v916-pv-badges" class="ks916-pv-badges" style="display:none"></div>' +
         '<div id="ks-v916-pv-status" style="font-size:12.5px;color:#665e53;margin-bottom:10px"></div>' +
+        '<div id="ks-v916-pv-stage" class="ks916-pv-stage" style="display:none"></div>' +
         '<div id="ks-v916-pv-zoom" style="display:none;text-align:center;margin-bottom:10px;background:#faf7f2;padding:10px;border-radius:12px;border:1px solid #e6dfd3"><img id="ks-v916-pv-zoom-img" style="max-width:100%;max-height:380px;object-fit:contain;border-radius:8px"></div>' +
         '<div id="ks-v916-pv-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px"></div>' +
         '<div id="ks-v916-pv-foot" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid #ece5d9;justify-content:space-between;align-items:center;gap:10px"></div>' +
       '</div>';
-    bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; syncFabVisibility(); } });
+    bg.addEventListener("click", e => { if(e.target === bg){ stopPvAudio(); bg.style.display = "none"; syncFabVisibility(); } });
     document.body.appendChild(bg);
-    document.getElementById("ks-v916-pv-close").onclick = () => { bg.style.display = "none"; syncFabVisibility(); };
+    document.getElementById("ks-v916-pv-close").onclick = () => { stopPvAudio(); bg.style.display = "none"; syncFabVisibility(); };
     return bg;
   }
 
   window.KS_OPEN_PREVIEW = async function(type, id, title, itemObj){
+    stopPvAudio();
     const bg = ensurePreviewLightbox();
     const cat = (type === "emoji" || type === "sticon") ? "sticon" : (type === "theme" ? "theme" : "sticker");
     const grid = document.getElementById("ks-v916-pv-grid");
     const zoomBox = document.getElementById("ks-v916-pv-zoom");
+    const stageBox = document.getElementById("ks-v916-pv-stage");
+    const badgesBox = document.getElementById("ks-v916-pv-badges");
     const foot = document.getElementById("ks-v916-pv-foot");
     zoomBox.style.display = "none";
+    stageBox.style.display = "none";
+    stageBox.innerHTML = "";
+    badgesBox.style.display = "none";
+    badgesBox.innerHTML = "";
 
     const isTheme = cat === "theme";
-    grid.style.gridTemplateColumns = isTheme ? "repeat(auto-fill,minmax(145px,1fr))" : "repeat(auto-fill,minmax(90px,1fr))";
+    grid.style.gridTemplateColumns = isTheme ? "repeat(auto-fill,minmax(145px,1fr))" : "repeat(auto-fill,minmax(84px,1fr))";
     document.getElementById("ks-v916-pv-title").textContent = "ตัวอย่าง: " + (title || id);
-    document.getElementById("ks-v916-pv-status").textContent = "กำลังโหลดภาพตัวอย่างด้านในจาก LINE Store ไทย...";
+    document.getElementById("ks-v916-pv-status").textContent = "⏳ กำลังโหลดตัวอย่างจริง (เช็กอนิเมชันและเสียง) จาก LINE Store ไทย...";
     grid.innerHTML = "";
 
     if(itemObj && (itemObj.p || itemObj.price)){
@@ -5558,6 +5748,7 @@
       foot.innerHTML = '<div><span style="font-size:12px;color:#665e53">' + c + ' เหรียญ • </span><b style="font-size:18px;color:#b92b27">' + p + ' บาท</b></div>' +
         '<button type="button" id="ks-v916-pv-add" style="border:none;background:#5c3d28;color:#fff;border-radius:11px;padding:9px 18px;font-weight:800;font-size:13.5px;cursor:pointer">+ ใส่ตะกร้า (' + p + '฿)</button>';
       document.getElementById("ks-v916-pv-add").onclick = () => {
+        stopPvAudio();
         addUnifiedItemToCart(itemObj);
         bg.style.display = "none";
         syncFabVisibility();
@@ -5569,26 +5760,95 @@
     bg.style.display = "flex";
     syncFabVisibility();
     try{
-      const r = await origFetch(WORKER_BASE + "/v7/product-preview?cat=" + encodeURIComponent(cat) + "&id=" + encodeURIComponent(id));
-      const d = await r.json();
-      const imgs = (d && Array.isArray(d.images) ? d.images : []).map(u => toProxyUrl(u, cat, id));
-      const shopPath = cat === "sticon" ? "emojishop" : (cat === "theme" ? "themeshop" : "stickershop");
-      const storeLink = (d && d.storeUrl) || ("https://store.line.me/" + shopPath + "/product/" + encodeURIComponent(id) + "/th");
-      if(!imgs.length){
+      const det = await fetchProductDetailSmart(cat, id);
+      const list = (det && Array.isArray(det.items)) ? det.items : [];
+      const storeLink = det.storeUrl;
+
+      // Render clear feature badges at top of preview!
+      const bParts = [];
+      if(det.hasAnimation) bParts.push('<span class="ks916-fx-pill ks916-fx-anim" style="font-size:11px;padding:3.5px 10px">' + SVG_ICONS.motion + ' ขยับได้ (มีอนิเมชัน)</span>');
+      if(det.hasSound) bParts.push('<span class="ks916-fx-pill ks916-fx-sound" style="font-size:11px;padding:3.5px 10px">' + SVG_ICONS.sound + ' มีเสียง (แตะเพื่อฟัง)</span>');
+      if(det.hasPopup) bParts.push('<span class="ks916-fx-pill ks916-fx-popup" style="font-size:11px;padding:3.5px 10px">💥 ป๊อปอัปเต็มจอ</span>');
+      if(!bParts.length){
+        bParts.push('<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3.5px 10px;border-radius:999px;background:#F3EDE2;color:#6B4F3B;border:1px solid #DFD2BE">' + (isTheme ? "🎨 ตัวอย่างหน้าจอธีมไลน์" : "🖼️ ภาพนิ่ง") + '</span>');
+      }
+      badgesBox.innerHTML = bParts.join("");
+      badgesBox.style.display = "flex";
+
+      if(!list.length){
         document.getElementById("ks-v916-pv-status").innerHTML = 'ไม่พบภาพตัวอย่างย่อย • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">เปิดดูบน LINE Store ↗</a>';
         return;
       }
-      document.getElementById("ks-v916-pv-status").innerHTML = 'พบภาพตัวอย่างจริง <b>' + imgs.length + ' ภาพ</b> (แตะภาพเพื่อขยาย) • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">เปิดหน้า LINE Store ↗</a>';
-      const maxH = isTheme ? "240px" : "105px";
-      grid.innerHTML = imgs.map(u =>
-        '<div style="background:#faf7f2;border:1px solid #e6dfd3;border-radius:10px;padding:6px;display:flex;align-items:center;justify-content:center;min-height:' + (isTheme ? "160px" : "92px") + ';cursor:zoom-in">' +
-          '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(u) + '" style="max-width:100%;max-height:' + maxH + ';object-fit:contain;border-radius:6px" onerror="this.parentElement.style.display=\'none\'">' +
-        '</div>'
+
+      if(isTheme){
+        document.getElementById("ks-v916-pv-status").innerHTML = 'พบภาพตัวอย่างธีม <b>' + list.length + ' ภาพ</b> (แตะภาพเพื่อขยาย) • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">เปิดหน้า LINE Store ↗</a>';
+        grid.innerHTML = list.map(sc =>
+          '<div class="ks916-pv-tile" style="min-height:160px;cursor:zoom-in">' +
+            '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(sc.imgUrl) + '" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:6px" onerror="this.parentElement.style.display=\'none\'">' +
+          '</div>'
+        ).join("");
+        grid.querySelectorAll("img").forEach(im => im.onclick = () => {
+          document.getElementById("ks-v916-pv-zoom-img").src = im.src;
+          zoomBox.style.display = "block";
+          zoomBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        return;
+      }
+
+      // Interactive LINE Chat Stage for Stickers & Emojis (Plays real APNG animation + real .m4a sound!)
+      const interactiveTip = det.hasSound
+        ? "แตะที่ลายด้านล่างเพื่อลองดูขยับ + ฟังเสียงจริงได้เลยครับ"
+        : (det.hasAnimation ? "แตะที่ลายด้านล่างเพื่อลองเล่นอนิเมชันขยับได้ครับ" : "แตะที่ลายด้านล่างเพื่อดูขยายในห้องแชท LINE");
+      document.getElementById("ks-v916-pv-status").innerHTML = 'พบทั้งหมด <b>' + list.length + ' ลาย</b> • ' + interactiveTip + ' • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">LINE Store ↗</a>';
+
+      stageBox.style.display = "block";
+      stageBox.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;margin-bottom:8px;flex-wrap:wrap">' +
+          '<span>💬 ตัวอย่างในห้องแชท LINE</span>' +
+          '<div style="display:flex;gap:6px">' +
+            (det.hasAnimation ? '<button type="button" id="ks-v916-replay-anim" style="border:none;background:rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">▶ เล่นขยับอีกครั้ง</button>' : '') +
+            (det.hasSound ? '<button type="button" id="ks-v916-replay-snd" style="border:none;background:#1f6f4a;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">🔊 ฟังเสียงอีกครั้ง</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;align-items:flex-end;gap:8px">' +
+          '<div style="font-size:10px;opacity:.9;text-align:right;line-height:1.2">อ่านแล้ว<br>เมื่อสักครู่</div>' +
+          '<div id="ks-v916-stage-bubble" style="width:142px;height:142px;border-radius:16px;background:rgba(255,255,255,.24);padding:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.25)"></div>' +
+        '</div>';
+
+      grid.innerHTML = list.map((st, idx) =>
+        '<button type="button" class="ks916-pv-tile' + (idx === 0 ? ' active' : '') + '" data-pvidx="' + idx + '" style="min-height:84px">' +
+          '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(st.imgUrl || st.animUrl || st.popupUrl) + '" style="max-width:100%;max-height:76px;object-fit:contain;border-radius:6px" onerror="var p=this.closest(\'button\');if(p&&' + (st.isProbed ? 'true' : 'false') + ')p.style.display=\'none\'">' +
+        '</button>'
       ).join("");
-      grid.querySelectorAll("img").forEach(im => im.onclick = () => {
-        document.getElementById("ks-v916-pv-zoom-img").src = im.src;
-        zoomBox.style.display = "block";
-        zoomBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      let activeIdx = 0;
+      const playTile = (idx, triggerSound) => {
+        const st = list[idx];
+        if(!st) return;
+        activeIdx = idx;
+        const bubble = document.getElementById("ks-v916-stage-bubble");
+        const animSrc = st.popupUrl || st.animUrl || st.imgUrl;
+        const fallbackSrc = st.imgUrl || st.animUrl;
+        const liveSrc = animSrc + (animSrc.includes("?") ? "&" : "?") + "_r=" + Date.now();
+        if(bubble){
+          bubble.innerHTML = '<img referrerpolicy="no-referrer" src="' + esc(liveSrc) + '" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.onerror=null;this.src=\'' + esc(fallbackSrc) + '\'">';
+        }
+        grid.querySelectorAll(".ks916-pv-tile").forEach((el, i) => el.classList.toggle("active", i === idx));
+        if(triggerSound && (st.soundUrl || st.rawSoundUrl)){
+          playPvSoundUrl(st.soundUrl, st.rawSoundUrl);
+        }
+      };
+
+      playTile(0, false);
+      const bubbleEl = document.getElementById("ks-v916-stage-bubble");
+      if(bubbleEl) bubbleEl.onclick = () => playTile(activeIdx, true);
+      const repAnimBtn = document.getElementById("ks-v916-replay-anim");
+      if(repAnimBtn) repAnimBtn.onclick = () => playTile(activeIdx, det.hasSound);
+      const repSndBtn = document.getElementById("ks-v916-replay-snd");
+      if(repSndBtn) repSndBtn.onclick = () => playTile(activeIdx, true);
+
+      grid.querySelectorAll("[data-pvidx]").forEach(btn => {
+        btn.onclick = () => playTile(Number(btn.dataset.pvidx), true);
       });
     }catch(e){
       document.getElementById("ks-v916-pv-status").textContent = "โหลดภาพตัวอย่างไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
@@ -5786,7 +6046,29 @@
       ".ks916-all-note b{color:#153612;font-weight:800}",
       ".ks916-all-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3.5px 10px;border-radius:999px;background:#E8F6EE;color:#145235;border:1px solid #A7DEC0;white-space:nowrap}",
       "#ks-v916-top-fab{position:fixed;left:14px;bottom:84px;z-index:40;border:1.5px solid #D8C4A4;border-radius:999px;padding:9px 14px;background:#FFFDF9;color:#382B22;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;box-shadow:0 6px 18px rgba(56,43,34,.22);cursor:pointer;display:none;align-items:center;gap:6px;transition:transform .15s,opacity .15s}",
-      "#ks-v916-top-fab:active{transform:scale(.95)}"
+      "#ks-v916-top-fab:active{transform:scale(.95)}",
+      "@keyframes ks916Shimmer{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}",
+      "@keyframes ks916NewGlow{0%,100%{box-shadow:0 0 0 0 rgba(224,75,36,.38),0 4px 12px rgba(224,75,36,.18)}50%{box-shadow:0 0 0 5px rgba(224,75,36,0),0 6px 16px rgba(224,75,36,.32)}}",
+      "@keyframes ks916DotPing{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}",
+      ".ks916-mode-new{position:relative;overflow:hidden;background:linear-gradient(135deg,#FFF1E6,#FFE0C9)!important;color:#B43212!important;border:1.5px solid #EC6E42!important;animation:ks916NewGlow 2.2s ease-in-out infinite}",
+      ".ks916-mode-new::after{content:'';position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:ks916Shimmer 2.8s ease-in-out infinite;pointer-events:none}",
+      ".ks916-mode-new.on{background:linear-gradient(135deg,#DC4322,#B42E14)!important;color:#FFFDF9!important;border-color:#9A230D!important;box-shadow:0 5px 16px rgba(212,62,28,.35)!important}",
+      ".ks916-mode-new .m-cnt{background:#DC4322!important;color:#FFFDF9!important}",
+      ".ks916-mode-new.on .m-cnt{background:#FEF08A!important;color:#7C1F0A!important}",
+      ".ks916-new-dot{width:7px;height:7px;border-radius:50%;background:#FF4D29;display:inline-block;flex-shrink:0;animation:ks916DotPing 1.4s ease-in-out infinite;box-shadow:0 0 6px rgba(255,77,41,.7)}",
+      ".ks916-mode-new.on .ks916-new-dot{background:#FEF08A;box-shadow:0 0 6px rgba(254,240,138,.9)}",
+      ".ks916-card-new{border:2px solid #E66439!important;background:linear-gradient(180deg,#FFF8F2 0%,#FFFFFF 45%)!important;box-shadow:0 5px 16px rgba(224,75,36,.15)!important}",
+      ".ks916-new-badge{position:absolute;top:5px;left:5px;z-index:3;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;padding:2.5px 7.5px;border-radius:999px;background:linear-gradient(135deg,#DC4322,#F59E0B);color:#FFFDF9;box-shadow:0 2px 8px rgba(220,67,34,.35);border:1px solid rgba(255,255,255,.45);overflow:hidden;letter-spacing:.1px}",
+      ".ks916-new-badge::after{content:'';position:absolute;inset:0;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:ks916Shimmer 3s ease-in-out infinite;pointer-events:none}",
+      ".ks916-fx-row{position:absolute;bottom:5px;left:5px;right:5px;z-index:3;display:flex;flex-wrap:wrap;gap:3px;pointer-events:none}",
+      ".ks916-fx-pill{display:inline-flex;align-items:center;gap:2.5px;font-size:9.5px;font-weight:800;padding:2px 6.5px;border-radius:999px;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.15)}",
+      ".ks916-fx-anim{background:rgba(107,79,59,.92);color:#FEF08A;border:1px solid rgba(254,240,138,.45)}",
+      ".ks916-fx-sound{background:rgba(21,115,71,.94);color:#FFFDF9;border:1px solid rgba(167,243,208,.5)}",
+      ".ks916-fx-popup{background:rgba(180,46,98,.92);color:#FFFDF9;border:1px solid rgba(251,207,232,.5)}",
+      ".ks916-pv-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}",
+      ".ks916-pv-stage{background:linear-gradient(180deg,#7494C0 0%,#86A7D3 100%);border-radius:14px;padding:11px 12px;margin-bottom:10px;color:#fff}",
+      ".ks916-pv-tile{background:#faf7f2;border:1.5px solid #e6dfd3;border-radius:11px;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.12s}",
+      ".ks916-pv-tile.active{border-color:#6B4F3B;background:#FDF5E6;box-shadow:0 0 0 2px rgba(107,79,59,.22)}"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -5849,19 +6131,38 @@
     renderUnifiedHub();
   }
 
+  function isNewCatalogItem(cat, id){
+    const sid = String(id || "");
+    if(!sid) return false;
+    const grp = adminCatalog[cat] || {};
+    return Array.isArray(grp.new) && grp.new.some(x => String(x && x.id) === sid);
+  }
+
   function renderCardHtml(it, srcKind, idx){
     const c = Number(it.coins || it.c) || 50;
     const p = Number(it.price || it.p) || coinPrice(c);
     const appP = APP_PRICE_HINT[c] || Math.round(p * 1.6);
-    const img = toProxyUrl(it.img || it.imgUrl, it.type || activeCat, it.id);
-    const tag = searchQuery
-      ? ('<span class="ks916-src-tag ' + (srcKind === "live" ? "live" : "") + '">' + (srcKind === "live" ? "LINE Store" : "ในร้าน") + '</span>')
-      : "";
-    return '<div class="ks916-card">' +
-      '<div class="ks916-imgbox" data-idx="' + idx + '">' +
-        tag +
+    const itemCat = (it.type === "emoji" || it.type === "sticon") ? "sticon" : (it.type === "theme" ? "theme" : activeCat);
+    const img = toProxyUrl(it.img || it.imgUrl, itemCat, it.id);
+    const isNewItem = (!searchQuery && activeSub === "new") || isNewCatalogItem(itemCat, it.id);
+
+    const topLeftTag = isNewItem
+      ? '<span class="ks916-new-badge">✨ สินค้ามาใหม่</span>'
+      : (searchQuery ? ('<span class="ks916-src-tag ' + (srcKind === "live" ? "live" : "") + '">' + (srcKind === "live" ? "LINE Store" : "ในร้าน") + '</span>') : "");
+
+    const cachedDet = productDetailCache[itemCat + ":" + String(it.id || "")];
+    const initialFxHtml = buildFxBadgesHtml(cachedDet || {
+      hasAnimation: Boolean(it.hasAnimation),
+      hasSound: Boolean(it.hasSound),
+      hasPopup: Boolean(it.hasPopup)
+    });
+
+    return '<div class="ks916-card' + (isNewItem ? ' ks916-card-new' : '') + '">' +
+      '<div class="ks916-imgbox" data-idx="' + idx + '" data-fx-cat="' + esc(itemCat) + '" data-fx-id="' + esc(it.id || "") + '">' +
+        topLeftTag +
         '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(img) + '" alt="' + esc(it.title || it.name || "") + '">' +
         '<button type="button" class="ks916-pv-btn" data-idx="' + idx + '">' + SVG_ICONS.eye + ' ตัวอย่าง</button>' +
+        '<div class="ks916-fx-row">' + initialFxHtml + '</div>' +
       '</div>' +
       '<div class="ks916-name">' + esc(it.title || it.name || it.id) + '</div>' +
       '<div class="ks916-foot">' +
@@ -5899,8 +6200,10 @@
       const meta = MODE_META[mk];
       const cnt = getStoreItemsFor(activeCat, mk).length;
       const on = (!searchQuery && activeSub === mk) ? " on" : "";
-      return '<button type="button" class="ks916-mode' + on + '" data-usub="' + mk + '">' +
-        meta.icon + '<span>' + meta.label + '</span><span class="m-cnt">' + cnt + '</span></button>';
+      const newCls = mk === "new" ? " ks916-mode-new" : "";
+      const newDot = mk === "new" ? '<span class="ks916-new-dot"></span>' : '';
+      return '<button type="button" class="ks916-mode' + newCls + on + '" data-usub="' + mk + '">' +
+        newDot + meta.icon + '<span>' + meta.label + '</span><span class="m-cnt">' + cnt + '</span></button>';
     }).join("");
 
     const chipsHtml = (QUICK_CHIPS[activeCat] || []).map(w =>
@@ -6001,6 +6304,7 @@
       const it = displayList[Number(b.dataset.bidx)];
       if(it) addUnifiedItemToCart(it);
     });
+    hydrateVisibleCardFxBadges(hub);
   }
 
   const origScrollToEl = window.scrollToEl;
