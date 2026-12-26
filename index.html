@@ -5068,9 +5068,9 @@
 <script>
 
 (function(){
-  const APP_VER = "v9.1.8";
-  if(window.__KS_STOREFRONT_V918_ACTIVE__) return;
-  window.__KS_STOREFRONT_V918_ACTIVE__ = true;
+  const APP_VER = "v9.1.9";
+  if(window.__KS_STOREFRONT_V919_ACTIVE__) return;
+  window.__KS_STOREFRONT_V919_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5781,7 +5781,12 @@
       ".ks916-pv-btn{position:absolute;top:5px;right:5px;border:none;border-radius:999px;padding:3px 7px;font-size:10px;font-weight:700;background:rgba(56,43,34,.84);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:3px;font-family:inherit}",
       ".ks916-name{font-weight:700;font-size:12.5px;color:#382B22;line-height:1.35;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
       ".ks916-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:3px;gap:4px}",
-      ".ks916-buy{border:none;background:#6B4F3B;color:#fff;border-radius:999px;padding:5.5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}"
+      ".ks916-buy{border:none;background:#6B4F3B;color:#fff;border-radius:999px;padding:5.5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}",
+      ".ks916-all-note{display:flex;align-items:flex-start;gap:8px;background:linear-gradient(135deg,#EEF6EE,#F5FAF3);border:1.5px solid #B7D5B3;border-radius:13px;padding:9px 11px;margin-bottom:9px;font-size:12px;line-height:1.45;color:#234420}",
+      ".ks916-all-note b{color:#153612;font-weight:800}",
+      ".ks916-all-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3.5px 10px;border-radius:999px;background:#E8F6EE;color:#145235;border:1px solid #A7DEC0;white-space:nowrap}",
+      "#ks-v916-top-fab{position:fixed;left:14px;bottom:84px;z-index:40;border:1.5px solid #D8C4A4;border-radius:999px;padding:9px 14px;background:#FFFDF9;color:#382B22;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;box-shadow:0 6px 18px rgba(56,43,34,.22);cursor:pointer;display:none;align-items:center;gap:6px;transition:transform .15s,opacity .15s}",
+      "#ks-v916-top-fab:active{transform:scale(.95)}"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -5885,8 +5890,9 @@
     const catHtml = catsMeta.map(m => {
       const cnt = getStoreItemsFor(m.k, "all").length;
       const on = m.k === activeCat ? " on" : "";
+      const subLbl = cnt > 0 ? ('โชว์ ' + cnt + ' • ค้นได้ทุกลาย') : 'ค้นได้ทุกลายใน LINE';
       return '<button type="button" class="ks916-cat' + on + '" data-ucat="' + m.k + '">' +
-        m.icon + '<span>' + m.lbl + '</span><span class="ks916-cat-cnt">' + cnt + ' ลายในร้าน</span></button>';
+        m.icon + '<span>' + m.lbl + '</span><span class="ks916-cat-cnt">' + subLbl + '</span></button>';
     }).join("");
 
     const modesHtml = ["all", "new", "official", "creator"].map(mk => {
@@ -5946,14 +5952,18 @@
       '<div class="ks916-head">' +
         '<div class="ks916-brand">' +
           (getActiveLogo() ? '<img id="ks916-hub-logo" src="' + esc(getActiveLogo()) + '" alt="Shop Logo">' : '') +
-          '<div><div id="ks916-hub-title" class="ks916-brand-t">' + esc(liveCms.hubTitle || "เลือกชมลาย & ค้นหาทุกลายใน LINE Store ไทย") + '</div><div id="ks916-hub-sub" class="ks916-brand-s">' + esc(liveCms.hubSubtitle || "ค้นหาครั้งเดียวขึ้นทั้งลายแนะนำในร้านและดึงสดจาก LINE Store ไทย") + '</div></div>' +
+          '<div><div id="ks916-hub-title" class="ks916-brand-t">' + esc(liveCms.hubTitle || "ค้นหาได้เลย มีครบทุกลายใน LINE Store") + '</div><div id="ks916-hub-sub" class="ks916-brand-s">' + esc(liveCms.hubSubtitle || "หน้าเว็บแสดงเพียงบางส่วน พิมพ์ชื่อลายหรือวางลิงก์สั่งได้ทุกลายใน LINE") + '</div></div>' +
         '</div>' +
-        '<span style="font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#EFE8DC;color:#6B4F3B">' + APP_VER + '</span>' +
+        '<span class="ks916-all-pill">✓ มีครบทุกลายใน LINE</span>' +
       '</div>' +
       '<div class="ks916-cats">' + catHtml + '</div>' +
+      '<div class="ks916-all-note">' +
+        '<span style="color:#1f6f4a;display:flex;margin-top:2px;flex-shrink:0">' + SVG_ICONS.search + '</span>' +
+        '<div><b>หน้าเว็บแสดงเพียงบางส่วนครับ!</b> พิมพ์ชื่อลายที่ต้องการค้นหาได้เลย <b>มีครบทุกลายใน LINE Store ไทย</b> (สติกเกอร์ • อิโมจิ • ธีม) หรือวางลิงก์ LINE ก็ได้</div>' +
+      '</div>' +
       '<div class="ks916-search">' +
         '<span style="color:#7B6B5D;display:flex">' + SVG_ICONS.search + '</span>' +
-        '<input id="ks916-search-inp" type="search" value="' + esc(searchQuery) + '" placeholder="พิมพ์ชื่อลายหรือวางลิงก์ LINE ค้นหาได้ทั้งในร้าน &amp; LINE Store...">' +
+        '<input id="ks916-search-inp" type="search" value="' + esc(searchQuery) + '" placeholder="พิมพ์ชื่อลายที่ต้องการ (มีครบทุกลาย) หรือวางลิงก์...">' +
         (searchQuery ? '<button type="button" class="ks916-clr" id="ks916-clr-btn">ล้าง</button>' : '') +
         '<button type="button" class="ks916-sbtn" id="ks916-go-btn">ค้นหา</button>' +
       '</div>' +
@@ -6179,10 +6189,45 @@
     return false;
   }
 
+  function ensureBackToStickersBtn(){
+    let btn = document.getElementById("ks-v916-top-fab");
+    if(!btn){
+      btn = document.createElement("button");
+      btn.id = "ks-v916-top-fab";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "ขึ้นไปบนสุดของรายการสติกเกอร์");
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B4F3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg><span>ขึ้นบนสุดลาย</span>';
+      btn.onclick = () => {
+        const hub = document.getElementById("ks-v916-hub");
+        if(hub){
+          const hdr = document.querySelector("#viewStorefront header");
+          const offset = (hdr ? hdr.offsetHeight : 60) + 10;
+          const targetY = Math.max(0, hub.getBoundingClientRect().top + window.scrollY - offset);
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      };
+      document.body.appendChild(btn);
+    }
+    return btn;
+  }
+
+  function syncTopHubBtnVisibility(){
+    const btn = ensureBackToStickersBtn();
+    if(!btn) return;
+    if(isAnyOverlayOpen()){ btn.style.display = "none"; return; }
+    const hub = document.getElementById("ks-v916-hub");
+    if(!hub){ btn.style.display = "none"; return; }
+    const rect = hub.getBoundingClientRect();
+    // Show once user has scrolled down past the top controls of the sticker/catalog hub
+    btn.style.display = (rect.top < -140) ? "flex" : "none";
+  }
+
   function syncFabVisibility(){
     const fab = document.getElementById("ks-v916-chat-fab");
-    if(!fab) return;
-    fab.style.display = isAnyOverlayOpen() ? "none" : "flex";
+    if(fab) fab.style.display = isAnyOverlayOpen() ? "none" : "flex";
+    syncTopHubBtnVisibility();
   }
 
   function ensureChatDrawer(){
@@ -6324,6 +6369,8 @@
     bindQuickLinkPreviewBar();
     loadPublicConfigAndCatalog();
     ensureChatDrawer();
+    ensureBackToStickersBtn();
+    window.addEventListener("scroll", syncTopHubBtnVisibility, { passive: true });
     pollCustomerChat();
     pollMyOrdersStatus();
     setInterval(pollCustomerChat, 6000);
