@@ -5068,9 +5068,9 @@
 <script>
 
 (function(){
-  const APP_VER = "v9.1.10";
-  if(window.__KS_STOREFRONT_V9110_ACTIVE__) return;
-  window.__KS_STOREFRONT_V9110_ACTIVE__ = true;
+  const APP_VER = "v9.1.11";
+  if(window.__KS_STOREFRONT_V9111_ACTIVE__) return;
+  window.__KS_STOREFRONT_V9111_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5518,10 +5518,52 @@
   // =========================================================================
   const productDetailCache = {};
   const productDetailInflight = {};
+  const LS_FX_FLAGS_KEY = "ks_fx_flags_v1";
+  let fxFlagsStore = {};
+  try{
+    const savedFx = JSON.parse(localStorage.getItem(LS_FX_FLAGS_KEY) || "{}");
+    if(savedFx && typeof savedFx === "object") fxFlagsStore = savedFx;
+  }catch(e){ fxFlagsStore = {}; }
+
+  let fxSaveTimer = null;
+  function saveFxFlags(cat, id, flags){
+    const key = cat + ":" + String(id || "");
+    if(!id) return;
+    fxFlagsStore[key] = {
+      a: flags.hasAnimation ? 1 : 0,
+      s: flags.hasSound ? 1 : 0,
+      p: flags.hasPopup ? 1 : 0,
+      t: Date.now()
+    };
+    clearTimeout(fxSaveTimer);
+    fxSaveTimer = setTimeout(() => {
+      try{
+        const entries = Object.entries(fxFlagsStore);
+        if(entries.length > 500){
+          entries.sort((x, y) => ((y[1] && y[1].t) || 0) - ((x[1] && x[1].t) || 0));
+          fxFlagsStore = Object.fromEntries(entries.slice(0, 400));
+        }
+        localStorage.setItem(LS_FX_FLAGS_KEY, JSON.stringify(fxFlagsStore));
+      }catch(e){}
+    }, 400);
+  }
+
+  function getCachedFxFlags(cat, id){
+    const key = cat + ":" + String(id || "");
+    if(productDetailCache[key]) return productDetailCache[key];
+    const rec = fxFlagsStore[key];
+    if(rec && (Date.now() - (rec.t || 0)) < 7 * 86400 * 1000){
+      return { hasAnimation: Boolean(rec.a), hasSound: Boolean(rec.s), hasPopup: Boolean(rec.p), _fromCache: true };
+    }
+    return null;
+  }
+
   let pvAudioEl = null;
+  let pvBlobUrl = "";
 
   function stopPvAudio(){
     if(pvAudioEl){ try{ pvAudioEl.pause(); pvAudioEl.currentTime = 0; }catch(e){} }
+    if(pvBlobUrl){ try{ URL.revokeObjectURL(pvBlobUrl); }catch(e){} pvBlobUrl = ""; }
     if(typeof stopPreviewAudio === "function"){ try{ stopPreviewAudio(); }catch(e){} }
   }
 
@@ -5533,38 +5575,70 @@
     return s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/");
   }
 
-  function playPvSoundUrl(primaryUrl, fallbackUrl){
-    const u1 = normalizeMediaUrl(primaryUrl);
+  // Proxy raw URL WITHOUT &id= so Worker never substitutes main.png on 404!
+  function proxyRawUrl(rawUrl){
+    const u = normalizeMediaUrl(rawUrl);
+    if(!u) return "";
+    if(u.startsWith("data:") || u.startsWith("blob:") || u.startsWith(WORKER_BASE + "/v7/")) return u;
+    return WORKER_BASE + "/v7/img-proxy?url=" + encodeURIComponent(u);
+  }
+
+  function playPvSoundUrl(directUrl, fallbackUrl, proxyUrl){
+    const u1 = normalizeMediaUrl(directUrl);
     const u2 = normalizeMediaUrl(fallbackUrl);
-    const target = u1 || u2;
-    if(!target) return;
+    const u3 = normalizeMediaUrl(proxyUrl);
+    const first = u1 || u2 || u3;
+    if(!first) return;
     stopPvAudio();
     try{
       if(!pvAudioEl) pvAudioEl = document.createElement("audio");
       pvAudioEl.playsInline = true;
-      pvAudioEl.onerror = () => {
-        if(u2 && pvAudioEl.src !== u2){
+      pvAudioEl.preload = "auto";
+      let triedFallback = false;
+      let triedProxyBlob = false;
+      const tryProxyPlay = () => {
+        if(triedProxyBlob || !u3) return;
+        triedProxyBlob = true;
+        origFetch(u3).then(r => r.ok ? r.blob() : null).then(b => {
+          if(!b) return;
+          if(pvBlobUrl) try{ URL.revokeObjectURL(pvBlobUrl); }catch(e){}
+          pvBlobUrl = URL.createObjectURL(b);
           pvAudioEl.onerror = null;
-          pvAudioEl.src = u2;
+          pvAudioEl.src = pvBlobUrl;
           pvAudioEl.play().catch(() => {});
+        }).catch(() => {});
+      };
+      pvAudioEl.onerror = () => {
+        if(!triedFallback && u2 && pvAudioEl.src !== u2){
+          triedFallback = true;
+          pvAudioEl.src = u2;
+          pvAudioEl.play().catch(tryProxyPlay);
+        } else {
+          tryProxyPlay();
         }
       };
-      pvAudioEl.src = target;
-      pvAudioEl.play().catch(() => {
-        if(u2 && target !== u2){
-          pvAudioEl.src = u2;
-          pvAudioEl.play().catch(() => {});
-        }
-      });
+      pvAudioEl.src = first;
+      const playProm = pvAudioEl.play();
+      if(playProm && typeof playProm.catch === "function"){
+        playProm.catch(() => {
+          if(!triedFallback && u2 && first !== u2){
+            triedFallback = true;
+            pvAudioEl.src = u2;
+            pvAudioEl.play().catch(tryProxyPlay);
+          } else {
+            tryProxyPlay();
+          }
+        });
+      }
     }catch(e){}
   }
 
   function detectMetaFlags(d, items, cat){
-    const rt = String((d && (d.stickerResourceType || d.resourceType || d.type)) || "").toUpperCase();
+    const rt = String((d && (d.stickerResourceType || d.sticonResourceType || d.resourceType || d.type)) || "").toUpperCase();
     const list = Array.isArray(items) ? items : [];
     const hasPopup = Boolean((d && (d.hasPopup || /POPUP/.test(rt))) || list.some(x => x && x.popupUrl));
     const hasSound = Boolean((d && (d.hasSound || /SOUND/.test(rt))) || list.some(x => x && (x.soundUrl || x.rawSoundUrl)));
-    const hasAnimation = Boolean((d && (d.hasAnimation || /ANIMATION|POPUP/.test(rt))) || hasPopup || list.some(x => x && (x.animUrl || x.popupUrl)));
+    const hasAnimation = Boolean((d && (d.hasAnimation || /ANIMATION|POPUP|EFFECT/.test(rt))) || hasPopup || list.some(x => x && (x.animUrl || x.popupUrl)));
     return { hasAnimation, hasSound, hasPopup, cat };
   }
 
@@ -5577,62 +5651,187 @@
     return parts.join("");
   }
 
+  async function fetchJsonViaProxy(rawUrl){
+    try{
+      const r = await origFetch(proxyRawUrl(rawUrl));
+      if(!r || !r.ok) return null;
+      const txt = await r.text();
+      if(!txt || txt.trim().charAt(0) !== "{") return null;
+      return JSON.parse(txt);
+    }catch(e){ return null; }
+  }
+
+  async function fetchStoreHtmlMetaFallback(normCat, sid, storeUrl){
+    try{
+      const r = await origFetch(proxyRawUrl(storeUrl));
+      if(!r || !r.ok) return null;
+      const rawHtml = await r.text();
+      if(!rawHtml || rawHtml.length < 200) return null;
+
+      // Parse data-preview JSON attributes inside LINE Store product page
+      const pvRe = /data-preview=['"]([^'"]+)['"]/gi;
+      const items = [];
+      let hasAnimation = false, hasSound = false, hasPopup = false;
+      let m;
+      while((m = pvRe.exec(rawHtml)) !== null){
+        try{
+          const dec = m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+          const obj = JSON.parse(dec);
+          if(!obj || typeof obj !== "object") continue;
+          const t = String(obj.type || "").toLowerCase();
+          const stImg = normalizeMediaUrl(obj.staticUrl || obj.fallbackStaticUrl || "");
+          const anImg = normalizeMediaUrl(obj.animationUrl || "");
+          const popImg = normalizeMediaUrl(obj.popupUrl || "");
+          const snd = normalizeMediaUrl(obj.soundUrl || "");
+          if(anImg || /animation|effect/.test(t)) hasAnimation = true;
+          if(popImg || /popup/.test(t)) { hasPopup = true; hasAnimation = true; }
+          if(snd || /sound/.test(t)) hasSound = true;
+          if(stImg || anImg || popImg){
+            items.push({
+              imgUrl: stImg ? toProxyUrl(stImg, normCat, sid) : (anImg ? proxyRawUrl(anImg) : proxyRawUrl(popImg)),
+              animUrl: anImg ? proxyRawUrl(anImg) : "",
+              animFallbackUrl: "",
+              popupUrl: popImg ? proxyRawUrl(popImg) : "",
+              soundUrl: snd,
+              rawSoundUrl: snd,
+              proxySoundUrl: snd ? proxyRawUrl(snd) : "",
+              isProbed: false
+            });
+          }
+          if(items.length >= 48) break;
+        }catch(e){}
+      }
+
+      // Check hero icon badges only inside main product header (before recommendations!)
+      const headChunk = rawHtml.slice(0, Math.min(rawHtml.length, 32000));
+      if(/MdIcoAni_|MdIcoPlay_|MdIcoEffect_|MdIcoFlash_|MdIcoPopup_/i.test(headChunk)) hasAnimation = true;
+      if(/MdIcoSound_/i.test(headChunk)) hasSound = true;
+      if(/MdIcoFlash_|MdIcoPopup_/i.test(headChunk)) { hasPopup = true; hasAnimation = true; }
+
+      if(items.length || hasAnimation || hasSound || hasPopup){
+        return { ok: items.length > 0, cat: normCat, id: sid, items, hasAnimation, hasSound, hasPopup, storeUrl };
+      }
+    }catch(e){}
+    return null;
+  }
+
   async function fetchProductDetailSmart(cat, id){
     const normCat = (cat === "emoji" || cat === "sticon") ? "sticon" : (cat === "theme" ? "theme" : "sticker");
-    const detailCat = normCat === "sticon" ? "emoji" : normCat;
-    const key = normCat + ":" + String(id || "");
+    const sid = String(id || "").trim();
+    const key = normCat + ":" + sid;
     if(productDetailCache[key]) return productDetailCache[key];
     if(productDetailInflight[key]) return productDetailInflight[key];
 
     const shopPath = normCat === "sticon" ? "emojishop" : (normCat === "theme" ? "themeshop" : "stickershop");
-    const defaultStoreUrl = "https://store.line.me/" + shopPath + "/product/" + encodeURIComponent(id) + "/th";
+    const defaultStoreUrl = "https://store.line.me/" + shopPath + "/product/" + encodeURIComponent(sid) + "/th";
 
     productDetailInflight[key] = (async () => {
       let result = null;
-      // 1) Try /line-product-detail first (returns hasAnimation, hasSound, animUrl, popupUrl, soundUrl!)
-      try{
-        const r1 = await origFetch(WORKER_BASE + "/line-product-detail?cat=" + encodeURIComponent(detailCat) + "&id=" + encodeURIComponent(id));
-        if(r1.ok){
-          const d1 = await r1.json();
-          const rawItems = (d1 && Array.isArray(d1.items)) ? d1.items : [];
-          if(rawItems.length){
-            const items = rawItems.map(st => {
-              const baseImg = normalizeMediaUrl(st.imgUrl || st.url || st.animUrl || "");
-              const animImg = normalizeMediaUrl(st.animUrl || "");
-              const popImg = normalizeMediaUrl(st.popupUrl || "");
-              return {
-                imgUrl: baseImg ? toProxyUrl(baseImg, normCat, id) : "",
-                animUrl: animImg ? toProxyUrl(animImg, normCat, id) : "",
-                popupUrl: popImg ? toProxyUrl(popImg, normCat, id) : "",
-                soundUrl: normalizeMediaUrl(st.soundUrl || ""),
-                rawSoundUrl: normalizeMediaUrl(st.rawSoundUrl || ""),
-                isProbed: Boolean(st.isProbed)
-              };
-            }).filter(x => x.imgUrl || x.animUrl || x.popupUrl);
-            if(items.length){
-              const flags = detectMetaFlags(d1, items, normCat);
-              result = Object.assign({ ok: true, cat: normCat, id, items, storeUrl: (d1 && d1.storeUrl) || defaultStoreUrl }, flags);
-            }
+
+      // LAYER 1A: OFFICIAL LINE CDN productInfo.meta for STICKERS (100% accurate hasAnimation, hasSound, hasPopup + all sticker IDs!)
+      if(normCat === "sticker" && /^\d{3,14}$/.test(sid)){
+        const metaUrls = [
+          "https://stickershop.line-scdn.net/stickershop/v1/product/" + sid + "/LINEStorePC/productInfo.meta",
+          "https://stickershop.line-scdn.net/stickershop/v1/product/" + sid + "/android/productInfo.meta",
+          "https://stickershop.line-scdn.net/stickershop/v1/product/" + sid + "/iPhone/productInfo.meta"
+        ];
+        let meta = null;
+        for(const mu of metaUrls){
+          meta = await fetchJsonViaProxy(mu);
+          if(meta && Array.isArray(meta.stickers) && meta.stickers.length) break;
+        }
+        if(meta && Array.isArray(meta.stickers) && meta.stickers.length){
+          const rt = String(meta.stickerResourceType || "").toUpperCase();
+          const hasPopup = /POPUP/.test(rt);
+          const hasSound = Boolean(meta.hasSound) || /SOUND/.test(rt);
+          const hasAnimation = Boolean(meta.hasAnimation) || /ANIMATION|POPUP|EFFECT/.test(rt);
+          const items = meta.stickers.slice(0, 48).filter(st => st && st.id).map(st => {
+            const stId = String(st.id);
+            const staticRaw = "https://stickershop.line-scdn.net/stickershop/v1/sticker/" + stId + "/android/sticker.png";
+            const animRaw = hasAnimation ? ("https://stickershop.line-scdn.net/stickershop/v1/sticker/" + stId + "/iPhone/sticker_animation@2x.png") : "";
+            const animFbRaw = hasAnimation ? ("https://stickershop.line-scdn.net/stickershop/v1/sticker/" + stId + "/android/sticker_animation.png") : "";
+            const popRaw = hasPopup ? ("https://stickershop.line-scdn.net/stickershop/v1/sticker/" + stId + "/android/sticker_popup.png") : "";
+            const sndRawA = hasSound ? ("https://stickershop.line-scdn.net/stickershop/v1/sticker/" + stId + "/android/sticker_sound.m4a") : "";
+            const sndRawI = hasSound ? ("https://stickershop.line-scdn.net/stickershop/v1/sticker/" + stId + "/iPhone/sticker_sound.m4a") : "";
+            return {
+              imgUrl: toProxyUrl(staticRaw, "sticker", sid),
+              animUrl: animRaw ? proxyRawUrl(animRaw) : "",
+              animFallbackUrl: animFbRaw ? proxyRawUrl(animFbRaw) : "",
+              popupUrl: popRaw ? proxyRawUrl(popRaw) : "",
+              soundUrl: sndRawA,
+              rawSoundUrl: sndRawI,
+              proxySoundUrl: sndRawA ? proxyRawUrl(sndRawA) : "",
+              isProbed: false
+            };
+          });
+          result = { ok: true, cat: "sticker", id: sid, items, hasAnimation, hasSound, hasPopup, storeUrl: defaultStoreUrl };
+        }
+      }
+
+      // LAYER 1B: OFFICIAL LINE CDN meta.json for EMOJIS (STICONS) (100% accurate animated emoji detection!)
+      if(!result && normCat === "sticon" && sid){
+        const metaUrls = [
+          "https://stickershop.line-scdn.net/sticonshop/v1/product/" + sid + "/meta.json",
+          "https://stickershop.line-scdn.net/sticonshop/v1/product/" + sid + "/sticonshop/meta.json"
+        ];
+        let meta = null;
+        for(const mu of metaUrls){
+          meta = await fetchJsonViaProxy(mu);
+          if(meta && ((Array.isArray(meta.sticonIds) && meta.sticonIds.length) || (Array.isArray(meta.sticons) && meta.sticons.length))) break;
+        }
+        if(meta){
+          const rt = String(meta.sticonResourceType || meta.resourceType || "").toUpperCase();
+          const hasAnimation = Boolean(meta.hasAnimation) || /ANIMATION/.test(rt);
+          const hasSound = Boolean(meta.hasSound) || /SOUND/.test(rt);
+          const ids = Array.isArray(meta.sticonIds) ? meta.sticonIds : (meta.sticons || []).map(x => typeof x === "string" ? x : (x && x.id));
+          const items = ids.slice(0, 48).filter(Boolean).map(stId => {
+            const staticRaw = "https://stickershop.line-scdn.net/sticonshop/v1/sticon/" + sid + "/iPhone/" + stId + ".png";
+            const animRaw = hasAnimation ? ("https://stickershop.line-scdn.net/sticonshop/v1/sticon/" + sid + "/iPhone/" + stId + "_animation.png") : "";
+            const animFbRaw = hasAnimation ? ("https://stickershop.line-scdn.net/sticonshop/v1/sticon/" + sid + "/android/" + stId + "_animation.png") : "";
+            return {
+              imgUrl: toProxyUrl(staticRaw, "sticon", sid),
+              animUrl: animRaw ? proxyRawUrl(animRaw) : "",
+              animFallbackUrl: animFbRaw ? proxyRawUrl(animFbRaw) : "",
+              popupUrl: "",
+              soundUrl: "",
+              rawSoundUrl: "",
+              proxySoundUrl: "",
+              isProbed: false
+            };
+          });
+          if(items.length){
+            result = { ok: true, cat: "sticon", id: sid, items, hasAnimation, hasSound, hasPopup: false, storeUrl: defaultStoreUrl };
           }
         }
-      }catch(e){}
+      }
 
-      // 2) Fallback to /v7/product-preview if /line-product-detail had no items
+      // LAYER 2: Store Page HTML data-preview fallback (catches any special sticker/emoji format!)
+      if(!result && normCat !== "theme"){
+        const htmlMeta = await fetchStoreHtmlMetaFallback(normCat, sid, defaultStoreUrl);
+        if(htmlMeta && htmlMeta.items && htmlMeta.items.length){
+          result = htmlMeta;
+        }
+      }
+
+      // LAYER 3: Worker /v7/product-preview (Primary for Themes & universal fallback!)
       if(!result){
         try{
-          const r2 = await origFetch(WORKER_BASE + "/v7/product-preview?cat=" + encodeURIComponent(normCat) + "&id=" + encodeURIComponent(id));
-          if(r2.ok){
+          const r2 = await origFetch(WORKER_BASE + "/v7/product-preview?cat=" + encodeURIComponent(normCat) + "&id=" + encodeURIComponent(sid));
+          if(r2 && r2.ok){
             const d2 = await r2.json();
-            const imgs = (d2 && Array.isArray(d2.images) ? d2.images : []).map(u => toProxyUrl(u, normCat, id));
-            const items = imgs.map(u => ({ imgUrl: u, animUrl: "", popupUrl: "", soundUrl: "", rawSoundUrl: "", isProbed: false }));
+            const imgs = (d2 && Array.isArray(d2.images) ? d2.images : []).map(u => toProxyUrl(u, normCat, sid));
+            const items = imgs.map(u => ({ imgUrl: u, animUrl: "", animFallbackUrl: "", popupUrl: "", soundUrl: "", rawSoundUrl: "", proxySoundUrl: "", isProbed: false }));
             const flags = detectMetaFlags(d2, items, normCat);
-            result = Object.assign({ ok: items.length > 0, cat: normCat, id, items, storeUrl: (d2 && d2.storeUrl) || defaultStoreUrl }, flags);
+            result = Object.assign({ ok: items.length > 0, cat: normCat, id: sid, items, storeUrl: (d2 && d2.storeUrl) || defaultStoreUrl }, flags);
           }
         }catch(e){}
       }
 
-      if(!result) result = { ok: false, cat: normCat, id, items: [], hasAnimation: false, hasSound: false, hasPopup: false, storeUrl: defaultStoreUrl };
+      if(!result) result = { ok: false, cat: normCat, id: sid, items: [], hasAnimation: false, hasSound: false, hasPopup: false, storeUrl: defaultStoreUrl };
       productDetailCache[key] = result;
+      if(result.ok || result.hasAnimation || result.hasSound || result.hasPopup){
+        saveFxFlags(normCat, sid, result);
+      }
       delete productDetailInflight[key];
       return result;
     })();
@@ -5642,14 +5841,15 @@
   // Lazy background badge hydrator for visible cards (checks Motion/Sound across ALL modes smoothly!)
   let fxObserver = null;
   let fxActiveCount = 0;
-  const fxQueue = [];
+  let fxQueue = [];
 
   function runFxQueue(){
-    while(fxActiveCount < 3 && fxQueue.length){
+    while(fxActiveCount < 5 && fxQueue.length){
       const job = fxQueue.shift();
       if(!job || !job.el || !document.body.contains(job.el)) continue;
       fxActiveCount++;
       fetchProductDetailSmart(job.cat, job.id).then(det => {
+        if(!document.body.contains(job.el)) return;
         const badgeBox = job.el.querySelector(".ks916-fx-row");
         if(badgeBox && det){
           const html = buildFxBadgesHtml(det);
@@ -5665,14 +5865,23 @@
   function hydrateVisibleCardFxBadges(hub){
     if(!hub) return;
     if(fxObserver){ try{ fxObserver.disconnect(); }catch(e){} }
+    fxQueue = [];
     const boxes = hub.querySelectorAll(".ks916-imgbox[data-fx-cat][data-fx-id]");
     if(!boxes.length) return;
-    if(typeof IntersectionObserver === "undefined"){
-      boxes.forEach(el => {
-        const cat = el.dataset.fxCat, id = el.dataset.fxId;
-        if(cat && id){ fxQueue.push({ el, cat, id }); }
-      });
+    const enqueueBox = (el) => {
+      const cat = el.dataset.fxCat, id = el.dataset.fxId;
+      if(!cat || !id || cat === "theme") return;
+      const cached = getCachedFxFlags(cat, id);
+      if(cached){
+        const b = el.querySelector(".ks916-fx-row");
+        if(b){ const h = buildFxBadgesHtml(cached); if(h) b.innerHTML = h; }
+        return;
+      }
+      fxQueue.push({ el, cat, id });
       runFxQueue();
+    };
+    if(typeof IntersectionObserver === "undefined"){
+      boxes.forEach(enqueueBox);
       return;
     }
     fxObserver = new IntersectionObserver(entries => {
@@ -5680,18 +5889,9 @@
         if(!en.isIntersecting) return;
         const el = en.target;
         fxObserver.unobserve(el);
-        const cat = el.dataset.fxCat, id = el.dataset.fxId;
-        if(!cat || !id) return;
-        const cached = productDetailCache[cat + ":" + id];
-        if(cached){
-          const b = el.querySelector(".ks916-fx-row");
-          if(b){ const h = buildFxBadgesHtml(cached); if(h) b.innerHTML = h; }
-        } else {
-          fxQueue.push({ el, cat, id });
-          runFxQueue();
-        }
+        enqueueBox(el);
       });
-    }, { rootMargin: "120px" });
+    }, { rootMargin: "180px" });
     boxes.forEach(el => fxObserver.observe(el));
   }
 
@@ -5764,6 +5964,10 @@
       const list = (det && Array.isArray(det.items)) ? det.items : [];
       const storeLink = det.storeUrl;
 
+      // Sync card badge in background too if card is visible
+      const cardBox = document.querySelector('.ks916-imgbox[data-fx-cat="' + cat + '"][data-fx-id="' + String(id).replace(/"/g, '') + '"] .ks916-fx-row');
+      if(cardBox){ const h = buildFxBadgesHtml(det); if(h) cardBox.innerHTML = h; }
+
       // Render clear feature badges at top of preview!
       const bParts = [];
       if(det.hasAnimation) bParts.push('<span class="ks916-fx-pill ks916-fx-anim" style="font-size:11px;padding:3.5px 10px">' + SVG_ICONS.motion + ' ขยับได้ (มีอนิเมชัน)</span>');
@@ -5815,9 +6019,14 @@
           '<div id="ks-v916-stage-bubble" style="width:142px;height:142px;border-radius:16px;background:rgba(255,255,255,.24);padding:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.25)"></div>' +
         '</div>';
 
+      const tileSndBadge = det.hasSound
+        ? '<span style="position:absolute;bottom:3px;right:3px;width:18px;height:18px;border-radius:999px;background:rgba(21,115,71,.9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;pointer-events:none">🔊</span>'
+        : '';
+
       grid.innerHTML = list.map((st, idx) =>
         '<button type="button" class="ks916-pv-tile' + (idx === 0 ? ' active' : '') + '" data-pvidx="' + idx + '" style="min-height:84px">' +
           '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(st.imgUrl || st.animUrl || st.popupUrl) + '" style="max-width:100%;max-height:76px;object-fit:contain;border-radius:6px" onerror="var p=this.closest(\'button\');if(p&&' + (st.isProbed ? 'true' : 'false') + ')p.style.display=\'none\'">' +
+          tileSndBadge +
         '</button>'
       ).join("");
 
@@ -5827,15 +6036,31 @@
         if(!st) return;
         activeIdx = idx;
         const bubble = document.getElementById("ks-v916-stage-bubble");
-        const animSrc = st.popupUrl || st.animUrl || st.imgUrl;
-        const fallbackSrc = st.imgUrl || st.animUrl;
-        const liveSrc = animSrc + (animSrc.includes("?") ? "&" : "?") + "_r=" + Date.now();
+        const primaryAnim = st.popupUrl || st.animUrl || st.imgUrl;
+        const secondAnim = st.animFallbackUrl || st.imgUrl || primaryAnim;
+        const staticFb = st.imgUrl || secondAnim;
+        const liveSrc = primaryAnim + (primaryAnim.includes("?") ? "&" : "?") + "_r=" + Date.now();
         if(bubble){
-          bubble.innerHTML = '<img referrerpolicy="no-referrer" src="' + esc(liveSrc) + '" style="max-width:100%;max-height:100%;object-fit:contain" onerror="this.onerror=null;this.src=\'' + esc(fallbackSrc) + '\'">';
+          const im = document.createElement("img");
+          im.setAttribute("referrerpolicy", "no-referrer");
+          im.style.cssText = "max-width:100%;max-height:100%;object-fit:contain";
+          let step = 0;
+          im.onerror = () => {
+            step++;
+            if(step === 1 && secondAnim && secondAnim !== primaryAnim){
+              im.src = secondAnim + (secondAnim.includes("?") ? "&" : "?") + "_r=" + Date.now();
+            } else if(step <= 2 && staticFb){
+              im.onerror = null;
+              im.src = staticFb;
+            }
+          };
+          im.src = liveSrc;
+          bubble.innerHTML = "";
+          bubble.appendChild(im);
         }
         grid.querySelectorAll(".ks916-pv-tile").forEach((el, i) => el.classList.toggle("active", i === idx));
-        if(triggerSound && (st.soundUrl || st.rawSoundUrl)){
-          playPvSoundUrl(st.soundUrl, st.rawSoundUrl);
+        if(triggerSound && (st.soundUrl || st.rawSoundUrl || st.proxySoundUrl)){
+          playPvSoundUrl(st.soundUrl, st.rawSoundUrl, st.proxySoundUrl);
         }
       };
 
@@ -5972,6 +6197,7 @@
             '<img id="ks-v916-ql-img" referrerpolicy="no-referrer" src="' + esc(it.imgUrl) + '" class="w-16 h-16 rounded-xl object-contain bg-[#F6F1E9] border border-[#E3D8C6] shrink-0 cursor-zoom-in" title="แตะเพื่อดูภาพตัวอย่างด้านใน" />' +
             '<div class="min-w-0 flex-1">' +
               '<span class="inline-block text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A]">' + esc(it.cat) + ' • ' + it.c + ' เหรียญ (ล็อคราคาไทยแล้ว)</span>' +
+              '<div id="ks-v916-ql-fx" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px"></div>' +
               '<div class="font-head font-extrabold text-[13px] text-[#382B22] truncate mt-0.5">' + esc(it.name) + '</div>' +
               '<div class="flex items-baseline gap-2 mt-0.5">' +
                 (it.web > it.p ? '<s class="text-[11px] text-[#9A8B7C]">เว็บ ' + it.web + '฿</s>' : '') +
@@ -5987,6 +6213,12 @@
       document.getElementById("ks-v916-ql-img").onclick = () => window.KS_OPEN_PREVIEW(it.type, it.id, it.name, it);
       document.getElementById("ks-v916-ql-pv").onclick = () => window.KS_OPEN_PREVIEW(it.type, it.id, it.name, it);
       document.getElementById("ks-v916-ql-add").onclick = () => addUnifiedItemToCart(it);
+      if(it.type !== "theme"){
+        fetchProductDetailSmart(it.type, it.id).then(det => {
+          const fxEl = document.getElementById("ks-v916-ql-fx");
+          if(fxEl && det){ const h = buildFxBadgesHtml(det); if(h) fxEl.innerHTML = h; }
+        }).catch(() => {});
+      }
     }catch(e){
       box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FDF2F2] text-[#B44B28]">ตรวจสอบลิงก์ไม่สำเร็จ กรุณาลองใหม่ครับ</div>';
     }
@@ -6142,7 +6374,8 @@
     const c = Number(it.coins || it.c) || 50;
     const p = Number(it.price || it.p) || coinPrice(c);
     const appP = APP_PRICE_HINT[c] || Math.round(p * 1.6);
-    const itemCat = (it.type === "emoji" || it.type === "sticon") ? "sticon" : (it.type === "theme" ? "theme" : activeCat);
+    const rawType = String(it.type || it.cat || activeCat || "").toLowerCase();
+    const itemCat = (rawType === "emoji" || rawType === "sticon" || rawType.includes("อิโมจิ")) ? "sticon" : ((rawType === "theme" || rawType.includes("ธีม")) ? "theme" : "sticker");
     const img = toProxyUrl(it.img || it.imgUrl, itemCat, it.id);
     const isNewItem = (!searchQuery && activeSub === "new") || isNewCatalogItem(itemCat, it.id);
 
@@ -6150,7 +6383,7 @@
       ? '<span class="ks916-new-badge">✨ สินค้ามาใหม่</span>'
       : (searchQuery ? ('<span class="ks916-src-tag ' + (srcKind === "live" ? "live" : "") + '">' + (srcKind === "live" ? "LINE Store" : "ในร้าน") + '</span>') : "");
 
-    const cachedDet = productDetailCache[itemCat + ":" + String(it.id || "")];
+    const cachedDet = getCachedFxFlags(itemCat, it.id);
     const initialFxHtml = buildFxBadgesHtml(cachedDet || {
       hasAnimation: Boolean(it.hasAnimation),
       hasSound: Boolean(it.hasSound),
