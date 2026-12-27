@@ -7592,8 +7592,14 @@
       </div>
       <form class="ks-mel-search" onsubmit="event.preventDefault();window.ksRunMelodySearch();">
         <input id="ksMelSearchInp" type="text" placeholder="ค้นหาชื่อเพลง / ศิลปิน LINE Melody...">
+        <button type="button" onclick="window.ksSetMelodyTab(melState.tab)" style="background:#EFE8DC;color:#563E2E">ล้าง</button>
         <button type="submit">ค้นหา</button>
       </form>
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none">
+        ${["PUN","Jeff Satur","BOWKYLION","Three Man Down","Tilly Birds","BUS","Bodyslam","Jung Kook"].map(k =>
+          `<button type="button" onclick="document.getElementById('ksMelSearchInp').value='${k}';window.ksRunMelodySearch();" style="border:1px solid #DFD3C1;background:#FFFDF9;color:#563E2E;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer">${k}</button>`
+        ).join("")}
+      </div>
       <div id="ksMelGrid" class="ks-mel-grid"></div>
     `;
     hub.appendChild(pane);
