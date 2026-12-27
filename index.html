@@ -7569,16 +7569,16 @@
   }
 
   function mountMelodyIntoHub(){
-    const hub = document.getElementById("ksUnifiedHub") || document.querySelector("[id*='UnifiedHub'], .ks-hub-wrap");
+    const hub = document.getElementById("ks-v916-hub") || document.getElementById("ksUnifiedHub") || document.querySelector("[id*='UnifiedHub'], .ks-hub-wrap");
     if(!hub || document.getElementById("ksV925MelCatBtn")) return;
-    const catGrid = hub.querySelector(".ks-hub-cats, [class*='cat-grid'], .grid-cols-3");
+    const catGrid = hub.querySelector(".ks916-cats, .ks-hub-cats, [class*='cat-grid'], .grid-cols-3");
     if(!catGrid) return;
     catGrid.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.id = "ksV925MelCatBtn";
-    btn.className = catGrid.firstElementChild ? catGrid.firstElementChild.className.replace(/\b(active|on|muji-tab-on)\b/g, "") : "";
-    btn.innerHTML = '<span style="font-size:18px;line-height:1">🎵</span><span>เพลงไลน์</span>';
+    btn.className = catGrid.firstElementChild ? catGrid.firstElementChild.className.replace(/\b(active|on|muji-tab-on)\b/g, "").trim() : "ks916-cat";
+    btn.innerHTML = '<span style="font-size:18px;line-height:1">🎵</span><span>เพลงไลน์</span><span class="ks916-cat-cnt">ฟังเสียง &amp; เลือกท่อน</span>';
     catGrid.appendChild(btn);
 
     const pane = document.createElement("div");
@@ -7628,8 +7628,12 @@
   let tries = 0;
   const iv = setInterval(() => {
     mountMelodyIntoHub();
-    if(document.getElementById("ksV925MelCatBtn") || ++tries > 30) clearInterval(iv);
-  }, 350);
+    if(++tries > 60) clearInterval(iv);
+  }, 400);
+  const obs = new MutationObserver(() => {
+    if(!document.getElementById("ksV925MelCatBtn")) mountMelodyIntoHub();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 <!-- KS_V925_MELODY_STOREFRONT_END -->
