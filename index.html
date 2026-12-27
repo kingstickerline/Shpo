@@ -7481,16 +7481,10 @@
     melState.loading = true;
     renderMelodyPane();
     try{
-      const [sfRes, wkRes] = await Promise.allSettled([
-        fetch(API + "/v7/storefront-catalog?t=" + Date.now()).then(r => r.json()),
-        fetch(API + "/v7/melody-weekly").then(r => r.json())
-      ]);
-      if(sfRes.status === "fulfilled" && sfRes.value && sfRes.value.tabs && sfRes.value.tabs.melody){
-        melState.adminWeekly = Array.isArray(sfRes.value.tabs.melody.weekly) ? sfRes.value.tabs.melody.weekly : [];
-        melState.adminRec = Array.isArray(sfRes.value.tabs.melody.rec) ? sfRes.value.tabs.melody.rec : [];
-      }
-      if(wkRes.status === "fulfilled" && wkRes.value && Array.isArray(wkRes.value.items)){
-        melState.liveWeekly = wkRes.value.items;
+      const sf = await fetch(API + "/v7/storefront-catalog?t=" + Date.now()).then(r => r.json());
+      if(sf && sf.tabs && sf.tabs.melody){
+        melState.adminWeekly = Array.isArray(sf.tabs.melody.weekly) ? sf.tabs.melody.weekly : [];
+        melState.adminRec = Array.isArray(sf.tabs.melody.rec) ? sf.tabs.melody.rec : [];
       }
     }catch(e){}
     melState.loading = false;
@@ -7531,7 +7525,7 @@
     }else if(melState.tab === "rec"){
       items = melState.adminRec;
     }else{
-      items = melState.adminWeekly.length ? melState.adminWeekly : melState.liveWeekly;
+      items = melState.adminWeekly;
     }
     window.__ksMelRendered = items;
     const gridEl = document.getElementById("ksMelGrid");
@@ -7545,7 +7539,16 @@
       return;
     }
     if(!items.length){
-      gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7B6B5D;font-size:12.5px">ยังไม่มีเพลงในแท็บนี้ — พิมพ์ชื่อเพลงหรือศิลปินด้านบนเพื่อค้นหาได้เลยครับ</div>';
+      if(melState.searchQuery){
+        const lnk = "https://melody.line.me/search?keywords=" + encodeURIComponent(melState.searchQuery);
+        gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:22px 14px;color:#7B6B5D;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:10px">' +
+          '<div>ไม่พบข้อมูลเพลง "' + escM(melState.searchQuery) + '" จากระบบค้นหาอัตโนมัติของ LINE MELODY</div>' +
+          '<a href="' + lnk + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12.5px;text-decoration:none">🎵 เปิดเลือกเพลง & ฟังทุกท่อนบน LINE MELODY ↗</a>' +
+          '<div style="font-size:11px;color:#9A8B7C">เลือกท่อนที่ชอบแล้วแคปหน้าจอมาลงช่อง "สแกนรูปแคปหน้าจอ" ด้านล่างได้เลยครับ (38฿)</div>' +
+        '</div>';
+      }else{
+        gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7B6B5D;font-size:12.5px">ยังไม่มีเพลงที่แอดมินลงไว้ในแท็บนี้ — พิมพ์ชื่อเพลงหรือศิลปินด้านบนเพื่อค้นหาได้เลยครับ</div>';
+      }
       return;
     }
     gridEl.innerHTML = items.map((it, i) => `
