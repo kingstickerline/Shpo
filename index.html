@@ -1676,6 +1676,10 @@
         hasSound: Boolean(raw.hasSound),
         imgUrl,
         lineUrl: String(raw.lineUrl || raw.url || ""),
+        artist: String(raw.artist || ""),
+        audioUrl: String(raw.audioUrl || ""),
+        coverPic: String(raw.coverPic || ""),
+        previewPath: String(raw.previewPath || ""),
         priceVerified: Boolean(raw.priceVerified),
         source: String(raw.source || "store")
       };
@@ -2733,8 +2737,9 @@
                   </div>
                 </div>
               </div>
+              ${it.catKey === "melody" && it.audioUrl ? `<audio controls style="width:100%;height:36px" src="${esc(it.audioUrl)}"></audio>` : ""}
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="openPreviewModal(app.quickLinkItem)" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer">ดูตัวอย่าง</button>
+                <button type="button" onclick="${it.catKey === "melody" ? "window.ksOpenMelodySegments(app.quickLinkItem)" : "openPreviewModal(app.quickLinkItem)"}" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer">${it.catKey === "melody" ? "🎵 ดูท่อนทั้งหมด" : "ดูตัวอย่าง"}</button>
                 <button type="button" onclick="addToCart(app.quickLinkItem)" class="muji-btn-primary font-head font-extrabold text-[12px] py-2 cursor-pointer">+ ใส่ตะกร้า (${it.p}฿)</button>
               </div>
             </div>
@@ -3396,9 +3401,11 @@
           : (app.cart.some(x => x.source === "link") ? "link" : "catalog");
         fd.append("channel", orderChannel);
         fd.append("items", JSON.stringify(app.cart.map(x => {
-          const normType = (x.catKey === "emoji" || x.type === "sticon" || /อิโมจิ|emoji|sticon/i.test(String(x.cat || "")))
-            ? "sticon"
-            : ((x.catKey === "theme" || x.type === "theme" || /ธีม|theme/i.test(String(x.cat || ""))) ? "theme" : "sticker");
+          const normType = (x.catKey === "melody" || x.type === "melody" || /เพลง|เมโลดี้|melody/i.test(String(x.cat || "")))
+            ? "melody"
+            : ((x.catKey === "emoji" || x.type === "sticon" || /อิโมจิ|emoji|sticon/i.test(String(x.cat || "")))
+              ? "sticon"
+              : ((x.catKey === "theme" || x.type === "theme" || /ธีม|theme/i.test(String(x.cat || ""))) ? "theme" : "sticker"));
           const isScan = x.source === "scan" || String(x.id || "").startsWith("scan_");
           const safeImg = isScan ? "" : String(x.rawImg || x.imgUrl || x.img || "");
           return {
@@ -7339,19 +7346,25 @@
 <style id="ksV925MelodyStyle">
   .ks-mel-wrap{margin-top:12px}
   .ks-mel-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-  .ks-mel-tab{border:1px solid #DFD3C1;background:#FAF6EE;color:#563E2E;border-radius:12px;padding:9px 10px;font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s}
+  .ks-mel-tab{border:1px solid #DFD3C1;background:#FAF6EE;color:#563E2E;border-radius:12px;padding:9px 10px;font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:5px}
   .ks-mel-tab.on{background:#6B4F3B;color:#FFFDF9;border-color:#6B4F3B;box-shadow:0 4px 12px rgba(107,79,59,.22)}
-  .ks-mel-search{display:flex;gap:6px;margin-bottom:10px}
+  .ks-mel-tab-cnt{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.1);font-weight:800}
+  .ks-mel-tab.on .ks-mel-tab-cnt{background:rgba(255,255,255,.22);color:#fff}
+  .ks-mel-search{display:flex;gap:6px;margin-bottom:8px}
   .ks-mel-search input{flex:1;border:1px solid #DFD3C1;border-radius:12px;padding:9px 12px;font-size:13px;background:#fff;color:#382B22;outline:none}
+  .ks-mel-search input:focus{border-color:#6B4F3B}
   .ks-mel-search button{border:none;border-radius:12px;padding:0 14px;background:#6B4F3B;color:#fff;font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+  .ks-mel-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:7px 11px;border-radius:11px;background:#EEF3EC;border:1px solid #C5D6C0;font-size:11.5px;color:#2F4A2C;font-family:'Prompt',sans-serif;font-weight:600}
   .ks-mel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   @media(min-width:640px){.ks-mel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .ks-mel-card{background:#FFFDF9;border:1px solid #E3D8C6;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:7px;box-shadow:0 3px 12px rgba(56,43,34,.05)}
+  .ks-mel-card{background:#FFFDF9;border:1px solid #E3D8C6;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:7px;box-shadow:0 3px 12px rgba(56,43,34,.05);transition:.15s}
+  .ks-mel-card:hover{border-color:#C9A679}
   .ks-mel-cover-box{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#2b1c12,#5c3d28);display:flex;align-items:center;justify-content:center}
   .ks-mel-cover-box img{width:100%;height:100%;object-fit:cover;display:block}
-  .ks-mel-play-btn{position:absolute;right:7px;bottom:7px;width:36px;height:36px;border-radius:999px;border:2px solid #fff;background:rgba(31,111,74,.95);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:.15s}
-  .ks-mel-play-btn.playing{background:#B44B28;transform:scale(1.06)}
-  .ks-mel-title{font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;line-height:1.3;color:#382B22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
+  .ks-mel-coin-tag{position:absolute;left:7px;top:7px;background:rgba(43,28,18,.82);color:#FEF08A;border:1px solid rgba(254,240,138,.4);font-family:'Prompt',sans-serif;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px}
+  .ks-mel-play-btn{position:absolute;right:7px;bottom:7px;width:38px;height:38px;border-radius:999px;border:2px solid #fff;background:rgba(31,111,74,.95);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.32);transition:.15s}
+  .ks-mel-play-btn.playing{background:#B44B28;transform:scale(1.07)}
+  .ks-mel-title{font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;line-height:1.32;color:#382B22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:33px}
   .ks-mel-artist{font-size:11px;color:#7B6B5D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ks-mel-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
   .ks-mel-price{font-family:'Prompt',sans-serif;font-weight:800;font-size:16px;color:#B44B28}
@@ -7362,14 +7375,15 @@
   .ks-mel-modal-bg{position:fixed;inset:0;z-index:1000020;background:rgba(20,16,12,.68);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:12px}
   .ks-mel-modal-bg.open{display:flex}
   @media(min-width:640px){.ks-mel-modal-bg{align-items:center}}
-  .ks-mel-modal{background:#FFFDF9;border:1px solid #E3D8C6;border-radius:20px;width:100%;max-width:460px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+  .ks-mel-modal{background:#FFFDF9;border:1px solid #E3D8C6;border-radius:20px;width:100%;max-width:480px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
   .ks-mel-seg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #E3D8C6;border-radius:12px;background:#FAF6EE;margin-bottom:7px}
+  .ks-mel-seg-row.active-seg{border-color:#6B4F3B;background:#FFF7EB}
 </style>
 <div id="ksV925MelodyModal" class="ks-mel-modal-bg" onclick="if(event.target===this)window.ksCloseMelodyModal()">
   <div class="ks-mel-modal">
     <div style="padding:12px 15px;border-bottom:1px solid #E3D8C6;display:flex;align-items:center;justify-content:space-between;gap:8px">
-      <div id="ksMelModTitle" style="font-family:'Prompt',sans-serif;font-weight:800;font-size:14px;color:#382B22">🎵 เลือกท่อนเพลง LINE Melody</div>
-      <button type="button" onclick="window.ksCloseMelodyModal()" style="border:none;background:#EFE8DC;color:#382B22;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer">✕</button>
+      <div id="ksMelModTitle" style="font-family:'Prompt',sans-serif;font-weight:800;font-size:14px;color:#382B22;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🎵 เลือกท่อนเพลง LINE Melody</div>
+      <button type="button" onclick="window.ksCloseMelodyModal()" style="border:none;background:#EFE8DC;color:#382B22;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer;flex-shrink:0">✕</button>
     </div>
     <div id="ksMelModBody" style="padding:12px;overflow-y:auto;flex:1"></div>
   </div>
@@ -7381,13 +7395,22 @@
   const API = window.KS_WORKER_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev";
   let melAudio = null;
   let playingKey = "";
-  let melState = { open: false, tab: "weekly", adminWeekly: [], adminRec: [], liveWeekly: [], searchItems: [], searchQuery: "", loading: false };
+  let activeBtn = null;
+  let melState = { open: false, tab: "weekly", adminWeekly: [], adminRec: [], adminLoaded: false, searchItems: [], searchQuery: "", loading: false };
 
   function escM(s){ return String(s==null?"":s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
   function stopMelAudio(){
     if(melAudio){ try{ melAudio.pause(); melAudio.currentTime = 0; }catch(e){} }
     playingKey = "";
-    document.querySelectorAll(".ks-mel-play-btn.playing").forEach(b => { b.classList.remove("playing"); b.textContent = "▶"; });
+    if(activeBtn){
+      activeBtn.classList.remove("playing");
+      activeBtn.textContent = activeBtn.dataset.idleLabel || "▶";
+      activeBtn = null;
+    }
+    document.querySelectorAll(".ks-mel-play-btn.playing, .ks-mel-seg.playing").forEach(b => {
+      b.classList.remove("playing");
+      b.textContent = b.dataset.idleLabel || "▶";
+    });
   }
   window.ksCloseMelodyModal = function(){
     stopMelAudio();
@@ -7397,12 +7420,20 @@
 
   window.ksPlayMelodyItem = async function(btnEl, item){
     if(!item) return;
-    const key = String(item.id || item.title);
+    const key = String(item.id || item.productId || item.title);
     if(playingKey === key){ stopMelAudio(); return; }
     stopMelAudio();
     playingKey = key;
-    if(btnEl){ btnEl.classList.add("playing"); btnEl.textContent = "⏳"; }
+    activeBtn = btnEl || null;
+    if(btnEl){
+      if(!btnEl.dataset.idleLabel) btnEl.dataset.idleLabel = btnEl.textContent || "▶";
+      btnEl.classList.add("playing");
+      btnEl.textContent = "⏳";
+    }
     let audioUrl = item.audioUrl || "";
+    if(!audioUrl && item.previewPath){
+      audioUrl = API + "/v7/melody-stream?id=" + encodeURIComponent(item.id || "") + "&path=" + encodeURIComponent(item.previewPath);
+    }
     if(!audioUrl){
       try{
         const r = await fetch(API + "/v7/melody-audio?id=" + encodeURIComponent(item.id || "") + "&title=" + encodeURIComponent(item.title || item.name || "") + "&artist=" + encodeURIComponent(item.artist || ""));
@@ -7419,62 +7450,78 @@
     item.audioUrl = audioUrl;
     if(!melAudio){
       melAudio = new Audio();
+      melAudio.preload = "auto";
       melAudio.addEventListener("ended", stopMelAudio);
-      melAudio.addEventListener("error", stopMelAudio);
+      melAudio.addEventListener("error", () => {
+        stopMelAudio();
+        if(typeof window.showToast === "function") window.showToast("⚠️ เล่นไฟล์เสียงท่อนนี้ไม่สำเร็จ ลองกดใหม่อีกครั้งครับ");
+      });
     }
     melAudio.src = audioUrl;
-    if(btnEl) btnEl.textContent = "⏸";
-    melAudio.play().catch(() => { stopMelAudio(); if(typeof window.showToast === "function") window.showToast("แตะอีกครั้งเพื่อเล่นเสียงครับ"); });
+    if(btnEl) btnEl.textContent = btnEl.classList.contains("ks-mel-seg") ? "⏹ หยุด" : "⏸";
+    melAudio.play().catch(() => {
+      stopMelAudio();
+      if(typeof window.showToast === "function") window.showToast("แตะอีกครั้งเพื่อเล่นเสียงครับ");
+    });
   };
 
   window.ksAddMelodyToCart = function(item){
     if(!item) return;
+    const cleanId = String(item.id || item.productId || Date.now()).replace(/^mel_/, "");
     const coins = Number(item.coins || item.c) || 85;
     const price = Number(item.price || item.p) || (coins <= 50 ? 20 : 38);
     const web = Number(item.storeThb || item.web) || (coins <= 50 ? 31 : 55);
+    const titleStr = String(item.title || item.name || "เพลง LINE Melody");
+    const artistStr = String(item.artist || "");
     const prod = {
-      id: "mel_" + String(item.id || Date.now()),
-      productId: String(item.id || ""),
+      id: "mel_" + cleanId,
+      productId: cleanId,
       type: "melody", cat: "เพลงไลน์", catKey: "melody",
-      name: String(item.title || item.name || "เพลง LINE Melody") + (item.artist && item.artist !== "LINE MELODY" ? (" — " + item.artist) : ""),
+      name: titleStr + (artistStr && artistStr !== "LINE MELODY" ? (" — " + artistStr) : ""),
+      artist: artistStr,
       c: coins, coins, p: price, price, web,
-      imgUrl: item.img || item.imgUrl || "https://placehold.co/240x240/F6F1E9/6B4F3B?text=MELODY",
+      coverPic: item.coverPic || "",
+      previewPath: item.previewPath || "",
+      imgUrl: item.img || item.imgUrl || (API + "/v7/melody-cover?id=" + encodeURIComponent(cleanId)),
       rawImg: item.rawImg || item.img || "",
-      lineUrl: item.url || "",
+      lineUrl: item.url || ("https://melody.line.me/melody/" + cleanId),
       source: "melody"
     };
     if(typeof window.addToCart === "function") window.addToCart(prod);
   };
 
   window.ksOpenMelodySegments = async function(item){
+    if(!item) return;
     const modal = document.getElementById("ksV925MelodyModal");
     const titleEl = document.getElementById("ksMelModTitle");
     const bodyEl = document.getElementById("ksMelModBody");
     if(!modal || !bodyEl) return;
-    titleEl.textContent = "🎵 " + (item.title || item.name || "ท่อนเพลง LINE Melody");
-    bodyEl.innerHTML = '<div style="text-align:center;padding:24px;color:#7B6B5D;font-size:13px">⏳ กำลังดึงท่อนทั้งหมดจาก LINE Melody...</div>';
+    const cleanId = String(item.id || item.productId || "").replace(/^mel_/, "");
+    titleEl.textContent = "🎵 ท่อนทั้งหมด: " + (item.title || item.name || "LINE Melody");
+    bodyEl.innerHTML = '<div style="text-align:center;padding:24px;color:#7B6B5D;font-size:13px">⏳ กำลังดึงท่อนทั้งหมดของเพลงนี้จาก LINE MELODY...</div>';
     modal.classList.add("open");
     let segs = [item];
-    if(item.id && /^\d{3,10}$/.test(String(item.id))){
-      try{
-        const r = await fetch(API + "/v7/melody-lookup?id=" + encodeURIComponent(item.id));
-        const d = await r.json();
-        if(d && d.ok && Array.isArray(d.segments) && d.segments.length) segs = d.segments;
-      }catch(e){}
-    }
+    try{
+      const r = await fetch(API + "/v7/melody-segments?id=" + encodeURIComponent(cleanId) + "&title=" + encodeURIComponent(item.title || item.name || "") + "&artist=" + encodeURIComponent(item.artist || ""));
+      const d = await r.json();
+      if(d && d.ok && Array.isArray(d.segments) && d.segments.length) segs = d.segments;
+    }catch(e){}
     window.__ksMelModalSegs = segs;
-    bodyEl.innerHTML = segs.map((sg, i) => `
-      <div class="ks-mel-seg-row">
+    bodyEl.innerHTML = '<div style="font-size:11.5px;color:#3E5C3A;background:#EEF3EC;border:1px solid #C5D6C0;border-radius:10px;padding:7px 10px;margin-bottom:10px;font-family:Prompt,sans-serif;font-weight:700">✅ ดึงตรงจาก LINE MELODY แท้ 100% — พบ ' + segs.length + ' ท่อน/เวอร์ชัน (กดฟังเสียงก่อนใส่ตะกร้าได้เลย)</div>' +
+      segs.map((sg, i) => `
+      <div class="ks-mel-seg-row ${String(sg.id) === cleanId ? "active-seg" : ""}">
+        <img src="${escM(sg.img || sg.imgUrl || "")}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;background:#2b1c12;flex-shrink:0" onerror="this.style.display='none'">
         <div style="min-width:0;flex:1">
           <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:12.5px;color:#382B22">${escM(sg.title || sg.name)}</div>
-          <div style="font-size:11px;color:#7B6B5D">${escM(sg.artist || "LINE MELODY")} • ${sg.coins||85}C • <b style="color:#B44B28">${sg.price||38}฿</b></div>
+          <div style="font-size:11px;color:#7B6B5D">${escM(sg.artist || "LINE MELODY")} • ${sg.coins||85}C • <b style="color:#B44B28">${sg.price||38}฿</b> <s style="opacity:.7">เว็บ ${sg.storeThb||sg.web||55}฿</s></div>
         </div>
-        <div style="display:flex;gap:5px;shrink:0">
-          <button type="button" class="ks-mel-seg" onclick="window.ksPlayMelodyItem(this, window.__ksMelModalSegs[${i}])">▶ ฟัง</button>
+        <div style="display:flex;gap:5px;flex-shrink:0">
+          <button type="button" class="ks-mel-seg" data-idle-label="▶ ฟัง" onclick="window.ksPlayMelodyItem(this, window.__ksMelModalSegs[${i}])">▶ ฟัง</button>
           <button type="button" class="ks-mel-add" onclick="window.ksAddMelodyToCart(window.__ksMelModalSegs[${i}])">+ ตะกร้า</button>
         </div>
       </div>
-    `).join("");
+    `).join("") +
+    (cleanId ? `<div style="text-align:center;margin-top:8px"><a href="https://melody.line.me/melody/${encodeURIComponent(cleanId)}" target="_blank" rel="noopener" style="font-size:11.5px;color:#6B4F3B;font-weight:700;text-decoration:underline">ดูรายละเอียดบน LINE MELODY ↗</a></div>` : "");
   };
 
   async function loadMelodyData(){
@@ -7486,6 +7533,7 @@
         melState.adminWeekly = Array.isArray(sf.tabs.melody.weekly) ? sf.tabs.melody.weekly : [];
         melState.adminRec = Array.isArray(sf.tabs.melody.rec) ? sf.tabs.melody.rec : [];
       }
+      melState.adminLoaded = true;
     }catch(e){}
     melState.loading = false;
     renderMelodyPane();
@@ -7494,20 +7542,32 @@
   window.ksRunMelodySearch = async function(){
     const inp = document.getElementById("ksMelSearchInp");
     const q = inp ? inp.value.trim() : "";
+    stopMelAudio();
     melState.searchQuery = q;
     if(!q){ melState.searchItems = []; renderMelodyPane(); return; }
     melState.loading = true;
     renderMelodyPane();
     try{
-      const r = await fetch(API + "/v7/melody-search?q=" + encodeURIComponent(q));
+      const r = await fetch(API + "/v7/melody-search?q=" + encodeURIComponent(q) + "&size=36");
       const d = await r.json();
-      melState.searchItems = (d && Array.isArray(d.items)) ? d.items : [];
+      const liveItems = (d && Array.isArray(d.items)) ? d.items : [];
+      const ql = q.toLowerCase();
+      const seen = new Set(liveItems.map(x => String(x.id)));
+      const adminPool = [].concat(melState.adminWeekly, melState.adminRec);
+      const merged = liveItems.slice();
+      adminPool.forEach(it => {
+        if(!it || seen.has(String(it.id))) return;
+        const txt = ((it.title||"") + " " + (it.artist||"") + " " + (it.album||"")).toLowerCase();
+        if(txt.includes(ql)){ seen.add(String(it.id)); merged.push(it); }
+      });
+      melState.searchItems = merged;
     }catch(e){ melState.searchItems = []; }
     melState.loading = false;
     renderMelodyPane();
   };
 
   window.ksSetMelodyTab = function(tab){
+    stopMelAudio();
     melState.tab = tab;
     melState.searchQuery = "";
     melState.searchItems = [];
@@ -7528,34 +7588,51 @@
       items = melState.adminWeekly;
     }
     window.__ksMelRendered = items;
+
     const gridEl = document.getElementById("ksMelGrid");
+    const statusEl = document.getElementById("ksMelStatusBar");
     const tW = document.getElementById("ksMelTabWeekly");
     const tR = document.getElementById("ksMelTabRec");
-    if(tW) tW.classList.toggle("on", melState.tab === "weekly" && !melState.searchQuery);
-    if(tR) tR.classList.toggle("on", melState.tab === "rec" && !melState.searchQuery);
+    if(tW){
+      tW.classList.toggle("on", melState.tab === "weekly" && !melState.searchQuery);
+      tW.innerHTML = '🔥 เมโลดี้ฮิตประจำสัปดาห์' + (melState.adminWeekly.length ? (' <span class="ks-mel-tab-cnt">' + melState.adminWeekly.length + '</span>') : '');
+    }
+    if(tR){
+      tR.classList.toggle("on", melState.tab === "rec" && !melState.searchQuery);
+      tR.innerHTML = '✨ แนะนำสำหรับคุณ' + (melState.adminRec.length ? (' <span class="ks-mel-tab-cnt">' + melState.adminRec.length + '</span>') : '');
+    }
+    if(statusEl){
+      if(melState.searchQuery && !melState.loading){
+        statusEl.style.display = "flex";
+        statusEl.innerHTML = '<span>🎵 ผลค้นหา LINE MELODY "' + escM(melState.searchQuery) + '" (' + items.length + ' รายการ/ท่อน)</span>' +
+          '<button type="button" onclick="window.ksSetMelodyTab(melState.tab)" style="border:none;background:#fff;color:#B44B28;border-radius:8px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer">✕ ปิดผลค้นหา</button>';
+      }else{
+        statusEl.style.display = "none";
+      }
+    }
     if(!gridEl) return;
     if(melState.loading){
-      gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7B6B5D;font-size:13px">⏳ กำลังโหลดเพลง LINE Melody...</div>';
+      gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7B6B5D;font-size:13px">⏳ กำลังค้นหาจาก LINE MELODY แท้ 100%...</div>';
       return;
     }
     if(!items.length){
       if(melState.searchQuery){
         const lnk = "https://melody.line.me/search?keywords=" + encodeURIComponent(melState.searchQuery);
         gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:22px 14px;color:#7B6B5D;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:10px">' +
-          '<div>ไม่พบข้อมูลเพลง "' + escM(melState.searchQuery) + '" จากระบบค้นหาอัตโนมัติของ LINE MELODY</div>' +
-          '<a href="' + lnk + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12.5px;text-decoration:none">🎵 เปิดเลือกเพลง & ฟังทุกท่อนบน LINE MELODY ↗</a>' +
-          '<div style="font-size:11px;color:#9A8B7C">เลือกท่อนที่ชอบแล้วแคปหน้าจอมาลงช่อง "สแกนรูปแคปหน้าจอ" ด้านล่างได้เลยครับ (38฿)</div>' +
+          '<div>ไม่พบเพลง "' + escM(melState.searchQuery) + '" ใน LINE MELODY ลองพิมพ์คำค้นสั้นลง เช่น ชื่อศิลปิน หรือบางคำของชื่อเพลง</div>' +
+          '<a href="' + lnk + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;background:#6B4F3B;color:#FFFDF9;font-family:Prompt,sans-serif;font-weight:700;font-size:12.5px;text-decoration:none">🎵 เปิดค้นหาบน LINE MELODY โดยตรง ↗</a>' +
         '</div>';
       }else{
-        gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7B6B5D;font-size:12.5px">ยังไม่มีเพลงที่แอดมินลงไว้ในแท็บนี้ — พิมพ์ชื่อเพลงหรือศิลปินด้านบนเพื่อค้นหาได้เลยครับ</div>';
+        gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7B6B5D;font-size:12.5px">ยังไม่มีเพลงที่ทางร้านเพิ่มไว้ในโหมดนี้ — พิมพ์ชื่อเพลงหรือศิลปินด้านบนเพื่อค้นหาจาก LINE MELODY พร้อมฟังเสียงทุกท่อนได้เลยครับ</div>';
       }
       return;
     }
     gridEl.innerHTML = items.map((it, i) => `
       <div class="ks-mel-card">
         <div class="ks-mel-cover-box">
-          ${it.img || it.imgUrl ? `<img src="${escM(it.img || it.imgUrl)}" loading="lazy" alt="${escM(it.title||it.name)}" onerror="this.style.display='none'">` : '<span style="font-size:34px">🎵</span>'}
-          <button type="button" class="ks-mel-play-btn" onclick="window.ksPlayMelodyItem(this, window.__ksMelRendered[${i}])" title="ฟังตัวอย่างเสียง">▶</button>
+          <span class="ks-mel-coin-tag">${it.coins || it.c || 85}C</span>
+          <img src="${escM(it.img || it.imgUrl || (API + '/v7/melody-cover?id=' + encodeURIComponent(it.id || '')))}" loading="lazy" alt="${escM(it.title||it.name)}" onerror="this.onerror=null;this.style.display='none'">
+          <button type="button" class="ks-mel-play-btn" data-idle-label="▶" onclick="window.ksPlayMelodyItem(this, window.__ksMelRendered[${i}])" title="ฟังตัวอย่างเสียงจริงจาก LINE MELODY">▶</button>
         </div>
         <div class="ks-mel-title">${escM(it.title || it.name)}</div>
         <div class="ks-mel-artist">${escM(it.artist || "LINE MELODY")}</div>
@@ -7581,7 +7658,7 @@
     btn.type = "button";
     btn.id = "ksV925MelCatBtn";
     btn.className = catGrid.firstElementChild ? catGrid.firstElementChild.className.replace(/\b(active|on|muji-tab-on)\b/g, "").trim() : "ks916-cat";
-    btn.innerHTML = '<span style="font-size:18px;line-height:1">🎵</span><span>เพลงไลน์</span><span class="ks916-cat-cnt">ฟังเสียง &amp; เลือกท่อน</span>';
+    btn.innerHTML = '<span style="font-size:18px;line-height:1">🎵</span><span>เพลงไลน์</span><span class="ks916-cat-cnt">ของ LINE แท้ 100%</span>';
     catGrid.appendChild(btn);
 
     const pane = document.createElement("div");
@@ -7594,15 +7671,16 @@
         <button type="button" id="ksMelTabRec" class="ks-mel-tab" onclick="window.ksSetMelodyTab('rec')">✨ แนะนำสำหรับคุณ</button>
       </div>
       <form class="ks-mel-search" onsubmit="event.preventDefault();window.ksRunMelodySearch();">
-        <input id="ksMelSearchInp" type="text" placeholder="ค้นหาชื่อเพลง / ศิลปิน LINE Melody...">
+        <input id="ksMelSearchInp" type="text" placeholder="ค้นหาชื่อเพลง / ศิลปิน LINE MELODY แท้ทุกท่อน...">
         <button type="button" onclick="window.ksSetMelodyTab(melState.tab)" style="background:#EFE8DC;color:#563E2E">ล้าง</button>
         <button type="submit">ค้นหา</button>
       </form>
       <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none">
-        ${["PUN","Jeff Satur","BOWKYLION","Three Man Down","Tilly Birds","BUS","Bodyslam","Jung Kook"].map(k =>
+        ${["หวง","PUN","Jeff Satur","BOWKYLION","Three Man Down","Tilly Birds","BUS","Bodyslam"].map(k =>
           `<button type="button" onclick="document.getElementById('ksMelSearchInp').value='${k}';window.ksRunMelodySearch();" style="border:1px solid #DFD3C1;background:#FFFDF9;color:#563E2E;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer">${k}</button>`
         ).join("")}
       </div>
+      <div id="ksMelStatusBar" class="ks-mel-status" style="display:none"></div>
       <div id="ksMelGrid" class="ks-mel-grid"></div>
     `;
     hub.appendChild(pane);
@@ -7620,7 +7698,7 @@
       btn.classList.add("active", "on", "muji-tab-on");
       hideOtherHubContent(true);
       pane.style.display = "block";
-      if(!melState.liveWeekly.length && !melState.adminWeekly.length) loadMelodyData();
+      if(!melState.adminLoaded) loadMelodyData();
       else renderMelodyPane();
     });
 
