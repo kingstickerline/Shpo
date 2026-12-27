@@ -3031,7 +3031,7 @@
       document.getElementById("s1ItemCnt").textContent = t.cnt;
       document.getElementById("s1NetTotal").textContent = t.net.toFixed(2) + " บาท";
       document.getElementById("s2PayAmount").textContent = t.net.toFixed(2) + " ฿";
-      document.getElementById("s2RecipientSummary").textContent = app.recipientSummary || "-";
+      document.getElementById("s2RecipientSummary").textContent = (app.recipientSummary || "-") + (app.giftMode === "friend" && app.buyerSummary ? (" (คนสั่ง: " + app.buyerSummary + ")") : "");
 
       const bd1 = document.getElementById("s1BreakdownBox");
       if (bd1) bd1.innerHTML = buildBreakdownHtml(t);
@@ -3119,6 +3119,10 @@
       document.getElementById("coSelfBtn").className = "font-head font-bold text-[12px] py-2 rounded-lg cursor-pointer " + (isSelf ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
       document.getElementById("coFriendBtn").className = "font-head font-bold text-[12px] py-2 rounded-lg cursor-pointer " + (!isSelf ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
       document.getElementById("coBuyerWrap").classList.toggle("hidden", isSelf);
+      const idEl = document.getElementById("coLineId");
+      if (idEl) idEl.placeholder = isSelf ? "พิมพ์ LINE ID ภาษาอังกฤษ เช่น somchai.99" : "พิมพ์ LINE ID ของเพื่อนผู้รับ เช่น friend.99";
+      const lnkEl = document.getElementById("coLineLink");
+      if (lnkEl) lnkEl.placeholder = isSelf ? "วางลิงก์ https://line.me/ti/p/xxxxx" : "วางลิงก์ LINE เพื่อน https://line.me/ti/p/xxxxx";
     }
 
     function setIdMethod(method) {
@@ -3192,8 +3196,11 @@
       } else {
         const lnk = document.getElementById("coLineLink").value.trim();
         if (!validateLineLinkInput(lnk)) return showToast("กรุณาวางลิงก์ line.me/ti/p/... ให้ถูกต้อง");
-        app.recipientSummary = lnk;
+        app.recipientSummary = (app.giftMode === "friend" ? "เพื่อน ลิงก์: " : "") + lnk;
       }
+      app.buyerSummary = app.giftMode === "friend"
+        ? String((document.getElementById("coBuyerId") || {}).value || "").trim().replace(/^@+/, "")
+        : "";
       goCheckoutStep(2);
     }
 
@@ -3234,9 +3241,16 @@
           ? String((document.getElementById("coBuyerId") || {}).value || "").trim()
           : (app.idMethod === "id" ? String((document.getElementById("coLineId") || {}).value || "").trim().replace(/^@+/, "") : "");
 
+        const isFriendGift = app.giftMode === "friend";
+        const cleanBuyerId = String(buyerId || "").trim().replace(/^@+/, "");
+        const displayLineId = isFriendGift
+          ? ("🎁 ส่งให้เพื่อน → " + app.recipientSummary + (cleanBuyerId ? (" | คนสั่ง: " + cleanBuyerId) : ""))
+          : app.recipientSummary;
+
         const fd = new FormData();
         fd.append("recipient", app.recipientSummary);
-        fd.append("lineId", buyerId || app.recipientSummary);
+        fd.append("buyerId", cleanBuyerId);
+        fd.append("lineId", displayLineId);
         fd.append("giftMode", app.giftMode);
         fd.append("idMethod", app.idMethod);
         fd.append("room", app.chatRoom);
@@ -3325,7 +3339,7 @@
         const ordId = (d && (d.orderId || d.id)) || ("KS-" + String(Date.now()).slice(-6));
         document.getElementById("s3OrderId").textContent = ordId;
         if (typeof window.KS_TRACK_NEW_ORDER === "function") window.KS_TRACK_NEW_ORDER(ordId, t.net, app.recipientSummary);
-        document.getElementById("s3ReceiptBreakdown").innerHTML = buildBreakdownHtml(t) + `<div class="pt-1 text-[10.5px] text-[#7B6B5D]">ผู้รับ: ${esc(app.recipientSummary)}</div>`;
+        document.getElementById("s3ReceiptBreakdown").innerHTML = buildBreakdownHtml(t) + `<div class="pt-1 text-[10.5px] text-[#7B6B5D]">ผู้รับ: ${esc(app.recipientSummary)}</div>` + (isFriendGift ? `<div class="text-[10.5px] text-[#7B6B5D]">คนสั่ง (เก็บแต้ม): ${esc(cleanBuyerId || "ไม่ได้ระบุ")}</div>` : "");
 
         app.cart = [];
         app.appliedPromo = null;
