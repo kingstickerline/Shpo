@@ -3326,7 +3326,8 @@
     }
 
     async function submitLiveOrder() {
-      if (!app.slipFile) return showToast("⚠️ กรุณาแนบรูปสลิปโอนเงินก่อนกดยืนยันครับ");
+      const _tCheck = getCartTotals();
+      if (_tCheck.net > 0 && !app.slipFile) return showToast("⚠️ กรุณาแนบรูปสลิปโอนเงินก่อนกดยืนยันครับ");
       const btn = document.getElementById("submitPayBtn");
       btn.disabled = true;
       btn.textContent = "⏳ กำลังส่งออเดอร์และตรวจสอบยอด...";
@@ -3355,6 +3356,7 @@
         // ส่งครบทุกฟิลด์ยอดเงินและส่วนลด เพื่อให้หลังบ้านเช็กและแจ้งเข้า Telegram ตรงยอดโอน 100%
         fd.append("subTotal", String(t.sub));
         fd.append("promoCode", t.promoCode);
+        fd.append("promoSource", (app.appliedPromo && app.appliedPromo.source) ? String(app.appliedPromo.source) : "");
         fd.append("promoDiscount", String(t.disc));
         fd.append("discount", String(t.disc));
         fd.append("netTotal", String(t.net));
@@ -3415,8 +3417,10 @@
           };
         })));
 
-        const compSlip = await compressOrderFile(app.slipFile, 1200);
-        fd.append("slip", compSlip || app.slipFile, "slip.jpg");
+        if (app.slipFile) {
+          const compSlip = await compressOrderFile(app.slipFile, 1200);
+          fd.append("slip", compSlip || app.slipFile, "slip.jpg");
+        }
         if (app.recQrFile) {
           const compQr = await compressOrderFile(app.recQrFile, 1000);
           fd.append("recipientQr", compQr || app.recQrFile, "recipient_qr.jpg");
@@ -3433,6 +3437,10 @@
 
         const res = await fetch(API_BASE + "/order", { method: "POST", body: fd });
         const d = await res.json().catch(() => ({ ok: res.ok }));
+        if (!res.ok || (d && d.ok === false)) {
+          showToast("⚠️ " + ((d && d.error) || "ไม่สามารถส่งออเดอร์ได้ในขณะนี้ กรุณาติดต่อแอดมินครับ"));
+          return;
+        }
         const ordId = (d && (d.orderId || d.id)) || ("KS-" + String(Date.now()).slice(-6));
         document.getElementById("s3OrderId").textContent = ordId;
         if (typeof window.KS_TRACK_NEW_ORDER === "function") window.KS_TRACK_NEW_ORDER(ordId, t.net, app.recipientSummary);
