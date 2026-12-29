@@ -1059,7 +1059,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <a id="shopeeMainLink" href="https://shopee.co.th" target="_blank" rel="noopener noreferrer" class="muji-shopee-btn font-head font-extrabold text-[12px] py-2.5 px-3 text-center flex items-center justify-center gap-1.5 no-underline">
+            <a id="shopeeMainLink" href="https://th.shp.ee/9wGRcxjq" target="_blank" rel="noopener noreferrer" class="muji-shopee-btn font-head font-extrabold text-[12px] py-2.5 px-3 text-center flex items-center justify-center gap-1.5 no-underline">
               <span data-cms-text="shopeeBtnLabel">ดูหน้าร้านใน Shopee</span>
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
@@ -1123,7 +1123,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <a id="footerShopeeLink" href="https://shopee.co.th" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] no-underline inline-flex items-center gap-1">Shopee</a>
+            <a id="footerShopeeLink" href="https://th.shp.ee/9wGRcxjq" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] no-underline inline-flex items-center gap-1">Shopee</a>
             <button type="button" onclick="openChatModal()" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFFDF9] text-[#382B22] border border-[#DFD3C0] inline-flex items-center gap-1 cursor-pointer">แชทหน้าเว็บ</button>
             <a id="footerLineLink" href="https://line.me" target="_blank" rel="noopener noreferrer" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] no-underline inline-flex items-center gap-1">LINE ร้าน</a>
             <button type="button" onclick="openStampModal()" class="font-head font-bold text-[11px] px-3 py-1.5 rounded-full bg-[#FFFDF9] text-[#6B4F3B] border border-[#DFD3C0] inline-flex items-center gap-1 cursor-pointer">เช็กแต้มสะสม</button>
@@ -1659,7 +1659,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       shopeeReviewsCount: "ร้านค้ายืนยันแล้ว",
       shopeeDesc: "มั่นใจได้ 100% ไม่โกงแน่นอน: เปิดขายจริงทั้งบน Shopee และหน้าเว็บนี้ — สั่งผ่านเว็บได้ราคาถูกกว่า พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่มครับ",
       shopeeBtnLabel: "ดูหน้าร้านใน Shopee",
-      shopeeUrl: "https://shopee.co.th",
+      shopeeUrl: "https://th.shp.ee/9wGRcxjq",
       guaranteesTitle: "รับประกันความมั่นใจทุกออเดอร์",
       guarantees: [
         { title: "เหรียญแท้ 100%", desc: "กดส่งตรงจากระบบ LINE ใช้ได้ถาวร ไม่มีดึงคืนแน่นอน" },
@@ -2087,7 +2087,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         }
       });
 
-      const shopeeUrl = safeExternalUrl(siteContent.shopeeUrl, "https://shopee.co.th");
+      const rawShopee = String(siteContent.shopeeUrl || "").trim();
+      const shopeeUrl = (/^https?:\/\/(?:www\.)?shopee\.co\.th\/?$/i.test(rawShopee) ? "https://th.shp.ee/9wGRcxjq" : safeExternalUrl(rawShopee, "https://th.shp.ee/9wGRcxjq"));
       const lineUrl = safeExternalUrl(siteContent.lineOaUrl, "https://line.me");
       ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
         const el = document.getElementById(id);
@@ -3883,7 +3884,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       syncLuckyStatusFromServer();
       syncCartUi();
       loadInitialBackendData();
-      loadCatalogForCurrentCat();
     };
   </script>
 
@@ -4221,7 +4221,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     try {
       var el1 = document.getElementById("coLineId");
       var el2 = document.getElementById("coBuyerId");
-      var el3 = document.getElementById("luckyLineIdInput");
+      var el3 = document.getElementById("luckyIdInput");
       if (el1 && el1.value) rId = normalizeLineIdClient(el1.value);
       if (el2 && el2.value) bId = normalizeLineIdClient(el2.value);
       if (!rId && el3 && el3.value) rId = normalizeLineIdClient(el3.value);
@@ -4373,13 +4373,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             var pb = JSON.parse(init.body);
             if (!pb.deviceId) pb.deviceId = devId;
             if (!pb.lineId) {
-              var inpLk = document.getElementById("luckyLineIdInput") || document.getElementById("coLineId");
+              var inpLk = document.getElementById("luckyIdInput") || document.getElementById("coLineId");
               if (inpLk && inpLk.value) pb.lineId = inpLk.value.trim();
             }
             if (isSpinCall && !isValidLineIdClient(pb.lineId)) {
               var lidErr = "กรุณากรอก LINE ID ภาษาอังกฤษจริง (3–40 ตัวอักษร) ก่อนเปิดกล่องสุ่มครับ — โค้ดจะล็อคเฉพาะไอดีนี้เท่านั้น";
               if (typeof window.showToast === "function") window.showToast("⚠️ " + lidErr);
-              var focusEl = document.getElementById("luckyLineIdInput");
+              var focusEl = document.getElementById("luckyIdInput");
               if (focusEl && typeof focusEl.focus === "function") focusEl.focus();
               return new Response(JSON.stringify({ ok: false, error: lidErr }), {
                 status: 400,
@@ -4906,13 +4906,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     booted = true;
     restoreLuckyLockUi();
     syncShopStatusAndRates();
-    setTimeout(injectNewRealBadges, 500);
-    if (typeof setInterval === "function") {
-      setInterval(function () {
-        syncLockedPromptPayQr();
-        injectNewRealBadges();
-      }, 900);
-    }
   }
 
   window.__KS_V842_UTILS__ = {
@@ -5487,22 +5480,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     safeRun(installScanFileCapture);
     safeRun(installFetchInterceptor);
     if (isStorefrontPage) {
-      safeRun(runDomMaintenancePass);
+      safeRun(enforceShopLogoNotDistorted);
       safeRun(syncShopStatusAndRates);
-      document.addEventListener("click", function () {
-        setTimeout(runDomMaintenancePass, 180);
-      }, true);
-      if (typeof MutationObserver !== "undefined" && document.body) {
-        var tm = null;
-        var mo = new MutationObserver(function () {
-          if (isApplyingDomPatch || tm) return;
-          tm = setTimeout(function () {
-            tm = null;
-            runDomMaintenancePass();
-          }, 260);
-        });
-        mo.observe(document.body, { childList: true, subtree: true });
-      }
     }
   }
 
@@ -5540,9 +5519,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v9.3.4";
-  if(window.__KS_STOREFRONT_V934_ACTIVE__) return;
-  window.__KS_STOREFRONT_V934_ACTIVE__ = true;
+  const APP_VER = "v9.3.5";
+  if(window.__KS_STOREFRONT_V935_ACTIVE__) return;
+  window.__KS_STOREFRONT_V935_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5679,6 +5658,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   let currentDisplayList = [];
   let lastLinkItem = null;
   let autoDecodedQrPayload = "";
+  const LS_HAS_CHATTED = "ks_has_chatted_v935";
+  let hasEverChatted = false;
+  try{ hasEverChatted = localStorage.getItem(LS_HAS_CHATTED) === "1"; }catch(e){}
   let chatMessages = [];
   let chatUnread = 0;
   let trackedOrders = [];
@@ -5843,10 +5825,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }
     });
 
-    // Update page <title> if shopName changed
-    if(mergedTextMap.shopName){
-      document.title = mergedTextMap.shopName + " — สติกเกอร์ไลน์ อิโมจิ ธีมไลน์ เหรียญแท้ 100%";
-    }
+    // Keep SEO <title> intact for Google Search
 
     // Update Bank Account full-number row visibility
     const bankRow = document.getElementById("bankAccRow");
@@ -5856,12 +5835,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     // Update External Links (Shopee & LINE OA)
     const shopeeUrl = String(mergedTextMap.shopeeUrl || "").trim();
-    if(/^https?:\/\//i.test(shopeeUrl)){
-      ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
-        const a = document.getElementById(id);
-        if(a) a.href = shopeeUrl;
-      });
-    }
+    const effectiveShopee = (/^https?:\/\//i.test(shopeeUrl) && !/^https?:\/\/(?:www\.)?shopee\.co\.th\/?$/i.test(shopeeUrl)) ? shopeeUrl : "https://th.shp.ee/9wGRcxjq";
+    ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
+      const a = document.getElementById(id);
+      if(a) a.href = effectiveShopee;
+    });
     const lineUrl = String(mergedTextMap.lineUrl || mergedTextMap.lineOaUrl || "").trim();
     if(/^https?:\/\//i.test(lineUrl)){
       const la = document.getElementById("footerLineLink");
@@ -8110,6 +8088,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   async function pollMyOrdersStatus(){
+    if(typeof document !== "undefined" && document.hidden) return;
     const ids = trackedOrders.map(t => t.orderId).filter(Boolean);
     if(activeReceiptOrderId && !ids.includes(activeReceiptOrderId)) ids.unshift(activeReceiptOrderId);
     if(!ids.length) return;
@@ -8249,6 +8228,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         const inp = document.getElementById("ks-v916-chat-inp"), txt = inp.value.trim();
         if(!txt) return;
         inp.value = "";
+        hasEverChatted = true;
+        try{ localStorage.setItem(LS_HAS_CHATTED, "1"); }catch(e){}
         try{
           const r = await origFetch(WORKER_BASE + "/v7/chat/send", {
             method: "POST",
@@ -8269,7 +8250,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const d = ensureChatDrawer().drawer;
     const open = forceOpen === true ? true : (d.style.display !== "flex");
     d.style.display = open ? "flex" : "none";
-    if(open){ chatUnread = 0; updateChatBadge(); renderStoreChatMsgs(); pollCustomerChat(); }
+    if(open){ chatUnread = 0; updateChatBadge(); renderStoreChatMsgs(); pollCustomerChat(true); }
   }
   window.openChatModal = function(){ toggleChatDrawer(true); };
 
@@ -8299,7 +8280,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     box.scrollTop = box.scrollHeight;
   }
 
-  async function pollCustomerChat(){
+  async function pollCustomerChat(force){
+    const drawerNow = document.getElementById("ks-v916-chat-drawer");
+    const isOpenNow = Boolean(drawerNow && drawerNow.style.display === "flex");
+    if(!force){
+      if(typeof document !== "undefined" && document.hidden) return;
+      if(!isOpenNow && !hasEverChatted && trackedOrders.length === 0) return;
+    }
     try{
       const r = await origFetch(WORKER_BASE + "/v7/chat/messages?sessionId=" + encodeURIComponent(chatSid) + "&_t=" + Date.now(), { cache: "no-store" });
       if(!r.ok) return;
@@ -8359,9 +8346,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     ensureChatDrawer();
     ensureBackToStickersBtn();
     window.addEventListener("scroll", syncTopHubBtnVisibility, { passive: true });
-    pollCustomerChat();
-    pollMyOrdersStatus();
-    setInterval(pollCustomerChat, 6000);
+    if(hasEverChatted || trackedOrders.length > 0) pollCustomerChat(true);
+    if(trackedOrders.length > 0) pollMyOrdersStatus();
+    setInterval(() => pollCustomerChat(false), 6000);
     setInterval(pollMyOrdersStatus, 8000);
     setInterval(() => { lockPermanentLogos(); applyCheckoutQrOnly(); syncFabVisibility(); }, 1000);
   }
