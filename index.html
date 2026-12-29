@@ -398,21 +398,23 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
+  <style id="ks-v10-royal-theme">
     :root {
-      --bg-page: #F6F1E9;
-      --bg-card: #FFFDF9;
-      --bg-soft: #EFE8DC;
-      --border-main: #E3D8C6;
-      --text-main: #382B22;
-      --text-muted: #7B6B5D;
-      --primary: #6B4F3B;
-      --primary-hover: #563E2E;
-      --primary-text: #FFFDF9;
-      --sage-bg: #EEF3EC;
-      --sage-border: #C5D6C0;
-      --sage-text: #3E5C3A;
-      --price-color: #B44B28;
+      --bg-page: #F2F5FA;
+      --bg-card: #FFFFFF;
+      --bg-soft: #E9EEF6;
+      --border-main: #DCE3EF;
+      --text-main: #0F172A;
+      --text-muted: #5B677B;
+      --primary: #0F1E3D;
+      --primary-hover: #1A315E;
+      --primary-text: #FFFFFF;
+      --gold: #D4AF37;
+      --gold-soft: #FEF7E0;
+      --sage-bg: #ECFDF3;
+      --sage-border: #A7EBC3;
+      --sage-text: #116435;
+      --price-color: #DC2626;
       --font-head: 'Prompt', system-ui, -apple-system, sans-serif;
       --font-body: 'Sarabun', system-ui, -apple-system, sans-serif;
     }
@@ -421,75 +423,235 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     html, body {
       margin: 0; padding: 0;
       font-family: var(--font-body);
-      background: var(--bg-page);
+      background: radial-gradient(circle at top center, #FAFBFD 0%, #F2F5FA 48%, #EBF0F7 100%);
       color: var(--text-main);
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
     .font-head { font-family: var(--font-head); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Elevated Modern Cards */
     .muji-card {
       background: var(--bg-card);
       border: 1px solid var(--border-main);
-      border-radius: 18px;
-      box-shadow: 0 3px 14px rgba(56, 43, 34, 0.045);
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(15, 30, 61, 0.055);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .muji-btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #132752 0%, #0D1B3B 100%);
       color: var(--primary-text);
       border-radius: 14px;
-      transition: background 0.16s ease, transform 0.12s ease;
+      box-shadow: 0 4px 14px rgba(15, 30, 61, 0.22);
+      transition: filter 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
     }
-    .muji-btn-primary:hover { background: var(--primary-hover); }
+    .muji-btn-primary:hover { filter: brightness(1.1); box-shadow: 0 6px 18px rgba(15, 30, 61, 0.28); }
     .muji-btn-primary:active { transform: scale(0.985); }
-    .muji-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .muji-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .muji-btn-sage {
       background: var(--sage-bg);
       color: var(--sage-text);
       border: 1px solid var(--sage-border);
       border-radius: 14px;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
+    .muji-btn-sage:hover { background: #DCFCE7; }
+    .muji-btn-sage:active { transform: scale(0.985); }
+
     .muji-tab-on {
-      background: var(--primary) !important;
-      color: var(--primary-text) !important;
-      border-color: var(--primary) !important;
-      box-shadow: 0 4px 12px rgba(107, 79, 59, 0.22);
+      background: linear-gradient(135deg, #132752 0%, #0D1B3B 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #0F1E3D !important;
+      box-shadow: 0 4px 12px rgba(15, 30, 61, 0.24);
     }
     .muji-ico-chip {
-      width: 28px; height: 28px; border-radius: 9px;
+      width: 32px; height: 32px; border-radius: 11px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: #EEF2FA !important;
+      color: #132752 !important;
+      border-color: #D2DCF0 !important;
     }
     .muji-logo-badge {
-      background: radial-gradient(circle at 60% 35%, #162235 0%, #090A0D 78%);
-      border: 1.5px solid #C9B393;
-      box-shadow: 0 3px 10px rgba(56, 43, 34, 0.18), inset 0 0 0 1px rgba(255, 253, 249, 0.12);
+      background: radial-gradient(circle at 60% 35%, #192B4D 0%, #070B14 82%);
+      border: 2px solid #D4AF37;
+      box-shadow: 0 4px 14px rgba(15, 30, 61, 0.22), 0 0 0 2px rgba(212, 175, 55, 0.16);
     }
     .muji-qr-frame {
-      background: linear-gradient(180deg, #FAF6EE 0%, #FFFDF9 100%);
-      border: 1.5px solid #C5D6C0;
-      border-radius: 20px;
-      box-shadow: 0 6px 18px rgba(62, 92, 58, 0.10);
+      background: linear-gradient(180deg, #F8FAFE 0%, #FFFFFF 100%);
+      border: 1.5px solid #C7D7EE;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(15, 30, 61, 0.08);
     }
     .muji-shopee-card {
-      background: linear-gradient(135deg, #FFF7F4 0%, #FFFDF9 65%, #FFF2EC 100%);
-      border: 1.5px solid #F6C5B5;
-      border-radius: 20px;
-      box-shadow: 0 6px 20px rgba(238, 77, 45, 0.08);
+      background: linear-gradient(135deg, #FFF7F5 0%, #FFFFFF 58%, #FFF1EC 100%);
+      border: 1.5px solid #F9C6B8;
+      border-radius: 22px;
+      box-shadow: 0 6px 22px rgba(238, 77, 45, 0.08);
     }
     .muji-shopee-btn {
-      background: #EE4D2D; color: #FFFFFF; border-radius: 13px;
-      box-shadow: 0 4px 12px rgba(238, 77, 45, 0.28);
+      background: linear-gradient(135deg, #F0522D 0%, #DC3C1E 100%);
+      color: #FFFFFF; border-radius: 14px;
+      box-shadow: 0 5px 14px rgba(238, 77, 45, 0.28);
       transition: filter 0.15s ease, transform 0.12s ease;
     }
     .muji-shopee-btn:hover { filter: brightness(1.06); }
     .muji-shopee-btn:active { transform: scale(0.98); }
 
+    /* Royal Hero Banner */
+    .ks-v10-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0B1630 0%, #152B58 55%, #0F2046 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 14px 34px rgba(11, 22, 48, 0.22);
+      color: #FFFFFF;
+    }
+    .ks-v10-hero::before {
+      content: '';
+      position: absolute;
+      top: -65px; right: -55px;
+      width: 210px; height: 210px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+    }
+    .ks-v10-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 190px; height: 190px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(6, 199, 85, 0.20) 0%, rgba(6, 199, 85, 0) 70%);
+      pointer-events: none;
+    }
+    .ks-v10-hero-cta {
+      background: linear-gradient(135deg, #06C755 0%, #15803D 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(6, 199, 85, 0.34);
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .ks-v10-hero-cta:hover { filter: brightness(1.06); }
+    .ks-v10-hero-cta:active { transform: scale(0.98); }
+    .ks-v10-hero-sec {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .ks-v10-hero-sec:hover { background: rgba(255, 255, 255, 0.19); }
+    .ks-v10-hero-sec:active { transform: scale(0.98); }
+
+    /* Member Stamp & Lucky Cards */
+    .ks-v10-stamp-card {
+      background: linear-gradient(145deg, #102147 0%, #1C366B 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 8px 20px rgba(16, 33, 71, 0.16);
+      color: #FFFFFF;
+    }
+    .ks-v10-lucky-card {
+      background: linear-gradient(145deg, #FFF9EB 0%, #FFEED0 100%);
+      border: 1.5px solid #F2C97D;
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.09);
+      color: #2B1B0E;
+    }
+
+    /* Rate Rail Cards Polish */
+    #rateRail > button {
+      background: #FFFFFF !important;
+      border: 1.5px solid #DCE3EF !important;
+      border-radius: 16px !important;
+      box-shadow: 0 3px 10px rgba(15, 30, 61, 0.05) !important;
+    }
+    #rateRail > button:hover {
+      border-color: #93B0E8 !important;
+      transform: translateY(-2px);
+    }
+
+    /* Checkout & Modals Palette Harmonization */
+    #viewCheckout {
+      background: #F2F5FA !important;
+    }
+    #viewCheckout header {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: #DCE3EF !important;
+    }
+    #viewCheckout #coStep2 > div:first-child {
+      background: linear-gradient(135deg, #0D1B3B 0%, #193266 100%) !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+    }
+    #viewStorefront footer {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EBF0F8 100%) !important;
+      border-color: #D4DDEC !important;
+    }
+
     .muji-cart-float {
       position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 740px; z-index: 45; pointer-events: none;
+      width: calc(100% - 24px); max-width: 880px; z-index: 45; pointer-events: none;
+    }
+
+    /* PC Full-Width Desktop Responsive Enhancements (>=1024px) */
+    @media (min-width: 1024px) {
+      #ks-v916-hub {
+        padding: 20px 22px !important;
+        border-radius: 24px !important;
+      }
+      .ks916-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+      .ks916-imgbox {
+        height: 148px !important;
+      }
+      .ks916-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(15, 30, 61, 0.10) !important;
+        border-color: #93B0E8 !important;
+      }
+      #secTrust {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+        align-items: start;
+      }
+      #secTrust > #secReviews,
+      #secTrust > footer {
+        grid-column: 1 / -1 !important;
+      }
+      #secTrust > .muji-card:has(#faqList) {
+        grid-column: 1 / -1 !important;
+      }
+      #reviewsRail {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        overflow-x: visible !important;
+      }
+      #reviewsRail > article {
+        width: auto !important;
+      }
+      #faqList {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        align-items: start;
+      }
+      #faqList > details {
+        margin: 0 !important;
+      }
+    }
+    @media (min-width: 1280px) {
+      .ks916-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
     }
     .muji-line-stage {
       background: linear-gradient(180deg, #7494C0 0%, #86A7D3 100%);
@@ -747,10 +909,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <!-- =========================================================================
        มุมมอง A: หน้าร้านหลัก (Storefront View — v8.2.8)
        ========================================================================= -->
-  <div id="viewStorefront" class="max-w-3xl mx-auto min-h-screen">
+  <div id="viewStorefront" class="w-full max-w-[1380px] mx-auto min-h-screen">
 
     <!-- 1. Header แถวเดียว + โลโก้ King -->
-    <header class="sticky top-0 z-30 px-3.5 py-2.5 border-b border-[#E3D8C6]" style="background: rgba(246, 241, 233, 0.94); backdrop-filter: blur(10px);">
+    <header class="sticky top-0 z-30 px-3.5 lg:px-6 py-2.5 border-b border-[#DCE3EF] shadow-[0_2px_12px_rgba(15,30,61,0.05)]" style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="muji-logo-badge w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
@@ -791,40 +953,94 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       </div>
     </header>
 
-    <main class="px-3.5 pt-3.5 pb-32 space-y-4">
+    <main class="px-3.5 lg:px-6 pt-3.5 lg:pt-5 pb-32 space-y-4 lg:space-y-5">
 
       <!-- สไลด์ภาพจากหลังบ้าน -->
       <section id="heroSlidesWrap" class="hidden rounded-[20px] overflow-hidden border border-[#E3D8C6] shadow-sm relative bg-[#382B22]"></section>
 
-      <!-- 2. Hero มูจิอบอุ่น + 2 ปุ่มหลัก -->
-      <section class="rounded-[20px] p-4 sm:p-5 border border-[#E3D8C6] space-y-3" style="background: linear-gradient(135deg, #EFE6D6 0%, #FAF6EE 100%);">
-        <div>
-          <div class="flex flex-wrap items-center gap-1.5 mb-2">
-            <span class="inline-flex items-center gap-1.5 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0]">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <!-- Desktop Bento Top: Hero (ซ้าย) + บัตรแต้ม & กล่องสุ่ม (ขวา) เต็มจอพีซี -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch">
+        <!-- 2. Hero King Royal Clean + 2 ปุ่มหลัก -->
+      <section class="ks-v10-hero p-4 sm:p-5 lg:p-6 space-y-3.5 lg:col-span-8 flex flex-col justify-between">
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#06C755]/20 text-[#86EFAC] border border-[#4ADE80]/35">
+              <span class="w-2 h-2 rounded-full bg-[#4ADE80] inline-block"></span>
               <span data-cms-text="heroBadge">ส่งไว 1–3 นาที • เหรียญแท้ 100%</span>
             </span>
-            <button type="button" onclick="scrollToEl('secTrust')" class="inline-flex items-center gap-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFF2EC] text-[#D93F21] border border-[#F6C5B5] cursor-pointer">
+            <button type="button" onclick="scrollToEl('secTrust')" class="inline-flex items-center gap-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FF6B4A]/20 text-[#FFD4C7] border border-[#FF8F75]/35 cursor-pointer hover:bg-[#FF6B4A]/30 transition">
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
               <span>มีหน้าร้านใน Shopee</span>
-              <span data-cms-text="shopeeRating">★ 4.9</span>
+              <span data-cms-text="shopeeRating" class="text-[#FDE047]">★ 4.9</span>
             </button>
           </div>
-          <h1 data-cms-text="heroTitle" class="font-head font-extrabold text-[18px] sm:text-[21px] leading-snug text-[#382B22] m-0">สติกเกอร์ อิโมจิ ธีมไลน์ ราคาประหยัด</h1>
-          <p data-cms-text="heroSubtitle" class="text-[12px] text-[#7B6B5D] mt-1 mb-0">ค้นหาได้ทุกลายที่มีใน LINE Store ทั้งสติกเกอร์ อิโมจิ และธีม พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม</p>
+          <h1 data-cms-text="heroTitle" class="font-head font-extrabold text-[19px] sm:text-[23px] leading-snug text-white m-0 tracking-tight">สติกเกอร์ อิโมจิ ธีมไลน์ ราคาประหยัด</h1>
+          <p data-cms-text="heroSubtitle" class="text-[12.5px] text-[#CBD5E1] mt-1.5 mb-0 leading-relaxed">ค้นหาได้ทุกลายที่มีใน LINE Store ทั้งสติกเกอร์ อิโมจิ และธีม พร้อมสะสมแต้มและกล่องสุ่มลดเพิ่ม</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-          <button type="button" onclick="scrollToEl('secCatalog')" class="muji-btn-primary font-head font-bold text-[12.5px] sm:text-[13px] py-2.5 px-3 flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="relative z-10 grid grid-cols-3 gap-1.5 text-center">
+          <div class="rounded-xl px-2 py-1.5 bg-white/10 border border-white/10">
+            <div class="font-head font-extrabold text-[13px] text-[#FDE047] leading-tight">เริ่ม 20฿</div>
+            <div class="text-[10px] text-[#CBD5E1]">ถูกกว่าแอป LINE</div>
+          </div>
+          <div class="rounded-xl px-2 py-1.5 bg-white/10 border border-white/10">
+            <div class="font-head font-extrabold text-[13px] text-[#86EFAC] leading-tight">ครบทุกลาย</div>
+            <div class="text-[10px] text-[#CBD5E1]">ทางการ &amp; ครีเอเตอร์</div>
+          </div>
+          <div class="rounded-xl px-2 py-1.5 bg-white/10 border border-white/10">
+            <div class="font-head font-extrabold text-[13px] text-white leading-tight">ไม่ต้องแอด</div>
+            <div class="text-[10px] text-[#CBD5E1]">ส่งเข้า ID / QR</div>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-0.5">
+          <button type="button" onclick="scrollToEl('secCatalog')" class="ks-v10-hero-cta font-head font-extrabold text-[12.5px] sm:text-[13.5px] py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span data-cms-text="btnShopNow">เลือกซื้อเลย</span>
           </button>
-          <button type="button" onclick="scrollToEl('secQuickOrder')" class="muji-card font-head font-bold text-[12px] sm:text-[13px] py-2.5 px-3 text-[#382B22] flex items-center justify-center gap-2 cursor-pointer">
-            <svg class="w-4 h-4 text-[#6B4F3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <button type="button" onclick="scrollToEl('secQuickOrder')" class="ks-v10-hero-sec font-head font-bold text-[12px] sm:text-[13px] py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-[#FDE047]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span data-cms-text="btnQuickOrder">วางลิงก์ / สแกนรูป</span>
           </button>
         </div>
       </section>
+
+        <!-- 4. บัตรสะสมแต้ม + กล่องสุ่มส่วนลด (Royal Clean v10.0) -->
+      <section class="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-3 lg:col-span-4">
+        <button type="button" onclick="openStampModal()" class="ks-v10-stamp-card text-left rounded-[20px] p-3.5 flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1">
+            <span class="w-9 h-9 rounded-xl bg-white/12 border border-[#D4AF37]/40 text-[#FDE047] flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M7 15h3"/><circle cx="17" cy="15" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <span id="stampBadgeMini" class="font-head font-bold text-[10px] px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#0F1E3D]">เช็กแต้ม</span>
+          </div>
+          <div>
+            <div data-cms-text="stampCardTitle" class="font-head font-extrabold text-[13.5px] text-white leading-tight">บัตรสะสมแต้ม</div>
+            <div data-cms-text="stampCardSub" class="text-[10.5px] text-[#CBD5E1] mt-0.5">ทุก 40฿ รับ 1 ดวง • ครบ 10 แลกฟรี!</div>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/20">
+            <div id="stampBarMini" class="h-full rounded-full bg-gradient-to-r from-[#FDE047] to-[#D4AF37] transition-all duration-300" style="width: 20%;"></div>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLuckyModal()" class="ks-v10-lucky-card text-left rounded-[20px] p-3.5 flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1">
+            <span class="w-9 h-9 rounded-xl bg-white border border-[#F3C677] text-[#EA580C] flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </span>
+            <span id="luckyBadgeMini" class="font-head font-bold text-[10px] px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#EA580C] to-[#DC2626] text-white shadow-sm">สุ่มฟรี</span>
+          </div>
+          <div>
+            <div data-cms-text="luckyCardTitle" class="font-head font-extrabold text-[13.5px] text-[#3B1E08] leading-tight">กล่องสุ่มส่วนลด</div>
+            <div id="luckySubMini" data-cms-text="luckyCardSub" class="text-[10.5px] text-[#7C4A1D] mt-0.5">ลุ้นโค้ดลด 1–5฿ ทุกวัน</div>
+          </div>
+          <div id="luckyCtaMini" class="font-head font-bold text-[10.5px] text-[#C2410C] inline-flex items-center gap-0.5">
+            <span>แตะเปิดกล่องเลย</span>
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </button>
+      </section>
+      </div>
 
       <!-- 3. ตารางเรทเหรียญแยกออกมา (เลื่อนขวา + ดูทั้งหมด) -->
       <section class="space-y-2">
@@ -835,7 +1051,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             </span>
             <div>
               <h2 data-cms-text="rateSectionTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0 leading-tight">ตารางเรทเหรียญแท้</h2>
-              <div class="text-[10px] text-[#7B6B5D]">เลื่อนไปทางขวาเพื่อดูทุกเรท</div>
+              <div class="text-[10px] text-[#7B6B5D] lg:hidden">เลื่อนไปทางขวาเพื่อดูทุกเรท</div>
             </div>
           </div>
           <button type="button" onclick="openRateModal()" class="muji-btn-sage font-head font-bold text-[11px] px-3 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer">
@@ -843,43 +1059,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
-        <div id="rateRail" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-      </section>
-
-      <!-- 4. บัตรสะสมแต้ม + กล่องสุ่มส่วนลด (ล็อกกันรีเว็บ 1 สิทธิ์/วัน) -->
-      <section class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="openStampModal()" class="text-left rounded-[18px] p-3.5 border border-[#D8CBB8] bg-[#F7F0E4] flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
-          <div class="flex items-center justify-between gap-1">
-            <span class="w-9 h-9 rounded-xl bg-[#FFFDF9] border border-[#E3D8C6] text-[#6B4F3B] flex items-center justify-center shadow-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M7 15h3"/><circle cx="17" cy="15" r="1.2" fill="currentColor"/></svg>
-            </span>
-            <span id="stampBadgeMini" class="font-head font-bold text-[10px] px-2.5 py-0.5 rounded-full bg-[#6B4F3B] text-[#FFFDF9]">เช็กแต้ม</span>
-          </div>
-          <div>
-            <div data-cms-text="stampCardTitle" class="font-head font-extrabold text-[13px] text-[#382B22] leading-tight">บัตรสะสมแต้ม</div>
-            <div data-cms-text="stampCardSub" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ทุก 40฿ รับ 1 ดวง • ครบ 10 แลกฟรี!</div>
-          </div>
-          <div class="w-full h-1.5 rounded-full overflow-hidden bg-[#E3D8C6]">
-            <div id="stampBarMini" class="h-full rounded-full bg-[#6B4F3B] transition-all duration-300" style="width: 20%;"></div>
-          </div>
-        </button>
-
-        <button type="button" onclick="openLuckyModal()" class="text-left rounded-[18px] p-3.5 border border-[#DFC9B5] bg-[#FDF3E7] flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
-          <div class="flex items-center justify-between gap-1">
-            <span class="w-9 h-9 rounded-xl bg-[#FFFDF9] border border-[#E8D0BC] text-[#B44B28] flex items-center justify-center shadow-sm">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-            </span>
-            <span id="luckyBadgeMini" class="font-head font-bold text-[10px] px-2.5 py-0.5 rounded-full bg-[#B44B28] text-white">สุ่มฟรี</span>
-          </div>
-          <div>
-            <div data-cms-text="luckyCardTitle" class="font-head font-extrabold text-[13px] text-[#382B22] leading-tight">กล่องสุ่มส่วนลด</div>
-            <div id="luckySubMini" data-cms-text="luckyCardSub" class="text-[10.5px] text-[#7B6B5D] mt-0.5">ลุ้นโค้ดลด 1–5฿ ทุกวัน</div>
-          </div>
-          <div id="luckyCtaMini" class="font-head font-bold text-[10.5px] text-[#6B4F3B] inline-flex items-center gap-0.5">
-            <span>แตะเปิดกล่องเลย</span>
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-          </div>
-        </button>
+        <div id="rateRail" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:grid lg:grid-cols-8 lg:gap-2.5 lg:overflow-visible"></div>
       </section>
 
       <!-- 5. ไอคอน 3 โหมดเต็มกรอบ + ช่องค้นหาสดจาก LINE STORE -->
@@ -1161,7 +1341,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <!-- =========================================================================
        มุมมอง B: หน้าชำระเงินเต็มรูปแบบ (3 ขั้นตอน + แจกแจงยอดโอนละเอียดตรงเป๊ะ)
        ========================================================================= -->
-  <div id="viewCheckout" class="hidden max-w-2xl mx-auto min-h-screen flex flex-col bg-[#F6F1E9] anim-sheet">
+  <div id="viewCheckout" class="hidden w-full max-w-4xl mx-auto min-h-screen flex flex-col bg-[#F6F1E9] anim-sheet">
     <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur border-b border-[#E3D8C6] px-3.5 py-3 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <button type="button" onclick="backFromCheckout()" class="font-head font-bold text-[12px] px-3 py-1.5 rounded-xl bg-[#EFE8DC] text-[#382B22] cursor-pointer">← กลับ</button>
@@ -1306,10 +1486,16 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
         </div>
 
-        <div class="muji-card p-4 space-y-3.5 text-center">
+        <div id="s2FreeOrderBanner" class="hidden muji-card p-4 bg-[#ECFDF3] border-2 border-[#4ADE80] text-center space-y-1.5">
+          <div class="text-2xl leading-none">🎉</div>
+          <div class="font-head font-extrabold text-[14.5px] text-[#116435]">ยอดชำระ 0.00 บาท (แลกฟรีจากแต้มสะสม!)</div>
+          <div class="text-[11.5px] text-[#166534]">ไม่ต้องโอนเงินและไม่ต้องแนบสลิป กดปุ่ม <b>ยืนยันส่งออเดอร์</b> ด้านล่างได้เลยครับ</div>
+        </div>
+
+        <div id="s2QrPayCard" class="muji-card p-4 space-y-3.5 text-center">
           <div class="flex items-center justify-between gap-2 text-left">
             <div>
-              <div class="font-head font-extrabold text-[14px] text-[#382B22]">สแกน QR เพื่อโอนเข้าบัญชีร้าน</div>
+              <div class="font-head font-extrabold text-[14px] text-[#0F172A]">สแกน QR เพื่อโอนเข้าบัญชีร้าน</div>
               <div class="text-[11px] text-[#7B6B5D]">รองรับทุกแอปธนาคารในไทย โอนตรงไม่มีค่าธรรมเนียม</div>
             </div>
             <span class="font-head font-extrabold text-[10.5px] px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">PromptPay</span>
@@ -1344,10 +1530,18 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
         </div>
 
-        <div class="muji-card p-4 space-y-3">
+        <div id="s2ShopeeAltCard" class="muji-shopee-card p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0 text-left">
+            <div class="font-head font-extrabold text-[12.5px] text-[#9A2E14]">อยากจ่ายด้วย SPayLater / Shopee Coins / บัตรเครดิต?</div>
+            <div class="text-[11px] text-[#7C3A28] mt-0.5">กดสั่งซื้อผ่านหน้าร้าน Shopee ของเราได้ทันที (ราคาตามหน้าร้าน Shopee)</div>
+          </div>
+          <a id="s2ShopeeAltLink" href="https://th.shp.ee/9wGRcxjq" target="_blank" rel="noopener noreferrer" class="muji-shopee-btn font-head font-extrabold text-[11px] px-3 py-2 shrink-0 no-underline">ไปร้าน Shopee →</a>
+        </div>
+
+        <div id="s2SlipPayCard" class="muji-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-head font-extrabold text-[14px] text-[#382B22]">แนบสลิปโอนเงิน</div>
+              <div class="font-head font-extrabold text-[14px] text-[#0F172A]">แนบสลิปโอนเงิน</div>
               <div class="text-[11px] text-[#7B6B5D]">แนบสลิปแล้วกดยืนยัน แอดมินจัดส่งใน 1–3 นาที</div>
             </div>
             <span id="slipStatusPill" class="font-head font-bold text-[10.5px] px-2.5 py-1 rounded-full bg-[#FAF4E8] text-[#7B6B5D] border border-[#E3D8C6]">รอแนบสลิป</span>
@@ -1494,7 +1688,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <button type="button" onclick="clearCartPromo()" class="font-head font-bold underline cursor-pointer">เอาออก</button>
         </div>
         <div id="cartBreakdownMini" class="text-[11.5px] text-[#6B5A4C] space-y-0.5 px-1"></div>
-        <div class="rounded-2xl p-3 bg-[#6B4F3B] text-[#FFFDF9] flex items-center justify-between gap-2">
+        <div class="rounded-2xl p-3.5 text-white flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#132752,#0B1630);border:1px solid rgba(212,175,55,.35)">
           <div>
             <div class="font-head font-bold text-[12px] opacity-90">ยอดโอนสุทธิ</div>
             <div id="modalSavePill" class="inline-flex items-center gap-1 mt-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFFDF9] text-[#3E5C3A]">เหรียญแท้ 100%</div>
@@ -2090,12 +2284,16 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const rawShopee = String(siteContent.shopeeUrl || "").trim();
       const shopeeUrl = (/^https?:\/\/(?:www\.)?shopee\.co\.th\/?$/i.test(rawShopee) ? "https://th.shp.ee/9wGRcxjq" : safeExternalUrl(rawShopee, "https://th.shp.ee/9wGRcxjq"));
       const lineUrl = safeExternalUrl(siteContent.lineOaUrl, "https://line.me");
-      ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
+      ["shopeeMainLink", "footerShopeeLink", "s2ShopeeAltLink"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = shopeeUrl;
       });
       const lineEl = document.getElementById("footerLineLink");
-      if (lineEl) lineEl.href = lineUrl;
+      if (lineEl) {
+        const isRealLine = /^https?:\/\//i.test(lineUrl) && !/^https?:\/\/(?:www\.)?line\.me\/?$/i.test(lineUrl);
+        lineEl.href = lineUrl;
+        lineEl.classList.toggle("hidden", !isRealLine);
+      }
 
       const bankRow = document.getElementById("bankAccRow");
       if (bankRow) bankRow.classList.toggle("hidden", !String(siteContent.bankAccountNumber || "").trim());
@@ -2618,7 +2816,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       document.getElementById("rateRail").innerHTML = rates.map(r => {
         const save = Math.max(0, r.web - r.price);
         return `
-          <button type="button" onclick="openRateModal()" class="muji-card px-3 py-2.5 min-w-[114px] shrink-0 text-left flex flex-col gap-1 active:scale-[0.97] transition cursor-pointer">
+          <button type="button" onclick="openRateModal()" class="muji-card px-3 py-2.5 min-w-[114px] lg:min-w-0 shrink-0 text-left flex flex-col gap-1 active:scale-[0.97] transition cursor-pointer">
             <span class="font-head font-bold text-[11px] text-[#382B22] whitespace-nowrap">${esc(r.label)}</span>
             <div class="flex items-baseline gap-1.5">
               <span class="font-head font-black text-[17px] leading-none text-[#B44B28]">${r.price}฿</span>
@@ -3386,6 +3584,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       document.getElementById("s1NetTotal").textContent = t.net.toFixed(2) + " บาท";
       document.getElementById("s2PayAmount").textContent = t.net.toFixed(2) + " ฿";
       document.getElementById("s2RecipientSummary").textContent = (app.recipientSummary || "-") + (app.giftMode === "friend" && app.buyerSummary ? (" (คนสั่ง: " + app.buyerSummary + ")") : "");
+      const isFreeOrd = t.cnt > 0 && t.net <= 0;
+      const freeBanner = document.getElementById("s2FreeOrderBanner");
+      const qrCard = document.getElementById("s2QrPayCard");
+      const slipCard = document.getElementById("s2SlipPayCard");
+      const shpAlt = document.getElementById("s2ShopeeAltCard");
+      const subBtn = document.getElementById("submitPayBtn");
+      if (freeBanner) freeBanner.classList.toggle("hidden", !isFreeOrd);
+      if (qrCard) qrCard.classList.toggle("hidden", isFreeOrd);
+      if (slipCard) slipCard.classList.toggle("hidden", isFreeOrd);
+      if (shpAlt) shpAlt.classList.toggle("hidden", isFreeOrd);
+      if (subBtn && !subBtn.disabled) subBtn.textContent = isFreeOrd ? "🎉 ยืนยันแลกฟรี & ส่งออเดอร์ทันที" : "ยืนยันแจ้งโอน & ส่งออเดอร์";
 
       const bd1 = document.getElementById("s1BreakdownBox");
       if (bd1) bd1.innerHTML = buildBreakdownHtml(t);
@@ -4905,7 +5114,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if (booted) return;
     booted = true;
     restoreLuckyLockUi();
-    syncShopStatusAndRates();
   }
 
   window.__KS_V842_UTILS__ = {
@@ -5043,7 +5251,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     window.__KS_V894_IMG_RECOVERY__ = true;
     document.addEventListener("error", function (ev) {
       var el = ev && ev.target;
-      if (!el || el.tagName !== "IMG" || el.id === "shopQrImg" || el.id === "shopLogoImg") return;
+      if (!el || el.tagName !== "IMG" || el.id === "shopQrImg" || el.id === "shopLogoImg" || el.getAttribute("data-ks-managed") === "1") return;
       var src = String(el.getAttribute("src") || el.src || "").trim();
       if (!src || src.indexOf("/v7/img-proxy") >= 0 || el.getAttribute("data-ks-px-tried") === "1") return;
       if (/^https?:\/\/[a-z0-9.-]+\.(?:line-scdn\.net|line\.naver\.jp)\//i.test(src)) {
@@ -5519,9 +5727,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v9.3.5";
-  if(window.__KS_STOREFRONT_V935_ACTIVE__) return;
-  window.__KS_STOREFRONT_V935_ACTIVE__ = true;
+  const APP_VER = "v10.1.0";
+  if(window.__KS_STOREFRONT_V1010_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1010_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -5675,6 +5883,45 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
   function coinPrice(c){ const n = Number(c)||50; return (window.KS_RATES && window.KS_RATES[n]) || DEFAULT_RATES[n] || Math.round(n*0.4); }
 
+  const INLINE_IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='22' fill='%23EEF2FA'/%3E%3Ctext x='90' y='96' text-anchor='middle' font-family='Prompt,sans-serif' font-size='20' font-weight='700' fill='%230F1E3D'%3ELINE%3C/text%3E%3C/svg%3E";
+
+  function buildDirectLineCands(type, id, rawUrl){
+    const out = [];
+    const pushU = (x) => {
+      let s = String(x || "").trim().replace(/;compress=true$/i, "");
+      if(!s) return;
+      if(s.startsWith("//")) s = "https:" + s;
+      if(s.startsWith("http://")) s = "https://" + s.slice(7);
+      s = s.replace(/(\/sticonshop\/v1\/(?:product|sticon)\/[^/]+)\/iphone\//i, "$1/iPhone/");
+      if(s && !out.includes(s)) out.push(s);
+    };
+    const cid = String(id || "").trim();
+    const t = String(type || "sticker").toLowerCase();
+    const raw = String(rawUrl || "").trim();
+    if(raw && !raw.includes("/v7/img-proxy") && !/spacer|blank|placeholder|loading/i.test(raw)){
+      pushU(raw);
+    }
+    if((t === "sticon" || t === "emoji") && cid){
+      pushU("https://stickershop.line-scdn.net/sticonshop/v1/product/" + cid + "/iPhone/main.png");
+      pushU("https://stickershop.line-scdn.net/sticonshop/v1/product/" + cid + "/LINEStorePC/main.png");
+      pushU("https://stickershop.line-scdn.net/sticonshop/v1/product/" + cid + "/android/main.png");
+      pushU("https://stickershop.line-scdn.net/sticonshop/v1/sticon/" + cid + "/iPhone/001.png");
+    } else if(t === "theme" && cid){
+      const hex = cid.replace(/[^a-zA-Z0-9]/g, "");
+      if(hex.length >= 6){
+        const base = "https://shop.line-scdn.net/themeshop/v1/products/" + hex.slice(0,2) + "/" + hex.slice(2,4) + "/" + hex.slice(4,6) + "/" + cid;
+        for(let v = 1; v <= 4; v++) pushU(base + "/" + v + "/WEBSTORE/icon_198x278.png");
+        pushU(base + "/1/WEBSTORE/image_01.png");
+      }
+    } else if(/^\d{3,14}$/.test(cid)){
+      pushU("https://stickershop.line-scdn.net/stickershop/v1/product/" + cid + "/LINEStorePC/main.png");
+      pushU("https://stickershop.line-scdn.net/stickershop/v1/product/" + cid + "/android/main.png");
+      pushU("https://stickershop.line-scdn.net/stickershop/v1/product/" + cid + "/iPhone/main@2x.png");
+      pushU("https://stickershop.line-scdn.net/stickershop/v1/product/" + cid + "/iPhone/main.png");
+    }
+    return out;
+  }
+
   function toProxyUrl(rawUrl, type, id){
     let u = String(rawUrl || "").trim();
     if(!u) return "";
@@ -5690,6 +5937,43 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     return u;
   }
   window.KS_PROXY_IMG = toProxyUrl;
+
+  // Direct CDN first (saves ~90% Worker quota & prevents image bursts/timeouts), Worker proxy ONLY on error!
+  function toDirectCardImgUrl(rawUrl, type, id){
+    let u = String(rawUrl || "").trim();
+    if(u.startsWith("data:") || u.startsWith("blob:")) return u;
+    if(u.includes("/v7/img-proxy")){
+      try{
+        const parsed = new URL(u, window.location.origin);
+        const inner = parsed.searchParams.get("url");
+        if(inner) u = inner;
+      }catch(e){}
+    }
+    if(u.startsWith("/v7/")) return WORKER_BASE + u;
+    const cands = buildDirectLineCands(type, id, u);
+    return cands[0] || toProxyUrl(u, type, id) || INLINE_IMG_FALLBACK;
+  }
+
+  window.KS_IMG_RECOVER = function(imgEl){
+    if(!imgEl) return;
+    const cat = imgEl.getAttribute("data-cat") || "sticker";
+    const id = imgEl.getAttribute("data-id") || "";
+    const raw = imgEl.getAttribute("data-raw") || "";
+    const cands = buildDirectLineCands(cat, id, raw);
+    const proxyUrl = cands.length ? toProxyUrl(cands[0], cat, id) : (raw ? toProxyUrl(raw, cat, id) : "");
+    if(proxyUrl && !cands.includes(proxyUrl)) cands.push(proxyUrl);
+    const cur = String(imgEl.getAttribute("src") || imgEl.src || "").trim();
+    let idx = Number(imgEl.getAttribute("data-try") || 0);
+    while(idx < cands.length && cands[idx] === cur) idx++;
+    if(idx < cands.length){
+      imgEl.setAttribute("data-try", String(idx + 1));
+      imgEl.src = cands[idx];
+      return;
+    }
+    imgEl.onerror = null;
+    imgEl.onload = null;
+    imgEl.src = INLINE_IMG_FALLBACK;
+  };
 
   function extractProductFromUrl(urlStr){
     let s = String(urlStr || "").trim();
@@ -5836,14 +6120,16 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     // Update External Links (Shopee & LINE OA)
     const shopeeUrl = String(mergedTextMap.shopeeUrl || "").trim();
     const effectiveShopee = (/^https?:\/\//i.test(shopeeUrl) && !/^https?:\/\/(?:www\.)?shopee\.co\.th\/?$/i.test(shopeeUrl)) ? shopeeUrl : "https://th.shp.ee/9wGRcxjq";
-    ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
+    ["shopeeMainLink", "footerShopeeLink", "s2ShopeeAltLink"].forEach(id => {
       const a = document.getElementById(id);
       if(a) a.href = effectiveShopee;
     });
     const lineUrl = String(mergedTextMap.lineUrl || mergedTextMap.lineOaUrl || "").trim();
-    if(/^https?:\/\//i.test(lineUrl)){
-      const la = document.getElementById("footerLineLink");
-      if(la) la.href = lineUrl;
+    const la = document.getElementById("footerLineLink");
+    if(la){
+      const isRealLine = /^https?:\/\//i.test(lineUrl) && !/^https?:\/\/(?:www\.)?line\.me\/?$/i.test(lineUrl);
+      if(isRealLine){ la.href = lineUrl; la.classList.remove("hidden"); }
+      else { la.classList.add("hidden"); }
     }
 
     // Update Unified Hub Header Title, Subtitle & Logo
@@ -6434,36 +6720,20 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   function hydrateVisibleCardFxBadges(hub){
+    // Zero-load FX badge hydrator: paints badges from localStorage cache/metadata without hammering Worker on scroll!
     if(!hub) return;
     if(fxObserver){ try{ fxObserver.disconnect(); }catch(e){} }
     fxQueue = [];
     const boxes = hub.querySelectorAll(".ks916-imgbox[data-fx-cat][data-fx-id]");
-    if(!boxes.length) return;
-    const enqueueBox = (el) => {
+    boxes.forEach(el => {
       const cat = el.dataset.fxCat, id = el.dataset.fxId;
       if(!cat || !id || cat === "theme") return;
       const cached = getCachedFxFlags(cat, id);
       if(cached){
         const b = el.querySelector(".ks916-fx-row");
         if(b){ const h = buildFxBadgesHtml(cached); if(h) b.innerHTML = h; }
-        return;
       }
-      fxQueue.push({ el, cat, id });
-      runFxQueue();
-    };
-    if(typeof IntersectionObserver === "undefined"){
-      boxes.forEach(enqueueBox);
-      return;
-    }
-    fxObserver = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if(!en.isIntersecting) return;
-        const el = en.target;
-        fxObserver.unobserve(el);
-        enqueueBox(el);
-      });
-    }, { rootMargin: "180px" });
-    boxes.forEach(el => fxObserver.observe(el));
+    });
   }
 
   function ensurePreviewLightbox(){
@@ -6901,47 +7171,47 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     st.id = "ks-v916-hub-css";
     st.textContent = [
       "#secCatalog,#mainCatalogWrap,#secSearchResults{display:none!important}",
-      "#ks-v916-hub{background:#FFFDF9;border:1px solid #E3D8C6;border-radius:20px;padding:16px;box-shadow:0 6px 22px rgba(56,43,34,.06);font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif;color:#382B22}",
+      "#ks-v916-hub{background:#FFFFFF;border:1px solid #DCE3EF;border-radius:22px;padding:16px;box-shadow:0 8px 28px rgba(15,30,61,.07);font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif;color:#0F172A}",
       "#ks-v916-hub *{box-sizing:border-box}",
       ".ks916-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;flex-wrap:wrap}",
       ".ks916-brand{display:flex;align-items:center;gap:10px}",
       ".ks916-brand img{width:40px;height:40px;border-radius:12px;object-fit:cover;background:#000;border:2px solid #C9963B;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.18)}",
-      ".ks916-brand-t{font-size:14.5px;font-weight:800;color:#382B22;line-height:1.25}",
-      ".ks916-brand-s{font-size:11.5px;color:#7B6B5D}",
+      ".ks916-brand-t{font-size:15px;font-weight:800;color:#0F1E3D;line-height:1.25}",
+      ".ks916-brand-s{font-size:11.5px;color:#64748B}",
       ".ks916-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}",
-      ".ks916-cat{border:1.5px solid #E3D8C6;background:#FAF7F2;border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-weight:700;color:#4A3828;transition:.15s;font-family:inherit;font-size:13px}",
-      ".ks916-cat:hover{border-color:#C9963B;background:#FDF7EB}",
-      ".ks916-cat.on{background:linear-gradient(135deg,#6B4F3B,#4C3626);color:#FFFDF9;border-color:#4C3626;box-shadow:0 5px 14px rgba(76,54,38,.25)}",
+      ".ks916-cat{border:1.5px solid #DCE3EF;background:#F6F8FC;border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-weight:700;color:#334155;transition:.16s;font-family:inherit;font-size:13px}",
+      ".ks916-cat:hover{border-color:#93B0E8;background:#EEF4FF}",
+      ".ks916-cat.on{background:linear-gradient(135deg,#132752,#0B1630);color:#FFFFFF;border-color:#D4AF37;box-shadow:0 6px 16px rgba(15,30,61,.25)}",
       ".ks916-cat-cnt{font-size:10.5px;font-weight:600;opacity:.84}",
-      ".ks916-search{display:flex;align-items:center;gap:6px;background:#F6F1E9;border:1.5px solid #D8CBB8;border-radius:14px;padding:5px 6px 5px 12px;margin-bottom:9px}",
-      ".ks916-search:focus-within{border-color:#6B4F3B;background:#fff;box-shadow:0 0 0 3px rgba(107,79,59,.1)}",
+      ".ks916-search{display:flex;align-items:center;gap:6px;background:#F4F7FC;border:1.5px solid #CBD5E6;border-radius:16px;padding:5px 6px 5px 13px;margin-bottom:9px;transition:.15s}",
+      ".ks916-search:focus-within{border-color:#15803D;background:#fff;box-shadow:0 0 0 3px rgba(21,128,61,.14)}",
       ".ks916-search input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:13.5px;color:#382B22;font-family:inherit;padding:5px 2px}",
-      ".ks916-sbtn{border:none;border-radius:10px;padding:8px 15px;background:#6B4F3B;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}",
+      ".ks916-sbtn{border:none;border-radius:11px;padding:8.5px 16px;background:linear-gradient(135deg,#132752,#0B1630);color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 3px 10px rgba(15,30,61,.2)}",
       ".ks916-clr{border:none;background:#E8DFD1;color:#4A3828;border-radius:9px;padding:7px 10px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}",
       ".ks916-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:13px}",
-      ".ks916-chip{border:1px solid #DFD2BE;background:#fff;color:#4A3828;border-radius:999px;padding:3.5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}",
-      ".ks916-chip:hover{background:#FDF5E3;border-color:#C9963B;color:#5C3A00}",
-      ".ks916-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#EFE8DC;padding:5px;border-radius:14px;border:1px solid #E3D8C6;margin-bottom:13px}",
+      ".ks916-chip{border:1px solid #D6DFEE;background:#F8FAFD;color:#1E293B;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.14s}",
+      ".ks916-chip:hover{background:#EEF4FF;border-color:#3B82F6;color:#1D4ED8}",
+      ".ks916-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#EEF2F8;padding:5px;border-radius:15px;border:1px solid #DCE3EF;margin-bottom:13px}",
       "@media(max-width:560px){.ks916-modes{grid-template-columns:repeat(2,1fr)}#ks-v916-hub{padding:12px;border-radius:16px}}",
-      ".ks916-mode{border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 8px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:700;font-size:12.5px;color:#6E5F51;font-family:inherit;transition:.14s;white-space:nowrap}",
+      ".ks916-mode{border:1px solid transparent;background:transparent;border-radius:11px;padding:9px 8px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:700;font-size:12.5px;color:#475569;font-family:inherit;transition:.14s;white-space:nowrap}",
       ".ks916-mode:hover{background:rgba(255,255,255,.72);color:#382B22}",
-      ".ks916-mode.on{background:#FFFDF9;color:#382B22;border-color:#D8C4A4;box-shadow:0 3px 9px rgba(56,43,34,.1)}",
-      ".ks916-mode .m-cnt{font-size:10.5px;padding:1px 7px;border-radius:999px;background:#E5DACA;color:#5C4B3B;font-weight:800}",
-      ".ks916-mode.on .m-cnt{background:#6B4F3B;color:#fff}",
+      ".ks916-mode.on{background:#FFFFFF;color:#0F1E3D;border-color:#CBD5E6;box-shadow:0 3px 10px rgba(15,30,61,.1)}",
+      ".ks916-mode .m-cnt{font-size:10.5px;padding:1px 7px;border-radius:999px;background:#DCE3EF;color:#334155;font-weight:800}",
+      ".ks916-mode.on .m-cnt{background:#0F1E3D;color:#FDE047}",
       ".ks916-sec-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-bottom:9px;margin-bottom:11px;border-bottom:1px solid #EFE6D8}",
       ".ks916-sec-title{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#382B22}",
       ".ks916-sec-sub{font-size:11.5px;color:#7B6B5D}",
       ".ks916-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:10px}",
       "@media(max-width:480px){.ks916-grid{grid-template-columns:repeat(2,1fr);gap:8px}}",
-      ".ks916-card{background:#fff;border:1px solid #EAE0D2;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 8px rgba(35,30,25,.03)}",
-      ".ks916-imgbox{position:relative;height:124px;background:#FAF7F2;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in}",
+      ".ks916-card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:9px;display:flex;flex-direction:column;gap:5px;box-shadow:0 3px 10px rgba(15,30,61,.045);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}",
+      ".ks916-imgbox{position:relative;height:126px;background:linear-gradient(180deg,#F8FAFD,#F1F5FA);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in}",
       ".ks916-imgbox img{max-width:88%;max-height:88%;object-fit:contain}",
       ".ks916-src-tag{position:absolute;top:5px;left:5px;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:999px;background:#E8F6EE;color:#145235;border:1px solid #A7DEC0}",
       ".ks916-src-tag.live{background:#EAF3FC;color:#14467C;border-color:#BDD8F4}",
       ".ks916-pv-btn{position:absolute;top:5px;right:5px;border:none;border-radius:999px;padding:3px 7px;font-size:10px;font-weight:700;background:rgba(56,43,34,.84);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:3px;font-family:inherit}",
-      ".ks916-name{font-weight:700;font-size:12.5px;color:#382B22;line-height:1.35;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
+      ".ks916-name{font-weight:700;font-size:12.5px;color:#0F172A;line-height:1.35;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
       ".ks916-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:3px;gap:4px}",
-      ".ks916-buy{border:none;background:#6B4F3B;color:#fff;border-radius:999px;padding:5.5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}",
+      ".ks916-buy{border:none;background:linear-gradient(135deg,#132752,#0B1630);color:#fff;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(15,30,61,.2);transition:transform .12s,filter .15s}",
       "@keyframes ks916Shimmer{0%{transform:translateX(-130%) skewX(-22deg)}45%,100%{transform:translateX(260%) skewX(-22deg)}}",
       "@keyframes ks916PulseDot{0%{box-shadow:0 0 0 0 rgba(22,163,74,.65)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}",
       "@keyframes ks916BounceDown{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}",
@@ -6966,17 +7236,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       ".ks916-nudge-go{padding:4px 10px;border-radius:999px;background:#FEF08A;color:#1F2937;font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0}",
       ".ks916-nudge-x{border:none;background:rgba(255,255,255,.18);color:#fff;width:22px;height:22px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}",
       ".ks916-all-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3.5px 10px;border-radius:999px;background:#E8F6EE;color:#145235;border:1px solid #A7DEC0;white-space:nowrap}",
-      ".ks-hdr-orders{background:linear-gradient(135deg,#FFF9EE,#F4E3C5);color:#4A301B;border:1.5px solid #D6B483;box-shadow:0 2px 8px rgba(107,79,59,.14)}",
-      ".ks-hdr-chat{background:linear-gradient(135deg,#6B4F3B,#473020);color:#FFFDF9;border:1.5px solid #8E684A;box-shadow:0 3px 10px rgba(71,48,32,.26)}",
-      ".ks-hdr-stamp{background:linear-gradient(135deg,#ECF7EE,#D2ECDA);color:#1E4E30;border:1.5px solid #88BC95;box-shadow:0 2px 8px rgba(30,78,48,.13)}",
+      ".ks-hdr-orders{background:linear-gradient(135deg,#FFFDF2,#FEF3C7);color:#78350F;border:1.5px solid #F59E0B;box-shadow:0 2px 8px rgba(245,158,11,.15)}",
+      ".ks-hdr-chat{background:linear-gradient(135deg,#132752,#0B1630);color:#FFFFFF;border:1.5px solid #D4AF37;box-shadow:0 3px 12px rgba(15,30,61,.26)}",
+      ".ks-hdr-stamp{background:linear-gradient(135deg,#ECFDF3,#D1FAE5);color:#116435;border:1.5px solid #4ADE80;box-shadow:0 2px 8px rgba(22,163,74,.14)}",
       "#ks-v916-nav-stack{position:fixed;right:14px;bottom:84px;z-index:42;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}",
       "#ks-v916-nav-stack button{pointer-events:auto}",
-      "#ks-v916-top-fab{border:1.5px solid #E2B857;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#5C3D28,#362419);color:#FFFDF9;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;box-shadow:0 8px 22px rgba(44,29,18,.34),0 0 0 2px rgba(255,253,249,.65);cursor:pointer;display:none;align-items:center;gap:6px;transition:transform .15s,opacity .15s}",
+      "#ks-v916-top-fab{border:1.5px solid #D4AF37;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#132752,#0B1630);color:#FFFFFF;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;box-shadow:0 8px 22px rgba(15,30,61,.34),0 0 0 2px rgba(255,255,255,.7);cursor:pointer;display:none;align-items:center;gap:6px;transition:transform .15s,opacity .15s}",
       "#ks-v916-top-fab:active{transform:scale(.95)}",
       "#ks-v916-down-fab{border:1.5px solid #D8C098;border-radius:999px;padding:8px 13px;background:rgba(255,253,249,.96);color:#4A321F;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:11.5px;box-shadow:0 5px 15px rgba(56,43,34,.18);cursor:pointer;display:none;align-items:center;gap:5px;transition:transform .15s}",
       "#ks-v916-down-fab:active{transform:scale(.95)}",
       ".ks916-pager{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}",
-      ".ks916-more-btn{border:none;border-radius:12px;padding:10px 18px;background:linear-gradient(135deg,#6B4F3B,#4C3626);color:#FFFDF9;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(76,54,38,.22);display:inline-flex;align-items:center;gap:6px}",
+      ".ks916-more-btn{border:none;border-radius:13px;padding:10px 20px;background:linear-gradient(135deg,#132752,#0B1630);color:#FFFFFF;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 5px 14px rgba(15,30,61,.24);display:inline-flex;align-items:center;gap:6px}",
       ".ks916-less-btn{border:1.5px solid #D8C8B2;border-radius:12px;padding:9px 14px;background:#FAF6EE;color:#5A4332;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}",
       ".ks916-jump-btn{border:1.5px solid #C5D6C0;border-radius:12px;padding:9px 14px;background:#EEF3EC;color:#264D2B;font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}",
       "@keyframes ks916Shimmer{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}",
@@ -7395,7 +7665,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const appP = APP_PRICE_HINT[c] || Math.round(p * 1.6);
     const rawType = String(it.type || it.cat || activeCat || "").toLowerCase();
     const itemCat = (rawType === "emoji" || rawType === "sticon" || rawType.includes("อิโมจิ")) ? "sticon" : ((rawType === "theme" || rawType.includes("ธีม")) ? "theme" : "sticker");
-    const img = toProxyUrl(it.img || it.imgUrl, itemCat, it.id);
+    const rawCardImg = String(it.rawImg || it.img || it.imgUrl || "");
+    const img = toDirectCardImgUrl(rawCardImg, itemCat, it.id);
     const isNewItem = (!searchQuery && activeSub === "new") || isNewCatalogItem(itemCat, it.id);
 
     const topLeftTag = isNewItem
@@ -7412,7 +7683,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     return '<div class="ks916-card' + (isNewItem ? ' ks916-card-new' : '') + '">' +
       '<div class="ks916-imgbox" data-idx="' + idx + '" data-fx-cat="' + esc(itemCat) + '" data-fx-id="' + esc(it.id || "") + '">' +
         topLeftTag +
-        '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(img) + '" alt="' + esc(it.title || it.name || "") + '">' +
+        '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" data-ks-managed="1" data-cat="' + esc(itemCat) + '" data-id="' + esc(it.id || "") + '" data-raw="' + esc(rawCardImg) + '" data-try="0" src="' + esc(img) + '" onload="if(this.naturalWidth>0&&this.naturalWidth<=2)window.KS_IMG_RECOVER(this)" onerror="window.KS_IMG_RECOVER(this)" alt="' + esc(it.title || it.name || "") + '">' +
         '<button type="button" class="ks916-pv-btn" data-idx="' + idx + '">' + SVG_ICONS.eye + ' ตัวอย่าง</button>' +
         '<div class="ks916-fx-row">' + initialFxHtml + '</div>' +
       '</div>' +
@@ -8213,7 +8484,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       drawer.id = "ks-v916-chat-drawer";
       drawer.style.cssText = "position:fixed;right:14px;top:66px;width:340px;max-width:calc(100vw - 28px);height:430px;max-height:calc(100vh - 96px);background:#fff;border:1.5px solid #d9cbb8;border-radius:16px;box-shadow:0 16px 42px rgba(0,0,0,.28);z-index:999998;display:none;flex-direction:column;overflow:hidden;font-family:Prompt,'Noto Sans Thai',sans-serif";
       drawer.innerHTML =
-        '<div style="background:#6B4F3B;color:#fff;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px">' +
+        '<div style="background:linear-gradient(135deg,#132752,#0B1630);color:#fff;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;border-bottom:1px solid rgba(212,175,55,.35)">' +
           '<span style="display:flex;align-items:center;gap:8px">' + (getActiveLogo() ? '<img id="ks916-chat-logo" src="' + esc(getActiveLogo()) + '" style="width:24px;height:24px;border-radius:6px;object-fit:cover;background:#000;border:1px solid #c9963b">' : '') + 'แชทสดกับแอดมินร้าน</span>' +
           '<button id="ks-v916-chat-x" style="border:none;background:rgba(255,255,255,.2);color:#fff;border-radius:7px;padding:2px 8px;cursor:pointer;font-weight:700">✕</button>' +
         '</div>' +
@@ -8350,7 +8621,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(trackedOrders.length > 0) pollMyOrdersStatus();
     setInterval(() => pollCustomerChat(false), 6000);
     setInterval(pollMyOrdersStatus, 8000);
-    setInterval(() => { lockPermanentLogos(); applyCheckoutQrOnly(); syncFabVisibility(); }, 1000);
+    setInterval(() => { if(document.hidden) return; lockPermanentLogos(); applyCheckoutQrOnly(); syncFabVisibility(); }, 2500);
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
