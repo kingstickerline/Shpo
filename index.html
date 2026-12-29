@@ -5793,9 +5793,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v10.3.0";
-  if(window.__KS_STOREFRONT_V1030_ACTIVE__) return;
-  window.__KS_STOREFRONT_V1030_ACTIVE__ = true;
+  const APP_VER = "v10.3.1";
+  if(window.__KS_STOREFRONT_V1031_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1031_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -8752,24 +8752,61 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         if(lkCard) lkCard.style.display = "";
       }
 
-      // 3) New-Customer Promo Banner Visibility (showBanner can be toggled OFF while keeping code active!)
+      // 3) New-Customer Promo Banner & Checkout 1-Tap Chip Visibility
+      // Note: Do NOT hide by local trackedOrders so shop owner & browsers always see the live banner when ON;
+      // Server-side /promo/check + verifyOrderPromoServerSide still strictly lock it to 1st order only!
       const old = document.getElementById("ks-v102-new-promo-bar");
+      const oldCoChip = document.getElementById("ks-v103-co-nup-chip");
       if(!cfg || cfg.enabled === false || cfg.showBanner === false || !cfg.code || !(Number(cfg.discount) > 0)){
         if(old) old.remove();
+        if(oldCoChip) oldCoChip.remove();
         return;
       }
-      if(trackedOrders && trackedOrders.length > 0){
-        if(old) old.remove();
-        return;
-      }
-      if(sessionStorage.getItem("ks_newpromo_dismissed") === "1"){
-        if(old) old.remove();
-        return;
-      }
+
       const code = String(cfg.code || "NEW5").toUpperCase();
       const disc = Number(cfg.discount || 5);
       const minOrd = Math.max(0, Number(cfg.minOrder || 40));
       const text = String(cfg.bannerText || ("โปรลูกค้าใหม่! สั่งครั้งแรก" + (minOrd > 0 ? ("ครบ " + minOrd + "฿ ") : " ") + "ลดทันที " + disc + "฿"));
+
+      const claimNewUserCode = () => {
+        try{
+          if(typeof app !== "undefined" && app){
+            app.appliedPromo = { code, discount: disc, minOrder: minOrd, source: "new_user", date: (typeof getThaiDateStr === "function" ? getThaiDateStr() : "") };
+            if(typeof saveCartStorage === "function") saveCartStorage();
+            if(typeof syncCartUi === "function") syncCartUi();
+          }
+          if(typeof copyTextSafe === "function") copyTextSafe(code, "✅ เก็บและคัดลอกโค้ดลูกค้าใหม่ " + code + " (ลด " + disc + "฿" + (minOrd > 0 ? (" เมื่อครบ " + minOrd + "฿") : "") + ") แล้ว!");
+          const cb = document.getElementById("ks-v102-claim-btn");
+          if(cb) cb.textContent = "✓ เก็บโค้ด " + code + " แล้ว";
+        }catch(e){}
+      };
+
+      // 3a) Checkout Step 1 Quick-Tap Chip (visible if checkout promo box isn't hidden)
+      if(coWrap && !hideCoBox){
+        let chip = oldCoChip;
+        if(!chip){
+          chip = document.createElement("button");
+          chip.type = "button";
+          chip.id = "ks-v103-co-nup-chip";
+          chip.style.cssText = "width:100%;text-align:left;border:1px dashed #16A34A;background:#ECFDF3;color:#166534;border-radius:11px;padding:7px 10px;font-family:Prompt,'Noto Sans Thai',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px";
+          coWrap.appendChild(chip);
+        }
+        chip.innerHTML = '<span>🎁 ลูกค้าใหม่สั่งครั้งแรก: กดใช้โค้ด <b>' + esc(code) + '</b> ลด ' + disc + '฿' + (minOrd > 0 ? (' (ครบ ' + minOrd + '฿)') : '') + '</span><span style="background:#15803D;color:#fff;padding:2px 8px;border-radius:999px;font-size:10.5px;flex-shrink:0">ใช้เลย</span>';
+        chip.onclick = () => {
+          const inp = document.getElementById("coPromoInput");
+          if(inp) inp.value = code;
+          if(typeof applyTypedPromo === "function") applyTypedPromo();
+          else claimNewUserCode();
+        };
+      } else if(oldCoChip){
+        oldCoChip.remove();
+      }
+
+      // 3b) Storefront Main Promo Banner (PC & Mobile)
+      if(sessionStorage.getItem("ks_newpromo_dismissed") === "1"){
+        if(old) old.remove();
+        return;
+      }
       let bar = old;
       if(!bar){
         bar = document.createElement("section");
@@ -8795,17 +8832,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '<button type="button" id="ks-v102-close-btn" aria-label="ปิด" style="border:none;background:rgba(15,23,42,.08);color:#475569;border-radius:9px;padding:6px 9px;cursor:pointer;font-weight:700;font-size:11px">✕</button>' +
         '</div>';
       const claimBtn = document.getElementById("ks-v102-claim-btn");
-      if(claimBtn) claimBtn.onclick = () => {
-        try{
-          if(typeof app !== "undefined" && app){
-            app.appliedPromo = { code, discount: disc, minOrder: minOrd, source: "new_user", date: (typeof getThaiDateStr === "function" ? getThaiDateStr() : "") };
-            if(typeof saveCartStorage === "function") saveCartStorage();
-            if(typeof syncCartUi === "function") syncCartUi();
-          }
-          if(typeof copyTextSafe === "function") copyTextSafe(code, "✅ เก็บและคัดลอกโค้ดลูกค้าใหม่ " + code + " (ลด " + disc + "฿ เมื่อครบ " + minOrd + "฿) แล้ว!");
-          claimBtn.textContent = "✓ เก็บโค้ด " + code + " แล้ว";
-        }catch(e){}
-      };
+      if(claimBtn) claimBtn.onclick = claimNewUserCode;
       const closeBtn = document.getElementById("ks-v102-close-btn");
       if(closeBtn) closeBtn.onclick = () => {
         try{ sessionStorage.setItem("ks_newpromo_dismissed", "1"); }catch(e){}
