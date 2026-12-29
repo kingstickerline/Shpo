@@ -674,6 +674,63 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       75% { transform: rotate(-6deg) scale(1.05); }
     }
     .gift-wiggle { animation: wiggleGift 0.5s ease-in-out; }
+
+    /* Mobile Responsive Polish (Phones & iPad <= 1023px — Synced with PC v10.3.0) */
+    @media (max-width: 1023px) {
+      #viewStorefront main {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+      }
+      .muji-cart-float {
+        bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+      }
+    }
+    @media (max-width: 560px) {
+      #ks-v102-new-promo-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 11px 12px !important;
+      }
+      #ks-v102-new-promo-bar .ks102-actions {
+        width: 100% !important;
+        justify-content: space-between !important;
+      }
+      #ks-v102-claim-btn {
+        flex: 1 !important;
+        text-align: center !important;
+      }
+    }
+    @media (max-width: 480px) {
+      #viewStorefront header {
+        padding: 8px 10px !important;
+      }
+      #viewStorefront header .ks-hdr-btn {
+        padding: 5px 8px !important;
+        font-size: 10.5px !important;
+        gap: 3px !important;
+      }
+      #viewStorefront header .ks-hdr-btn svg {
+        width: 12px !important;
+        height: 12px !important;
+      }
+      #viewStorefront header [data-cms-text="shopName"] {
+        font-size: 12.5px !important;
+      }
+      #viewStorefront header [data-cms-text="shopTagline"] {
+        font-size: 9.5px !important;
+      }
+      #ks-v916-chat-drawer {
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-width: none !important;
+        top: 58px !important;
+        height: 62vh !important;
+        max-height: calc(100vh - 82px) !important;
+      }
+      #ks-v916-chat-inp {
+        font-size: 16px !important;
+      }
+    }
   </style>
 
 
@@ -958,8 +1015,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       <!-- สไลด์ภาพจากหลังบ้าน -->
       <section id="heroSlidesWrap" class="hidden rounded-[20px] overflow-hidden border border-[#E3D8C6] shadow-sm relative bg-[#382B22]"></section>
 
-      <!-- Desktop Bento Top: Hero (ซ้าย) + บัตรแต้ม & กล่องสุ่ม (ขวา) เต็มจอพีซี -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch">
+      <!-- Desktop Bento Top: Hero (ซ้าย) + บัตรแต้ม & กล่องสุ่ม (ขวา) เต็มจอพีซี & มือถือ -->
+      <div id="ksBentoTop" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch">
         <!-- 2. Hero King Royal Clean + 2 ปุ่มหลัก -->
       <section class="ks-v10-hero p-4 sm:p-5 lg:p-6 space-y-3.5 lg:col-span-8 flex flex-col justify-between">
         <div class="relative z-10">
@@ -1023,7 +1080,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
         </button>
 
-        <button type="button" onclick="openLuckyModal()" class="ks-v10-lucky-card text-left rounded-[20px] p-3.5 flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
+        <button type="button" id="ksLuckyCardBtn" onclick="openLuckyModal()" class="ks-v10-lucky-card text-left rounded-[20px] p-3.5 flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1">
             <span class="w-9 h-9 rounded-xl bg-white border border-[#F3C677] text-[#EA580C] flex items-center justify-center shadow-sm">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
@@ -1367,7 +1424,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
           <div id="s1OrderItems" class="space-y-2"></div>
 
-          <div class="pt-2 border-t border-[#EFE8DC] space-y-2">
+          <div id="coPromoSectionWrap" class="pt-2 border-t border-[#EFE8DC] space-y-2">
             <div class="flex gap-1.5">
               <input id="coPromoInput" type="text" placeholder="กรอกโค้ดส่วนลดที่ได้รับ..." class="flex-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 text-[12px] font-head uppercase text-[#382B22] outline-none" />
               <button type="button" onclick="applyTypedPromo()" class="muji-btn-sage font-head font-bold text-[12px] px-3.5 cursor-pointer">ใช้โค้ด</button>
@@ -5736,9 +5793,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v10.2.0";
-  if(window.__KS_STOREFRONT_V1020_ACTIVE__) return;
-  window.__KS_STOREFRONT_V1020_ACTIVE__ = true;
+  const APP_VER = "v10.3.0";
+  if(window.__KS_STOREFRONT_V1030_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1030_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -8679,14 +8736,28 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   // =========================================================================
   // 7. LOAD CONFIG + ADMIN CATALOG & BOOT
   // =========================================================================
-  function renderNewUserPromoBanner(cfg){
+  function renderNewUserPromoBanner(cfg, fullPubCfg){
     try{
+      // 1) Sync Checkout Promo Input Visibility (hideCheckoutPromoBox)
+      const hideCoBox = Boolean(cfg && cfg.hideCheckoutPromoBox === true);
+      const coWrap = document.getElementById("coPromoSectionWrap");
+      if(coWrap) coWrap.style.display = hideCoBox ? "none" : "";
+
+      // 2) Sync Lucky Box Card Visibility on Storefront (when disabled in Admin Tab 8B)
+      if(fullPubCfg && fullPubCfg.luckyEnabled === false){
+        const lkCard = document.getElementById("ksLuckyCardBtn");
+        if(lkCard) lkCard.style.display = "none";
+      } else if(fullPubCfg && fullPubCfg.luckyEnabled === true){
+        const lkCard = document.getElementById("ksLuckyCardBtn");
+        if(lkCard) lkCard.style.display = "";
+      }
+
+      // 3) New-Customer Promo Banner Visibility (showBanner can be toggled OFF while keeping code active!)
       const old = document.getElementById("ks-v102-new-promo-bar");
-      if(!cfg || cfg.enabled === false || !cfg.code || !(Number(cfg.discount) > 0)){
+      if(!cfg || cfg.enabled === false || cfg.showBanner === false || !cfg.code || !(Number(cfg.discount) > 0)){
         if(old) old.remove();
         return;
       }
-      // Hide automatically if this browser already placed an order or dismissed today
       if(trackedOrders && trackedOrders.length > 0){
         if(old) old.remove();
         return;
@@ -8704,9 +8775,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         bar = document.createElement("section");
         bar.id = "ks-v102-new-promo-bar";
         bar.style.cssText = "border-radius:18px;padding:12px 15px;background:linear-gradient(135deg,#ECFDF3 0%,#FFFBEB 100%);border:1.5px solid #86EFAC;box-shadow:0 4px 16px rgba(21,128,61,.09);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-family:Prompt,'Noto Sans Thai',sans-serif";
+        const bento = document.getElementById("ksBentoTop");
         const mainEl = document.querySelector("#viewStorefront main");
-        const firstGrid = mainEl ? mainEl.querySelector(".grid.grid-cols-1.lg\\:grid-cols-12") : null;
-        if(firstGrid && firstGrid.parentElement) firstGrid.parentElement.insertBefore(bar, firstGrid.nextSibling);
+        if(bento && bento.parentElement) bento.parentElement.insertBefore(bar, bento.nextSibling);
         else if(mainEl) mainEl.prepend(bar);
         else return;
       }
@@ -8719,7 +8790,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             '<div style="font-size:11px;color:#166534;margin-top:2px">โค้ด: <b style="background:#fff;border:1px dashed #15803D;padding:1px 7px;border-radius:6px;color:#15803D">' + esc(code) + '</b> • เฉพาะลูกค้าใหม่สั่งซื้อครั้งแรก (1 สิทธิ์/ไอดี' + (minOrd > 0 ? (' • ขั้นต่ำ ' + minOrd + '฿') : '') + ')</div>' +
           '</div>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">' +
+        '<div class="ks102-actions" style="display:flex;align-items:center;gap:6px;flex-shrink:0">' +
           '<button type="button" id="ks-v102-claim-btn" style="border:none;border-radius:11px;padding:8px 14px;background:linear-gradient(135deg,#15803D,#16A34A);color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,.25);white-space:nowrap">' + (alreadyApplied ? ('✓ เก็บโค้ด ' + esc(code) + ' แล้ว') : ('เก็บโค้ดลด ' + disc + '฿')) + '</button>' +
           '<button type="button" id="ks-v102-close-btn" aria-label="ปิด" style="border:none;background:rgba(15,23,42,.08);color:#475569;border-radius:9px;padding:6px 9px;cursor:pointer;font-weight:700;font-size:11px">✕</button>' +
         '</div>';
@@ -8763,7 +8834,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             }catch(e){}
           }
           applyLiveCmsFromConfig(d);
-          renderNewUserPromoBanner(d.newUserPromo || null);
+          renderNewUserPromoBanner(d.newUserPromo || null, d);
           applyCheckoutQrOnly();
         }
       }
