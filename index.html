@@ -2526,6 +2526,536 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 })();
 </script>
 <!-- KS_PATCH_V894_HEAD_END -->
+  <style id="ks-v107-premium-ui">
+    .ks-i {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    /* === 1. QUICK ORDER COMMAND CARD (#secQuickOrder) === */
+    #secQuickOrder.ks-qo-premium {
+      padding: 0 !important;
+      border-radius: 24px !important;
+      border: 1.5px solid #9FC4F5 !important;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%) !important;
+      box-shadow: 0 14px 36px rgba(7, 27, 69, 0.13), 0 0 0 1px rgba(217, 180, 91, 0.28) !important;
+      overflow: hidden !important;
+      position: relative;
+    }
+    .ks-qo-head {
+      background: linear-gradient(135deg, #071B45 0%, #103D8C 58%, #0A2861 100%);
+      border-bottom: 1.5px solid rgba(217, 180, 91, 0.62);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ks-qo-head::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -30px;
+      width: 150px; height: 150px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(217, 180, 91, 0.28) 0%, rgba(217, 180, 91, 0) 72%);
+      pointer-events: none;
+    }
+    .ks-qo-badge-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F5DC89 0%, #D9B45B 55%, #C19432 100%);
+      color: #071B45;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(217, 180, 91, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .ks-qo-badge-ico svg { width: 21px; height: 21px; }
+    .ks-qo-lock-pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      color: #D1FAE5;
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .ks-qo-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 10px 14px 0;
+    }
+    .ks-qo-step {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 11px;
+      background: #EEF4FF;
+      border: 1px solid #D0E1F8;
+      color: #0B2C6B;
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ks-qo-snum {
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1455A5, #071B45);
+      color: #FEF08A;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 520px) {
+      .ks-qo-head { padding: 12px 13px; }
+      .ks-qo-badge-ico { width: 38px; height: 38px; border-radius: 12px; }
+      .ks-qo-lock-pill { font-size: 9.5px; padding: 4px 8px; }
+      .ks-qo-steps { padding: 9px 12px 0; gap: 5px; }
+      .ks-qo-step { font-size: 9.5px; padding: 5px 4px; gap: 3px; }
+      .ks-qo-snum { width: 15px; height: 15px; font-size: 9px; }
+    }
+    .ks-qo-body {
+      padding: 12px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ks-qo-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 16px;
+      background: #E2ECFB;
+      border: 1px solid #C5DAF7;
+      box-shadow: inset 0 2px 6px rgba(7, 27, 69, 0.08);
+    }
+    .ks-qo-tab {
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: #36507A;
+      border-radius: 12px;
+      padding: 10px 10px;
+      font-family: var(--font-head);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ks-qo-tab:hover { background: rgba(255, 255, 255, 0.55); color: #071B45; }
+    .ks-qo-tab.on {
+      background: linear-gradient(135deg, #0B255E 0%, #1455A5 100%) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(217, 180, 91, 0.78) !important;
+      box-shadow: 0 6px 16px rgba(7, 27, 69, 0.28) !important;
+    }
+    .ks-qo-tab.on svg { color: #FDE047; }
+    .ks-qo-inp-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .ks-qo-inp-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .ks-qo-inp-wrap .ks-qo-in-ico {
+      position: absolute;
+      left: 13px;
+      color: #1455A5;
+      pointer-events: none;
+      display: inline-flex;
+    }
+    #quickLinkInput.ks-qo-inp {
+      width: 100%;
+      padding: 12px 14px 12px 39px !important;
+      border-radius: 14px !important;
+      border: 1.5px solid #B6D1F5 !important;
+      background: #FFFFFF !important;
+      color: #071B45 !important;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      box-shadow: 0 4px 14px rgba(7, 27, 69, 0.05) inset;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    #quickLinkInput.ks-qo-inp:focus {
+      border-color: #1455A5 !important;
+      box-shadow: 0 0 0 4px rgba(57, 139, 223, 0.2) !important;
+    }
+    .ks-qo-check-btn {
+      padding: 0 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1455A5 0%, #071B45 100%);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(217, 180, 91, 0.62);
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(7, 27, 69, 0.25);
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .ks-qo-check-btn:hover { filter: brightness(1.08); }
+    .ks-qo-check-btn:active { transform: scale(0.97); }
+    .ks-qo-check-btn svg { color: #FEF08A; }
+    .ks-qo-melody-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FFFBEB 0%, #EEF5FF 100%);
+      border: 1.5px solid #E5C878;
+      box-shadow: 0 3px 10px rgba(217, 180, 91, 0.12);
+    }
+    .ks-qo-music-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #071B45, #1455A5);
+      color: #FDE047;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ks-qo-switch-btn {
+      border: 1px solid #1455A5;
+      background: #FFFFFF;
+      color: #071B45;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .ks-qo-switch-btn:hover { background: #1455A5; color: #FFFFFF; }
+    .ks-qo-dropzone {
+      display: block;
+      border-radius: 18px;
+      border: 2px dashed #5B9BF0;
+      background: linear-gradient(145deg, #EEF5FF 0%, #FFFFFF 55%, #FDF8E8 100%);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ks-qo-dropzone:hover { border-color: #1455A5; background: linear-gradient(145deg, #E2EEFF 0%, #F7FAFF 100%); }
+    .ks-qo-up-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #071B45, #1455A5);
+      color: #FEF08A;
+      border: 1.5px solid #D9B45B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 18px rgba(7, 27, 69, 0.2);
+    }
+    .ks-qo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .ks-qo-tag {
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #C8DCF6;
+      color: #1455A5;
+    }
+    .ks-qo-tag.gold {
+      background: #FEF3C7;
+      border-color: #E5C878;
+      color: #78350F;
+    }
+    html[data-ks-theme="dark"] #secQuickOrder.ks-qo-premium {
+      background: linear-gradient(180deg, #0D2558 0%, #071B45 100%) !important;
+      border-color: rgba(217, 180, 91, 0.55) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-step {
+      background: #102B63 !important;
+      border-color: #21498F !important;
+      color: #E2EEFF !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-tabs {
+      background: #061536 !important;
+      border-color: #1E4487 !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-tab { color: #9DB8E0 !important; }
+    html[data-ks-theme="dark"] .ks-qo-tab.on {
+      background: linear-gradient(135deg, #1455A5, #398BDF) !important;
+      color: #FFFFFF !important;
+      border-color: #D9B45B !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-inp-wrap .ks-qo-in-ico { color: #D9B45B; }
+    html[data-ks-theme="dark"] #quickLinkInput.ks-qo-inp {
+      background: #06163B !important;
+      border-color: #2A56A6 !important;
+      color: #F4F8FF !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-melody-bar {
+      background: linear-gradient(135deg, rgba(217, 180, 91, 0.16) 0%, rgba(20, 85, 165, 0.25) 100%) !important;
+      border-color: rgba(217, 180, 91, 0.58) !important;
+      color: #F4F8FF !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-switch-btn {
+      background: #0B255E !important;
+      color: #FEF08A !important;
+      border-color: #D9B45B !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-dropzone {
+      background: linear-gradient(145deg, #0E2B66 0%, #091E4B 100%) !important;
+      border-color: #398BDF !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-tag {
+      background: #0A2050 !important;
+      border-color: #2A56A6 !important;
+      color: #9DD0FF !important;
+    }
+    html[data-ks-theme="dark"] .ks-qo-tag.gold {
+      background: rgba(217, 180, 91, 0.22) !important;
+      border-color: #D9B45B !important;
+      color: #FEF08A !important;
+    }
+
+    /* === 2. LUXURY VIP NEW-CUSTOMER PROMO TICKET (#ks-v102-new-promo-bar) === */
+    #ks-v102-new-promo-bar.ks-vip-ticket {
+      position: relative;
+      border-radius: 20px !important;
+      padding: 13px 16px !important;
+      background: linear-gradient(128deg, #071B45 0%, #0F3E82 54%, #0B5242 100%) !important;
+      border: 1.5px solid #D9B45B !important;
+      box-shadow: 0 12px 28px rgba(7, 27, 69, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+      font-family: var(--font-head);
+    }
+    #ks-v102-new-promo-bar.ks-vip-ticket::before,
+    #ks-v102-new-promo-bar.ks-vip-ticket::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      border: 1.5px solid #D9B45B;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    #ks-v102-new-promo-bar.ks-vip-ticket::before { left: -8px; }
+    #ks-v102-new-promo-bar.ks-vip-ticket::after { right: -8px; }
+    .ks-vip-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F7DE8C 0%, #D9B45B 55%, #B88B28 100%);
+      color: #071B45;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(217, 180, 91, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .ks-vip-ico svg { width: 22px; height: 22px; }
+    .ks-vip-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #071B45;
+      background: linear-gradient(135deg, #FDE68A, #D9B45B);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+    .ks-vip-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(7, 27, 69, 0.65);
+      border: 1px dashed #FDE047;
+      color: #FEF08A;
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 1.5px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.4px;
+    }
+    .ks-vip-divider { display: none; }
+    @media (min-width: 680px) {
+      .ks-vip-divider {
+        display: block;
+        width: 1px;
+        align-self: stretch;
+        border-left: 1.5px dashed rgba(217, 180, 91, 0.45);
+        margin: 0 2px;
+      }
+    }
+    #ks-v102-claim-btn.ks-vip-cta {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      background: linear-gradient(135deg, #FCE38A 0%, #D9B45B 55%, #C69934 100%);
+      color: #071B45;
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(217, 180, 91, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    #ks-v102-claim-btn.ks-vip-cta:hover { filter: brightness(1.06); }
+    #ks-v102-claim-btn.ks-vip-cta:active { transform: scale(0.97); }
+    #ks-v102-claim-btn.ks-vip-cta.claimed {
+      background: linear-gradient(135deg, #22C55E, #15803D);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    }
+    #ks-v102-close-btn.ks-vip-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2EEFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #ks-v102-close-btn.ks-vip-x:hover { background: rgba(255, 255, 255, 0.22); }
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar.ks-vip-ticket::before,
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar.ks-vip-ticket::after {
+      background: #071B45 !important;
+    }
+    #ks-v103-co-nup-chip.ks-vip-co-chip {
+      width: 100%;
+      text-align: left;
+      border: 1.5px dashed #D9B45B !important;
+      background: linear-gradient(135deg, #071B45 0%, #0E3A7A 68%, #0B5242 100%) !important;
+      color: #F4F8FF !important;
+      border-radius: 13px !important;
+      padding: 8px 11px !important;
+      font-family: var(--font-head);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(7, 27, 69, 0.16);
+    }
+
+    /* === 3. APP INSTALL GUIDE SVG ICON TABS === */
+    .ks-app-tab {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ks-ios-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 7px;
+    }
+    @media (max-width: 420px) {
+      .ks-ios-dual-grid { grid-template-columns: 1fr; }
+    }
+    .ks-ios-mini-box {
+      background: rgba(7, 27, 69, 0.05);
+      border: 1px solid #C8DCF6;
+      border-radius: 11px;
+      padding: 6px 7px;
+      text-align: center;
+    }
+    .ks-ios-mini-box .lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: #1455A5;
+      margin-bottom: 3px;
+      display: block;
+    }
+    html[data-ks-theme="dark"] .ks-ios-mini-box {
+      background: rgba(7, 27, 69, 0.55);
+      border-color: #244F99;
+    }
+    html[data-ks-theme="dark"] .ks-ios-mini-box .lbl {
+      color: #FEF08A;
+    }
+  </style>
 </head>
 <body class="min-h-screen">
 
@@ -2559,7 +3089,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         </div>
         <div class="ks-hdr-actions shrink-0" role="group" aria-label="เมนูลัดหน้าร้าน">
           <button type="button" id="hdrPromoBtn" onclick="window.openFlashPromosModal && window.openFlashPromosModal()" class="ks-hdr-btn ks-hdr-promo hidden lg:inline-flex font-head text-[11.5px] font-extrabold rounded-full items-center justify-center gap-1.5 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap">
-            <span class="ks-promo-pulse-ic">🔥</span>
+            <span class="ks-promo-pulse-ic inline-flex items-center text-[#FEF08A]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
             <span>โปรลดราคา</span>
             <span id="hdrPromoBadge" class="ks-hdr-promo-badge">SALE</span>
           </button>
@@ -2787,57 +3317,83 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         </section>
       </div>
 
-      <!-- 7. สั่งซื้อด่วน วางลิงก์ / สแกนรูป (ล็อคราคาตรงทันที) -->
-      <section id="secQuickOrder" class="muji-card p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="muji-ico-chip bg-[#EFE6D6] text-[#6B4F3B] border border-[#DFD2BE]">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <!-- 7. สั่งซื้อด่วน วางลิงก์ / สแกนรูป (Royal Command Card) -->
+      <section id="secQuickOrder" class="muji-card ks-qo-premium">
+        <div class="ks-qo-head">
+          <div class="flex items-center gap-3 min-w-0 relative z-10">
+            <span class="ks-qo-badge-ico">
+              <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </span>
             <div class="min-w-0">
-              <h2 data-cms-text="quickOrderTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0 leading-tight">สั่งซื้อด่วนนอกรายการ</h2>
-              <p data-cms-text="quickOrderSub" class="text-[11px] text-[#7B6B5D] m-0 truncate">วางลิงก์จากแอป LINE หรือแนบรูปแคปหน้าจอได้ทันที</p>
+              <h2 data-cms-text="quickOrderTitle" class="font-head font-extrabold text-[15px] sm:text-[16px] text-white m-0 leading-tight tracking-tight">สั่งซื้อด่วนนอกรายการ</h2>
+              <p data-cms-text="quickOrderSub" class="text-[11px] sm:text-[11.5px] text-[#BFD8FA] m-0 mt-0.5 truncate">วางลิงก์จากแอป LINE หรือแนบรูปแคปหน้าจอได้ทันที</p>
             </div>
           </div>
-          <span class="text-[10px] font-head font-bold px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">ล็อคราคาตรง 100%</span>
+          <span class="ks-qo-lock-pill">
+            <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>ล็อคราคาตรง 100%</span>
+          </span>
         </div>
 
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#EFE8DC] border border-[#E3D8C6]">
-          <button type="button" id="qoTabLink" onclick="setQuickTab('link')" class="font-head font-bold text-[12px] py-2 rounded-xl bg-[#FFFDF9] text-[#382B22] shadow-sm inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>วางลิงก์ LINE</span>
-          </button>
-          <button type="button" id="qoTabScan" onclick="setQuickTab('scan')" class="font-head font-bold text-[12px] py-2 rounded-xl text-[#7B6B5D] inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg>
-            <span>สแกนรูปแคปหน้าจอ</span>
-          </button>
+        <div class="ks-qo-steps">
+          <div class="ks-qo-step"><span class="ks-qo-snum">1</span><span>วางลิงก์ / แคปรูป</span></div>
+          <div class="ks-qo-step"><span class="ks-qo-snum">2</span><span>ดึงราคาไทยอัตโนมัติ</span></div>
+          <div class="ks-qo-step"><span class="ks-qo-snum">3</span><span>กดใส่ตะกร้าทันที</span></div>
         </div>
 
-        <div id="qoPaneLink" class="space-y-2.5">
-          <div class="flex gap-1.5">
-            <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="flex-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2.5 text-[12.5px] text-[#382B22] outline-none focus:border-[#6B4F3B]" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
-            <button type="button" onclick="lookupQuickLink()" class="muji-btn-primary font-head font-bold text-[12px] px-4 shrink-0 cursor-pointer">เช็กราคา</button>
+        <div class="ks-qo-body">
+          <div class="ks-qo-tabs">
+            <button type="button" id="qoTabLink" onclick="setQuickTab('link')" class="ks-qo-tab on">
+              <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>วางลิงก์ LINE</span>
+            </button>
+            <button type="button" id="qoTabScan" onclick="setQuickTab('scan')" class="ks-qo-tab">
+              <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg>
+              <span>สแกนรูปแคปหน้าจอ</span>
+            </button>
           </div>
-          <div id="quickLinkResult"></div>
-          <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px] bg-[#FAF4E8] border border-[#E3D4BC] text-[#6B4F3B]">
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              <span data-cms-text="melodyNotice">เพลง LINE Melody วางลิงก์ไม่ได้ — ให้ใช้แท็บสแกนรูปแคปหน้าจอแทนครับ</span>
-            </span>
-            <button type="button" onclick="setQuickTab('scan')" class="font-head font-bold underline shrink-0 cursor-pointer">สลับเลย</button>
-          </div>
-        </div>
 
-        <div id="qoPaneScan" class="hidden space-y-3">
-          <label class="block rounded-2xl border-2 border-dashed border-[#C5D6C0] bg-[#EEF3EC] p-5 text-center cursor-pointer hover:bg-[#E4EFE1] transition">
-            <input id="scanFileInput" type="file" accept="image/*" multiple class="hidden" onchange="onScanImagesPick(this)" />
-            <div class="w-10 h-10 rounded-2xl bg-white/80 text-[#3E5C3A] flex items-center justify-center mx-auto mb-2 border border-[#C5D6C0]">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div id="qoPaneLink" class="space-y-2.5">
+            <div class="ks-qo-inp-row">
+              <div class="ks-qo-inp-wrap">
+                <span class="ks-qo-in-ico"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="ks-qo-inp" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
+              </div>
+              <button type="button" onclick="lookupQuickLink()" class="ks-qo-check-btn">
+                <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>เช็กราคา</span>
+              </button>
             </div>
-            <div class="font-head font-bold text-[13px] text-[#3E5C3A]">แตะเพื่อเลือกรูปแคปหน้าจอ (เลือกได้หลายรูป)</div>
-            <div class="text-[11px] text-[#6A7F66] mt-0.5">ระบบจะ <b>สแกนจำนวนเหรียญอัตโนมัติและล็อคราคาตรงตามเรทร้านทันที</b> (รองรับเพลง LINE Melody 38฿)</div>
-          </label>
-          <div id="scanDraftList" class="space-y-2.5"></div>
+            <div id="quickLinkResult"></div>
+            <div class="ks-qo-melody-bar">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="ks-qo-music-ico"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+                <span data-cms-text="melodyNotice" class="text-[11px] sm:text-[11.5px] font-head font-semibold text-[#071B45] leading-snug">เพลง LINE Melody วางลิงก์ไม่ได้ — ใช้แท็บสแกนรูปแคปหน้าจอแทนครับ</span>
+              </div>
+              <button type="button" onclick="setQuickTab('scan')" class="ks-qo-switch-btn">
+                <span>สลับเลย</span>
+                <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="qoPaneScan" class="hidden space-y-3">
+            <label class="ks-qo-dropzone">
+              <input id="scanFileInput" type="file" accept="image/*" multiple class="hidden" onchange="onScanImagesPick(this)" />
+              <div class="ks-qo-up-ico">
+                <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="font-head font-extrabold text-[13.5px] text-[#071B45]">แตะเพื่อเลือกรูปแคปหน้าจอ (เลือกได้หลายรูป)</div>
+              <div class="text-[11px] text-[#526787] mt-1">ระบบจะ <b>สแกนจำนวนเหรียญอัตโนมัติ</b> และล็อคราคาตรงตามเรทร้านทันที</div>
+              <div class="ks-qo-tags">
+                <span class="ks-qo-tag">สติกเกอร์</span>
+                <span class="ks-qo-tag">อิโมจิ</span>
+                <span class="ks-qo-tag">ธีมไลน์</span>
+                <span class="ks-qo-tag gold">LINE Melody 38฿</span>
+              </div>
+            </label>
+            <div id="scanDraftList" class="space-y-2.5"></div>
+          </div>
         </div>
       </section>
 
@@ -3433,18 +3989,18 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         </div>
 
         <div class="rounded-2xl p-3 bg-[#FAF4E8] border border-[#E3D4BC] space-y-2 text-[11.5px] text-[#563E2E]">
-          <div class="font-head font-extrabold text-[12.5px] text-[#382B22]">📋 กติกา &amp; สิทธิพิเศษสะสมแต้ม</div>
-          <div class="space-y-1 leading-snug">
-            <div>⭐ <b>ทุกๆ ยอดโอนสุทธิ 40 บาท = รับ 1 ดวง</b> <span class="text-[#7B6B5D]">(เช่น สั่ง 40฿ ได้ 1 ดวง / สั่ง 80฿ ได้ 2 ดวง — รวมหลายชิ้นในบิลเดียวได้คุ้มกว่า!)</span></div>
-            <div>🎁 <b>ครบ 10 ดวง เลือกแลกได้ 2 แบบ:</b> แลกฟรีสติกเกอร์/อิโมจิ <b>50 เหรียญ (20฿)</b> หรือใช้เป็น <b>ส่วนลด 20฿</b> ซื้อธีม/ลายแพงกว่าได้ทันที</div>
-            <div>⚡ <b>บวกแต้มอัตโนมัติ</b> เข้า LINE ID เมื่อแอดมินจัดส่งสำเร็จ <span class="text-[#7B6B5D]">(ซื้อให้เพื่อนหรือส่งหลายคนในบิลเดียว ยอดรวมนับแต้มให้คนสั่งซื้อทั้งหมด!)</span></div>
-            <div>🛡️ <b>เงื่อนไข:</b> บิลต่ำกว่า 40฿ หรือบิลแลกฟรี 0฿ จะไม่ได้รับแต้มเพิ่ม • แต้มสะสม<b>ไม่มีวันหมดอายุ</b></div>
+          <div class="font-head font-extrabold text-[12.5px] text-[#382B22] flex items-center gap-1.5"><span class="text-[#1455A5]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span>กติกา &amp; สิทธิพิเศษสะสมแต้ม</span></div>
+          <div class="space-y-1.5 leading-snug">
+            <div class="flex items-start gap-2"><span class="text-[#D9B45B] mt-0.5 shrink-0"><svg class="ks-i" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span><b>ทุกๆ ยอดโอนสุทธิ 40 บาท = รับ 1 ดวง</b> <span class="text-[#7B6B5D]">(เช่น สั่ง 40฿ ได้ 1 ดวง / สั่ง 80฿ ได้ 2 ดวง — รวมหลายชิ้นในบิลเดียวได้คุ้มกว่า!)</span></span></div>
+            <div class="flex items-start gap-2"><span class="text-[#1455A5] mt-0.5 shrink-0"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><span><b>ครบ 10 ดวง เลือกแลกได้ 2 แบบ:</b> แลกฟรีสติกเกอร์/อิโมจิ <b>50 เหรียญ (20฿)</b> หรือใช้เป็น <b>ส่วนลด 20฿</b> ซื้อธีม/ลายแพงกว่าได้ทันที</span></div>
+            <div class="flex items-start gap-2"><span class="text-[#D97706] mt-0.5 shrink-0"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span><b>บวกแต้มอัตโนมัติ</b> เข้า LINE ID เมื่อแอดมินจัดส่งสำเร็จ <span class="text-[#7B6B5D]">(ซื้อให้เพื่อนหรือส่งหลายคนในบิลเดียว ยอดรวมนับแต้มให้คนสั่งซื้อทั้งหมด!)</span></span></div>
+            <div class="flex items-start gap-2"><span class="text-[#15803D] mt-0.5 shrink-0"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>เงื่อนไข:</b> บิลต่ำกว่า 40฿ หรือบิลแลกฟรี 0฿ จะไม่ได้รับแต้มเพิ่ม • แต้มสะสม<b>ไม่มีวันหมดอายุ</b></span></div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 gap-2">
-          <button type="button" id="redeemStampBtn" onclick="redeemFreeSticker()" class="muji-btn-primary w-full font-head font-bold text-[13px] py-2.5 cursor-pointer">🎁 ใช้ 10 แต้ม แลกฟรี 50 เหรียญ (มูลค่า 20฿)</button>
-          <button type="button" id="redeemStampDiscBtn" onclick="redeemStampDiscount20()" class="muji-btn-sage w-full font-head font-bold text-[12.5px] py-2.5 cursor-pointer">💸 หรือใช้ 10 แต้ม ลด 20฿ สำหรับซื้อธีม/ลายอื่น</button>
+          <button type="button" id="redeemStampBtn" onclick="redeemFreeSticker()" class="muji-btn-primary w-full font-head font-bold text-[13px] py-2.5 cursor-pointer inline-flex items-center justify-center gap-2"><span class="text-[#FEF08A]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><span>ใช้ 10 แต้ม แลกฟรี 50 เหรียญ (มูลค่า 20฿)</span></button>
+          <button type="button" id="redeemStampDiscBtn" onclick="redeemStampDiscount20()" class="muji-btn-sage w-full font-head font-bold text-[12.5px] py-2.5 cursor-pointer inline-flex items-center justify-center gap-2"><span><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span><span>หรือใช้ 10 แต้ม ลด 20฿ สำหรับซื้อธีม/ลายอื่น</span></button>
         </div>
       </div>
     </div>
@@ -3472,7 +4028,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             <span id="luckyCodeVal" class="font-head font-black text-[16px] text-[#B44B28]"></span>
           </div>
           <div id="luckyLockNote" class="hidden text-[10.5px] font-head font-semibold text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-lg px-2.5 py-1">
-            🔒 ล็อกสิทธิ์วันนี้แล้ว (รีเฟรชเว็บจะไม่สุ่มใหม่ • พรุ่งนี้สุ่มได้อีกครั้ง)
+            <span class="inline-flex items-center gap-1.5"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>ล็อกสิทธิ์วันนี้แล้ว (รีเฟรชเว็บจะไม่สุ่มใหม่ • พรุ่งนี้สุ่มได้อีกครั้ง)</span></span>
           </div>
         </div>
         <button type="button" id="luckyActionBtn" onclick="spinLuckyLive()" class="muji-btn-primary w-full font-head font-extrabold text-[13.5px] py-3 cursor-pointer">เปิดกล่องสุ่มเลย!</button>
@@ -4210,7 +4766,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
       if (!merged.length) {
         if (cntLbl) cntLbl.textContent = "ยังไม่มีรีวิว • มาเป็นคนแรกเลย!";
-        host.innerHTML = '<div class="muji-card px-4 py-5 text-[11.5px] text-[#7B6B5D] w-full text-center">ยังไม่มีรีวิวในระบบ กดปุ่ม <b>✍️ เขียนรีวิวร้าน</b> ด้านบนได้เลยครับ</div>';
+        host.innerHTML = '<div class="muji-card px-4 py-5 text-[11.5px] text-[#7B6B5D] w-full text-center">ยังไม่มีรีวิวในระบบ กดปุ่ม <b><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> เขียนรีวิวร้าน</b> ด้านบนได้เลยครับ</div>';
         return;
       }
 
@@ -4230,7 +4786,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           ${rv.img ? `<img src="${esc(rv.img)}" onclick="openImageZoom(this.src)" onerror="this.style.display='none'" alt="รีวิวลูกค้า" class="w-full h-28 object-cover rounded-xl border border-[#E3D8C6] cursor-zoom-in" />` : ""}
           ${rv.text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0 break-words">${esc(rv.text)}</p>` : ""}
           <div class="flex items-center justify-between gap-1 text-[10px] text-[#3E5C3A] font-head font-semibold mt-auto pt-1.5 border-t border-[#F1E8DA]">
-            <span>${rv.verified ? "✓ ยืนยันการสั่งซื้อจริง" : "💬 รีวิวจากลูกค้าหน้าเว็บ"}</span>
+            <span>${rv.verified ? "✓ ยืนยันการสั่งซื้อจริง" : "<span>" + '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> รีวิวจากลูกค้าหน้าเว็บ' + "</span>"}</span>
             ${rv.createdAt ? `<span class="text-[#8E7E6E] font-normal">${esc(rv.createdAt.split(" ")[0])}</span>` : ""}
           </div>
         </article>
@@ -4549,7 +5105,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
                   <div class="rounded-xl px-3 py-2 bg-[#FAF6EE] border border-[#E3D8C6] flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <div class="font-head font-extrabold text-[12.5px] text-[#382B22] truncate">${esc(tierLabel)}</div>
-                      <div class="text-[10.5px] text-[#3E5C3A] font-head font-semibold">🔒 ล็อคราคาตามรูปแล้ว (ไม่สามารถแก้ไขได้)</div>
+                      <div class="text-[10.5px] text-[#3E5C3A] font-head font-semibold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ล็อคราคาตามรูปแล้ว (ไม่สามารถแก้ไขได้)</div>
                     </div>
                     <div class="text-right shrink-0">
                       ${d.web > d.p ? `<div class="text-[10px] text-[#9A8B7C] line-through">เว็บ ${d.web}฿</div>` : ""}
@@ -4579,8 +5135,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="rescanDraftDeep(${idx})" class="muji-btn-sage font-head font-bold text-[11.5px] py-2 cursor-pointer">🔄 สแกนละเอียดอีกครั้ง</button>
-              <button type="button" onclick="setQuickTab('link')" class="muji-card font-head font-bold text-[11.5px] py-2 text-[#382B22] cursor-pointer">🔗 สลับไปวางลิงก์</button>
+              <button type="button" onclick="rescanDraftDeep(${idx})" class="muji-btn-sage font-head font-bold text-[11.5px] py-2 cursor-pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg> สแกนละเอียดอีกครั้ง</button>
+              <button type="button" onclick="setQuickTab('link')" class="muji-card font-head font-bold text-[11.5px] py-2 text-[#382B22] cursor-pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> สลับไปวางลิงก์</button>
             </div>
           </div>
         `;
@@ -4779,13 +5335,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         renderGrid("feedGrid", app.newItems, "newItems", `ยังไม่มี${catLbl}มาใหม่ที่ร้านเพิ่มไว้ในขณะนี้ — สลับดูแท็บ <b>แนะนำ</b> หรือ <b>ขายดี</b> ได้เลยครับ`);
       } else if (app.feedTab === "best") {
         if (app.feedLoading.best && !app.bestItems.length) {
-          document.getElementById("feedGrid").innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังโหลด${catLbl}ขายดีจาก LINE Store...</div>`;
+          document.getElementById("feedGrid").innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#7B6B5D]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังโหลด${catLbl}ขายดีจาก LINE Store...</div>`;
         } else {
           renderGrid("feedGrid", app.bestItems, "bestItems", `โหลดรายการไม่สำเร็จ <button type="button" onclick="retryActiveFeed()" class="underline font-bold text-[#6B4F3B] ml-1 cursor-pointer">ลองโหลดใหม่</button>`);
         }
       } else {
         if (app.feedLoading.rec && !app.recItems.length) {
-          document.getElementById("feedGrid").innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังโหลด${catLbl}แนะนำจาก LINE Store...</div>`;
+          document.getElementById("feedGrid").innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#7B6B5D]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังโหลด${catLbl}แนะนำจาก LINE Store...</div>`;
         } else {
           renderGrid("feedGrid", app.recItems, "recItems", `โหลดรายการไม่สำเร็จ <button type="button" onclick="retryActiveFeed()" class="underline font-bold text-[#6B4F3B] ml-1 cursor-pointer">ลองโหลดใหม่</button>`);
         }
@@ -4907,7 +5463,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       document.getElementById("mainCatalogWrap").classList.add("hidden");
       document.getElementById("secSearchResults").classList.remove("hidden");
       document.getElementById("searchResTitle").textContent = `ผลค้นหา "${q}" (${catThaiName(app.cat)})`;
-      if (!append) document.getElementById("searchGrid").innerHTML = '<div class="col-span-full text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังค้นหาจาก LINE STORE...</div>';
+      if (!append) document.getElementById("searchGrid").innerHTML = '<div class="col-span-full text-center py-8 text-xs text-[#7B6B5D]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังค้นหาจาก LINE STORE...</div>';
 
       const typeP = (app.searchFilter === "OFFICIAL" || app.searchFilter === "CREATORS") ? app.searchFilter : "ALL";
       const sortP = app.searchFilter === "NEW" ? "NEW" : "POPULAR";
@@ -4966,7 +5522,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       document.getElementById("prevAddBtn").onclick = () => { addToCart(item); closePreviewModal(); };
 
       const body = document.getElementById("prevBody");
-      body.innerHTML = '<div class="text-center py-8 text-xs text-[#7B6B5D]">⏳ กำลังโหลดตัวอย่างจริงจาก LINE...</div>';
+      body.innerHTML = '<div class="text-center py-8 text-xs text-[#7B6B5D]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังโหลดตัวอย่างจริงจาก LINE...</div>';
       document.getElementById("previewModal").classList.remove("hidden");
 
       if (!item.productId || item.source === "scan") {
@@ -5042,8 +5598,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const isLink = tab === "link";
       document.getElementById("qoPaneLink").classList.toggle("hidden", !isLink);
       document.getElementById("qoPaneScan").classList.toggle("hidden", isLink);
-      document.getElementById("qoTabLink").className = "font-head font-bold text-[12px] py-2 rounded-xl inline-flex items-center justify-center gap-1.5 transition cursor-pointer " + (isLink ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
-      document.getElementById("qoTabScan").className = "font-head font-bold text-[12px] py-2 rounded-xl inline-flex items-center justify-center gap-1.5 transition cursor-pointer " + (!isLink ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
+      document.getElementById("qoTabLink").classList.toggle("on", isLink);
+      document.getElementById("qoTabScan").classList.toggle("on", !isLink);
     }
 
     function lookupQuickLink() {
@@ -5054,7 +5610,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FAF4E8] text-[#6B4F3B] border border-[#E3D4BC]">เพลง LINE Melody วางลิงก์ไม่ได้ครับ — กรุณาใช้แท็บ <b>สแกนรูปแคปหน้าจอ</b> แทนได้เลยครับ</div>';
         return;
       }
-      box.innerHTML = '<div class="rounded-xl p-3 text-center text-[12px] bg-[#EEF3EC] text-[#3E5C3A] font-head font-bold">⏳ กำลังอ่านลิงก์และดึงราคาจริง...</div>';
+      box.innerHTML = '<div class="rounded-xl p-3 text-center text-[12px] bg-[#EEF3EC] text-[#3E5C3A] font-head font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังอ่านลิงก์และดึงราคาจริง...</div>';
       fetchJsonT(`${API_BASE}/line-lookup?url=${encodeURIComponent(raw)}`, {}, 12000)
         .then(d => {
           if (!d || !d.ok || !d.item) {
@@ -5362,13 +5918,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           multiHintEl.classList.add("hidden");
         } else if (t.cnt >= 2) {
           multiHintEl.classList.remove("hidden");
-          multiHintEl.innerHTML = '👥 <b>แยกส่งให้เพื่อนหลายคนในบิลเดียวได้!</b> โอนครั้งเดียวจบ กดเลือกโหมด <b>"ส่งหลายคน"</b> หน้าถัดไปได้เลยครับ';
+          multiHintEl.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <b>แยกส่งให้เพื่อนหลายคนในบิลเดียวได้!</b> โอนครั้งเดียวจบ กดเลือกโหมด <b>"ส่งหลายคน"</b> หน้าถัดไปได้เลยครับ';
         } else if (t.sub < 40) {
           multiHintEl.classList.remove("hidden");
-          multiHintEl.innerHTML = `💡 เพิ่มอีกชิ้นให้แฟน/เพื่อนในบิลเดียวกันได้ (แยกส่งคนละไอดีได้) <b>รวมครบ 40฿ รับแต้มสะสม 1 ดวงทันที!</b>`;
+          multiHintEl.innerHTML = `<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg> เพิ่มอีกชิ้นให้แฟน/เพื่อนในบิลเดียวกันได้ (แยกส่งคนละไอดีได้) <b>รวมครบ 40฿ รับแต้มสะสม 1 ดวงทันที!</b>`;
         } else {
           multiHintEl.classList.remove("hidden");
-          multiHintEl.innerHTML = '🎁 สั่งเพิ่มอีกชิ้นให้เพื่อนในบิลเดียวกันได้ <b>โอนทีเดียว แยกส่งหลายคนหน้าถัดไปได้เลยครับ</b>';
+          multiHintEl.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> สั่งเพิ่มอีกชิ้นให้เพื่อนในบิลเดียวกันได้ <b>โอนทีเดียว แยกส่งหลายคนหน้าถัดไปได้เลยครับ</b>';
         }
       }
 
@@ -5716,19 +6272,19 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if (rec.method === "id") {
         const val = String(rec.lineId || "").trim();
         if (!val) return '<span class="text-[#7B6B5D]">ใส่ LINE ID ภาษาอังกฤษ/ตัวเลข (ไม่ใช่ชื่อโปรไฟล์)</span>';
-        if (/[\u0E00-\u0E7F]|\s/.test(val)) return '<span class="text-[#DC2626] font-bold">⚠️ ชื่อภาษาไทยหรือเว้นวรรคไม่ใช่ LINE ID — กดสลับไปแท็บ "รูป QR" แทนได้เลย</span>';
+        if (/[\u0E00-\u0E7F]|\s/.test(val)) return '<span class="text-[#DC2626] font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ชื่อภาษาไทยหรือเว้นวรรคไม่ใช่ LINE ID — กดสลับไปแท็บ "รูป QR" แทนได้เลย</span>';
         const clean = val.replace(/^@+/, "");
-        if (!/^[a-zA-Z0-9._-]{3,40}$/.test(clean)) return '<span class="text-[#DC2626] font-bold">⚠️ LINE ID ต้องมี 3–40 ตัวอักษร (a-z, 0-9, จุด, ขีด)</span>';
-        return '<span class="text-[#15803D] font-bold">✅ รูปแบบ LINE ID ถูกต้อง (' + esc(clean) + ')</span>';
+        if (!/^[a-zA-Z0-9._-]{3,40}$/.test(clean)) return '<span class="text-[#DC2626] font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> LINE ID ต้องมี 3–40 ตัวอักษร (a-z, 0-9, จุด, ขีด)</span>';
+        return '<span class="text-[#15803D] font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> รูปแบบ LINE ID ถูกต้อง (' + esc(clean) + ')</span>';
       }
       if (rec.method === "link") {
         const val = String(rec.lineLink || "").trim();
         if (!val) return '<span class="text-[#7B6B5D]">วางลิงก์ https://line.me/ti/p/xxxxx</span>';
-        if (/line\.me\/ti\/p\/|lin\.ee\//i.test(val)) return '<span class="text-[#15803D] font-bold">✅ ลิงก์เพิ่มเพื่อน LINE ถูกต้อง</span>';
-        return '<span class="text-[#D97706] font-bold">⚠️ กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...</span>';
+        if (/line\.me\/ti\/p\/|lin\.ee\//i.test(val)) return '<span class="text-[#15803D] font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> ลิงก์เพิ่มเพื่อน LINE ถูกต้อง</span>';
+        return '<span class="text-[#D97706] font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...</span>';
       }
       return rec.qrFile
-        ? '<span class="text-[#15803D] font-bold">✅ แนบรูป QR ของผู้รับคนนี้แล้ว</span>'
+        ? '<span class="text-[#15803D] font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> แนบรูป QR ของผู้รับคนนี้แล้ว</span>'
         : '<span class="text-[#7B6B5D]">แตะเพื่อเลือกรูป QR โค้ดของผู้รับคนนี้</span>';
     }
 
@@ -5818,7 +6374,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
                      `<input type="file" accept="image/*" class="hidden" onchange="onMultiRecQrPick(${idx},this)" />` +
                      (r.qrPreviewUrl
                        ? (`<img src="${esc(r.qrPreviewUrl)}" class="w-20 h-20 object-contain mx-auto rounded-lg bg-white p-1 border border-[#C5D6C0]" /><div class="font-head font-bold text-[11px] text-[#15803D] mt-1">✅ แนบรูป QR ผู้รับคนที่ ${idx + 1} แล้ว (แตะเปลี่ยนได้)</div>`)
-                       : (`<div class="font-head font-bold text-[12px] text-[#3E5C3A]">📱 แตะเลือกรูป QR ของผู้รับคนที่ ${idx + 1}</div><div class="text-[10.5px] text-[#6A7F66]">แอดมินหาเจอ 100% แม้ปิดค้นหา ID ไว้</div>`)) +
+                       : (`<div class="font-head font-bold text-[12px] text-[#3E5C3A]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.6"/></svg> แตะเลือกรูป QR ของผู้รับคนที่ ${idx + 1}</div><div class="text-[10.5px] text-[#6A7F66]">แอดมินหาเจอ 100% แม้ปิดค้นหา ID ไว้</div>`)) +
                    `</label>`)
                 : (`<input type="url" value="${esc(r.lineLink || "")}" oninput="updateMultiRecField(${idx},'lineLink',this.value)" placeholder="วางลิงก์ https://line.me/ti/p/xxxxx ของผู้รับคนที่ ${idx + 1}" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 text-[12px] text-[#382B22] outline-none" />` +
                    `<div id="mrFb_${idx}" class="text-[11px] px-0.5">${buildMultiRecFeedbackHtml(r)}</div>`))) +
@@ -5840,7 +6396,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         ).join("");
         return `<div class="rounded-xl p-2.5 bg-[#FAF6EE] border border-[#E3D8C6] space-y-1.5">` +
           `<div class="flex items-center justify-between gap-2 flex-wrap">` +
-            `<span class="font-head font-extrabold text-[11.5px] px-2 py-0.5 rounded-full text-white" style="background:${col}">🎯 ${esc(g.displayName)}</span>` +
+            `<span class="font-head font-extrabold text-[11.5px] px-2 py-0.5 rounded-full text-white" style="background:${col}"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> ${esc(g.displayName)}</span>` +
             `<span class="font-head font-bold text-[11px] text-[#382B22]">${esc(g.targetText)} (${g.items.length} ชิ้น)</span>` +
           `</div>` +
           `<div class="pl-1">${itemLines}</div>` +
@@ -5919,7 +6475,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if (!val) { fb.className = "text-[11px] text-[#7B6B5D] px-1"; fb.textContent = "ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ"; return false; }
       if (/[\u0E00-\u0E7F]|\s/.test(val)) {
         fb.className = "text-[11px] font-head font-bold text-[#991B1B] bg-[#FDF2F2] border border-[#F5C6C6] rounded-xl px-2.5 py-1.5";
-        fb.innerHTML = '⚠️ ชื่อภาษาไทยหรือเว้นวรรคไม่ใช่ LINE ID — <button type="button" onclick="setIdMethod(\'qr\')" class="underline cursor-pointer">ส่งรูป QR แทนได้เลย</button>';
+        fb.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ชื่อภาษาไทยหรือเว้นวรรคไม่ใช่ LINE ID — <button type="button" onclick="setIdMethod(\'qr\')" class="underline cursor-pointer">ส่งรูป QR แทนได้เลย</button>';
         return false;
       }
       const clean = val.replace(/^@+/, "");
@@ -5929,7 +6485,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         return false;
       }
       fb.className = "text-[11px] text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-xl px-2.5 py-1.5 font-head font-bold";
-      fb.textContent = `✅ รูปแบบ LINE ID ถูกต้อง (${clean})`;
+      fb.textContent = `<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> รูปแบบ LINE ID ถูกต้อง (${clean})`;
       return true;
     }
 
@@ -5938,11 +6494,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const val = String(raw || "").trim();
       if (/line\.me\/ti\/p\/|lin\.ee\//i.test(val)) {
         fb.className = "text-[11px] text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-xl px-2.5 py-1.5 font-head font-bold";
-        fb.textContent = "✅ ลิงก์เพิ่มเพื่อน LINE ถูกต้อง";
+        fb.textContent = "<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> ลิงก์เพิ่มเพื่อน LINE ถูกต้อง";
         return true;
       }
       fb.className = "text-[11px] text-[#9A3412] bg-[#FFF7ED] border border-[#FED7AA] rounded-xl px-2.5 py-1.5 font-head font-bold";
-      fb.textContent = "⚠️ กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...";
+      fb.textContent = "<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...";
       return false;
     }
 
@@ -7074,7 +7630,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         oldOverlay.style.cssText = "position:fixed;inset:0;z-index:99990;background:rgba(28,25,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
         oldOverlay.innerHTML =
           '<div style="width:100%;max-width:380px;background:#FFFDF9;border:2px solid #D5BC94;border-radius:24px;padding:24px;text-align:center;font-family:Prompt,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
-            '<div style="font-size:44px;line-height:1;">' + (isMaint ? "🛠️" : "🔴") + '</div>' +
+            '<div style="width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1.5px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;margin:0 auto">' + (isMaint ? '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' : '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>') + '</div>' +
             '<h2 style="margin:12px 0 6px;font-size:18px;font-weight:800;color:#382B22;">' + escHtml(title) + '</h2>' +
             '<p style="margin:0 0 16px;font-size:13px;color:#6B5A4C;line-height:1.55;">' + escHtml(desc) + '</p>' +
             '<button type="button" id="ksV840BrowseOnlyBtn" style="width:100%;border:none;background:#6B4F3B;color:#FFFDF9;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer;">👀 ขอเข้าดูสินค้าก่อน (งดรับโอนชั่วคราว)</button>' +
@@ -7284,7 +7840,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         var det = item.detected;
         bodyHtml =
           '<div class="rounded-xl px-3 py-2 bg-[#EEF3EC] border border-[#C5D6C0] flex items-center justify-between gap-2">' +
-            '<div class="text-[11.5px] font-head font-bold text-[#3E5C3A]">🔒 ล็อคราคาอัตโนมัติ (ห้ามแก้ไข)<div class="text-[10.5px] font-normal text-[#526E4D]">' + escHtml(det.label) + '</div></div>' +
+            '<div class="text-[11.5px] font-head font-bold text-[#3E5C3A]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ล็อคราคาอัตโนมัติ (ห้ามแก้ไข)<div class="text-[10.5px] font-normal text-[#526E4D]">' + escHtml(det.label) + '</div></div>' +
             '<div class="font-head font-black text-[18px] text-[#B44B28] shrink-0">' + det.p + '฿</div>' +
           '</div>' +
           '<button type="button" onclick="window.__ksV833AddScanToCart(' + idx + ')" class="w-full rounded-xl bg-[#6B4F3B] hover:bg-[#563E2E] text-[#FFFDF9] font-head font-extrabold text-[12.5px] py-2.5 px-3 cursor-pointer">' +
@@ -7293,9 +7849,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       } else {
         bodyHtml =
           '<div class="rounded-xl px-3 py-2 bg-[#FDF2F2] border border-[#F5C6C6] text-[11.5px] text-[#B44B28] space-y-1.5">' +
-            '<div class="font-head font-bold">⚠️ ไม่พบตัวเลขเหรียญ/ราคาในรูปนี้ (ระบบไม่ตั้งราคาสุ่ม)</div>' +
+            '<div class="font-head font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ไม่พบตัวเลขเหรียญ/ราคาในรูปนี้ (ระบบไม่ตั้งราคาสุ่ม)</div>' +
             '<div class="text-[10.5px]">กรุณาแคปรูปหน้าสินค้า/เพลง LINE ให้เห็นเลขเหรียญชัดเจน (50 / 85 / 100 / 150) แล้วกดสแกนอีกครั้งครับ</div>' +
-            '<button type="button" onclick="window.__ksV833RetryScan(' + idx + ')" class="rounded-lg bg-white border border-[#F5C6C6] text-[#B44B28] font-head font-bold text-[11px] px-3 py-1 cursor-pointer">🔄 สแกนละเอียดอีกครั้ง</button>' +
+            '<button type="button" onclick="window.__ksV833RetryScan(' + idx + ')" class="rounded-lg bg-white border border-[#F5C6C6] text-[#B44B28] font-head font-bold text-[11px] px-3 py-1 cursor-pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg> สแกนละเอียดอีกครั้ง</button>' +
           '</div>';
       }
 
@@ -7759,7 +8315,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           ov.style.cssText = "position:fixed;inset:0;z-index:99980;background:rgba(31,24,19,0.88);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;";
           ov.innerHTML =
             '<div style="max-width:380px;width:100%;background:#FFFDF9;border:2px solid #D5BC94;border-radius:24px;padding:24px;text-align:center;">' +
-              '<div style="font-size:36px;margin-bottom:8px;">' + (liveState.status === "maintenance" ? "🛠️" : "🌙") + '</div>' +
+              '<div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1.5px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 10px">' + (liveState.status === "maintenance" ? '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' : '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>') + '</div>' +
               '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:17px;color:#382B22;margin-bottom:8px;">' +
                 (liveState.status === "maintenance" ? "ร้านกำลังปรับปรุงระบบชั่วคราว" : "ร้านปิดให้บริการชั่วคราว") +
               '</div>' +
@@ -8847,7 +9403,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const parts = [];
     if(flags.hasAnimation) parts.push('<span class="ks916-fx-pill ks916-fx-anim">' + SVG_ICONS.motion + ' ขยับได้</span>');
     if(flags.hasSound) parts.push('<span class="ks916-fx-pill ks916-fx-sound">' + SVG_ICONS.sound + ' มีเสียง</span>');
-    if(flags.hasPopup) parts.push('<span class="ks916-fx-pill ks916-fx-popup">💥 เต็มจอ</span>');
+    if(flags.hasPopup) parts.push('<span class="ks916-fx-pill ks916-fx-popup"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> เต็มจอ</span>');
     return parts.join("");
   }
 
@@ -9230,7 +9786,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     titleEl.textContent = title || (catLabelTh + " #" + id);
-    badgesBox.innerHTML = '<span class="ks-pv-pill gold">' + catLabelTh + '</span><span class="ks-pv-pill">⏳ กำลังโหลด...</span>';
+    badgesBox.innerHTML = '<span class="ks-pv-pill gold">' + catLabelTh + '</span><span class="ks-pv-pill"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังโหลด...</span>';
     zoomBox.style.display = "none";
     ctrlBox.style.display = "none";
     ctrlBox.innerHTML = "";
@@ -9239,9 +9795,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     stageBox.innerHTML =
       '<div class="ks-line-room ks-line-bg-blue">' +
         '<div class="ks-line-bar"><span>‹ ห้องแชท LINE</span><span style="opacity:.8">ตัวอย่างจริง</span></div>' +
-        '<div class="ks-line-canvas" style="align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700">⏳ กำลังโหลดลายด้านใน...</div>' +
+        '<div class="ks-line-canvas" style="align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังโหลดลายด้านใน...</div>' +
       '</div>';
-    statusBox.innerHTML = '<span>⏳ กำลังดึงลายทั้งหมดจาก LINE Store ไทย...</span>';
+    statusBox.innerHTML = '<span><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังดึงลายทั้งหมดจาก LINE Store ไทย...</span>';
     grid.className = "ks-pv-grid";
     grid.style.gridTemplateColumns = "";
     grid.innerHTML = Array.from({length: 12}).map(() => '<div style="height:84px;border-radius:14px;background:linear-gradient(90deg,#E8EEF7 25%,#F3F6FB 50%,#E8EEF7 75%);border:1px solid #E2E8F0"></div>').join("");
@@ -9309,10 +9865,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
       // Sleek header pills
       const pills = ['<span class="ks-pv-pill gold">' + catLabelTh + ' • ' + dispCount + (isTheme ? ' ภาพหลัก' : ' ลาย') + '</span>'];
-      if(det.hasAnimation) pills.push('<span class="ks-pv-pill green">✨ ขยับได้</span>');
-      if(det.hasSound) pills.push('<span class="ks-pv-pill green">🔊 มีเสียง</span>');
-      if(det.hasPopup) pills.push('<span class="ks-pv-pill gold">💥 เต็มจอ</span>');
-      if(!det.hasAnimation && !det.hasSound && !det.hasPopup && !isTheme) pills.push('<span class="ks-pv-pill">🖼️ ภาพนิ่ง</span>');
+      if(det.hasAnimation) pills.push('<span class="ks-pv-pill green"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> ขยับได้</span>');
+      if(det.hasSound) pills.push('<span class="ks-pv-pill green"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> มีเสียง</span>');
+      if(det.hasPopup) pills.push('<span class="ks-pv-pill gold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> เต็มจอ</span>');
+      if(!det.hasAnimation && !det.hasSound && !det.hasPopup && !isTheme) pills.push('<span class="ks-pv-pill"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> ภาพนิ่ง</span>');
       if(storeLink) pills.push('<a target="_blank" rel="noopener" href="' + esc(storeLink) + '" class="ks-pv-pill link">LINE Store ↗</a>');
       badgesBox.innerHTML = pills.join("");
 
@@ -9333,7 +9889,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         stageBox.innerHTML =
           '<div class="ks916-theme-bar">' +
             '<span id="ks-v916-theme-counter" class="ks916-theme-pill">หน้าจอที่ ' + (curIdx + 1) + ' / ' + totalScreens + '</span>' +
-            '<button type="button" id="ks-v916-theme-zoom-btn" class="ks916-theme-zoom">🔍 ขยายเต็มจอ</button>' +
+            '<button type="button" id="ks-v916-theme-zoom-btn" class="ks916-theme-zoom"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> ขยายเต็มจอ</button>' +
           '</div>' +
           '<div class="ks916-theme-viewport" id="ks-v916-theme-vp">' +
             (totalScreens > 1 ? '<button type="button" id="ks-v916-theme-prev" class="ks916-theme-arrow left" aria-label="ภาพก่อนหน้า">‹</button>' : '') +
@@ -9346,7 +9902,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             (totalScreens > 1 ? '<button type="button" id="ks-v916-theme-next" class="ks916-theme-arrow right" aria-label="ภาพถัดไป">›</button>' : '') +
           '</div>';
 
-        statusBox.innerHTML = '<span>🎨 เลือกดูตัวอย่างหน้าจอธีม (<b>' + totalScreens + ' หน้าจอ</b>) • แตะภาพมือถือเพื่อซูม</span>';
+        statusBox.innerHTML = '<span><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6Z"/></svg> เลือกดูตัวอย่างหน้าจอธีม (<b>' + totalScreens + ' หน้าจอ</b>) • แตะภาพมือถือเพื่อซูม</span>';
         grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
         grid.innerHTML = themeScreens.map((sc, ti) =>
           '<button type="button" class="ks916-theme-thumb' + (ti === curIdx ? ' active' : '') + '" data-tidx="' + ti + '">' +
@@ -9409,8 +9965,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '</div>' +
           '<div class="ks-line-canvas">' +
             '<div class="ks-line-in">' +
-              '<div class="ks-line-av">👑</div>' +
-              '<div class="ks-line-in-b">' + (isEmoji ? 'ลองส่งอิโมจินี้ในแชทให้ดูหน่อยสิ~ ✨' : 'ส่งลายนี้มาดูในแชทหน่อยสิ~ ✨') + '</div>' +
+              '<div class="ks-line-av" style="display:inline-flex;align-items:center;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.6-10.2-4.8 4.2L12 5 9.4 12 4.6 7.8 3 18zm1 2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1H4v1z"/></svg></div>' +
+              '<div class="ks-line-in-b">' + (isEmoji ? 'ลองส่งอิโมจินี้ในแชทให้ดูหน่อยสิ' : 'ส่งลายนี้มาดูในแชทหน่อยสิ') + '</div>' +
             '</div>' +
             (isEmoji
               ? ('<div class="ks-line-out">' +
@@ -9433,8 +9989,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '<button type="button" id="ks-pv-next" aria-label="ลายถัดไป">›</button>' +
         '</div>' +
         '<div class="ks-pv-fx-btns">' +
-          (det.hasAnimation ? '<button type="button" id="ks-v916-replay-anim" class="ks-pv-fx-btn anim">▶ เล่นขยับ</button>' : '') +
-          (det.hasSound ? '<button type="button" id="ks-v916-replay-snd" class="ks-pv-fx-btn snd">🔊 ฟังเสียง</button>' : '') +
+          (det.hasAnimation ? '<button type="button" id="ks-v916-replay-anim" class="ks-pv-fx-btn anim"><svg class="ks-i" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg> เล่นขยับ</button>' : '') +
+          (det.hasSound ? '<button type="button" id="ks-v916-replay-snd" class="ks-pv-fx-btn snd"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> ฟังเสียง</button>' : '') +
         '</div>';
 
       const tipTxt = det.hasSound
@@ -9630,7 +10186,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       box.innerHTML = '<div class="rounded-xl p-2.5 text-[11.5px] bg-[#FAF4E8] text-[#6B4F3B] border border-[#E3D4BC]">เพลง LINE Melody วางลิงก์ไม่ได้ครับ — กรุณาใช้แท็บ <b>สแกนรูปแคปหน้าจอ</b> แทนได้เลยครับ</div>';
       return;
     }
-    box.innerHTML = '<div class="rounded-xl p-3 text-center text-[12px] bg-[#EEF3EC] text-[#3E5C3A] font-head font-bold">⏳ กำลังอ่านลิงก์และดึงราคาจริงจาก LINE Store ไทย...</div>';
+    box.innerHTML = '<div class="rounded-xl p-3 text-center text-[12px] bg-[#EEF3EC] text-[#3E5C3A] font-head font-bold"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังอ่านลิงก์และดึงราคาจริงจาก LINE Store ไทย...</div>';
     try{
       const cleanLink = extractRawLineLink(raw) || raw;
       const r = await origFetch(WORKER_BASE + "/v7/line-lookup?url=" + encodeURIComponent(cleanLink));
@@ -9692,7 +10248,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           const strip = document.createElement("div");
           strip.id = "ks-v916-ql-theme-strip";
           strip.className = "ks916-ql-theme-strip";
-          strip.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:11px;color:#7B6B5D;padding:6px">⏳ กำลังโหลด 4 ตัวอย่างหน้าจอธีม...</div>';
+          strip.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:11px;color:#7B6B5D;padding:6px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังโหลด 4 ตัวอย่างหน้าจอธีม...</div>';
           qlCard.insertBefore(strip, qlCard.lastElementChild);
           fetchProductDetailSmart("theme", it.id).then(det => {
             const screens = selectMainThemePreviews((det && det.items) || [], 4);
@@ -10011,7 +10567,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     bg.innerHTML =
       '<div class="ks916-kw-modal">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">' +
-          '<div style="font-weight:800;font-size:15px">⚙️ ตั้งค่าคำค้นฮิต &amp; โหมดคำค้นฮิต</div>' +
+          '<div style="font-weight:800;font-size:15px"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> ตั้งค่าคำค้นฮิต &amp; โหมดคำค้นฮิต</span></div>' +
           '<button type="button" id="ks916-kw-close" style="border:none;background:#EFE8DC;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer">✕</button>' +
         '</div>' +
         '<div style="font-size:11.5px;color:#7B6B5D;margin-bottom:10px;line-height:1.45">เลือกหมวดและโหมด แล้วพิมพ์คำค้นฮิตคั่นด้วยเครื่องหมายจุลภาค (<b>,</b>) กดบันทึกเพื่อลองใช้ทันที หรือกดคัดลอกโค้ดไปวางทับใน <b>index.html</b> เพื่อให้ลูกค้าทุกคนเห็นตรงกันครับ</div>' +
@@ -10036,8 +10592,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             '<option value="new">แสดงชุดคำค้นฮิต "มาใหม่" เสมอ</option>' +
           '</select></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">' +
-          '<button type="button" id="ks916-kw-save" class="ks916-sbtn" style="padding:10px">💾 บันทึก &amp; ลองใช้เลย</button>' +
-          '<button type="button" id="ks916-kw-copy" class="ks916-alert-btn ghost" style="border-radius:10px;padding:10px">📋 คัดลอกโค้ดลงเว็บ</button>' +
+          '<button type="button" id="ks916-kw-save" class="ks916-sbtn" style="padding:10px"><span style="display:inline-flex;align-items:center;gap:5px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> บันทึก &amp; ลองใช้เลย</span></button>' +
+          '<button type="button" id="ks916-kw-copy" class="ks916-alert-btn ghost" style="border-radius:10px;padding:10px"><span style="display:inline-flex;align-items:center;gap:5px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> คัดลอกโค้ดลงเว็บ</span></button>' +
         '</div>' +
         '<button type="button" id="ks916-kw-reset" style="width:100%;border:none;background:transparent;color:#9A4B2C;font-size:11.5px;font-weight:700;cursor:pointer;padding:6px">รีเซ็ตกลับค่าเริ่มต้นของหน้าเว็บ</button>' +
       '</div>';
@@ -10306,7 +10862,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const isNewItem = (!searchQuery && activeSub === "new") || isNewCatalogItem(itemCat, it.id);
 
     const topLeftTag = isNewItem
-      ? '<span class="ks916-new-badge">✨ สินค้ามาใหม่</span>'
+      ? '<span class="ks916-new-badge"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> สินค้ามาใหม่</span>'
       : (searchQuery ? ('<span class="ks916-src-tag ' + (srcKind === "live" ? "live" : "") + '">' + (srcKind === "live" ? "LINE Store" : "ในร้าน") + '</span>') : "");
 
     const cachedDet = getCachedFxFlags(itemCat, it.id);
@@ -10676,18 +11232,18 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           const fromLbl = (MODE_META[searchAutoSwitchInfo.fromSub] || MODE_META.official).label;
           const toLbl = (MODE_META[searchAutoSwitchInfo.toSub] || MODE_META.creator).label;
           bodyHtml += '<div class="ks916-smart-alert switched">' +
-            '<div>✨ ไม่พบ <b>"' + esc(searchQuery) + '"</b> ในโหมด <b>' + fromLbl + '</b> — ระบบสลับมาค้นหาในโหมด <b>' + toLbl + '</b> (พบ ' + searchAutoSwitchInfo.count + ' ลาย) ให้อัตโนมัติแล้วครับ</div>' +
+            '<div><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg> ไม่พบ <b>"' + esc(searchQuery) + '"</b> ในโหมด <b>' + fromLbl + '</b> — ระบบสลับมาค้นหาในโหมด <b>' + toLbl + '</b> (พบ ' + searchAutoSwitchInfo.count + ' ลาย) ให้อัตโนมัติแล้วครับ</div>' +
             '<div class="ks916-alert-btns">' +
               '<button type="button" class="ks916-alert-btn ghost" data-switch-sub="all">ดูรวมทั้งหมด (' + cntAllS + ')</button>' +
             '</div></div>';
         } else if(activeSub === "official" && cntCreS > 0){
           if(cntOffS === 0){
             bodyHtml += '<div class="ks916-smart-alert warn">' +
-              '<div>⚠️ ไม่พบ <b>"' + esc(searchQuery) + '"</b> ในโหมด <b>ลายทางการ</b> แต่พบในโหมด <b>ลายครีเอเตอร์ (' + cntCreS + ' ลาย)</b> ครับ</div>' +
+              '<div><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ไม่พบ <b>"' + esc(searchQuery) + '"</b> ในโหมด <b>ลายทางการ</b> แต่พบในโหมด <b>ลายครีเอเตอร์ (' + cntCreS + ' ลาย)</b> ครับ</div>' +
               '<div class="ks916-alert-btns"><button type="button" class="ks916-alert-btn" data-switch-sub="creator">ไปค้นหาโหมดลายครีเอเตอร์ →</button></div></div>';
           } else {
             bodyHtml += '<div class="ks916-smart-alert hint">' +
-              '<div>💡 กำลังดูผลค้นหาในโหมด <b>ลายทางการ</b> • พบในโหมด <b>ลายครีเอเตอร์</b> เพิ่มอีก <b>' + cntCreS + ' ลาย</b></div>' +
+              '<div><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg> กำลังดูผลค้นหาในโหมด <b>ลายทางการ</b> • พบในโหมด <b>ลายครีเอเตอร์</b> เพิ่มอีก <b>' + cntCreS + ' ลาย</b></div>' +
               '<div class="ks916-alert-btns">' +
                 '<button type="button" class="ks916-alert-btn" data-switch-sub="creator">สลับไปลายครีเอเตอร์ (' + cntCreS + ')</button>' +
                 '<button type="button" class="ks916-alert-btn ghost" data-switch-sub="all">ดูทั้งหมด (' + cntAllS + ')</button>' +
@@ -10696,11 +11252,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         } else if(activeSub === "creator" && cntOffS > 0){
           if(cntCreS === 0){
             bodyHtml += '<div class="ks916-smart-alert warn">' +
-              '<div>⚠️ ไม่พบ <b>"' + esc(searchQuery) + '"</b> ในโหมด <b>ลายครีเอเตอร์</b> แต่พบในโหมด <b>ลายทางการ (' + cntOffS + ' ลาย)</b> ครับ</div>' +
+              '<div><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ไม่พบ <b>"' + esc(searchQuery) + '"</b> ในโหมด <b>ลายครีเอเตอร์</b> แต่พบในโหมด <b>ลายทางการ (' + cntOffS + ' ลาย)</b> ครับ</div>' +
               '<div class="ks916-alert-btns"><button type="button" class="ks916-alert-btn" data-switch-sub="official">ไปค้นหาโหมดลายทางการ →</button></div></div>';
           } else {
             bodyHtml += '<div class="ks916-smart-alert hint">' +
-              '<div>💡 กำลังดูผลค้นหาในโหมด <b>ลายครีเอเตอร์</b> • พบในโหมด <b>ลายทางการ</b> เพิ่มอีก <b>' + cntOffS + ' ลาย</b></div>' +
+              '<div><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg> กำลังดูผลค้นหาในโหมด <b>ลายครีเอเตอร์</b> • พบในโหมด <b>ลายทางการ</b> เพิ่มอีก <b>' + cntOffS + ' ลาย</b></div>' +
               '<div class="ks916-alert-btns">' +
                 '<button type="button" class="ks916-alert-btn" data-switch-sub="official">สลับไปลายทางการ (' + cntOffS + ')</button>' +
                 '<button type="button" class="ks916-alert-btn ghost" data-switch-sub="all">ดูทั้งหมด (' + cntAllS + ')</button>' +
@@ -10708,7 +11264,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           }
         } else if(activeSub === "new" && cntAllS > cntNewS){
           bodyHtml += '<div class="ks916-smart-alert hint">' +
-            '<div>💡 กำลังกรองเฉพาะสินค้า <b>มาใหม่</b> (' + cntNewS + ' ลาย) • พบใน LINE Store ทั้งหมด <b>' + cntAllS + ' ลาย</b></div>' +
+            '<div><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg> กำลังกรองเฉพาะสินค้า <b>มาใหม่</b> (' + cntNewS + ' ลาย) • พบใน LINE Store ทั้งหมด <b>' + cntAllS + ' ลาย</b></div>' +
             '<div class="ks916-alert-btns">' +
               '<button type="button" class="ks916-alert-btn" data-switch-sub="all">ดูผลค้นหาทั้งหมด (' + cntAllS + ')</button>' +
               '<button type="button" class="ks916-alert-btn ghost" id="ks916-clear-q-inline">ล้างคำค้นดูมาใหม่ทั้งหมด</button>' +
@@ -10720,13 +11276,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '<div class="ks916-sec-sub">' + (searchLoading ? "กำลังค้นหาทั้งลายทางการ & ครีเอเตอร์ใน LINE Store..." : ("พบทั้งหมด " + displayList.length + " ลาย")) + '</div></div>';
 
       if(searchLoading && !displayList.length){
-        bodyHtml += '<div style="text-align:center;padding:24px;color:#6B4F3B;font-weight:700">⏳ กำลังค้นหา "' + esc(searchQuery) + '" จากในร้านและ LINE Store ไทย...</div>';
+        bodyHtml += '<div style="text-align:center;padding:24px;color:#6B4F3B;font-weight:700"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> กำลังค้นหา "' + esc(searchQuery) + '" จากในร้านและ LINE Store ไทย...</div>';
       } else if(!displayList.length){
         bodyHtml += '<div style="text-align:center;padding:22px;background:#FAF7F2;border:1px dashed #D8C9B5;border-radius:14px;color:#7B6B5D;font-size:12.5px">' +
           '<div style="font-weight:700;color:#4A3828;margin-bottom:6px">ไม่พบลาย "' + esc(searchQuery) + '" ในหมวด' + catLbl + ' (' + modeInfo.label + ')</div>' +
           '<div style="margin-bottom:10px">ลองพิมพ์คำค้นสั้นลง สลับโหมด หรือวางลิงก์จากแอป LINE ได้เลยครับ</div>' +
           (searchOtherCatHint
-            ? '<button type="button" class="ks916-alert-btn" data-switch-cat="' + esc(searchOtherCatHint.cat) + '">🔎 พบในหมวด ' + esc(searchOtherCatHint.lbl) + ' (' + searchOtherCatHint.count + ' ลาย) — กดสลับเลย →</button>'
+            ? '<button type="button" class="ks916-alert-btn" data-switch-cat="' + esc(searchOtherCatHint.cat) + '"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> พบในหมวด ' + esc(searchOtherCatHint.lbl) + ' (' + searchOtherCatHint.count + ' ลาย) — กดสลับเลย →</button>'
             : '') +
         '</div>';
       } else {
@@ -10931,7 +11487,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }catch(e){
       if(typeof window.showToast === "function") window.showToast("⚠️ ส่งแจ้งเตือนไม่สำเร็จ กรุณากดเปิดแชทเพื่อแจ้งแอดมินครับ");
     }finally{
-      if(btnEl){ btnEl.disabled = false; btnEl.textContent = "✅ เปิดอนุญาตแล้ว! แจ้งแอดมินทันที"; }
+      if(btnEl){ btnEl.disabled = false; btnEl.textContent = "<span style="display:inline-flex;align-items:center;gap:6px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> เปิดอนุญาตแล้ว! แจ้งแอดมินทันที</span>"; }
     }
   };
 
@@ -10945,7 +11501,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       "4. เปิดเสร็จแล้วกดปุ่มด้านล่างเพื่อแจ้งแอดมินส่งของขวัญทันทีครับ"
     ];
     const isFriend = o && o.giftMode === "friend";
-    const hdrLabel = oidStr ? ("🔔 แจ้งเตือนด่วนจากแอดมิน (#" + esc(oidStr) + ")") : "🔔 แจ้งเตือนด่วนจากแอดมิน";
+    const hdrLabel = oidStr ? ("<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนด่วนจากแอดมิน (#" + esc(oidStr) + ")") : "<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนด่วนจากแอดมิน";
     return '<div style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #F59E0B;border-radius:14px;padding:' + (compact ? '12px' : '14px') + ';color:#451A03;text-align:left">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">' +
         '<span style="font-weight:800;font-size:13.5px;color:#B45309">' + hdrLabel + '</span>' +
@@ -10956,8 +11512,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         steps.map(s => '<div style="margin-bottom:3px">' + esc(s) + '</div>').join("") +
       '</div>' +
       '<div style="display:grid;grid-template-columns:1fr;gap:6px">' +
-        '<button type="button" data-oid="' + esc(oidStr) + '" onclick="window.KS_CONFIRM_ALLOW_ID_OPENED(this.getAttribute(\'data-oid\'), this)" style="width:100%;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:11px;padding:10px 12px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,.28)">✅ เปิดอนุญาตแล้ว! แจ้งแอดมินทันที</button>' +
-        '<button type="button" onclick="var p=document.getElementById(\'ks-v1033-allowid-modal\');if(p)p.style.display=\'none\';openChatModal();" style="width:100%;border:1px solid #D97706;background:#FFFFFF;color:#92400E;border-radius:11px;padding:8px 12px;font-weight:700;font-size:12px;cursor:pointer">💬 ทักแชทสอบถาม / ส่งข้อมูลเพิ่ม</button>' +
+        '<button type="button" data-oid="' + esc(oidStr) + '" onclick="window.KS_CONFIRM_ALLOW_ID_OPENED(this.getAttribute(\'data-oid\'), this)" style="width:100%;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:11px;padding:10px 12px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,.28)"><span style="display:inline-flex;align-items:center;gap:6px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> เปิดอนุญาตแล้ว! แจ้งแอดมินทันที</span></button>' +
+        '<button type="button" onclick="var p=document.getElementById(\'ks-v1033-allowid-modal\');if(p)p.style.display=\'none\';openChatModal();" style="width:100%;border:1px solid #D97706;background:#FFFFFF;color:#92400E;border-radius:11px;padding:8px 12px;font-weight:700;font-size:12px;cursor:pointer"><span style="display:inline-flex;align-items:center;gap:6px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> ทักแชทสอบถาม / ส่งข้อมูลเพิ่ม</span></button>' +
       '</div>' +
     '</div>';
   }
@@ -10972,7 +11528,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       bg.innerHTML =
         '<div style="background:#FFFDF9;border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:14px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.45)">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 2px">' +
-            '<b style="font-size:14.5px;color:#991B1B">🔔 แอดมินส่งแจ้งเตือนถึงคุณ!</b>' +
+            '<b style="font-size:14.5px;color:#991B1B"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แอดมินส่งแจ้งเตือนถึงคุณ!</span></b>' +
             '<button id="ks-v1033-allowid-x" style="border:none;background:#EFE8DC;color:#382B22;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:800">✕ ปิด</button>' +
           '</div>' +
           '<div id="ks-v1033-allowid-body"></div>' +
@@ -11030,7 +11586,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       '<div style="background:#FFFDF9;border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.4)">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E3D8C6;padding-bottom:10px;margin-bottom:12px">' +
           '<div>' +
-            '<div style="font-weight:800;font-size:15.5px;color:#0F1E3D">✍️ เขียนรีวิวร้าน Kingstickerline</div>' +
+            '<div style="font-weight:800;font-size:15.5px;color:#0F1E3D"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> เขียนรีวิวร้าน Kingstickerline</span></div>' +
             '<div style="font-size:11px;color:#64748B">รีวิวของคุณจะช่วยยืนยันความน่าเชื่อถือให้ลูกค้าท่านอื่นครับ</div>' +
           '</div>' +
           '<button id="ks-rv-close" type="button" style="border:none;background:#EFE8DC;color:#382B22;border-radius:9px;padding:5px 11px;cursor:pointer;font-weight:800">✕</button>' +
@@ -11566,11 +12122,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const live = liveOrderMap[oid.toUpperCase()];
     const pushOn = window.__KS_PUSH_SUBSCRIBED__ === true;
     const pushCta = '<div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#071B45,#1455A5);color:#F4F8FF;border:1.5px solid rgba(217,180,91,.6);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-      '<div style="min-width:0;flex:1"><b style="font-size:12px;color:#FEF08A;display:block">' + (pushOn ? '✅ เปิดแจ้งเตือนนอกเว็บไว้แล้ว' : '🔔 เปิดแจ้งเตือนเด้งนอกเว็บ (ปิดหน้าเว็บก็รู้ทันที!)') + '</b>' +
+      '<div style="min-width:0;flex:1"><b style="font-size:12px;color:#FEF08A;display:block">' + (pushOn ? '<span style="display:inline-flex;align-items:center;gap:5px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> เปิดแจ้งเตือนนอกเว็บไว้แล้ว</span>' : '<span style="display:inline-flex;align-items:center;gap:5px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> เปิดแจ้งเตือนเด้งนอกเว็บ (ปิดหน้าเว็บก็รู้ทันที!)</span>') + '</b>' +
       '<span style="font-size:10.5px;color:#CBD5E1">เด้งแจ้งทันทีเมื่อแอดมินส่งของขวัญหรือทักแชท</span></div>' +
       '<div style="display:flex;gap:5px;flex-shrink:0">' +
         (pushOn ? '' : '<button type="button" onclick="window.ksEnableWebPush && window.ksEnableWebPush()" style="border:none;background:#D9B45B;color:#071B45;border-radius:9px;padding:6px 10px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;cursor:pointer">เปิดแจ้งเตือน</button>') +
-        '<button type="button" onclick="window.openAppInstallGuide && window.openAppInstallGuide()" style="border:1px solid rgba(125,211,252,.55);background:rgba(56,189,248,.18);color:#E0F2FE;border-radius:9px;padding:6px 9px;font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;cursor:pointer">📲 วิธีเพิ่มเป็นแอป</button>' +
+        '<button type="button" onclick="window.openAppInstallGuide && window.openAppInstallGuide()" style="border:1px solid rgba(125,211,252,.55);background:rgba(56,189,248,.18);color:#E0F2FE;border-radius:9px;padding:6px 9px;font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;cursor:pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.6"/></svg> วิธีเพิ่มเป็นแอป</button>' +
       '</div></div>';
     box.innerHTML = buildDeliveryCardHtml(live || { orderId: oid, status: "pending" }) + pushCta;
   }
@@ -11646,10 +12202,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(activeOrdersTab === "notifs"){
       const pushOn = window.__KS_PUSH_SUBSCRIBED__ === true;
       const pushBar = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:13px;background:#F4F8FF;border:1.5px solid #C8DCF6;font-size:11.5px;flex-wrap:wrap">' +
-        '<div style="min-width:0;flex:1"><b style="color:#071B45;display:block">🔔 แจ้งเตือนเด้งนอกเว็บ (Web Push)</b><span style="color:#526787;font-size:10.5px">' + (pushOn ? 'เชื่อมต่อสำเร็จ! เด้งแจ้งแม้ปิดเว็บเมื่อส่งของหรือแอดมินทักแชท' : 'กดเปิดเพื่อให้เด้งแจ้งเตือนหน้าจอล็อกเวลาส่งของ/ตอบแชท') + '</span></div>' +
+        '<div style="min-width:0;flex:1"><b style="color:#071B45;display:block"><span style="display:inline-flex;align-items:center;gap:5px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนเด้งนอกเว็บ (Web Push)</span></b><span style="color:#526787;font-size:10.5px">' + (pushOn ? 'เชื่อมต่อสำเร็จ! เด้งแจ้งแม้ปิดเว็บเมื่อส่งของหรือแอดมินทักแชท' : 'กดเปิดเพื่อให้เด้งแจ้งเตือนหน้าจอล็อกเวลาส่งของ/ตอบแชท') + '</span></div>' +
         '<div style="display:flex;gap:5px;flex-shrink:0">' +
           '<button type="button" onclick="window.ksEnableWebPush && window.ksEnableWebPush()" style="border:none;background:' + (pushOn ? '#15803D' : '#1455A5') + ';color:#fff;border-radius:9px;padding:6px 10px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;cursor:pointer">' + (pushOn ? 'เปิดแล้ว ✓' : 'เปิดแจ้งเตือน') + '</button>' +
-          '<button type="button" onclick="window.openAppInstallGuide && window.openAppInstallGuide()" style="border:1px solid #C8DCF6;background:#FFFFFF;color:#071B45;border-radius:9px;padding:6px 9px;font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;cursor:pointer">📲 เพิ่มเป็นแอป</button>' +
+          '<button type="button" onclick="window.openAppInstallGuide && window.openAppInstallGuide()" style="border:1px solid #C8DCF6;background:#FFFFFF;color:#071B45;border-radius:9px;padding:6px 9px;font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;cursor:pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.6"/></svg> เพิ่มเป็นแอป</button>' +
         '</div>' +
       '</div>';
       if(!inWebNotifs.length){
@@ -11913,7 +12469,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '<div style="background:linear-gradient(135deg,#132752,#0B1630);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;font-size:13px;border-bottom:1px solid rgba(212,175,55,.35)">' +
           '<span style="display:flex;align-items:center;gap:7px;min-width:0">' + (getActiveLogo() ? '<img id="ks916-chat-logo" src="' + esc(getActiveLogo()) + '" style="width:auto;height:26px;max-width:36px;border-radius:0;object-fit:contain;background:transparent;border:none;flex-shrink:0">' : '') + '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">แชทสดกับแอดมิน</span></span>' +
           '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0">' +
-            '<button id="ks-v106-chat-push" type="button" onclick="window.ksEnableWebPush && window.ksEnableWebPush()" title="เปิดแจ้งเตือนเมื่อแอดมินตอบแชท" style="border:1px solid rgba(125,211,252,.45);background:rgba(56,189,248,.2);color:#E0F2FE;border-radius:7px;padding:3px 7px;cursor:pointer;font-weight:700;font-size:10.5px">🔔 แจ้งเตือน</button>' +
+            '<button id="ks-v106-chat-push" type="button" onclick="window.ksEnableWebPush && window.ksEnableWebPush()" title="เปิดแจ้งเตือนเมื่อแอดมินตอบแชท" style="border:1px solid rgba(125,211,252,.45);background:rgba(56,189,248,.2);color:#E0F2FE;border-radius:7px;padding:3px 7px;cursor:pointer;font-weight:700;font-size:10.5px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือน</button>' +
             '<button id="ks-v916-chat-clear" type="button" title="ล้างข้อความเก่า" style="border:none;background:rgba(255,255,255,.15);color:#FEF08A;border-radius:7px;padding:3px 7px;cursor:pointer;font-weight:700;font-size:10.5px">ล้างแชท</button>' +
             '<button id="ks-v916-chat-x" type="button" style="border:none;background:rgba(255,255,255,.22);color:#fff;border-radius:7px;padding:3px 8px;cursor:pointer;font-weight:700;font-size:12px">✕</button>' +
           '</div>' +
@@ -12094,7 +12650,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           }
           if(typeof copyTextSafe === "function") copyTextSafe(code, "✅ เก็บและคัดลอกโค้ดลูกค้าใหม่ " + code + " (ลด " + disc + "฿" + (minOrd > 0 ? (" เมื่อครบ " + minOrd + "฿") : "") + ") แล้ว!");
           const cb = document.getElementById("ks-v102-claim-btn");
-          if(cb) cb.textContent = "✓ เก็บโค้ด " + code + " แล้ว";
+          if(cb){ cb.classList.add("claimed"); cb.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>เก็บโค้ด ' + esc(code) + ' แล้ว</span>'; }
         }catch(e){}
       };
 
@@ -12105,10 +12661,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           chip = document.createElement("button");
           chip.type = "button";
           chip.id = "ks-v103-co-nup-chip";
-          chip.style.cssText = "width:100%;text-align:left;border:1px dashed #16A34A;background:#ECFDF3;color:#166534;border-radius:11px;padding:7px 10px;font-family:Prompt,'Noto Sans Thai',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px";
+          chip.className = "ks-vip-co-chip";
           coWrap.appendChild(chip);
         }
-        chip.innerHTML = '<span>🎁 ลูกค้าใหม่สั่งครั้งแรก: กดใช้โค้ด <b>' + esc(code) + '</b> ลด ' + disc + '฿' + (minOrd > 0 ? (' (ครบ ' + minOrd + '฿)') : '') + '</span><span style="background:#15803D;color:#fff;padding:2px 8px;border-radius:999px;font-size:10.5px;flex-shrink:0">ใช้เลย</span>';
+        chip.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;min-width:0"><span style="color:#FDE047;flex-shrink:0"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><span>ลูกค้าใหม่ครั้งแรก: ใช้โค้ด <b style="color:#FEF08A">' + esc(code) + '</b> ลด ' + disc + '฿' + (minOrd > 0 ? (' (ครบ ' + minOrd + '฿)') : '') + '</span></span><span style="background:linear-gradient(135deg,#FCE38A,#D9B45B);color:#071B45;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:900;flex-shrink:0">ใช้เลย</span>';
         chip.onclick = () => {
           const inp = document.getElementById("coPromoInput");
           if(inp) inp.value = code;
@@ -12128,25 +12684,32 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if(!bar){
         bar = document.createElement("section");
         bar.id = "ks-v102-new-promo-bar";
-        bar.style.cssText = "border-radius:18px;padding:12px 15px;background:linear-gradient(135deg,#ECFDF3 0%,#FFFBEB 100%);border:1.5px solid #86EFAC;box-shadow:0 4px 16px rgba(21,128,61,.09);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-family:Prompt,'Noto Sans Thai',sans-serif";
+        bar.className = "ks-vip-ticket";
         const bento = document.getElementById("ksBentoTop");
         const mainEl = document.querySelector("#viewStorefront main");
         if(bento && bento.parentElement) bento.parentElement.insertBefore(bar, bento.nextSibling);
         else if(mainEl) mainEl.prepend(bar);
         else return;
+      } else {
+        bar.className = "ks-vip-ticket";
       }
       const alreadyApplied = Boolean(typeof app !== "undefined" && app && app.appliedPromo && String(app.appliedPromo.code || "").toUpperCase() === code);
       bar.innerHTML =
-        '<div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">' +
-          '<span style="width:36px;height:36px;border-radius:12px;background:#15803D;color:#FEF08A;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 3px 10px rgba(21,128,61,.25)">🎁</span>' +
+        '<div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;position:relative;z-index:1">' +
+          '<span class="ks-vip-ico"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>' +
           '<div style="min-width:0">' +
-            '<div style="font-size:12.5px;font-weight:800;color:#0F172A;line-height:1.3">' + esc(text) + '</div>' +
-            '<div style="font-size:11px;color:#166534;margin-top:2px">โค้ด: <b style="background:#fff;border:1px dashed #15803D;padding:1px 7px;border-radius:6px;color:#15803D">' + esc(code) + '</b> • เฉพาะลูกค้าใหม่สั่งซื้อครั้งแรก (1 สิทธิ์/ไอดี' + (minOrd > 0 ? (' • ขั้นต่ำ ' + minOrd + '฿') : '') + ')</div>' +
+            '<div class="ks-vip-eyebrow"><svg class="ks-i" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.6-10.2-4.8 4.2L12 5 9.4 12 4.6 7.8 3 18zm1 2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1H4v1z"/></svg><span>สิทธิ์พิเศษลูกค้าใหม่</span></div>' +
+            '<div style="font-size:13px;font-weight:800;color:#FFFFFF;line-height:1.3">' + esc(text) + '</div>' +
+            '<div style="font-size:11px;color:#CBE0FA;margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">' +
+              '<span class="ks-vip-code-pill"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg> ' + esc(code) + '</span>' +
+              '<span>ออเดอร์แรกเท่านั้น • 1 สิทธิ์/ไอดี' + (minOrd > 0 ? (' • ขั้นต่ำ ' + minOrd + '฿') : '') + '</span>' +
+            '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="ks102-actions" style="display:flex;align-items:center;gap:6px;flex-shrink:0">' +
-          '<button type="button" id="ks-v102-claim-btn" style="border:none;border-radius:11px;padding:8px 14px;background:linear-gradient(135deg,#15803D,#16A34A);color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,.25);white-space:nowrap">' + (alreadyApplied ? ('✓ เก็บโค้ด ' + esc(code) + ' แล้ว') : ('เก็บโค้ดลด ' + disc + '฿')) + '</button>' +
-          '<button type="button" id="ks-v102-close-btn" aria-label="ปิด" style="border:none;background:rgba(15,23,42,.08);color:#475569;border-radius:9px;padding:6px 9px;cursor:pointer;font-weight:700;font-size:11px">✕</button>' +
+        '<div class="ks-vip-divider"></div>' +
+        '<div class="ks102-actions" style="display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative;z-index:1">' +
+          '<button type="button" id="ks-v102-claim-btn" class="ks-vip-cta' + (alreadyApplied ? ' claimed' : '') + '">' + (alreadyApplied ? ('<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>เก็บโค้ด ' + esc(code) + ' แล้ว</span>') : ('<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg> <span>เก็บโค้ดลด ' + disc + '฿</span>')) + '</button>' +
+          '<button type="button" id="ks-v102-close-btn" class="ks-vip-x" aria-label="ปิด"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>';
       const claimBtn = document.getElementById("ks-v102-claim-btn");
       if(claimBtn) claimBtn.onclick = claimNewUserCode;
@@ -12250,7 +12813,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if(lbl) lbl.textContent = isOn ? "แจ้งเตือน ✓" : "แจ้งเตือน";
     }
     const cb = document.getElementById("ks-v106-chat-push");
-    if(cb) cb.textContent = isOn ? "🔔 เปิดแล้ว ✓" : "🔔 แจ้งเตือน";
+    if(cb) cb.innerHTML = isOn ? '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> เปิดแล้ว' : '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือน';
     renderStep3DeliveryStatus();
     const om = document.getElementById("ks-v916-orders-modal");
     if(om && om.style.display === "flex" && activeOrdersTab === "notifs") renderMyOrdersModalList();
@@ -12313,14 +12876,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   window.ksEnableWebPush = async function(){
     const plat = detectDevicePlatform();
     if(plat.isIos && !plat.isStandalone){
-      window.openAppInstallGuide(plat.isIpad ? "ipad" : "iphone");
+      window.openAppInstallGuide("ios");
       if(typeof window.showToast === "function"){
         window.showToast("บน iPhone/iPad กรุณาเพิ่มแอปลงหน้าจอโฮมก่อน 1 ครั้ง แล้วเปิดจากไอคอนหน้าจอโฮมเพื่อเปิดแจ้งเตือนครับ");
       }
       return false;
     }
     if(!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined"){
-      window.openAppInstallGuide(plat.isAndroid ? "android" : "iphone");
+      window.openAppInstallGuide(plat.isAndroid ? "android" : "ios");
       if(typeof window.showToast === "function") window.showToast("เบราว์เซอร์นี้ยังไม่รองรับ Web Push โดยตรง ลองเปิดใน Chrome หรือเพิ่มเป็นแอปที่หน้าจอโฮมครับ");
       return false;
     }
@@ -12357,52 +12920,54 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
   };
 
-  // --- B. ILLUSTRATED APP INSTALL GUIDE MODAL (iPhone / iPad / Android) ---
-  let activeGuideTab = "iphone";
+  // --- B. ILLUSTRATED APP INSTALL GUIDE MODAL (Combined iPhone / iPad + Android) ---
+  let activeGuideTab = "ios";
 
   function buildInstallStepSvg(kind){
     if(kind === "ios_share"){
-      return '<svg viewBox="0 0 260 66" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(125,211,252,.35)">' +
-        '<rect x="8" y="10" width="244" height="46" rx="10" fill="#0F2D6B"/>' +
-        '<text x="26" y="38" fill="#94A3B8" font-size="16" font-family="sans-serif">&lt;</text>' +
-        '<text x="58" y="38" fill="#94A3B8" font-size="16" font-family="sans-serif">&gt;</text>' +
-        '<circle cx="130" cy="33" r="18" fill="rgba(56,189,248,.22)" stroke="#38BDF8" stroke-width="2"/>' +
-        '<rect x="122" y="29" width="16" height="14" rx="2" fill="none" stroke="#FEF08A" stroke-width="2"/>' +
-        '<path d="M130 35V20M125 25l5-5 5 5" fill="none" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<rect x="184" y="25" width="14" height="16" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.6"/>' +
-        '<rect x="218" y="25" width="14" height="14" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.6"/>' +
-      '</svg>';
-    }
-    if(kind === "ios_add"){
-      return '<svg viewBox="0 0 260 60" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(217,180,91,.55)">' +
-        '<rect x="12" y="10" width="236" height="40" rx="10" fill="#143A82" stroke="#D9B45B" stroke-width="1.2"/>' +
-        '<text x="26" y="34" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Prompt,sans-serif">เพิ่มไปยังหน้าจอโฮม</text>' +
-        '<rect x="214" y="19" width="22" height="22" rx="5" fill="none" stroke="#FEF08A" stroke-width="2"/>' +
-        '<path d="M225 24v12M219 30h12" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>' +
+      return '<svg viewBox="0 0 240 62" width="100%" style="max-width:240px;display:block;margin:0 auto;border-radius:10px;background:#071B45;border:1px solid rgba(125,211,252,.35)">' +
+        '<rect x="8" y="9" width="224" height="44" rx="9" fill="#0F2D6B"/>' +
+        '<text x="24" y="36" fill="#94A3B8" font-size="14" font-family="sans-serif">&lt;</text>' +
+        '<text x="52" y="36" fill="#94A3B8" font-size="14" font-family="sans-serif">&gt;</text>' +
+        '<circle cx="120" cy="31" r="16" fill="rgba(56,189,248,.22)" stroke="#38BDF8" stroke-width="2"/>' +
+        '<rect x="113" y="27" width="14" height="12" rx="2" fill="none" stroke="#FEF08A" stroke-width="1.9"/>' +
+        '<path d="M120 33V19M115.5 23.5L120 19l4.5 4.5" fill="none" stroke="#FEF08A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="168" y="24" width="13" height="14" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.5"/>' +
+        '<rect x="200" y="24" width="13" height="12" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.5"/>' +
       '</svg>';
     }
     if(kind === "ipad_bar"){
-      return '<svg viewBox="0 0 260 62" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(125,211,252,.35)">' +
-        '<rect x="8" y="10" width="244" height="42" rx="10" fill="#0F2D6B"/>' +
-        '<rect x="44" y="19" width="148" height="24" rx="12" fill="#071B45" stroke="#244F99"/>' +
-        '<text x="64" y="35" fill="#BFD8FA" font-size="10.5" font-family="sans-serif">kingstickerline.github.io</text>' +
-        '<circle cx="218" cy="31" r="16" fill="rgba(56,189,248,.22)" stroke="#38BDF8" stroke-width="2"/>' +
-        '<rect x="211" y="28" width="14" height="12" rx="2" fill="none" stroke="#FEF08A" stroke-width="1.9"/>' +
-        '<path d="M218 33V20M214 24l4-4 4 4" fill="none" stroke="#FEF08A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      return '<svg viewBox="0 0 240 62" width="100%" style="max-width:240px;display:block;margin:0 auto;border-radius:10px;background:#071B45;border:1px solid rgba(125,211,252,.35)">' +
+        '<rect x="8" y="9" width="224" height="44" rx="9" fill="#0F2D6B"/>' +
+        '<rect x="24" y="19" width="146" height="24" rx="12" fill="#071B45" stroke="#244F99"/>' +
+        '<text x="38" y="34.5" fill="#BFD8FA" font-size="9.5" font-family="sans-serif">kingstickerline.github.io</text>' +
+        '<circle cx="204" cy="31" r="15" fill="rgba(56,189,248,.22)" stroke="#38BDF8" stroke-width="2"/>' +
+        '<rect x="197" y="27.5" width="14" height="11.5" rx="2" fill="none" stroke="#FEF08A" stroke-width="1.8"/>' +
+        '<path d="M204 33V19.5M200 23.5l4-4 4 4" fill="none" stroke="#FEF08A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+    }
+    if(kind === "ios_add"){
+      return '<svg viewBox="0 0 260 58" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(217,180,91,.55)">' +
+        '<rect x="12" y="9" width="236" height="40" rx="10" fill="#143A82" stroke="#D9B45B" stroke-width="1.2"/>' +
+        '<text x="26" y="33" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Prompt,sans-serif">เพิ่มไปยังหน้าจอโฮม</text>' +
+        '<rect x="214" y="18" width="22" height="22" rx="5" fill="none" stroke="#FEF08A" stroke-width="2"/>' +
+        '<path d="M225 23v12M219 29h12" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>' +
       '</svg>';
     }
     if(kind === "android_menu"){
-      return '<svg viewBox="0 0 260 62" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(74,222,128,.45)">' +
-        '<rect x="8" y="10" width="244" height="42" rx="10" fill="#0F2D6B"/>' +
-        '<rect x="20" y="19" width="176" height="24" rx="12" fill="#071B45" stroke="#244F99"/>' +
-        '<text x="36" y="35" fill="#BFD8FA" font-size="10.5" font-family="sans-serif">Chrome • kingstickerline</text>' +
-        '<circle cx="224" cy="31" r="16" fill="rgba(74,222,128,.2)" stroke="#4ADE80" stroke-width="2"/>' +
-        '<circle cx="224" cy="24" r="2.2" fill="#FEF08A"/><circle cx="224" cy="31" r="2.2" fill="#FEF08A"/><circle cx="224" cy="38" r="2.2" fill="#FEF08A"/>' +
+      return '<svg viewBox="0 0 260 60" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(74,222,128,.45)">' +
+        '<rect x="8" y="9" width="244" height="42" rx="10" fill="#0F2D6B"/>' +
+        '<rect x="20" y="18" width="176" height="24" rx="12" fill="#071B45" stroke="#244F99"/>' +
+        '<text x="36" y="34" fill="#BFD8FA" font-size="10.5" font-family="sans-serif">Chrome • kingstickerline</text>' +
+        '<circle cx="224" cy="30" r="16" fill="rgba(74,222,128,.2)" stroke="#4ADE80" stroke-width="2"/>' +
+        '<circle cx="224" cy="23" r="2.2" fill="#FEF08A"/><circle cx="224" cy="30" r="2.2" fill="#FEF08A"/><circle cx="224" cy="37" r="2.2" fill="#FEF08A"/>' +
       '</svg>';
     }
-    return '<svg viewBox="0 0 260 60" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(74,222,128,.5)">' +
-      '<rect x="12" y="10" width="236" height="40" rx="10" fill="#143A82" stroke="#4ADE80" stroke-width="1.2"/>' +
-      '<text x="26" y="34" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Prompt,sans-serif">📲 ติดตั้งแอป / เพิ่มลงหน้าจอหลัก</text>' +
+    return '<svg viewBox="0 0 260 58" width="100%" style="max-width:260px;display:block;margin:6px auto 0;border-radius:12px;background:#071B45;border:1px solid rgba(74,222,128,.5)">' +
+      '<rect x="12" y="9" width="236" height="40" rx="10" fill="#143A82" stroke="#4ADE80" stroke-width="1.2"/>' +
+      '<rect x="22" y="19" width="14" height="20" rx="2.5" fill="none" stroke="#4ADE80" stroke-width="1.8"/>' +
+      '<path d="M29 25v6M26.5 28.5l2.5 2.5 2.5-2.5" fill="none" stroke="#FEF08A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="46" y="33" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Prompt,sans-serif">ติดตั้งแอป / เพิ่มลงหน้าจอหลัก</text>' +
     '</svg>';
   }
 
@@ -12415,51 +12980,51 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     box.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
         '<div style="min-width:0;flex:1">' +
-          '<b style="font-size:13px;color:#FEF08A;display:block">' + (isOn ? '✅ เปิดแจ้งเตือนนอกเว็บเรียบร้อยแล้ว!' : '🔔 แจ้งเตือนเด้งนอกเว็บ (ส่งของ / ตอบแชท)') + '</b>' +
-          '<div style="font-size:11px;color:#CBD5E1;margin-top:2px">' +
+          '<b style="font-size:13px;color:#FEF08A;display:inline-flex;align-items:center;gap:6px">' + (isOn ? '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> เปิดแจ้งเตือนนอกเว็บเรียบร้อยแล้ว!' : '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนเด้งนอกเว็บ (ส่งของ / ตอบแชท)') + '</b>' +
+          '<div style="font-size:11px;color:#CBD5E1;margin-top:3px">' +
             (isOn ? 'เมื่อแอดมินส่งของขวัญหรือตอบแชท ข้อความจะเด้งขึ้นหน้าจอมือถือทันทีแม้ปิดเว็บอยู่' :
-              (needIosHome ? '⚠️ iPhone/iPad ต้องทำขั้นตอน "เพิ่มลงหน้าจอโฮม" ด้านล่างก่อน แล้วเปิดแอปจากหน้าจอโฮม จึงจะกดเปิดแจ้งเตือนได้ครับ' : 'กดปุ่มด้านขวาแล้วแตะ "อนุญาต (Allow)" เพื่อรับแจ้งเตือนฟรีตลอดชีพ')) +
+              (needIosHome ? 'iPhone / iPad ต้องทำขั้นตอน "เพิ่มลงหน้าจอโฮม" ด้านล่างก่อน แล้วเปิดแอปจากหน้าจอโฮม จึงจะกดเปิดแจ้งเตือนได้ครับ' : 'กดปุ่มด้านขวาแล้วแตะ "อนุญาต (Allow)" เพื่อรับแจ้งเตือนฟรีตลอดชีพ')) +
           '</div>' +
         '</div>' +
-        '<button type="button" onclick="window.ksEnableWebPush && window.ksEnableWebPush()" style="border:none;background:' + (isOn ? '#16A34A' : '#D9B45B') + ';color:' + (isOn ? '#fff' : '#071B45') + ';border-radius:11px;padding:8px 13px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0">' + (isOn ? 'เปิดอยู่ ✓' : (needIosHome ? 'เช็กอีกครั้ง' : '🔔 เปิดแจ้งเตือนเลย')) + '</button>' +
+        '<button type="button" onclick="window.ksEnableWebPush && window.ksEnableWebPush()" style="border:none;background:' + (isOn ? '#16A34A' : 'linear-gradient(135deg,#FCE38A,#D9B45B)') + ';color:' + (isOn ? '#fff' : '#071B45') + ';border-radius:11px;padding:8px 13px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:5px">' + (isOn ? '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> เปิดอยู่' : (needIosHome ? 'เช็กอีกครั้ง' : '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> เปิดแจ้งเตือน')) + '</button>' +
       '</div>';
   }
 
   function renderAppInstallGuideTab(tab){
-    activeGuideTab = tab || "iphone";
+    const norm = (tab === "android") ? "android" : "ios";
+    activeGuideTab = norm;
     document.querySelectorAll("#ks-v106-app-tabs .ks-app-tab").forEach(b => {
       b.classList.toggle("on", b.getAttribute("data-gtab") === activeGuideTab);
     });
     const body = document.getElementById("ks-v106-app-steps");
     if(!body) return;
 
-    const card = (num, title, desc, svgKind) =>
+    const card = (num, title, desc, extraHtml) =>
       '<div class="ks-app-step-card" style="background:#F4F8FF;border:1.5px solid #D4E2F6;border-radius:15px;padding:11px 12px">' +
         '<div style="display:flex;align-items:flex-start;gap:9px">' +
           '<span style="width:24px;height:24px;border-radius:999px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">' + num + '</span>' +
           '<div style="min-width:0;flex:1"><b style="font-size:12.5px;color:#071B45;display:block">' + title + '</b><div style="font-size:11.5px;color:#526787;margin-top:2px;line-height:1.45">' + desc + '</div></div>' +
         '</div>' +
-        (svgKind ? buildInstallStepSvg(svgKind) : '') +
+        (extraHtml || '') +
       '</div>';
 
-    if(activeGuideTab === "iphone"){
+    if(activeGuideTab === "ios"){
+      const dualShare =
+        '<div class="ks-ios-dual-grid">' +
+          '<div class="ks-ios-mini-box"><span class="lbl">iPhone: แถบล่างตรงกลาง</span>' + buildInstallStepSvg("ios_share") + '</div>' +
+          '<div class="ks-ios-mini-box"><span class="lbl">iPad: มุมขวาบนข้างช่อง URL</span>' + buildInstallStepSvg("ipad_bar") + '</div>' +
+        '</div>';
       body.innerHTML =
-        card("1", "เปิดลิงก์ร้านด้วยแอป Safari บน iPhone", "หากเปิดมาจากแชท LINE / Facebook / TikTok ให้แตะปุ่ม <b>เปิดใน Safari</b> ก่อน (iOS 16.4 ขึ้นไป)", "") +
-        card("2", "แตะปุ่ม \"แชร์\" (รูปสี่เหลี่ยมมีลูกศรชี้ขึ้น) ตรงแถบล่างสุด", "อยู่ตรงกลางด้านล่างของหน้าจอ Safari ดังภาพตัวอย่าง", "ios_share") +
-        card("3", "เลื่อนลงมาแตะ \"เพิ่มไปยังหน้าจอโฮม\" (Add to Home Screen)", "แล้วกดปุ่ม <b>เพิ่ม (Add)</b> มุมขวาบน จะได้ไอคอน <b>KINGSTICKER</b> อยู่บนหน้าจอมือถือเหมือนแอปจริง", "ios_add") +
-        card("4", "เปิดแอปจากไอคอนหน้าจอโฮม แล้วกด \"🔔 เปิดแจ้งเตือน\"", "กด <b>อนุญาต (Allow)</b> แค่ครั้งเดียว เวลาร้านส่งสติกเกอร์หรือตอบแชทจะเด้งแจ้งเตือนหน้าจอล็อกทันที!", "");
-    } else if(activeGuideTab === "ipad"){
-      body.innerHTML =
-        card("1", "เปิดเว็บร้านด้วย Safari บน iPad", "รองรับ iPadOS 16.4 ขึ้นไป ใช้ได้เต็มจอเหมือนแอป", "") +
-        card("2", "แตะปุ่ม \"แชร์\" (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ที่มุมขวาบน", "บน iPad ปุ่มแชร์จะอยู่ข้างช่องพิมพ์เว็บด้านบนขวา", "ipad_bar") +
-        card("3", "เลือก \"เพิ่มไปยังหน้าจอโฮม\" (Add to Home Screen)", "แตะ <b>เพิ่ม (Add)</b> ไอคอนร้านจะเด้งขึ้นหน้าจอโฮมของ iPad ทันที", "ios_add") +
-        card("4", "เปิดจากไอคอนแอปหน้าจอโฮม แล้วกด \"🔔 เปิดแจ้งเตือน\"", "รับแจ้งเตือนเด้งนอกเว็บได้ครบทั้งตอนส่งของและตอบแชทครับ", "");
+        card("1", "เปิดลิงก์ร้านด้วย Safari บน iPhone หรือ iPad", "หากเปิดมาจากแชท LINE / Facebook / TikTok ให้แตะ <b>เปิดใน Safari</b> ก่อน (รองรับ iOS / iPadOS 16.4 ขึ้นไป)", "") +
+        card("2", "แตะปุ่ม "แชร์" (สี่เหลี่ยมมีลูกศรชี้ขึ้น)", "ตำแหน่งปุ่มแชร์ของ iPhone และ iPad ดูตามภาพด้านล่างได้เลยครับ", dualShare) +
+        card("3", "เลื่อนลงแล้วแตะ "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)", "กดปุ่ม <b>เพิ่ม (Add)</b> มุมขวาบน จะได้ไอคอน <b>KINGSTICKER</b> อยู่บนหน้าจอโฮมเหมือนแอปจริง", buildInstallStepSvg("ios_add")) +
+        card("4", "เปิดแอปจากไอคอนหน้าจอโฮม แล้วกด "เปิดแจ้งเตือน"", "กด <b>อนุญาต (Allow)</b> แค่ครั้งเดียว เวลาร้านส่งของขวัญหรือตอบแชทจะเด้งแจ้งหน้าจอล็อกทันที!", "");
     } else {
       body.innerHTML =
-        '<button id="ksAppNativeInstallBtn" type="button" onclick="window.ksTriggerAndroidInstall && window.ksTriggerAndroidInstall()" style="display:' + (deferredInstallPrompt ? 'inline-flex' : 'none') + ';width:100%;justify-content:center;align-items:center;gap:7px;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:13px;padding:11px;font-family:Prompt,sans-serif;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:4px">📲 แตะติดตั้งแอป KINGSTICKER ทันที (1 คลิก)</button>' +
-        card("1", "เปิดเว็บร้านใน Google Chrome บน Android", "Android สามารถกดปุ่ม <b>🔔 เปิดแจ้งเตือนเลย</b> ด้านบนได้ทันทีแม้ยังไม่ติดตั้งแอปครับ", "") +
-        card("2", "แตะจุด 3 จุด (⋮) ที่มุมขวาบนของ Chrome", "เพื่อเปิดเมนูติดตั้งแอปลงหน้าจอโฮม", "android_menu") +
-        card("3", "แตะ \"ติดตั้งแอป\" หรือ \"เพิ่มลงในหน้าจอหลัก\"", "กดยืนยัน <b>ติดตั้ง / เพิ่ม</b> จะได้ไอคอน <b>KINGSTICKER</b> เปิดเข้าไวเหมือนแอปใน Play Store", "android_add");
+        '<button id="ksAppNativeInstallBtn" type="button" onclick="window.ksTriggerAndroidInstall && window.ksTriggerAndroidInstall()" style="display:' + (deferredInstallPrompt ? 'inline-flex' : 'none') + ';width:100%;justify-content:center;align-items:center;gap:7px;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:13px;padding:11px;font-family:Prompt,sans-serif;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:4px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> แตะติดตั้งแอป KINGSTICKER ทันที (1 คลิก)</button>' +
+        card("1", "เปิดเว็บร้านใน Google Chrome บน Android", "Android สามารถกดปุ่ม <b>เปิดแจ้งเตือน</b> ด้านบนได้ทันทีแม้ยังไม่ติดตั้งแอปครับ", "") +
+        card("2", "แตะจุด 3 จุดมุมขวาบนของ Chrome", "เพื่อเปิดเมนูติดตั้งแอปลงหน้าจอโฮม", buildInstallStepSvg("android_menu")) +
+        card("3", "แตะ "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"", "กดยืนยัน <b>ติดตั้ง / เพิ่ม</b> จะได้ไอคอน <b>KINGSTICKER</b> เปิดเข้าไวเหมือนแอปใน Play Store", buildInstallStepSvg("android_add"));
     }
   }
 
@@ -12481,16 +13046,18 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     bg.id = "ks-v106-app-modal";
     bg.style.cssText = "position:fixed;inset:0;background:rgba(4,16,43,.78);z-index:999998;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px))";
     bg.innerHTML =
-      '<div style="background:#FFFFFF;border:1.5px solid #D4E2F6;border-radius:22px;max-width:500px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.42)">' +
+      '<div style="background:#FFFFFF;border:1.5px solid #D9B45B;border-radius:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.42)">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:12px">' +
-          '<div><b style="font-size:15px;color:#071B45;display:block">📲 ติดตั้งแอป &amp; แจ้งเตือนนอกเว็บ</b><span style="font-size:11px;color:#526787">รู้ทันทีเมื่อแอดมินส่งของขวัญหรือทักแชท</span></div>' +
-          '<button id="ks-v106-app-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800">✕</button>' +
+          '<div style="display:flex;align-items:center;gap:9px">' +
+            '<span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.6"/></svg></span>' +
+            '<div><b style="font-size:15px;color:#071B45;display:block">ติดตั้งแอป &amp; แจ้งเตือนนอกเว็บ</b><span style="font-size:11px;color:#526787">รู้ทันทีเมื่อแอดมินส่งของขวัญหรือทักแชท</span></div>' +
+          '</div>' +
+          '<button id="ks-v106-app-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div id="ks-v106-app-push-box" style="background:linear-gradient(135deg,#071B45,#1455A5);border:1.5px solid rgba(217,180,91,.62);border-radius:15px;padding:12px;margin-bottom:12px"></div>' +
-        '<div id="ks-v106-app-tabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:11px">' +
-          '<button type="button" class="ks-app-tab on" data-gtab="iphone" style="border:1.5px solid #C8DCF6;background:#F4F8FF;color:#071B45;border-radius:11px;padding:8px 6px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer">🍎 iPhone</button>' +
-          '<button type="button" class="ks-app-tab" data-gtab="ipad" style="border:1.5px solid #C8DCF6;background:#F4F8FF;color:#071B45;border-radius:11px;padding:8px 6px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer">📱 iPad</button>' +
-          '<button type="button" class="ks-app-tab" data-gtab="android" style="border:1.5px solid #C8DCF6;background:#F4F8FF;color:#071B45;border-radius:11px;padding:8px 6px;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;cursor:pointer">🤖 Android</button>' +
+        '<div id="ks-v106-app-tabs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">' +
+          '<button type="button" class="ks-app-tab on" data-gtab="ios" style="border:1.5px solid #C8DCF6;background:#F4F8FF;color:#071B45;border-radius:12px;padding:9px 8px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg> iPhone / iPad</button>' +
+          '<button type="button" class="ks-app-tab" data-gtab="android" style="border:1.5px solid #C8DCF6;background:#F4F8FF;color:#071B45;border-radius:12px;padding:9px 8px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Android</button>' +
         '</div>' +
         '<div id="ks-v106-app-steps" style="display:flex;flex-direction:column;gap:9px"></div>' +
       '</div>';
@@ -12506,7 +13073,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   window.openAppInstallGuide = function(tabOpt){
     const bg = ensureAppInstallGuideModal();
     const plat = detectDevicePlatform();
-    const defTab = tabOpt || (plat.isIpad ? "ipad" : (plat.isAndroid ? "android" : "iphone"));
+    const defTab = (tabOpt === "android") ? "android" : ((tabOpt === "ios" || tabOpt === "iphone" || tabOpt === "ipad") ? "ios" : (plat.isAndroid ? "android" : "ios"));
     syncAppInstallModalPushBox();
     renderAppInstallGuideTab(defTab);
     bg.style.display = "flex";
@@ -12564,7 +13131,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const ms = Number(el.getAttribute("data-fp-ends") || 0);
       if(!ms) return;
       const diff = ms - Date.now();
-      el.textContent = "⏳ " + formatCountdownText(ms);
+      el.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> ' + formatCountdownText(ms);
       el.classList.toggle("urgent", diff > 0 && diff < 3600000 * 6);
     });
   }
@@ -12579,7 +13146,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       '<div style="background:#FFFFFF;border:1.5px solid #D9B45B;border-radius:22px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.44)">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:12px">' +
           '<div style="display:flex;align-items:center;gap:9px">' +
-            '<span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#EF4444,#F97316);color:#FEF08A;display:inline-flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(239,68,68,.35)">🔥</span>' +
+            '<span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#EF4444,#F97316);color:#FEF08A;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(239,68,68,.35)"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>' +
             '<div><b style="font-size:15.5px;color:#071B45;display:block;line-height:1.15">โปรโมชั่นสินค้าลดราคาพิเศษ</b><span id="ks-v106-promo-sub" style="font-size:11px;color:#526787">สินค้าราคาพิเศษมีเวลาจำกัด หยิบใส่ตะกร้าลดทันที</span></div>' +
           '</div>' +
           '<button id="ks-v106-promo-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800">✕</button>' +
@@ -12603,10 +13170,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(!active.length){
       body.innerHTML =
         '<div style="text-align:center;padding:28px 14px;border-radius:16px;background:#F4F8FF;border:1.5px dashed #BBD8FA">' +
-          '<div style="font-size:32px;margin-bottom:6px">🎁</div>' +
+          '<div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1.5px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 10px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>' +
           '<b style="font-size:14px;color:#071B45;display:block">ยังไม่มีรายการ Flash Sale ในขณะนี้</b>' +
           '<div style="font-size:12px;color:#526787;margin:6px 0 14px">แต่คุณสามารถเปิดกล่องสุ่มส่วนลดฟรี 1–5฿ ทุกวัน หรือใช้แต้มสะสมแลกฟรีได้เลยครับ!</div>' +
-          '<button type="button" onclick="document.getElementById(\'ks-v106-promo-modal\').style.display=\'none\';if(typeof window.openLuckyModal===\'function\')window.openLuckyModal()" style="border:none;background:linear-gradient(135deg,#1455A5,#071B45);color:#FEF08A;border-radius:12px;padding:9px 16px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">🎰 เปิดกล่องสุ่มส่วนลดฟรี</button>' +
+          '<button type="button" onclick="document.getElementById(\'ks-v106-promo-modal\').style.display=\'none\';if(typeof window.openLuckyModal===\'function\')window.openLuckyModal()" style="border:none;background:linear-gradient(135deg,#1455A5,#071B45);color:#FEF08A;border-radius:12px;padding:9px 16px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> เปิดกล่องสุ่มส่วนลดฟรี</button>' +
         '</div>';
       return;
     }
@@ -12626,7 +13193,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '<div class="ks-fp-imgbox" data-fppv="' + idx + '">' +
           '<img referrerpolicy="no-referrer" src="' + esc(img) + '" data-cat="' + esc(it.type || "sticker") + '" data-id="' + esc(it.productId || "") + '" data-raw="' + esc(it.rawImg || it.img || "") + '" onerror="window.KS_IMG_RECOVER(this)" alt="' + esc(it.title) + '">' +
         '</div>' +
-        '<div class="ks-fp-timer' + (urgent ? ' urgent' : '') + '" data-fp-ends="' + (it.endsAtMs || 0) + '">⏳ ' + (hasTimer ? formatCountdownText(it.endsAtMs) : 'โปรพิเศษจำนวนจำกัด') + '</div>' +
+        '<div class="ks-fp-timer' + (urgent ? ' urgent' : '') + '" data-fp-ends="' + (it.endsAtMs || 0) + '"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg> ' + (hasTimer ? formatCountdownText(it.endsAtMs) : 'โปรพิเศษจำนวนจำกัด') + '</div>' +
         '<div class="ks-fp-title">' + esc(it.title || it.productId) + '</div>' +
         '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:4px">' +
           '<div><span style="font-size:17px;font-weight:900;color:#DC2626">' + saleP + '฿</span> ' + (origP > saleP ? ('<s style="font-size:11px;color:#64748B">' + origP + '฿</s>') : '') + '</div>' +
