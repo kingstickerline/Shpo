@@ -4786,7 +4786,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           ${rv.img ? `<img src="${esc(rv.img)}" onclick="openImageZoom(this.src)" onerror="this.style.display='none'" alt="รีวิวลูกค้า" class="w-full h-28 object-cover rounded-xl border border-[#E3D8C6] cursor-zoom-in" />` : ""}
           ${rv.text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0 break-words">${esc(rv.text)}</p>` : ""}
           <div class="flex items-center justify-between gap-1 text-[10px] text-[#3E5C3A] font-head font-semibold mt-auto pt-1.5 border-t border-[#F1E8DA]">
-            <span>${rv.verified ? "✓ ยืนยันการสั่งซื้อจริง" : "<span>" + '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> รีวิวจากลูกค้าหน้าเว็บ' + "</span>"}</span>
+            <span>${rv.verified ? '✓ ยืนยันการสั่งซื้อจริง' : '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> รีวิวจากลูกค้าหน้าเว็บ'}</span>
             ${rv.createdAt ? `<span class="text-[#8E7E6E] font-normal">${esc(rv.createdAt.split(" ")[0])}</span>` : ""}
           </div>
         </article>
@@ -6485,7 +6485,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         return false;
       }
       fb.className = "text-[11px] text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-xl px-2.5 py-1.5 font-head font-bold";
-      fb.textContent = `<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> รูปแบบ LINE ID ถูกต้อง (${clean})`;
+      fb.innerHTML = `<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> รูปแบบ LINE ID ถูกต้อง (${esc(clean)})`;
       return true;
     }
 
@@ -6494,11 +6494,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const val = String(raw || "").trim();
       if (/line\.me\/ti\/p\/|lin\.ee\//i.test(val)) {
         fb.className = "text-[11px] text-[#3E5C3A] bg-[#EEF3EC] border border-[#C5D6C0] rounded-xl px-2.5 py-1.5 font-head font-bold";
-        fb.textContent = "<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> ลิงก์เพิ่มเพื่อน LINE ถูกต้อง";
+        fb.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> ลิงก์เพิ่มเพื่อน LINE ถูกต้อง';
         return true;
       }
       fb.className = "text-[11px] text-[#9A3412] bg-[#FFF7ED] border border-[#FED7AA] rounded-xl px-2.5 py-1.5 font-head font-bold";
-      fb.textContent = "<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...";
+      fb.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://line.me/ti/p/...';
       return false;
     }
 
@@ -11487,7 +11487,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }catch(e){
       if(typeof window.showToast === "function") window.showToast("⚠️ ส่งแจ้งเตือนไม่สำเร็จ กรุณากดเปิดแชทเพื่อแจ้งแอดมินครับ");
     }finally{
-      if(btnEl){ btnEl.disabled = false; btnEl.textContent = "<span style="display:inline-flex;align-items:center;gap:6px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> เปิดอนุญาตแล้ว! แจ้งแอดมินทันที</span>"; }
+      if(btnEl){ btnEl.disabled = false; btnEl.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;justify-content:center"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg> เปิดอนุญาตแล้ว! แจ้งแอดมินทันที</span>'; }
     }
   };
 
@@ -11501,7 +11501,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       "4. เปิดเสร็จแล้วกดปุ่มด้านล่างเพื่อแจ้งแอดมินส่งของขวัญทันทีครับ"
     ];
     const isFriend = o && o.giftMode === "friend";
-    const hdrLabel = oidStr ? ("<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนด่วนจากแอดมิน (#" + esc(oidStr) + ")") : "<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนด่วนจากแอดมิน";
+    const hdrLabel = oidStr ? ('<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนด่วนจากแอดมิน (#' + esc(oidStr) + ')') : '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> แจ้งเตือนด่วนจากแอดมิน';
     return '<div style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #F59E0B;border-radius:14px;padding:' + (compact ? '12px' : '14px') + ';color:#451A03;text-align:left">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">' +
         '<span style="font-weight:800;font-size:13.5px;color:#B45309">' + hdrLabel + '</span>' +
@@ -13016,15 +13016,15 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '</div>';
       body.innerHTML =
         card("1", "เปิดลิงก์ร้านด้วย Safari บน iPhone หรือ iPad", "หากเปิดมาจากแชท LINE / Facebook / TikTok ให้แตะ <b>เปิดใน Safari</b> ก่อน (รองรับ iOS / iPadOS 16.4 ขึ้นไป)", "") +
-        card("2", "แตะปุ่ม "แชร์" (สี่เหลี่ยมมีลูกศรชี้ขึ้น)", "ตำแหน่งปุ่มแชร์ของ iPhone และ iPad ดูตามภาพด้านล่างได้เลยครับ", dualShare) +
-        card("3", "เลื่อนลงแล้วแตะ "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)", "กดปุ่ม <b>เพิ่ม (Add)</b> มุมขวาบน จะได้ไอคอน <b>KINGSTICKER</b> อยู่บนหน้าจอโฮมเหมือนแอปจริง", buildInstallStepSvg("ios_add")) +
-        card("4", "เปิดแอปจากไอคอนหน้าจอโฮม แล้วกด "เปิดแจ้งเตือน"", "กด <b>อนุญาต (Allow)</b> แค่ครั้งเดียว เวลาร้านส่งของขวัญหรือตอบแชทจะเด้งแจ้งหน้าจอล็อกทันที!", "");
+        card("2", 'แตะปุ่ม "แชร์" (สี่เหลี่ยมมีลูกศรชี้ขึ้น)', "ตำแหน่งปุ่มแชร์ของ iPhone และ iPad ดูตามภาพด้านล่างได้เลยครับ", dualShare) +
+        card("3", 'เลื่อนลงแล้วแตะ "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)', "กดปุ่ม <b>เพิ่ม (Add)</b> มุมขวาบน จะได้ไอคอน <b>KINGSTICKER</b> อยู่บนหน้าจอโฮมเหมือนแอปจริง", buildInstallStepSvg("ios_add")) +
+        card("4", 'เปิดแอปจากไอคอนหน้าจอโฮม แล้วกด "เปิดแจ้งเตือน"', "กด <b>อนุญาต (Allow)</b> แค่ครั้งเดียว เวลาร้านส่งของขวัญหรือตอบแชทจะเด้งแจ้งหน้าจอล็อกทันที!", "");
     } else {
       body.innerHTML =
         '<button id="ksAppNativeInstallBtn" type="button" onclick="window.ksTriggerAndroidInstall && window.ksTriggerAndroidInstall()" style="display:' + (deferredInstallPrompt ? 'inline-flex' : 'none') + ';width:100%;justify-content:center;align-items:center;gap:7px;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:13px;padding:11px;font-family:Prompt,sans-serif;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:4px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> แตะติดตั้งแอป KINGSTICKER ทันที (1 คลิก)</button>' +
         card("1", "เปิดเว็บร้านใน Google Chrome บน Android", "Android สามารถกดปุ่ม <b>เปิดแจ้งเตือน</b> ด้านบนได้ทันทีแม้ยังไม่ติดตั้งแอปครับ", "") +
         card("2", "แตะจุด 3 จุดมุมขวาบนของ Chrome", "เพื่อเปิดเมนูติดตั้งแอปลงหน้าจอโฮม", buildInstallStepSvg("android_menu")) +
-        card("3", "แตะ "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"", "กดยืนยัน <b>ติดตั้ง / เพิ่ม</b> จะได้ไอคอน <b>KINGSTICKER</b> เปิดเข้าไวเหมือนแอปใน Play Store", buildInstallStepSvg("android_add"));
+        card("3", 'แตะ "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"', "กดยืนยัน <b>ติดตั้ง / เพิ่ม</b> จะได้ไอคอน <b>KINGSTICKER</b> เปิดเข้าไวเหมือนแอปใน Play Store", buildInstallStepSvg("android_add"));
     }
   }
 
