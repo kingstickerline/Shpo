@@ -48,7 +48,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
 
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
   <title>สติกเกอร์ไลน์ราคาถูก เริ่ม 20฿ เหรียญแท้ 100% | KINGSTICKERLINE</title>
 
   <!-- วางแท็กยืนยัน Google Search Console (meta name="google-site-verification") ที่บรรทัดด้านล่างนี้ -->
@@ -60,7 +64,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="googlebot" content="index, follow" />
   <meta name="author" content="KINGSTICKERLINE" />
-  <meta name="theme-color" content="#0D182E" />
+  <meta name="theme-color" content="#071B45" />
 <!-- KS_THEME_BOOT_START -->
 <script id="ksThemeBoot">
 (function () {
@@ -75,7 +79,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   function syncMeta(mode) {
     try {
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute("content", mode === "dark" ? "#070D1B" : "#0D182E");
+      if (m) m.setAttribute("content", mode === "dark" ? "#04102B" : "#071B45");
     } catch (e) {}
   }
   function syncButtons(mode) {
@@ -479,94 +483,113 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style id="ks-v10-royal-theme">
     :root {
-      --bg-page: #F2F5FA;
+      /* ROYAL BLUE KING PALETTE */
+      --rbk-navy: #071B45;
+      --rbk-king: #1455A5;
+      --rbk-sky: #398BDF;
+      --rbk-gold: #D9B45B;
+      --rbk-ice: #F4F8FF;
+
+      --bg-page: #F4F8FF;
       --bg-card: #FFFFFF;
-      --bg-soft: #E9EEF6;
-      --border-main: #DCE3EF;
-      --text-main: #0F172A;
-      --text-muted: #5B677B;
-      --primary: #0F1E3D;
-      --primary-hover: #1A315E;
+      --bg-soft: #E9F1FD;
+      --border-main: #D4E2F6;
+      --text-main: #071B45;
+      --text-muted: #526787;
+      --primary: #071B45;
+      --primary-hover: #1455A5;
       --primary-text: #FFFFFF;
-      --gold: #D4AF37;
-      --gold-soft: #FEF7E0;
-      --sage-bg: #ECFDF3;
-      --sage-border: #A7EBC3;
-      --sage-text: #116435;
+      --gold: #D9B45B;
+      --gold-soft: #FDF8E8;
+      --sage-bg: #EBF5FF;
+      --sage-border: #BBD8FA;
+      --sage-text: #1455A5;
       --price-color: #DC2626;
-      --font-head: 'Prompt', system-ui, -apple-system, sans-serif;
-      --font-body: 'Sarabun', system-ui, -apple-system, sans-serif;
+      --font-head: 'Prompt', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Sarabun', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     * { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
     html, body {
       margin: 0; padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
       font-family: var(--font-body);
-      background: radial-gradient(circle at top center, #FAFBFD 0%, #F2F5FA 48%, #EBF0F7 100%);
+      background: radial-gradient(circle at top center, #FFFFFF 0%, #F4F8FF 48%, #E6F0FE 100%);
       color: var(--text-main);
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
     }
     .font-head { font-family: var(--font-head); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Elevated Modern Cards */
+    /* Elevated Royal Blue King Cards */
     .muji-card {
       background: var(--bg-card);
       border: 1px solid var(--border-main);
       border-radius: 20px;
-      box-shadow: 0 4px 18px rgba(15, 30, 61, 0.055);
+      box-shadow: 0 6px 22px rgba(7, 27, 69, 0.065);
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .muji-btn-primary {
-      background: linear-gradient(135deg, #132752 0%, #0D1B3B 100%);
-      color: var(--primary-text);
+      background: linear-gradient(135deg, #1455A5 0%, #071B45 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(217, 180, 91, 0.38);
       border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(15, 30, 61, 0.22);
+      box-shadow: 0 6px 18px rgba(7, 27, 69, 0.24);
       transition: filter 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
     }
-    .muji-btn-primary:hover { filter: brightness(1.1); box-shadow: 0 6px 18px rgba(15, 30, 61, 0.28); }
-    .muji-btn-primary:active { transform: scale(0.985); }
+    .muji-btn-primary:hover { filter: brightness(1.08); box-shadow: 0 8px 22px rgba(20, 85, 165, 0.32); }
+    .muji-btn-primary:active { transform: scale(0.98); }
     .muji-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .muji-btn-sage {
-      background: var(--sage-bg);
-      color: var(--sage-text);
-      border: 1px solid var(--sage-border);
+      background: linear-gradient(135deg, #EBF4FF 0%, #DFEEFF 100%);
+      color: #1455A5;
+      border: 1px solid #B6D4F8;
       border-radius: 14px;
-      transition: background 0.15s ease, transform 0.12s ease;
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
     }
-    .muji-btn-sage:hover { background: #DCFCE7; }
-    .muji-btn-sage:active { transform: scale(0.985); }
+    .muji-btn-sage:hover { background: #DCEBFF; border-color: #398BDF; }
+    .muji-btn-sage:active { transform: scale(0.98); }
 
     .muji-tab-on {
-      background: linear-gradient(135deg, #132752 0%, #0D1B3B 100%) !important;
+      background: linear-gradient(135deg, #1455A5 0%, #071B45 100%) !important;
       color: #FFFFFF !important;
-      border-color: #0F1E3D !important;
-      box-shadow: 0 4px 12px rgba(15, 30, 61, 0.24);
+      border-color: #D9B45B !important;
+      box-shadow: 0 4px 14px rgba(7, 27, 69, 0.25);
     }
     .muji-ico-chip {
-      width: 32px; height: 32px; border-radius: 11px;
+      width: 34px; height: 34px; border-radius: 12px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      background: #EEF2FA !important;
-      color: #132752 !important;
-      border-color: #D2DCF0 !important;
+      background: linear-gradient(135deg, #EAF3FF, #DCEBFF) !important;
+      color: #1455A5 !important;
+      border: 1px solid #C2DAF8 !important;
     }
     .muji-logo-badge {
-      background: radial-gradient(circle at 60% 35%, #192B4D 0%, #070B14 82%);
-      border: 2px solid #D4AF37;
-      box-shadow: 0 4px 14px rgba(15, 30, 61, 0.22), 0 0 0 2px rgba(212, 175, 55, 0.16);
+      background: radial-gradient(circle at 55% 30%, #1455A5 0%, #071B45 84%);
+      border: 2px solid #D9B45B;
+      box-shadow: 0 4px 14px rgba(7, 27, 69, 0.28), 0 0 0 2px rgba(217, 180, 91, 0.2);
     }
     .muji-qr-frame {
-      background: linear-gradient(180deg, #F8FAFE 0%, #FFFFFF 100%);
-      border: 1.5px solid #C7D7EE;
+      background: linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%);
+      border: 1.5px solid #BBD6F7;
       border-radius: 22px;
-      box-shadow: 0 8px 24px rgba(15, 30, 61, 0.08);
+      box-shadow: 0 10px 26px rgba(7, 27, 69, 0.1);
     }
     .muji-shopee-card {
-      background: linear-gradient(135deg, #FFF7F5 0%, #FFFFFF 58%, #FFF1EC 100%);
+      background: linear-gradient(135deg, #FFF7F5 0%, #FFFFFF 56%, #FFF1EC 100%);
       border: 1.5px solid #F9C6B8;
       border-radius: 22px;
       box-shadow: 0 6px 22px rgba(238, 77, 45, 0.08);
@@ -580,100 +603,389 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     .muji-shopee-btn:hover { filter: brightness(1.06); }
     .muji-shopee-btn:active { transform: scale(0.98); }
 
-    /* Royal Hero Banner */
+    /* Royal Blue King Hero Banner */
     .ks-v10-hero {
       position: relative;
       overflow: hidden;
       border-radius: 24px;
-      background: linear-gradient(135deg, #0B1630 0%, #152B58 55%, #0F2046 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.38);
-      box-shadow: 0 14px 34px rgba(11, 22, 48, 0.22);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #071B45 0%, #1455A5 58%, #0A2760 100%);
+      border: 1.5px solid rgba(217, 180, 91, 0.55);
+      box-shadow: 0 16px 38px rgba(7, 27, 69, 0.26);
+      color: #F4F8FF;
     }
     .ks-v10-hero::before {
       content: '';
       position: absolute;
-      top: -65px; right: -55px;
-      width: 210px; height: 210px;
+      top: -68px; right: -48px;
+      width: 230px; height: 230px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0) 70%);
+      background: radial-gradient(circle, rgba(217, 180, 91, 0.34) 0%, rgba(217, 180, 91, 0) 70%);
       pointer-events: none;
     }
     .ks-v10-hero::after {
       content: '';
       position: absolute;
-      bottom: -80px; left: -40px;
-      width: 190px; height: 190px;
+      bottom: -85px; left: -38px;
+      width: 210px; height: 210px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(6, 199, 85, 0.20) 0%, rgba(6, 199, 85, 0) 70%);
+      background: radial-gradient(circle, rgba(57, 139, 223, 0.36) 0%, rgba(57, 139, 223, 0) 70%);
       pointer-events: none;
     }
     .ks-v10-hero-cta {
-      background: linear-gradient(135deg, #06C755 0%, #15803D 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #E7C875 0%, #D9B45B 52%, #C19638 100%);
+      color: #071B45;
       border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(6, 199, 85, 0.34);
+      box-shadow: 0 6px 20px rgba(217, 180, 91, 0.36);
       transition: filter 0.15s ease, transform 0.12s ease;
     }
     .ks-v10-hero-cta:hover { filter: brightness(1.06); }
     .ks-v10-hero-cta:active { transform: scale(0.98); }
     .ks-v10-hero-sec {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(244, 248, 255, 0.13);
+      color: #F4F8FF;
+      border: 1px solid rgba(217, 180, 91, 0.42);
       border-radius: 14px;
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       transition: background 0.15s ease, transform 0.12s ease;
     }
-    .ks-v10-hero-sec:hover { background: rgba(255, 255, 255, 0.19); }
+    .ks-v10-hero-sec:hover { background: rgba(244, 248, 255, 0.22); }
     .ks-v10-hero-sec:active { transform: scale(0.98); }
 
     /* Member Stamp & Lucky Cards */
     .ks-v10-stamp-card {
-      background: linear-gradient(145deg, #102147 0%, #1C366B 100%);
-      border: 1.5px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 8px 20px rgba(16, 33, 71, 0.16);
-      color: #FFFFFF;
+      background: linear-gradient(145deg, #071B45 0%, #1455A5 100%);
+      border: 1.5px solid rgba(217, 180, 91, 0.58);
+      box-shadow: 0 10px 24px rgba(7, 27, 69, 0.2);
+      color: #F4F8FF;
     }
     .ks-v10-lucky-card {
-      background: linear-gradient(145deg, #FFF9EB 0%, #FFEED0 100%);
-      border: 1.5px solid #F2C97D;
-      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.09);
-      color: #2B1B0E;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EEF5FF 55%, #FDF8E8 100%);
+      border: 1.5px solid #D9B45B;
+      box-shadow: 0 10px 24px rgba(20, 85, 165, 0.1);
+      color: #071B45;
     }
+    .ks-v10-lucky-card [data-cms-text="luckyCardTitle"] { color: #071B45 !important; }
+    .ks-v10-lucky-card #luckySubMini { color: #1455A5 !important; }
+    .ks-v10-lucky-card #luckyCtaMini { color: #071B45 !important; }
 
-    /* Rate Rail Cards Polish */
+    /* Rate Rail Cards */
     #rateRail > button {
       background: #FFFFFF !important;
-      border: 1.5px solid #DCE3EF !important;
+      border: 1.5px solid #D4E2F6 !important;
       border-radius: 16px !important;
-      box-shadow: 0 3px 10px rgba(15, 30, 61, 0.05) !important;
+      box-shadow: 0 4px 12px rgba(7, 27, 69, 0.055) !important;
     }
     #rateRail > button:hover {
-      border-color: #93B0E8 !important;
+      border-color: #398BDF !important;
       transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(20, 85, 165, 0.12) !important;
     }
 
-    /* Checkout & Modals Palette Harmonization */
+    /* Royal Light Mode Wash over Legacy Warm Brown/Beige Classes */
+    html:not([data-ks-theme="dark"]) .text-\[\#382B22\],
+    html:not([data-ks-theme="dark"]) .text-\[\#563E2E\],
+    html:not([data-ks-theme="dark"]) .text-\[\#6B4F3B\] {
+      color: #071B45 !important;
+    }
+    html:not([data-ks-theme="dark"]) .text-\[\#7B6B5D\],
+    html:not([data-ks-theme="dark"]) .text-\[\#6B5A4C\],
+    html:not([data-ks-theme="dark"]) .text-\[\#8E7E6E\],
+    html:not([data-ks-theme="dark"]) .text-\[\#9A8B7C\] {
+      color: #526787 !important;
+    }
+    html:not([data-ks-theme="dark"]) .bg-\[\#F6F1E9\],
+    html:not([data-ks-theme="dark"]) .bg-\[\#FAF6EE\],
+    html:not([data-ks-theme="dark"]) .bg-\[\#FAF4E8\],
+    html:not([data-ks-theme="dark"]) .bg-\[\#FAF3E6\] {
+      background-color: #F4F8FF !important;
+    }
+    html:not([data-ks-theme="dark"]) .bg-\[\#EFE8DC\],
+    html:not([data-ks-theme="dark"]) .bg-\[\#EFE6D6\] {
+      background-color: #E5EFFD !important;
+    }
+    html:not([data-ks-theme="dark"]) .bg-\[\#FFFDF9\],
+    html:not([data-ks-theme="dark"]) .bg-\[\#FFFDF9\]\/95 {
+      background-color: #FFFFFF !important;
+    }
+    html:not([data-ks-theme="dark"]) .border-\[\#E3D8C6\],
+    html:not([data-ks-theme="dark"]) .border-\[\#DFD3C1\],
+    html:not([data-ks-theme="dark"]) .border-\[\#DFD3C0\],
+    html:not([data-ks-theme="dark"]) .border-\[\#DFD2BE\],
+    html:not([data-ks-theme="dark"]) .border-\[\#E6DCCB\],
+    html:not([data-ks-theme="dark"]) .border-\[\#EAE0D0\],
+    html:not([data-ks-theme="dark"]) .border-\[\#EFE8DC\],
+    html:not([data-ks-theme="dark"]) .border-\[\#D8CBB8\],
+    html:not([data-ks-theme="dark"]) .border-\[\#D6C3A5\],
+    html:not([data-ks-theme="dark"]) .border-\[\#E3D4BC\] {
+      border-color: #D4E2F6 !important;
+    }
+    html:not([data-ks-theme="dark"]) .bg-\[\#6B4F3B\] {
+      background-color: #071B45 !important;
+    }
+
+    /* Checkout & Footer Royal Blue King */
     #viewCheckout {
-      background: #F2F5FA !important;
+      background: linear-gradient(180deg, #F4F8FF 0%, #EBF3FE 100%) !important;
     }
     #viewCheckout header {
-      background: rgba(255, 255, 255, 0.94) !important;
-      border-color: #DCE3EF !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-color: #D4E2F6 !important;
+      box-shadow: 0 4px 18px rgba(7, 27, 69, 0.06);
     }
-    #viewCheckout #coStep2 > div:first-child {
-      background: linear-gradient(135deg, #0D1B3B 0%, #193266 100%) !important;
-      border: 1.5px solid rgba(212, 175, 55, 0.35);
+    #viewCheckout .ks-co-pay-banner {
+      background: linear-gradient(135deg, #071B45 0%, #1455A5 68%, #0E3473 100%) !important;
+      border: 1.5px solid rgba(217, 180, 91, 0.58) !important;
+      box-shadow: 0 12px 30px rgba(7, 27, 69, 0.22);
     }
     #viewStorefront footer {
-      background: linear-gradient(180deg, #FFFFFF 0%, #EBF0F8 100%) !important;
-      border-color: #D4DDEC !important;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EBF3FE 100%) !important;
+      border-color: #C9DCF6 !important;
     }
 
+    /* Checkout Stepper (Connected Royal Progress Bar) */
+    .ks-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      position: relative;
+    }
+    .ks-step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 8px;
+      border-radius: 13px;
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid #D4E2F6;
+      background: #F4F8FF;
+      color: #526787;
+      transition: all 0.16s ease;
+    }
+    .ks-step-pill .ks-snum {
+      width: 19px; height: 19px;
+      border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10.5px; font-weight: 800;
+      background: #DCE8FA; color: #1455A5;
+      flex-shrink: 0;
+    }
+    .ks-step-pill.active {
+      background: linear-gradient(135deg, #071B45, #1455A5);
+      color: #FFFFFF;
+      border-color: #D9B45B;
+      box-shadow: 0 4px 12px rgba(7, 27, 69, 0.22);
+    }
+    .ks-step-pill.active .ks-snum {
+      background: #D9B45B; color: #071B45;
+    }
+    .ks-step-pill.done {
+      background: #E8F4FF;
+      color: #1455A5;
+      border-color: #398BDF;
+    }
+    .ks-step-pill.done .ks-snum {
+      background: #1455A5; color: #FFFFFF;
+    }
+
+    /* Premium Input Prefix & iOS Toggle Switch in Checkout */
+    .ks-inp-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .ks-inp-ico {
+      position: absolute;
+      left: 12px;
+      color: #1455A5;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .ks-inp-field {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 13px;
+      border: 1.5px solid #C8DCF6;
+      background: #FFFFFF;
+      color: #071B45;
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ks-inp-field:focus {
+      border-color: #1455A5;
+      box-shadow: 0 0 0 3px rgba(57, 139, 223, 0.2);
+    }
+    .ks-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #F4F8FF;
+      border: 1.5px solid #D4E2F6;
+      cursor: pointer;
+    }
+    .ks-switch-track {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+    .ks-switch-track::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease;
+    }
+    .ks-switch-inp {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ks-switch-inp:checked + .ks-switch-track {
+      background: linear-gradient(135deg, #1455A5, #398BDF);
+    }
+    .ks-switch-inp:checked + .ks-switch-track::after {
+      transform: translateX(18px);
+    }
+
+    /* Desktop Floating Cart Bar (Hidden on Mobile <= 1023px because 5-Button Dock handles Cart!) */
     .muji-cart-float {
-      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
       width: calc(100% - 24px); max-width: 880px; z-index: 45; pointer-events: none;
+    }
+
+    /* === 5-BUTTON MOBILE FLOATING DOCK (Android + iOS + iPhone Safe-Area) === */
+    #ks-mob-dock {
+      display: none;
+    }
+    @media (max-width: 1023px) {
+      #floatingCartWrap {
+        display: none !important;
+      }
+      #hdrOrdersBtn {
+        display: none !important;
+      }
+      #viewStorefront main {
+        padding-bottom: calc(106px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      #ks-mob-dock {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 55;
+        padding: 6px 6px;
+        border-radius: 22px;
+        background: rgba(7, 27, 69, 0.96);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border: 1.5px solid rgba(217, 180, 91, 0.52);
+        box-shadow: 0 12px 32px rgba(7, 27, 69, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        font-family: var(--font-head);
+      }
+      body.ks-in-checkout #ks-mob-dock {
+        display: none !important;
+      }
+      .ks-md-btn {
+        position: relative;
+        border: none;
+        background: transparent;
+        color: rgba(244, 248, 255, 0.78);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 6px 2px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-family: var(--font-head);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.1;
+        min-height: 48px;
+        transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      }
+      .ks-md-btn:active {
+        transform: scale(0.94);
+      }
+      .ks-md-btn.on {
+        background: linear-gradient(135deg, rgba(20, 85, 165, 0.95), rgba(57, 139, 223, 0.85));
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(57, 139, 223, 0.35), inset 0 0 0 1px rgba(217, 180, 91, 0.55);
+      }
+      .ks-md-btn.on .ks-md-ico {
+        color: #D9B45B;
+      }
+      .ks-md-ico {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+      }
+      .ks-md-badge {
+        position: absolute;
+        top: 2px;
+        right: calc(50% - 19px);
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #D9B45B;
+        color: #071B45;
+        font-size: 9.5px;
+        font-weight: 900;
+        line-height: 17px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        display: none;
+      }
+      .ks-md-badge.show { display: inline-block; }
+      .ks-md-badge.urgent { background: #EF4444; color: #FFFFFF; }
+      .ks-md-sub {
+        font-size: 9px;
+        font-weight: 800;
+        color: #D9B45B;
+        line-height: 1;
+      }
+    }
+
+    /* Prevent iOS Safari auto-zoom on form focus */
+    @media (max-width: 768px) {
+      #viewCheckout input[type="text"],
+      #viewCheckout input[type="url"],
+      #viewCheckout input[type="search"],
+      #ks-v916-hub input[type="search"],
+      #ks-v916-orders-modal input,
+      #ks-v916-chat-inp,
+      #stampIdInput,
+      #luckyIdInput,
+      #quickLinkInput {
+        font-size: 16px !important;
+      }
     }
 
     /* PC Full-Width Desktop Responsive Enhancements (>=1024px) */
@@ -691,8 +1003,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }
       .ks916-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(15, 30, 61, 0.10) !important;
-        border-color: #93B0E8 !important;
+        box-shadow: 0 12px 26px rgba(7, 27, 69, 0.12) !important;
+        border-color: #398BDF !important;
       }
       #secTrust {
         display: grid !important;
@@ -733,7 +1045,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }
     }
     .muji-line-stage {
-      background: linear-gradient(180deg, #7494C0 0%, #86A7D3 100%);
+      background: linear-gradient(180deg, #1455A5 0%, #398BDF 100%);
       border-radius: 18px; padding: 12px; color: #FFFFFF;
     }
     details.muji-faq summary { list-style: none; cursor: pointer; }
@@ -754,15 +1066,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
     .gift-wiggle { animation: wiggleGift 0.5s ease-in-out; }
 
-    /* Mobile Responsive Polish (Phones & iPad <= 1023px — Synced with PC v10.3.0) */
-    @media (max-width: 1023px) {
-      #viewStorefront main {
-        padding-bottom: calc(165px + env(safe-area-inset-bottom)) !important;
-      }
-      .muji-cart-float {
-        bottom: calc(12px + env(safe-area-inset-bottom)) !important;
-      }
-    }
     @media (max-width: 560px) {
       #ks-v102-new-promo-bar {
         flex-direction: column !important;
@@ -783,16 +1086,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         padding: 8px 10px !important;
       }
       #viewStorefront header .ks-hdr-btn {
-        padding: 5px 8px !important;
-        font-size: 10.5px !important;
-        gap: 3px !important;
-      }
-      #viewStorefront header .ks-hdr-btn svg {
-        width: 12px !important;
-        height: 12px !important;
+        padding: 0 9px !important;
+        font-size: 11px !important;
+        gap: 4px !important;
       }
       #viewStorefront header [data-cms-text="shopName"] {
-        font-size: 12.5px !important;
+        font-size: 13px !important;
       }
       #viewStorefront header [data-cms-text="shopTagline"] {
         font-size: 9.5px !important;
@@ -804,30 +1103,29 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         max-width: none !important;
         top: 58px !important;
         height: 62vh !important;
-        max-height: calc(100vh - 82px) !important;
-      }
-      #ks-v916-chat-inp {
-        font-size: 16px !important;
+        max-height: calc(100vh - 135px) !important;
       }
     }
   </style>
   <style id="ks-v1038-theme-system">
-    /* === HEADER 3-BUTTON UNIFIED BAR (Balanced on PC & Mobile!) === */
+    /* === HEADER ROYAL BLUE KING BAR === */
     #ksMainHeader {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.94);
       -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid #D4E2F6 !important;
+      box-shadow: 0 4px 18px rgba(7, 27, 69, 0.06) !important;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     .ks-hdr-actions {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px;
+      padding: 3.5px;
       border-radius: 999px;
-      background: #F1F5FA;
-      border: 1px solid #DCE3EF;
-      box-shadow: inset 0 1px 2px rgba(15, 30, 61, 0.04);
+      background: #EDF4FF;
+      border: 1px solid #C8DCF6;
+      box-shadow: inset 0 1px 2px rgba(7, 27, 69, 0.05);
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     .ks-hdr-btn {
@@ -839,188 +1137,357 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
     }
     .ks-hdr-orders {
-      background: linear-gradient(135deg, #FFFDF2, #FEF3C7);
-      color: #78350F;
-      border: 1px solid #F59E0B;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.14);
+      background: linear-gradient(135deg, #FDF8E8, #F7E8BA);
+      color: #071B45;
+      border: 1px solid #D9B45B;
+      box-shadow: 0 2px 8px rgba(217, 180, 91, 0.22);
     }
     .ks-hdr-chat {
-      background: linear-gradient(135deg, #132752, #0B1630);
+      background: linear-gradient(135deg, #1455A5, #071B45);
       color: #FFFFFF;
-      border: 1px solid #D4AF37;
-      box-shadow: 0 2px 8px rgba(15, 30, 61, 0.22);
+      border: 1px solid #D9B45B;
+      box-shadow: 0 3px 10px rgba(7, 27, 69, 0.24);
     }
     .ks-hdr-theme {
       background: #FFFFFF;
-      color: #0F1E3D;
-      border: 1px solid #CBD5E1;
-      box-shadow: 0 2px 6px rgba(15, 30, 61, 0.06);
+      color: #071B45;
+      border: 1px solid #BBD5F7;
+      box-shadow: 0 2px 6px rgba(7, 27, 69, 0.08);
     }
     .ks-hdr-theme:hover {
-      background: #EEF2FA;
-      border-color: #93B0E8;
-    }
-    @media (max-width: 480px) {
-      .ks-hdr-actions {
-        gap: 4px;
-        padding: 2.5px;
-      }
-      #viewStorefront header .ks-hdr-btn {
-        height: 29px !important;
-        padding: 0 8.5px !important;
-        font-size: 10.5px !important;
-        gap: 3px !important;
-      }
+      background: #E8F2FF;
+      border-color: #398BDF;
     }
 
-    /* === ROYAL MIDNIGHT DARK MODE (html[data-ks-theme="dark"]) === */
+    /* === FAVORITE HEART BUTTON & ORDER TIMELINE & NOTIFICATIONS === */
+    .ks916-fav-btn {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 226, 246, 0.95);
+      background: rgba(255, 255, 255, 0.94);
+      color: #64748B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(7, 27, 69, 0.14);
+      transition: transform 0.14s ease, color 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .ks916-fav-btn:active { transform: scale(0.86); }
+    .ks916-fav-btn.on {
+      background: linear-gradient(135deg, #FFE4E6, #FECDD3);
+      color: #E11D48;
+      border-color: #FB7185;
+    }
+    .ks-tl-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 10px 0 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #F4F8FF;
+      border: 1px solid #D4E2F6;
+    }
+    .ks-tl-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+    .ks-tl-step:last-child { padding-bottom: 0; }
+    .ks-tl-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 22px;
+      bottom: 0;
+      width: 2px;
+      background: #D4E2F6;
+    }
+    .ks-tl-step.done:not(:last-child)::before {
+      background: linear-gradient(180deg, #1455A5, #398BDF);
+    }
+    .ks-tl-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .ks-tl-step.done .ks-tl-dot {
+      background: linear-gradient(135deg, #1455A5, #071B45);
+      border-color: #D9B45B;
+      color: #D9B45B;
+    }
+    .ks-tl-step.curr .ks-tl-dot {
+      background: #398BDF;
+      border-color: #071B45;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(57, 139, 223, 0.22);
+    }
+    .ks-tl-step.err .ks-tl-dot {
+      background: #DC2626;
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+    }
+    .ks-ord-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 13px;
+      background: #E9F1FD;
+      border: 1px solid #C8DCF6;
+      margin-bottom: 12px;
+    }
+    .ks-ord-tab {
+      border: none;
+      background: transparent;
+      color: #526787;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .ks-ord-tab.on {
+      background: linear-gradient(135deg, #071B45, #1455A5);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(7, 27, 69, 0.22);
+    }
+
+    /* === MULTI-RECIPIENT CHECKOUT UI === */
+    .ks-mr-card {
+      border-radius: 15px;
+      padding: 11px;
+      background: #FFFFFF;
+      border: 1.5px solid #D4E2F6;
+      box-shadow: 0 3px 10px rgba(7, 27, 69, 0.05);
+      transition: border-color 0.15s ease;
+    }
+    .ks-mr-card.err {
+      border-color: #EF4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+    }
+    .ks-mr-assign-row {
+      border-radius: 14px;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #D4E2F6;
+    }
+    .ks-mr-assign-row.unassigned {
+      border-color: #D9B45B !important;
+      background: #FDF8E8 !important;
+    }
+    .ks-mr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid #C8DCF6;
+      background: #F4F8FF;
+      color: #071B45;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ks-mr-pill.on {
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: 0 3px 10px rgba(7, 27, 69, 0.24);
+    }
+
+    /* === ROYAL BLUE KING — DARK MODE (html[data-ks-theme="dark"]) === */
     html[data-ks-theme="dark"] {
       color-scheme: dark;
-      --bg-page: #070D1B;
-      --bg-card: #101B30;
-      --bg-soft: #172540;
-      --border-main: #253655;
-      --text-main: #F1F5F9;
-      --text-muted: #94A3B8;
-      --primary: #1E3A70;
-      --primary-hover: #284C91;
-      --sage-bg: rgba(22, 163, 74, 0.16);
-      --sage-border: rgba(74, 222, 128, 0.36);
-      --sage-text: #86EFAC;
-      --price-color: #FF6B6B;
+      --bg-page: #071B45;
+      --bg-card: #0D2558;
+      --bg-soft: #13316E;
+      --border-main: #1E4487;
+      --text-main: #F4F8FF;
+      --text-muted: #9DB8E0;
+      --primary: #1455A5;
+      --primary-hover: #398BDF;
+      --sage-bg: rgba(57, 139, 223, 0.18);
+      --sage-border: rgba(57, 139, 223, 0.48);
+      --sage-text: #8BC4FF;
+      --price-color: #FF7676;
     }
     html[data-ks-theme="dark"],
     html[data-ks-theme="dark"] body {
-      background: radial-gradient(circle at top center, #11203D 0%, #091224 46%, #050A15 100%) !important;
-      color: #F1F5F9 !important;
+      background: radial-gradient(circle at top center, #11347A 0%, #071B45 48%, #04102B 100%) !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] #ksMainHeader {
-      background: rgba(9, 17, 34, 0.92) !important;
-      border-bottom-color: #243554 !important;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42) !important;
+      background: rgba(7, 27, 69, 0.94) !important;
+      border-bottom-color: rgba(217, 180, 91, 0.35) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
     }
     html[data-ks-theme="dark"] .ks-hdr-actions {
-      background: #142038 !important;
-      border-color: #293C5E !important;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+      background: #0D2558 !important;
+      border-color: #244D94 !important;
     }
     html[data-ks-theme="dark"] .ks-hdr-orders {
-      background: linear-gradient(135deg, #3A2910, #2A1D0A) !important;
-      color: #FDE68A !important;
-      border-color: rgba(245, 158, 11, 0.65) !important;
+      background: linear-gradient(135deg, #3D3115, #2A200C) !important;
+      color: #F4D88A !important;
+      border-color: rgba(217, 180, 91, 0.7) !important;
     }
-    html[data-ks-theme="dark"] .ks-hdr-orders svg {
-      color: #FCD34D !important;
-    }
+    html[data-ks-theme="dark"] .ks-hdr-orders svg { color: #D9B45B !important; }
     html[data-ks-theme="dark"] .ks-hdr-chat {
-      background: linear-gradient(135deg, #1E3A70, #12264D) !important;
-      color: #FFFFFF !important;
-      border-color: #D4AF37 !important;
+      background: linear-gradient(135deg, #1455A5, #0B2C66) !important;
+      color: #F4F8FF !important;
+      border-color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] .ks-hdr-theme {
-      background: linear-gradient(135deg, #27354F, #1A263D) !important;
-      color: #FEF08A !important;
-      border-color: rgba(250, 204, 21, 0.55) !important;
-      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.14);
+      background: linear-gradient(135deg, #163A7D, #0E285B) !important;
+      color: #F4D88A !important;
+      border-color: rgba(217, 180, 91, 0.58) !important;
     }
-    html[data-ks-theme="dark"] .ks-hdr-theme:hover {
-      background: #304161 !important;
-    }
-
-    /* Core Cards & Surfaces */
     html[data-ks-theme="dark"] .muji-card {
-      background: #101B30 !important;
-      border-color: #253655 !important;
-      color: #F1F5F9 !important;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32) !important;
+      background: #0D2558 !important;
+      border-color: #1E4487 !important;
+      color: #F4F8FF !important;
+      box-shadow: 0 8px 26px rgba(2, 10, 28, 0.42) !important;
     }
     html[data-ks-theme="dark"] .muji-btn-primary {
-      background: linear-gradient(135deg, #234585 0%, #162E5C 100%) !important;
+      background: linear-gradient(135deg, #398BDF 0%, #1455A5 100%) !important;
       color: #FFFFFF !important;
-      border: 1px solid rgba(147, 197, 253, 0.25) !important;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+      border: 1px solid rgba(217, 180, 91, 0.55) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38) !important;
     }
     html[data-ks-theme="dark"] .muji-btn-sage {
-      background: rgba(22, 163, 74, 0.16) !important;
-      color: #86EFAC !important;
-      border-color: rgba(74, 222, 128, 0.38) !important;
-    }
-    html[data-ks-theme="dark"] .muji-btn-sage:hover {
-      background: rgba(22, 163, 74, 0.26) !important;
+      background: rgba(57, 139, 223, 0.18) !important;
+      color: #9DD0FF !important;
+      border-color: rgba(57, 139, 223, 0.48) !important;
     }
     html[data-ks-theme="dark"] .muji-ico-chip {
-      background: #1A2B4C !important;
-      color: #FDE047 !important;
-      border-color: #2F4773 !important;
+      background: #143675 !important;
+      color: #D9B45B !important;
+      border-color: #2A56A6 !important;
     }
     html[data-ks-theme="dark"] .muji-tab-on {
-      background: linear-gradient(135deg, #25488A, #162E5C) !important;
-      color: #FEF08A !important;
-      border-color: rgba(212, 175, 55, 0.6) !important;
+      background: linear-gradient(135deg, #1455A5, #398BDF) !important;
+      color: #FFFFFF !important;
+      border-color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] .ks-v10-hero {
-      background: linear-gradient(135deg, #0D1B38 0%, #193163 55%, #0D1E42 100%) !important;
-      border-color: rgba(212, 175, 55, 0.5) !important;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
+      background: linear-gradient(135deg, #0A2254 0%, #1455A5 62%, #071B45 100%) !important;
+      border-color: rgba(217, 180, 91, 0.65) !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
     }
     html[data-ks-theme="dark"] .ks-v10-stamp-card {
-      background: linear-gradient(145deg, #132854 0%, #1E3B76 100%) !important;
-      border-color: rgba(212, 175, 55, 0.55) !important;
+      background: linear-gradient(145deg, #0D2963 0%, #1455A5 100%) !important;
+      border-color: rgba(217, 180, 91, 0.65) !important;
     }
     html[data-ks-theme="dark"] .ks-v10-lucky-card {
-      background: linear-gradient(145deg, #2B1F11 0%, #3E2813 100%) !important;
-      border-color: #C2862F !important;
-      color: #FEF3C7 !important;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36) !important;
+      background: linear-gradient(145deg, #152E63 0%, #24385E 65%, #3B3018 100%) !important;
+      border-color: #D9B45B !important;
+      color: #F4F8FF !important;
     }
-    html[data-ks-theme="dark"] .ks-v10-lucky-card [data-cms-text="luckyCardTitle"] {
-      color: #FEF3C7 !important;
-    }
-    html[data-ks-theme="dark"] .ks-v10-lucky-card #luckySubMini {
-      color: #FCD34D !important;
-    }
-    html[data-ks-theme="dark"] .ks-v10-lucky-card #luckyCtaMini {
-      color: #FDBA74 !important;
-    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card [data-cms-text="luckyCardTitle"] { color: #F4F8FF !important; }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card #luckySubMini { color: #F4D88A !important; }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card #luckyCtaMini { color: #7CC2FF !important; }
     html[data-ks-theme="dark"] .ks-v10-lucky-card > div:first-child > span:first-child {
       background: rgba(255, 255, 255, 0.1) !important;
-      border-color: rgba(251, 191, 36, 0.45) !important;
-      color: #FDBA74 !important;
+      border-color: rgba(217, 180, 91, 0.55) !important;
+      color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] #rateRail > button {
-      background: #101B30 !important;
-      border-color: #26395B !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+      background: #0D2558 !important;
+      border-color: #1E4487 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32) !important;
     }
-    html[data-ks-theme="dark"] #rateRail > button:hover {
-      border-color: #60A5FA !important;
-    }
+    html[data-ks-theme="dark"] #rateRail > button:hover { border-color: #398BDF !important; }
     html[data-ks-theme="dark"] .muji-shopee-card {
-      background: linear-gradient(135deg, #2B1715 0%, #171825 60%, #2E1814 100%) !important;
-      border-color: #7C3427 !important;
+      background: linear-gradient(135deg, #2C1818 0%, #142244 60%, #2E1A16 100%) !important;
+      border-color: #8A392B !important;
     }
     html[data-ks-theme="dark"] .muji-shopee-card .bg-white\/85 {
-      background: rgba(15, 23, 42, 0.55) !important;
-      border-color: #6B2E22 !important;
+      background: rgba(7, 27, 69, 0.65) !important;
+      border-color: #703226 !important;
       color: #FED7AA !important;
     }
     html[data-ks-theme="dark"] #viewCheckout {
-      background: #070D1B !important;
+      background: linear-gradient(180deg, #071B45 0%, #04102B 100%) !important;
     }
     html[data-ks-theme="dark"] #viewCheckout header {
-      background: rgba(9, 17, 34, 0.94) !important;
-      border-color: #243554 !important;
+      background: rgba(7, 27, 69, 0.96) !important;
+      border-color: rgba(217, 180, 91, 0.35) !important;
     }
     html[data-ks-theme="dark"] #viewStorefront footer {
-      background: linear-gradient(180deg, #0D172B 0%, #070D1B 100%) !important;
-      border-color: #243554 !important;
+      background: linear-gradient(180deg, #0D2558 0%, #051332 100%) !important;
+      border-color: #1E4487 !important;
     }
+    html[data-ks-theme="dark"] .ks-step-pill {
+      background: #0D2558;
+      border-color: #1E4487;
+      color: #9DB8E0;
+    }
+    html[data-ks-theme="dark"] .ks-step-pill .ks-snum {
+      background: #173775; color: #9DD0FF;
+    }
+    html[data-ks-theme="dark"] .ks-step-pill.active {
+      background: linear-gradient(135deg, #1455A5, #398BDF);
+      color: #FFFFFF;
+      border-color: #D9B45B;
+    }
+    html[data-ks-theme="dark"] .ks-step-pill.active .ks-snum {
+      background: #D9B45B; color: #071B45;
+    }
+    html[data-ks-theme="dark"] .ks-step-pill.done {
+      background: rgba(57, 139, 223, 0.2);
+      color: #9DD0FF;
+      border-color: #398BDF;
+    }
+    html[data-ks-theme="dark"] .ks-inp-ico { color: #D9B45B; }
+    html[data-ks-theme="dark"] .ks-inp-field {
+      background: #071B45 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
+    }
+    html[data-ks-theme="dark"] .ks-switch-row {
+      background: #102B63 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
+    }
+    html[data-ks-theme="dark"] .ks-tl-wrap {
+      background: #081D4A !important;
+      border-color: #21498F !important;
+    }
+    html[data-ks-theme="dark"] .ks-tl-step:not(:last-child)::before { background: #21498F; }
+    html[data-ks-theme="dark"] .ks-tl-dot { background: #0D2558; border-color: #2C59A8; color: #9DB8E0; }
+    html[data-ks-theme="dark"] .ks-ord-tabs { background: #081D4A; border-color: #21498F; }
+    html[data-ks-theme="dark"] .ks-ord-tab { color: #9DB8E0; }
+    html[data-ks-theme="dark"] .ks-ord-tab.on { background: linear-gradient(135deg, #1455A5, #398BDF); color: #FFFFFF; }
 
     /* KEEP PAYMENT QR PURE WHITE BACKGROUND FOR 100% BANKING APP SCANNING */
     html[data-ks-theme="dark"] .muji-qr-frame {
-      background: #13203A !important;
-      border-color: #36507F !important;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
+      background: #102B63 !important;
+      border-color: #398BDF !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
     }
     html[data-ks-theme="dark"] #promptpayQrImg,
     html[data-ks-theme="dark"] #shopQrImg {
@@ -1029,7 +1496,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       border-radius: 16px !important;
     }
 
-    /* Tailwind Utility Color Remaps inside Dark Mode */
+    /* Dark Mode Utility Remaps */
     html[data-ks-theme="dark"] .bg-\[\#FFFDF9\],
     html[data-ks-theme="dark"] .bg-\[\#FFFDF9\]\/95,
     html[data-ks-theme="dark"] #viewStorefront .bg-white,
@@ -1039,44 +1506,47 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     html[data-ks-theme="dark"] #luckyModal .bg-white,
     html[data-ks-theme="dark"] #cartBackdrop .bg-white,
     html[data-ks-theme="dark"] #chatModal .bg-white {
-      background-color: #16233B !important;
+      background-color: #112C64 !important;
     }
     html[data-ks-theme="dark"] .bg-\[\#F6F1E9\],
     html[data-ks-theme="dark"] .bg-\[\#FAF6EE\],
     html[data-ks-theme="dark"] .bg-\[\#FAF4E8\],
     html[data-ks-theme="dark"] .bg-\[\#FAF3E6\],
     html[data-ks-theme="dark"] .bg-\[\#EFE8DC\],
-    html[data-ks-theme="dark"] .bg-\[\#EFE6D6\] {
-      background-color: #152238 !important;
+    html[data-ks-theme="dark"] .bg-\[\#EFE6D6\],
+    html[data-ks-theme="dark"] .bg-\[\#F4F8FF\],
+    html[data-ks-theme="dark"] .bg-\[\#E9F1FD\] {
+      background-color: #0B214F !important;
     }
     html[data-ks-theme="dark"] .bg-\[\#EEF3EC\],
     html[data-ks-theme="dark"] .bg-\[\#ECFDF3\],
     html[data-ks-theme="dark"] .bg-\[\#E6F2E4\],
     html[data-ks-theme="dark"] .bg-\[\#F4F8F3\] {
-      background-color: rgba(22, 163, 74, 0.16) !important;
+      background-color: rgba(57, 139, 223, 0.16) !important;
     }
     html[data-ks-theme="dark"] .bg-\[\#FDF2F2\],
     html[data-ks-theme="dark"] .bg-\[\#FFF2EC\] {
-      background-color: rgba(220, 38, 38, 0.16) !important;
+      background-color: rgba(220, 38, 38, 0.18) !important;
     }
     html[data-ks-theme="dark"] .bg-\[\#FFF6E5\],
     html[data-ks-theme="dark"] .bg-\[\#FFF7ED\],
     html[data-ks-theme="dark"] .bg-\[\#FEF3C7\] {
-      background-color: rgba(245, 158, 11, 0.16) !important;
+      background-color: rgba(217, 180, 91, 0.18) !important;
     }
-
     html[data-ks-theme="dark"] .text-\[\#382B22\],
     html[data-ks-theme="dark"] .text-\[\#0F172A\],
     html[data-ks-theme="dark"] .text-\[\#0F1E3D\],
+    html[data-ks-theme="dark"] .text-\[\#071B45\],
     html[data-ks-theme="dark"] .text-\[\#563E2E\],
     html[data-ks-theme="dark"] .text-\[\#6B4F3B\] {
-      color: #F1F5F9 !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] .text-\[\#7B6B5D\],
     html[data-ks-theme="dark"] .text-\[\#6B5A4C\],
     html[data-ks-theme="dark"] .text-\[\#8E7E6E\],
-    html[data-ks-theme="dark"] .text-\[\#9A8B7C\] {
-      color: #94A3B8 !important;
+    html[data-ks-theme="dark"] .text-\[\#9A8B7C\],
+    html[data-ks-theme="dark"] .text-\[\#526787\] {
+      color: #9DB8E0 !important;
     }
     html[data-ks-theme="dark"] .text-\[\#3E5C3A\],
     html[data-ks-theme="dark"] .text-\[\#2F4A2C\],
@@ -1085,23 +1555,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     html[data-ks-theme="dark"] .text-\[\#166534\],
     html[data-ks-theme="dark"] .text-\[\#1D4631\],
     html[data-ks-theme="dark"] .text-\[\#1F6F4A\],
-    html[data-ks-theme="dark"] .text-\[\#6A7F66\] {
-      color: #86EFAC !important;
+    html[data-ks-theme="dark"] .text-\[\#6A7F66\],
+    html[data-ks-theme="dark"] .text-\[\#1455A5\] {
+      color: #8BC4FF !important;
     }
-    html[data-ks-theme="dark"] .text-\[\#B44B28\] {
-      color: #FF7B7B !important;
-    }
+    html[data-ks-theme="dark"] .text-\[\#B44B28\] { color: #FF7B7B !important; }
     html[data-ks-theme="dark"] .text-\[\#8A4B16\],
     html[data-ks-theme="dark"] .text-\[\#9A3412\],
-    html[data-ks-theme="dark"] .text-\[\#B45309\] {
-      color: #FCD34D !important;
-    }
+    html[data-ks-theme="dark"] .text-\[\#B45309\] { color: #F4D88A !important; }
     html[data-ks-theme="dark"] .text-\[\#9A2E14\],
     html[data-ks-theme="dark"] .text-\[\#7C3A28\],
-    html[data-ks-theme="dark"] .text-\[\#D93F21\] {
-      color: #FDBA74 !important;
-    }
-
+    html[data-ks-theme="dark"] .text-\[\#D93F21\] { color: #FDBA74 !important; }
     html[data-ks-theme="dark"] .border-\[\#E3D8C6\],
     html[data-ks-theme="dark"] .border-\[\#DFD3C1\],
     html[data-ks-theme="dark"] .border-\[\#DFD3C0\],
@@ -1113,458 +1577,320 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     html[data-ks-theme="dark"] .border-\[\#D6C3A5\],
     html[data-ks-theme="dark"] .border-\[\#E3D4BC\],
     html[data-ks-theme="dark"] .border-\[\#E8CFA0\],
-    html[data-ks-theme="dark"] .border-\[\#DCE3EF\] {
-      border-color: #273857 !important;
+    html[data-ks-theme="dark"] .border-\[\#DCE3EF\],
+    html[data-ks-theme="dark"] .border-\[\#D4E2F6\] {
+      border-color: #21498F !important;
     }
     html[data-ks-theme="dark"] .border-\[\#C5D6C0\],
     html[data-ks-theme="dark"] .border-\[\#7FA67A\] {
-      border-color: rgba(74, 222, 128, 0.38) !important;
+      border-color: rgba(57, 139, 223, 0.45) !important;
     }
-    html[data-ks-theme="dark"] .border-\[\#F5C6C6\] {
-      border-color: rgba(248, 113, 113, 0.42) !important;
-    }
+    html[data-ks-theme="dark"] .border-\[\#F5C6C6\] { border-color: rgba(248, 113, 113, 0.45) !important; }
     html[data-ks-theme="dark"] input,
     html[data-ks-theme="dark"] textarea,
     html[data-ks-theme="dark"] select {
-      background-color: #0D1629 !important;
-      color: #F1F5F9 !important;
-      border-color: #2D4166 !important;
+      background-color: #071B45 !important;
+      color: #F4F8FF !important;
+      border-color: #244F99 !important;
     }
     html[data-ks-theme="dark"] input::placeholder,
-    html[data-ks-theme="dark"] textarea::placeholder {
-      color: #64748B !important;
-    }
+    html[data-ks-theme="dark"] textarea::placeholder { color: #7C9BC9 !important; }
     html[data-ks-theme="dark"] details.muji-faq {
-      background: #142038 !important;
-      border-color: #263858 !important;
+      background: #0B214F !important;
+      border-color: #21498F !important;
     }
-    /* Keep cart/checkout product thumbnails on soft light backing so black-text stickers stay readable */
     html[data-ks-theme="dark"] #cartItemsList img,
-    html[data-ks-theme="dark"] #s1OrderItems img {
-      background: #EEF2F7 !important;
-    }
+    html[data-ks-theme="dark"] #s1OrderItems img { background: #F4F8FF !important; }
 
     /* Unified Catalog Hub (#ks-v916-hub) in Dark Mode */
     html[data-ks-theme="dark"] #ks-v916-hub {
-      background: #101B30 !important;
-      border-color: #253655 !important;
-      color: #F1F5F9 !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+      background: #0D2558 !important;
+      border-color: #1E4487 !important;
+      color: #F4F8FF !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42) !important;
     }
     html[data-ks-theme="dark"] .ks916-brand-t,
     html[data-ks-theme="dark"] .ks916-sec-title,
-    html[data-ks-theme="dark"] .ks916-name {
-      color: #F1F5F9 !important;
-    }
+    html[data-ks-theme="dark"] .ks916-name { color: #F4F8FF !important; }
     html[data-ks-theme="dark"] .ks916-brand-s,
-    html[data-ks-theme="dark"] .ks916-sec-sub {
-      color: #94A3B8 !important;
-    }
+    html[data-ks-theme="dark"] .ks916-sec-sub { color: #9DB8E0 !important; }
     html[data-ks-theme="dark"] .ks916-cat {
-      background: #15233D !important;
-      border-color: #273A5C !important;
-      color: #CBD5E1 !important;
+      background: #102C66 !important;
+      border-color: #21498F !important;
+      color: #D2E3FC !important;
     }
     html[data-ks-theme="dark"] .ks916-cat:hover {
-      background: #1B2D4E !important;
-      border-color: #4D73B5 !important;
+      background: #163980 !important;
+      border-color: #398BDF !important;
     }
     html[data-ks-theme="dark"] .ks916-cat.on {
-      background: linear-gradient(135deg, #214380, #12264D) !important;
+      background: linear-gradient(135deg, #1455A5, #398BDF) !important;
       color: #FFFFFF !important;
-      border-color: #D4AF37 !important;
+      border-color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] .ks916-search {
-      background: #0B1426 !important;
-      border-color: #2B4066 !important;
+      background: #071B45 !important;
+      border-color: #244F99 !important;
     }
     html[data-ks-theme="dark"] .ks916-search:focus-within {
-      background: #0F1B33 !important;
-      border-color: #4ADE80 !important;
+      background: #092052 !important;
+      border-color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] .ks916-search input {
       background: transparent !important;
-      color: #F8FAFC !important;
+      color: #F4F8FF !important;
       border: none !important;
     }
-    html[data-ks-theme="dark"] .ks916-clr {
-      background: #233352 !important;
-      color: #E2E8F0 !important;
-    }
+    html[data-ks-theme="dark"] .ks916-clr { background: #193E85 !important; color: #F4F8FF !important; }
     html[data-ks-theme="dark"] .ks916-chip {
-      background: #15233D !important;
-      border-color: #2A3F66 !important;
-      color: #E2E8F0 !important;
+      background: #102C66 !important;
+      border-color: #244F99 !important;
+      color: #E2EEFF !important;
     }
     html[data-ks-theme="dark"] .ks916-chip:hover {
-      background: #1E3257 !important;
-      border-color: #60A5FA !important;
+      background: #173D8A !important;
+      border-color: #398BDF !important;
       color: #FFFFFF !important;
     }
     html[data-ks-theme="dark"] .ks916-chip.on {
-      background: #2563EB !important;
-      border-color: #60A5FA !important;
+      background: #1455A5 !important;
+      border-color: #D9B45B !important;
       color: #FFFFFF !important;
     }
     html[data-ks-theme="dark"] .ks916-chip-mode {
-      background: #172540 !important;
-      border-color: #2F466E !important;
-      color: #FEF08A !important;
+      background: #13316E !important;
+      border-color: #2856A6 !important;
+      color: #F4D88A !important;
     }
     html[data-ks-theme="dark"] .ks916-modes {
-      background: #0B1426 !important;
-      border-color: #253655 !important;
+      background: #071B45 !important;
+      border-color: #1E4487 !important;
     }
-    html[data-ks-theme="dark"] .ks916-mode {
-      color: #94A3B8 !important;
-    }
-    html[data-ks-theme="dark"] .ks916-mode:hover {
-      background: rgba(255, 255, 255, 0.06) !important;
-      color: #F8FAFC !important;
-    }
+    html[data-ks-theme="dark"] .ks916-mode { color: #9DB8E0 !important; }
+    html[data-ks-theme="dark"] .ks916-mode:hover { background: rgba(57, 139, 223, 0.14) !important; color: #F4F8FF !important; }
     html[data-ks-theme="dark"] .ks916-mode.on {
-      background: #1C2E52 !important;
-      color: #FEF08A !important;
-      border-color: #365287 !important;
+      background: #1455A5 !important;
+      color: #F4D88A !important;
+      border-color: #D9B45B !important;
     }
-    html[data-ks-theme="dark"] .ks916-mode .m-cnt {
-      background: #1E2E4A !important;
-      color: #CBD5E1 !important;
-    }
-    html[data-ks-theme="dark"] .ks916-mode.on .m-cnt {
-      background: #D4AF37 !important;
-      color: #0B1630 !important;
-    }
+    html[data-ks-theme="dark"] .ks916-mode .m-cnt { background: #13316E !important; color: #D2E3FC !important; }
+    html[data-ks-theme="dark"] .ks916-mode.on .m-cnt { background: #D9B45B !important; color: #071B45 !important; }
     html[data-ks-theme="dark"] .ks916-mode-new {
-      background: linear-gradient(135deg, #3D1D14, #4E2316) !important;
-      color: #FDBA74 !important;
-      border-color: #EA580C !important;
+      background: linear-gradient(135deg, #3A2C12, #4D3814) !important;
+      color: #F4D88A !important;
+      border-color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] .ks916-all-note {
-      background: linear-gradient(135deg, #0D2B1D 0%, #102A24 55%, #2B2411 100%) !important;
-      border-color: #22C55E !important;
-      color: #DCFCE7 !important;
+      background: linear-gradient(135deg, #092052 0%, #12367A 100%) !important;
+      border-color: rgba(217, 180, 91, 0.55) !important;
+      color: #F4F8FF !important;
     }
-    html[data-ks-theme="dark"] .ks916-note-title {
-      color: #BBF7D0 !important;
-    }
-    html[data-ks-theme="dark"] .ks916-note-sub {
-      color: #86EFAC !important;
-    }
+    html[data-ks-theme="dark"] .ks916-note-title { color: #F4F8FF !important; }
+    html[data-ks-theme="dark"] .ks916-note-sub { color: #9DD0FF !important; }
     html[data-ks-theme="dark"] .ks916-all-pill {
-      background: rgba(22, 163, 74, 0.2) !important;
-      color: #86EFAC !important;
-      border-color: rgba(74, 222, 128, 0.4) !important;
+      background: rgba(57, 139, 223, 0.2) !important;
+      color: #9DD0FF !important;
+      border-color: rgba(57, 139, 223, 0.48) !important;
     }
-    html[data-ks-theme="dark"] .ks916-sec-bar {
-      border-bottom-color: #253655 !important;
-    }
+    html[data-ks-theme="dark"] .ks916-sec-bar { border-bottom-color: #1E4487 !important; }
     html[data-ks-theme="dark"] .ks916-card {
-      background: #152238 !important;
-      border-color: #263858 !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+      background: #102B63 !important;
+      border-color: #21498F !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
     }
-    html[data-ks-theme="dark"] .ks916-card:hover {
-      border-color: #60A5FA !important;
-    }
+    html[data-ks-theme="dark"] .ks916-card:hover { border-color: #398BDF !important; }
     html[data-ks-theme="dark"] .ks916-card-new {
-      background: linear-gradient(180deg, #2D1E19 0%, #152238 46%) !important;
-      border-color: #EA580C !important;
+      background: linear-gradient(180deg, #273257 0%, #102B63 46%) !important;
+      border-color: #D9B45B !important;
     }
-    /* Keep soft light matte behind transparent LINE sticker images so black ink stays visible! */
-    html[data-ks-theme="dark"] .ks916-imgbox {
-      background: linear-gradient(180deg, #EEF2F7, #E2E8F0) !important;
-    }
+    html[data-ks-theme="dark"] .ks916-imgbox { background: linear-gradient(180deg, #F4F8FF, #E6F0FE) !important; }
     html[data-ks-theme="dark"] .ks916-card .ks916-price,
     html[data-ks-theme="dark"] .ks916-card b[style*="#b92b27"],
     html[data-ks-theme="dark"] .ks916-card span[style*="#DC2626"],
-    html[data-ks-theme="dark"] .ks916-card [style*="color:#B44B28"] {
-      color: #FF7B7B !important;
-    }
+    html[data-ks-theme="dark"] .ks916-card [style*="color:#B44B28"] { color: #FF7B7B !important; }
     html[data-ks-theme="dark"] .ks916-buy {
-      background: linear-gradient(135deg, #25488A, #162E5C) !important;
-      border: 1px solid rgba(147, 197, 253, 0.28) !important;
+      background: linear-gradient(135deg, #1455A5, #398BDF) !important;
+      border: 1px solid rgba(217, 180, 91, 0.45) !important;
     }
     html[data-ks-theme="dark"] .ks916-less-btn {
-      background: #172540 !important;
-      border-color: #2F456D !important;
-      color: #CBD5E1 !important;
+      background: #102C66 !important;
+      border-color: #244F99 !important;
+      color: #D2E3FC !important;
     }
     html[data-ks-theme="dark"] .ks916-jump-btn {
-      background: rgba(22, 163, 74, 0.16) !important;
-      border-color: rgba(74, 222, 128, 0.4) !important;
-      color: #86EFAC !important;
+      background: rgba(57, 139, 223, 0.18) !important;
+      border-color: rgba(57, 139, 223, 0.48) !important;
+      color: #9DD0FF !important;
     }
     html[data-ks-theme="dark"] .ks916-smart-alert.switched {
-      background: rgba(22, 163, 74, 0.16) !important;
-      border-color: rgba(74, 222, 128, 0.45) !important;
-      color: #BBF7D0 !important;
+      background: rgba(57, 139, 223, 0.18) !important;
+      border-color: #398BDF !important;
+      color: #CFE6FF !important;
     }
     html[data-ks-theme="dark"] .ks916-smart-alert.hint {
-      background: rgba(245, 158, 11, 0.14) !important;
-      border-color: rgba(251, 191, 36, 0.45) !important;
-      color: #FDE68A !important;
+      background: rgba(217, 180, 91, 0.18) !important;
+      border-color: #D9B45B !important;
+      color: #F4D88A !important;
     }
     html[data-ks-theme="dark"] .ks916-smart-alert.warn {
-      background: rgba(220, 38, 38, 0.16) !important;
-      border-color: rgba(248, 113, 113, 0.45) !important;
+      background: rgba(220, 38, 38, 0.18) !important;
+      border-color: #F87171 !important;
       color: #FECACA !important;
     }
     html[data-ks-theme="dark"] .ks916-kw-modal {
-      background: #101B30 !important;
-      border-color: #2D4166 !important;
-      color: #F1F5F9 !important;
+      background: #0D2558 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
     }
-
-    /* New-User Promo Bar in Dark Mode */
     html[data-ks-theme="dark"] #ks-v102-new-promo-bar {
-      background: linear-gradient(135deg, #0D2B1D 0%, #2B2110 100%) !important;
-      border-color: rgba(74, 222, 128, 0.45) !important;
+      background: linear-gradient(135deg, #0D2963 0%, #2B2A1A 100%) !important;
+      border-color: rgba(217, 180, 91, 0.55) !important;
     }
-    html[data-ks-theme="dark"] #ks-v102-new-promo-bar div[style*="color:#0F172A"] {
-      color: #F1F5F9 !important;
-    }
-    html[data-ks-theme="dark"] #ks-v102-new-promo-bar div[style*="color:#166534"] {
-      color: #86EFAC !important;
-    }
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar div[style*="color:#0F172A"] { color: #F4F8FF !important; }
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar div[style*="color:#166534"] { color: #F4D88A !important; }
     html[data-ks-theme="dark"] #ks-v102-new-promo-bar b[style*="background:#fff"] {
-      background: #0F1B33 !important;
-      color: #86EFAC !important;
-      border-color: #4ADE80 !important;
+      background: #071B45 !important;
+      color: #F4D88A !important;
+      border-color: #D9B45B !important;
     }
 
-    /* Preview Modal v10.3.7 in Dark Mode */
-    html[data-ks-theme="dark"] .ks-pv-shell {
-      background: #0D1629 !important;
-      border-color: #2A3D61 !important;
-    }
+    /* Preview Modal in Dark Mode */
+    html[data-ks-theme="dark"] .ks-pv-shell { background: #071B45 !important; border-color: #244F99 !important; }
     html[data-ks-theme="dark"] .ks-pv-body,
-    html[data-ks-theme="dark"] .ks-pv-right {
-      background: #0B1324 !important;
-    }
-    html[data-ks-theme="dark"] .ks-pv-left {
-      background: #101B30 !important;
-      border-color: #243554 !important;
-    }
-    html[data-ks-theme="dark"] .ks-pv-grid-head {
-      background: #111D34 !important;
-      border-color: #243554 !important;
-      color: #CBD5E1 !important;
-    }
-    html[data-ks-theme="dark"] .ks916-pv-tile {
-      background: #EEF2F7 !important;
-      border-color: #334A73 !important;
-    }
+    html[data-ks-theme="dark"] .ks-pv-right { background: #06163B !important; }
+    html[data-ks-theme="dark"] .ks-pv-left { background: #0D2558 !important; border-color: #1E4487 !important; }
+    html[data-ks-theme="dark"] .ks-pv-grid-head { background: #0B214F !important; border-color: #1E4487 !important; color: #D2E3FC !important; }
+    html[data-ks-theme="dark"] .ks916-pv-tile { background: #F4F8FF !important; border-color: #2A56A6 !important; }
     html[data-ks-theme="dark"] .ks916-pv-tile.active {
       background: #FFFFFF !important;
-      border-color: #F4C95D !important;
-      box-shadow: 0 0 0 3px rgba(244, 201, 93, 0.28) !important;
+      border-color: #D9B45B !important;
+      box-shadow: 0 0 0 3px rgba(217, 180, 91, 0.32) !important;
     }
-    html[data-ks-theme="dark"] .ks-pv-nav button {
-      background: #172540 !important;
-      border-color: #2D4166 !important;
-      color: #F1F5F9 !important;
-    }
-    html[data-ks-theme="dark"] .ks-pv-idx-pill {
-      background: #172540 !important;
-      border-color: #2D4166 !important;
-      color: #FEF08A !important;
-    }
-    html[data-ks-theme="dark"] .ks-pv-fx-btn.anim {
-      background: #1A2D50 !important;
-      border-color: #365287 !important;
-      color: #93C5FD !important;
-    }
-    html[data-ks-theme="dark"] .ks-pv-foot {
-      background: #101B30 !important;
-      border-top-color: #253655 !important;
-    }
-    html[data-ks-theme="dark"] .ks-pv-price-big {
-      color: #FF6B6B !important;
-    }
+    html[data-ks-theme="dark"] .ks-pv-nav button { background: #13316E !important; border-color: #244F99 !important; color: #F4F8FF !important; }
+    html[data-ks-theme="dark"] .ks-pv-idx-pill { background: #13316E !important; border-color: #244F99 !important; color: #F4D88A !important; }
+    html[data-ks-theme="dark"] .ks-pv-fx-btn.anim { background: #143675 !important; border-color: #398BDF !important; color: #9DD0FF !important; }
+    html[data-ks-theme="dark"] .ks-pv-foot { background: #0D2558 !important; border-top-color: #1E4487 !important; }
+    html[data-ks-theme="dark"] .ks-pv-price-big { color: #FF7676 !important; }
     html[data-ks-theme="dark"] .ks-pv-save-chip {
-      background: rgba(22, 163, 74, 0.2) !important;
-      color: #86EFAC !important;
-      border-color: rgba(74, 222, 128, 0.4) !important;
+      background: rgba(57, 139, 223, 0.2) !important;
+      color: #9DD0FF !important;
+      border-color: rgba(57, 139, 223, 0.48) !important;
     }
     html[data-ks-theme="dark"] .ks916-theme-stage {
-      background: linear-gradient(180deg, #16233D 0%, #0F1A30 100%) !important;
-      border-color: #283C61 !important;
+      background: linear-gradient(180deg, #102B63 0%, #071B45 100%) !important;
+      border-color: #244F99 !important;
     }
     html[data-ks-theme="dark"] .ks916-theme-zoom,
     html[data-ks-theme="dark"] .ks916-theme-arrow {
-      background: #1C2E52 !important;
-      border-color: #39558A !important;
-      color: #F1F5F9 !important;
+      background: #1455A5 !important;
+      border-color: #D9B45B !important;
+      color: #F4F8FF !important;
     }
 
-    /* Chat Drawer, Orders Modal, Review Modal, Allow-ID Modal, FABs in Dark Mode */
-    html[data-ks-theme="dark"] #ks-v916-chat-drawer {
-      background: #101B30 !important;
-      border-color: #2B4066 !important;
-    }
-    html[data-ks-theme="dark"] #ks-v916-chat-list {
-      background: #0B1324 !important;
-      color: #E2E8F0 !important;
-    }
-    html[data-ks-theme="dark"] #ks-v916-chat-drawer > div:last-child {
-      background: #101B30 !important;
-      border-top-color: #243554 !important;
-    }
+    /* Modals & Drawers in Dark Mode */
+    html[data-ks-theme="dark"] #ks-v916-chat-drawer,
+    html[data-ks-theme="dark"] #ks-v105-fav-modal > div,
     html[data-ks-theme="dark"] #ks-v916-orders-modal > div,
     html[data-ks-theme="dark"] #ks-v1036-review-modal > div,
     html[data-ks-theme="dark"] #ks-v1033-allowid-modal > div {
-      background: #101B30 !important;
-      border: 1px solid #2A3D61 !important;
-      color: #F1F5F9 !important;
+      background: #0D2558 !important;
+      border: 1px solid #244F99 !important;
+      color: #F4F8FF !important;
     }
+    html[data-ks-theme="dark"] #ks-v916-chat-list { background: #071B45 !important; color: #F4F8FF !important; }
+    html[data-ks-theme="dark"] #ks-v916-chat-drawer > div:last-child { background: #0D2558 !important; border-top-color: #1E4487 !important; }
     html[data-ks-theme="dark"] #ks-v916-orders-modal b[style*="#382B22"],
     html[data-ks-theme="dark"] #ks-v1036-review-modal div[style*="#0F1E3D"],
-    html[data-ks-theme="dark"] #ks-v1036-review-modal label {
-      color: #F1F5F9 !important;
-    }
+    html[data-ks-theme="dark"] #ks-v1036-review-modal label { color: #F4F8FF !important; }
     html[data-ks-theme="dark"] #ks-v916-orders-modal #ks-v916-ord-x,
+    html[data-ks-theme="dark"] #ks-v105-fav-modal #ks-v105-fav-x,
     html[data-ks-theme="dark"] #ks-v1036-review-modal #ks-rv-close,
     html[data-ks-theme="dark"] #ks-v1033-allowid-modal #ks-v1033-allowid-x {
-      background: #1D2D4B !important;
-      color: #F1F5F9 !important;
+      background: #173775 !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] #ks-v1036-review-modal div[style*="background:#FAF6EE"] {
-      background: #16243F !important;
-      border-color: #2B4066 !important;
+      background: #102B63 !important;
+      border-color: #244F99 !important;
     }
     html[data-ks-theme="dark"] #ks-rv-tags button {
-      background: #16243F !important;
-      border-color: #2D436B !important;
-      color: #E2E8F0 !important;
+      background: #102B63 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
     }
-    html[data-ks-theme="dark"] #ks-v916-down-fab {
-      background: rgba(16, 27, 48, 0.96) !important;
-      border-color: #365287 !important;
-      color: #FEF08A !important;
-    }
-    html[data-ks-theme="dark"] #ks-v916-top-fab {
-      background: linear-gradient(135deg, #1E3E7A, #0F2347) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
-    }
-      html[data-ks-theme="dark"] #ks-v916-ord-list > div[style*="background:#fff"] {
-      background: #152238 !important;
-      border-color: #2A3F66 !important;
-      color: #F1F5F9 !important;
+    html[data-ks-theme="dark"] #ks-v916-ord-list > div[style*="background:#fff"],
+    html[data-ks-theme="dark"] #ks-v105-fav-list > div {
+      background: #102B63 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] #ks-v916-ord-list b[style*="#382B22"],
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="color:#382B22"],
-    html[data-ks-theme="dark"] #ks-v916-ord-list [style*="color:#231f1a"] {
-      color: #F1F5F9 !important;
-    }
+    html[data-ks-theme="dark"] #ks-v916-ord-list [style*="color:#071B45"],
+    html[data-ks-theme="dark"] #ks-v916-ord-list [style*="color:#231f1a"] { color: #F4F8FF !important; }
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="background:#E8F6EE"],
     html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="background:#E8F6EE"] {
-      background: rgba(22, 163, 74, 0.16) !important;
-      border-color: rgba(74, 222, 128, 0.45) !important;
+      background: rgba(22, 163, 74, 0.18) !important;
+      border-color: rgba(74, 222, 128, 0.48) !important;
     }
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="color:#145235"],
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="color:#1F4A2C"],
     html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="color:#145235"],
-    html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="color:#1F4A2C"] {
-      color: #86EFAC !important;
-    }
+    html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="color:#1F4A2C"] { color: #86EFAC !important; }
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="background:#FFFDF9"],
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="background:#fff"],
+    html[data-ks-theme="dark"] #ks-v916-ord-list [style*="background:#F4F8FF"],
     html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="background:#FFFDF9"],
-    html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="background:#fff"] {
-      background: #101B30 !important;
-      border-color: #273A5C !important;
-      color: #E2E8F0 !important;
+    html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="background:#fff"],
+    html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="background:#F4F8FF"] {
+      background: #081D4A !important;
+      border-color: #21498F !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] #ks-v916-ord-list [style*="background:#FDF2F2"],
     html[data-ks-theme="dark"] #s3LiveDeliveryBox [style*="background:#FDF2F2"] {
-      background: rgba(220, 38, 38, 0.16) !important;
-      border-color: rgba(248, 113, 113, 0.45) !important;
+      background: rgba(220, 38, 38, 0.18) !important;
+      border-color: rgba(248, 113, 113, 0.48) !important;
       color: #FECACA !important;
     }
     html[data-ks-theme="dark"] #ks-v916-chat-list div[style*="background:#fff"],
     html[data-ks-theme="dark"] #ks-v916-chat-list div[style*="background:#FFFFFF"] {
-      background: #182742 !important;
-      border-color: #2D436B !important;
-      color: #F1F5F9 !important;
+      background: #13316E !important;
+      border-color: #2654A3 !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] #ks-v916-chat-list div[style*="color:#382B22"],
-    html[data-ks-theme="dark"] #ks-v916-chat-list div[style*="color:#0F172A"] {
-      color: #F1F5F9 !important;
-    }
-  
-    /* === MULTI-RECIPIENT CHECKOUT UI (v10.4.0) === */
-    .ks-mr-card {
-      border-radius: 15px;
-      padding: 11px;
-      background: #FFFFFF;
-      border: 1.5px solid #DCE3EF;
-      box-shadow: 0 2px 8px rgba(15, 30, 61, 0.04);
-      transition: border-color 0.15s ease;
-    }
-    .ks-mr-card.err {
-      border-color: #EF4444 !important;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
-    }
-    .ks-mr-assign-row {
-      border-radius: 14px;
-      padding: 10px;
-      background: #FFFFFF;
-      border: 1.5px solid #DCE3EF;
-    }
-    .ks-mr-assign-row.unassigned {
-      border-color: #F59E0B !important;
-      background: #FFFBEB !important;
-    }
-    .ks-mr-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1.5px solid #CBD5E1;
-      background: #F8FAFC;
-      color: #334155;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .ks-mr-pill.on {
-      color: #FFFFFF !important;
-      border-color: transparent !important;
-      box-shadow: 0 3px 10px rgba(15, 30, 61, 0.22);
-    }
+    html[data-ks-theme="dark"] #ks-v916-chat-list div[style*="color:#0F172A"] { color: #F4F8FF !important; }
     html[data-ks-theme="dark"] .ks-mr-card,
     html[data-ks-theme="dark"] .ks-mr-assign-row {
-      background: #14213A !important;
-      border-color: #2A3F66 !important;
-      color: #F1F5F9 !important;
+      background: #102B63 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] .ks-mr-assign-row.unassigned {
-      background: rgba(245, 158, 11, 0.14) !important;
-      border-color: #F59E0B !important;
+      background: rgba(217, 180, 91, 0.16) !important;
+      border-color: #D9B45B !important;
     }
     html[data-ks-theme="dark"] .ks-mr-pill {
-      background: #0F1A30 !important;
-      border-color: #2D436B !important;
-      color: #CBD5E1 !important;
+      background: #071B45 !important;
+      border-color: #244F99 !important;
+      color: #D2E3FC !important;
     }
     html[data-ks-theme="dark"] #s2MultiReviewCard,
     html[data-ks-theme="dark"] #s2MultiReviewList > div {
-      background: #14213A !important;
-      border-color: #2B426B !important;
-      color: #F1F5F9 !important;
+      background: #102B63 !important;
+      border-color: #244F99 !important;
+      color: #F4F8FF !important;
     }
     html[data-ks-theme="dark"] #s2MultiConfirmWrap {
-      background: rgba(245, 158, 11, 0.16) !important;
-      border-color: #F59E0B !important;
-      color: #FEF3C7 !important;
+      background: rgba(217, 180, 91, 0.18) !important;
+      border-color: #D9B45B !important;
+      color: #F4D88A !important;
     }
     html[data-ks-theme="dark"] #cartMultiHint {
-      background: rgba(245, 158, 11, 0.14) !important;
-      border-color: rgba(245, 158, 11, 0.45) !important;
-      color: #FDE68A !important;
+      background: rgba(57, 139, 223, 0.16) !important;
+      border-color: rgba(57, 139, 223, 0.48) !important;
+      color: #9DD0FF !important;
     }
   </style>
 
@@ -2166,7 +2492,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
               </div>
             </div>
             <button type="button" onclick="window.openReviewModal && window.openReviewModal()" class="muji-btn-primary font-head font-bold text-[11.5px] px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 cursor-pointer shrink-0">
-              <span>✍️ เขียนรีวิวร้าน</span>
+              <svg class="w-3.5 h-3.5 text-[#D9B45B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>เขียนรีวิวร้าน</span>
             </button>
           </div>
           <div id="reviewsRail" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -2234,293 +2560,410 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     </button>
   </div>
 
+  <!-- แถบเมนูด้านล่าง 5 ปุ่มสำหรับมือถือ (รองรับ iOS / Android / Safe Area) -->
+  <nav id="ks-mob-dock" aria-label="เมนูหลักมือถือ">
+    <button type="button" class="ks-md-btn on" data-md="home" onclick="window.ksMobDockNav && window.ksMobDockNav('home')">
+      <span class="ks-md-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      <span>หน้าแรก</span>
+    </button>
+    <button type="button" class="ks-md-btn" data-md="search" onclick="window.ksMobDockNav && window.ksMobDockNav('search')">
+      <span class="ks-md-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <span>ค้นหา</span>
+    </button>
+    <button type="button" class="ks-md-btn" data-md="fav" onclick="window.ksMobDockNav && window.ksMobDockNav('fav')">
+      <span class="ks-md-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+      <span class="ks-md-badge" id="ksMdFavBadge">0</span>
+      <span>ถูกใจ</span>
+    </button>
+    <button type="button" class="ks-md-btn" data-md="orders" onclick="window.ksMobDockNav && window.ksMobDockNav('orders')">
+      <span class="ks-md-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+      <span class="ks-md-badge" id="ksMdOrdBadge">!</span>
+      <span>ออเดอร์</span>
+    </button>
+    <button type="button" class="ks-md-btn" data-md="cart" onclick="window.ksMobDockNav && window.ksMobDockNav('cart')">
+      <span class="ks-md-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <span class="ks-md-badge" id="ksMdCartBadge">0</span>
+      <span id="ksMdCartLbl">ตะกร้า</span>
+    </button>
+  </nav>
+
   <!-- =========================================================================
        มุมมอง B: หน้าชำระเงินเต็มรูปแบบ (3 ขั้นตอน + แจกแจงยอดโอนละเอียดตรงเป๊ะ)
        ========================================================================= -->
-  <div id="viewCheckout" class="hidden w-full max-w-4xl mx-auto min-h-screen flex flex-col bg-[#F6F1E9] anim-sheet">
-    <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur border-b border-[#E3D8C6] px-3.5 py-3 space-y-2.5">
+  <div id="viewCheckout" class="hidden w-full max-w-4xl mx-auto min-h-screen flex flex-col bg-[#F4F8FF] anim-sheet">
+    <header class="sticky top-0 z-30 border-b border-[#D4E2F6] px-3.5 py-3 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="backFromCheckout()" class="font-head font-bold text-[12px] px-3 py-1.5 rounded-xl bg-[#EFE8DC] text-[#382B22] cursor-pointer">← กลับ</button>
-        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]" id="coHeaderTitle">ระบุผู้รับของขวัญ</div>
-        <button type="button" onclick="openCartModal()" class="font-head font-bold text-[11px] px-2.5 py-1.5 rounded-xl bg-[#EEF3EC] text-[#3E5C3A] inline-flex items-center gap-1 cursor-pointer">
+        <button type="button" onclick="backFromCheckout()" class="font-head font-bold text-[12px] px-3 py-1.5 rounded-xl bg-[#E9F1FD] text-[#071B45] border border-[#C8DCF6] inline-flex items-center gap-1 cursor-pointer active:scale-95 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>กลับ</span>
+        </button>
+        <div class="font-head font-extrabold text-[14.5px] text-[#071B45] inline-flex items-center gap-1.5" id="coHeaderTitle">ระบุผู้รับของขวัญ</div>
+        <button type="button" onclick="openCartModal()" class="font-head font-bold text-[11.5px] px-2.5 py-1.5 rounded-xl bg-[#EBF5FF] text-[#1455A5] border border-[#BBD8FA] inline-flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
           <span><span id="coTopCnt">0</span> ชิ้น</span>
         </button>
       </div>
-      <div class="grid grid-cols-3 gap-1.5 text-[11px] font-head font-bold">
-        <button type="button" onclick="goCheckoutStep(1)" id="stepInd1" class="py-1.5 px-2 rounded-xl text-center bg-[#6B4F3B] text-[#FFFDF9] cursor-pointer">1. ระบุผู้รับ</button>
-        <button type="button" onclick="goCheckoutStep(2)" id="stepInd2" class="py-1.5 px-2 rounded-xl text-center bg-[#EFE8DC] text-[#7B6B5D] cursor-pointer">2. โอน &amp; แนบสลิป</button>
-        <button type="button" id="stepInd3" class="py-1.5 px-2 rounded-xl text-center bg-[#EFE8DC] text-[#7B6B5D]">3. สำเร็จ</button>
+      <div class="ks-stepper">
+        <button type="button" onclick="goCheckoutStep(1)" id="stepInd1" class="ks-step-pill active cursor-pointer">
+          <span class="ks-snum">1</span><span>ระบุผู้รับ</span>
+        </button>
+        <button type="button" onclick="goCheckoutStep(2)" id="stepInd2" class="ks-step-pill cursor-pointer">
+          <span class="ks-snum">2</span><span>โอน &amp; สลิป</span>
+        </button>
+        <button type="button" id="stepInd3" class="ks-step-pill">
+          <span class="ks-snum">3</span><span>สำเร็จ</span>
+        </button>
       </div>
     </header>
 
-    <div class="p-3.5 pb-10 space-y-3.5 flex-1">
-      <!-- STEP 1: รายการ + โค้ดส่วนลด + ข้อมูลผู้รับ -->
+    <div class="p-3.5 pb-12 space-y-3.5 flex-1">
+      <!-- STEP 1: ข้อมูลผู้รับ + สรุปรายการแบบพับได้ + โค้ดส่วนลด -->
       <div id="coStep1" class="space-y-3.5">
         <div class="muji-card p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-head font-extrabold text-[13.5px] text-[#382B22]">รายการสั่งซื้อ (<span id="s1ItemCnt">0</span> ชุด)</div>
-            <button type="button" onclick="toggleOrderListCollapse()" id="s1ToggleListBtn" class="font-head font-bold text-[11px] text-[#6B4F3B] underline cursor-pointer">ซ่อนรายการ</button>
-          </div>
-          <div id="s1OrderItems" class="space-y-2"></div>
-
-          <div id="coPromoSectionWrap" class="pt-2 border-t border-[#EFE8DC] space-y-2">
-            <div class="flex gap-1.5">
-              <input id="coPromoInput" type="text" placeholder="กรอกโค้ดส่วนลดที่ได้รับ..." class="flex-1 rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 text-[12px] font-head uppercase text-[#382B22] outline-none" />
-              <button type="button" onclick="applyTypedPromo()" class="muji-btn-sage font-head font-bold text-[12px] px-3.5 cursor-pointer">ใช้โค้ด</button>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="muji-ico-chip">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="font-head font-extrabold text-[13.5px] text-[#071B45] leading-tight">รายการสั่งซื้อ (<span id="s1ItemCnt">0</span> ชุด)</div>
+                <div class="text-[11px] text-[#526787]">แตะดูรายการหรือใส่โค้ดส่วนลดด้านล่าง</div>
+              </div>
             </div>
-            <div id="coPromoAppliedBar" class="hidden flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-[11.5px] bg-[#EEF3EC] border border-[#C5D6C0] text-[#3E5C3A]">
+            <button type="button" onclick="toggleOrderListCollapse()" id="s1ToggleListBtn" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-full bg-[#E9F1FD] text-[#1455A5] border border-[#C8DCF6] cursor-pointer shrink-0">ดูรายการ ▾</button>
+          </div>
+          <div id="s1OrderItems" class="hidden space-y-2 pt-1 border-t border-[#E4EEFC]"></div>
+
+          <div id="coPromoSectionWrap" class="pt-2 border-t border-[#E4EEFC] space-y-2">
+            <div class="flex gap-1.5">
+              <div class="ks-inp-wrap flex-1">
+                <span class="ks-inp-ico">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+                </span>
+                <input id="coPromoInput" type="text" placeholder="กรอกโค้ดส่วนลด (ถ้ามี)..." class="ks-inp-field uppercase" style="padding-top:9px;padding-bottom:9px;font-size:12.5px" />
+              </div>
+              <button type="button" onclick="applyTypedPromo()" class="muji-btn-sage font-head font-bold text-[12px] px-4 shrink-0 cursor-pointer">ใช้โค้ด</button>
+            </div>
+            <div id="coPromoAppliedBar" class="hidden flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-[11.5px] bg-[#EBF5FF] border border-[#BBD8FA] text-[#1455A5]">
               <span id="coPromoAppliedTxt" class="font-head font-bold"></span>
               <button type="button" onclick="clearCartPromo()" class="font-head font-bold underline cursor-pointer">ยกเลิก</button>
             </div>
           </div>
 
-          <!-- กล่องสรุปบิลละเอียด Step 1 -->
-          <div id="s1BreakdownBox" class="rounded-xl p-3 bg-[#FAF6EE] border border-[#E6DCCB] text-[12px] space-y-1"></div>
+          <div id="s1BreakdownBox" class="rounded-xl p-3 bg-[#F4F8FF] border border-[#D4E2F6] text-[12px] space-y-1"></div>
         </div>
 
-        <div class="muji-card p-3.5 space-y-3">
+        <div class="muji-card p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-head font-extrabold text-[13.5px] text-[#382B22]">ข้อมูลผู้รับของขวัญ</div>
-            <button type="button" onclick="document.getElementById('coGuideBox').classList.toggle('hidden')" class="font-head font-bold text-[11px] text-[#6B4F3B] underline cursor-pointer">วิธีหา ID / QR</button>
+            <div class="flex items-center gap-2">
+              <span class="muji-ico-chip">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              </span>
+              <div>
+                <div class="font-head font-extrabold text-[14px] text-[#071B45] leading-tight">ข้อมูลผู้รับของขวัญ</div>
+                <div class="text-[10.5px] text-[#526787]">ส่งตรงเข้าบัญชี LINE ไม่ต้องแอดเพื่อน</div>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('coGuideBox').classList.toggle('hidden')" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-full bg-[#F4F8FF] text-[#1455A5] border border-[#C8DCF6] inline-flex items-center gap-1 cursor-pointer shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>วิธีหา ID</span>
+            </button>
           </div>
 
-          <div id="coGuideBox" class="hidden rounded-xl p-3 text-[11px] space-y-1 bg-[#FAF4E8] border border-[#E3D4BC] text-[#563E2E]">
-            <div class="font-head font-extrabold">วิธีดูไอดีไลน์ (ไม่เกิน 5 วินาที):</div>
+          <div id="coGuideBox" class="hidden rounded-xl p-3 text-[11.5px] space-y-1 bg-[#F4F8FF] border border-[#C8DCF6] text-[#071B45]">
+            <div class="font-head font-extrabold text-[#1455A5]">วิธีดูไอดีไลน์ (ไม่เกิน 5 วินาที):</div>
             <div>1. เปิดแอป LINE → กดเฟือง <b>ตั้งค่า</b> → <b>โปรไฟล์</b> → ดูช่อง <b>ID</b></div>
-            <div>2. เปิดสวิตช์ <b>อนุญาตให้เพิ่มเพื่อนด้วย ID</b> ให้เรียบร้อย</div>
+            <div>2. เปิดสวิตช์ <b>อนุญาตให้เพิ่มเพื่อนด้วย ID</b> ให้เป็นสีเขียว</div>
             <div>3. หากจำไม่ได้หรือปิดค้นหา ID ไว้ กดสลับไปแท็บ <b>รูป QR</b> แนบรูปได้เลยครับ</div>
           </div>
 
-          <div id="coGiftModeBar" class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#EFE8DC] border border-[#E3D8C6]">
-            <button type="button" id="coSelfBtn" onclick="setGiftMode('self')" class="font-head font-bold text-[11.5px] sm:text-[12px] py-2 px-1 rounded-lg bg-[#FFFDF9] text-[#382B22] shadow-sm cursor-pointer whitespace-nowrap">👤 ซื้อให้ตัวเอง</button>
-            <button type="button" id="coFriendBtn" onclick="setGiftMode('friend')" class="font-head font-bold text-[11.5px] sm:text-[12px] py-2 px-1 rounded-lg text-[#7B6B5D] cursor-pointer whitespace-nowrap">🎁 ส่งให้เพื่อน</button>
-            <button type="button" id="coMultiBtn" onclick="setGiftMode('multi')" class="hidden font-head font-bold text-[11.5px] sm:text-[12px] py-2 px-1 rounded-lg text-[#7B6B5D] cursor-pointer whitespace-nowrap">👥 ส่งหลายคน</button>
+          <div id="coGiftModeBar" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#E9F1FD] border border-[#C8DCF6]">
+            <button type="button" id="coSelfBtn" onclick="setGiftMode('self')" class="font-head font-bold text-[11.5px] sm:text-[12px] py-2.5 px-1.5 rounded-xl bg-white text-[#071B45] shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>ซื้อให้ตัวเอง</span>
+            </button>
+            <button type="button" id="coFriendBtn" onclick="setGiftMode('friend')" class="font-head font-bold text-[11.5px] sm:text-[12px] py-2.5 px-1.5 rounded-xl text-[#526787] inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <span>ส่งให้เพื่อน</span>
+            </button>
+            <button type="button" id="coMultiBtn" onclick="setGiftMode('multi')" class="hidden font-head font-bold text-[11.5px] sm:text-[12px] py-2.5 px-1.5 rounded-xl text-[#526787] inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>ส่งหลายคน</span>
+            </button>
           </div>
-          <div id="coMultiUnlockHint" class="hidden text-[10.5px] text-[#7B6B5D] px-1">💡 ต้องการส่งให้หลายคนในบิลเดียว? กลับไปหยิบสินค้าเพิ่มให้ครบ 2 ชิ้นขึ้นไป จะเลือกโหมด <b>👥 ส่งหลายคน</b> ได้ครับ</div>
+          <div id="coMultiUnlockHint" class="hidden text-[11px] text-[#526787] px-1">ต้องการส่งให้หลายคนในบิลเดียว? หยิบสินค้าเพิ่มให้ครบ 2 ชิ้นขึ้นไป จะเลือกโหมด <b class="text-[#1455A5]">ส่งหลายคน</b> ได้ทันทีครับ</div>
 
-          <div id="coFriendBanner" class="hidden rounded-xl p-2.5 bg-[#FFF6E5] border border-[#E8CFA0] text-[11.5px] text-[#563E2E] space-y-1">
-            <div class="font-head font-extrabold text-[#8A4B16]">🎁 โหมดซื้อส่งให้เพื่อน — กรอกแยก 2 ช่องกันส่งผิดคน</div>
-            <div>• <b>ช่อง ① ด้านบน:</b> ใส่ ID / QR <b>ของเพื่อน</b> (แอดมินจะส่งของขวัญให้คนนี้)</div>
-            <div>• <b>ช่อง ② ด้านล่าง:</b> ใส่ ID <b>ของคุณเอง</b> (ใช้เก็บแต้มสะสม ไม่ส่งของให้ไอดีนี้)</div>
+          <div id="coFriendBanner" class="hidden rounded-xl p-3 bg-[#FDF8E8] border border-[#D9B45B] text-[11.5px] text-[#071B45] space-y-1">
+            <div class="font-head font-extrabold text-[#071B45]">โหมดซื้อส่งให้เพื่อน — กรอกแยก 2 ช่องกันส่งผิดคน</div>
+            <div>• <b>ช่องที่ 1 ด้านบน:</b> ใส่ ID / QR <b>ของเพื่อน</b> (แอดมินจะส่งของขวัญให้คนนี้)</div>
+            <div>• <b>ช่องที่ 2 ด้านล่าง:</b> ใส่ ID <b>ของคุณเอง</b> (ใช้เก็บแต้มสะสม ไม่ส่งของให้ไอดีนี้)</div>
           </div>
 
           <div id="coRecipientBox" class="space-y-2.5 transition-all">
             <div id="coRecipientHeading" class="hidden items-center justify-between gap-2">
-              <span class="font-head font-extrabold text-[12px] text-[#3E5C3A]">① ข้อมูลเพื่อนผู้รับของขวัญ (ส่งให้คนนี้)</span>
-              <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#E6F2E4] text-[#2F5B2B] border border-[#C5D6C0]">จำเป็น</span>
+              <span class="font-head font-extrabold text-[12px] text-[#1455A5]">1. ข้อมูลเพื่อนผู้รับของขวัญ (ส่งให้คนนี้)</span>
+              <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EBF5FF] text-[#1455A5] border border-[#BBD8FA]">จำเป็น</span>
             </div>
 
             <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" id="coTabId" onclick="setIdMethod('id')" class="muji-tab-on font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] cursor-pointer">พิมพ์ ID</button>
-              <button type="button" id="coTabQr" onclick="setIdMethod('qr')" class="font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] cursor-pointer">รูป QR</button>
-              <button type="button" id="coTabLink" onclick="setIdMethod('link')" class="font-head font-bold text-[11.5px] py-2 rounded-xl border border-[#E3D8C6] bg-[#FFFDF9] text-[#382B22] cursor-pointer">ลิงก์ไลน์</button>
+              <button type="button" id="coTabId" onclick="setIdMethod('id')" class="muji-tab-on font-head font-bold text-[11.5px] py-2.5 rounded-xl border border-[#D4E2F6] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2M15 12h2M7 16h10"/></svg>
+                <span>พิมพ์ ID</span>
+              </button>
+              <button type="button" id="coTabQr" onclick="setIdMethod('qr')" class="font-head font-bold text-[11.5px] py-2.5 rounded-xl border border-[#D4E2F6] bg-white text-[#071B45] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+                <span>รูป QR</span>
+              </button>
+              <button type="button" id="coTabLink" onclick="setIdMethod('link')" class="font-head font-bold text-[11.5px] py-2.5 rounded-xl border border-[#D4E2F6] bg-white text-[#071B45] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>ลิงก์ไลน์</span>
+              </button>
             </div>
 
-            <div id="coPaneId" class="space-y-2">
+            <div id="coPaneId" class="space-y-2.5">
               <div id="coRecentIds" class="flex items-center gap-1.5 flex-wrap"></div>
-              <input id="coLineId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ภาษาอังกฤษ เช่น somchai.99" oninput="validateLineIdInput(this.value);checkSameFriendId();" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3.5 py-2.5 text-[13px] font-head font-semibold text-[#382B22] outline-none focus:border-[#6B4F3B]" />
-              <div id="coIdFeedback" class="text-[11px] text-[#7B6B5D] px-1">ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ</div>
-              <label class="flex items-start gap-2 rounded-xl p-2.5 bg-[#F6F1E9] border border-[#E3D8C6] text-[11px] text-[#382B22] cursor-pointer">
-                <input id="coAllowIdCheck" type="checkbox" checked class="mt-0.5 accent-[#6B4F3B]" />
-                <span id="coAllowIdText">เปิด <b>"อนุญาตให้เพิ่มเพื่อนด้วย ID"</b> ในแอป LINE แล้ว</span>
+              <div class="ks-inp-wrap">
+                <span class="ks-inp-ico">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+                </span>
+                <input id="coLineId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ภาษาอังกฤษ เช่น somchai.99" oninput="validateLineIdInput(this.value);checkSameFriendId();" class="ks-inp-field" />
+              </div>
+              <div id="coIdFeedback" class="text-[11px] text-[#526787] px-1">ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ</div>
+              <label class="ks-switch-row">
+                <span id="coAllowIdText" class="text-[11.5px] font-head font-semibold text-[#071B45] leading-snug">เปิด <b>"อนุญาตให้เพิ่มเพื่อนด้วย ID"</b> ในแอป LINE แล้ว</span>
+                <span class="relative inline-flex items-center">
+                  <input id="coAllowIdCheck" type="checkbox" checked class="ks-switch-inp" />
+                  <span class="ks-switch-track"></span>
+                </span>
               </label>
             </div>
 
             <div id="coPaneQr" class="hidden">
-              <label class="block rounded-2xl border-2 border-dashed border-[#C5D6C0] bg-[#EEF3EC] p-4 text-center cursor-pointer">
+              <label class="block rounded-2xl border-2 border-dashed border-[#398BDF] bg-[#F4F8FF] p-5 text-center cursor-pointer hover:bg-[#E9F1FD] transition">
                 <input id="coRecQrInput" type="file" accept="image/*" class="hidden" onchange="onRecipientQrPick(this)" />
-                <div id="coQrPreview" class="space-y-1">
-                  <div id="coQrLabelTitle" class="font-head font-bold text-[12.5px] text-[#3E5C3A]">แตะเพื่อเลือกรูป QR โค้ดไลน์ผู้รับ</div>
-                  <div class="text-[10.5px] text-[#6A7F66]">แอดมินหาเจอ 100% แม้ปิดค้นหา ID ไว้</div>
+                <div id="coQrPreview" class="space-y-1.5">
+                  <div class="w-11 h-11 rounded-2xl bg-white border border-[#C8DCF6] text-[#1455A5] flex items-center justify-center mx-auto shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+                  </div>
+                  <div id="coQrLabelTitle" class="font-head font-bold text-[12.5px] text-[#071B45]">แตะเพื่อเลือกรูป QR โค้ดไลน์ผู้รับ</div>
+                  <div class="text-[11px] text-[#526787]">แอดมินหาเจอ 100% แม้ปิดค้นหา ID ไว้</div>
                 </div>
               </label>
             </div>
 
             <div id="coPaneLink" class="hidden space-y-2">
-              <input id="coLineLink" type="url" placeholder="วางลิงก์ https://line.me/ti/p/xxxxx" oninput="validateLineLinkInput(this.value)" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3.5 py-2.5 text-[12.5px] text-[#382B22] outline-none focus:border-[#6B4F3B]" />
-              <div id="coLinkFeedback" class="text-[11px] text-[#7B6B5D] px-1">เข้า LINE → เพิ่มเพื่อน → QR โค้ดของฉัน → คัดลอกลิงก์มาวางที่นี่</div>
+              <div class="ks-inp-wrap">
+                <span class="ks-inp-ico">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </span>
+                <input id="coLineLink" type="url" placeholder="วางลิงก์ https://line.me/ti/p/xxxxx" oninput="validateLineLinkInput(this.value)" class="ks-inp-field" />
+              </div>
+              <div id="coLinkFeedback" class="text-[11px] text-[#526787] px-1">เข้า LINE → เพิ่มเพื่อน → QR โค้ดของฉัน → คัดลอกลิงก์มาวางที่นี่</div>
             </div>
           </div>
 
           <div id="coMultiWrap" class="hidden space-y-3">
-            <div class="rounded-xl p-2.5 bg-[#EEF3EC] border border-[#C5D6C0] text-[11.5px] text-[#2F4A2C] space-y-1">
-              <div class="font-head font-extrabold text-[#145235]">👥 โหมดส่งหลายคนในบิลเดียว (โอนสลิปเดียว • ไม่ต้องแยกสั่ง)</div>
+            <div class="rounded-xl p-3 bg-[#EBF5FF] border border-[#BBD8FA] text-[11.5px] text-[#071B45] space-y-1">
+              <div class="font-head font-extrabold text-[#1455A5]">โหมดส่งหลายคนในบิลเดียว (โอนสลิปเดียว • ไม่ต้องแยกสั่ง)</div>
               <div>1. เพิ่มรายชื่อผู้รับด้านล่าง (สูงสุด 6 คน • แยกพิมพ์ ID / แนบ QR / วางลิงก์ ได้อิสระ)</div>
               <div>2. แตะจับคู่สินค้าแต่ละชิ้นให้ตรงกับผู้รับ แล้วใส่ ID คนสั่งด้านล่างเพื่อเก็บแต้มสะสมทั้งบิล</div>
             </div>
 
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-head font-extrabold text-[12.5px] text-[#382B22]">① รายชื่อผู้รับของบิลนี้ (<span id="coMultiRecCount">2</span>/6 คน)</span>
-                <button type="button" id="coMultiAddBtn" onclick="addMultiRecipient()" class="muji-btn-sage font-head font-bold text-[11px] px-2.5 py-1 rounded-full cursor-pointer">+ เพิ่มผู้รับ</button>
+                <span class="font-head font-extrabold text-[12.5px] text-[#071B45]">1. รายชื่อผู้รับของบิลนี้ (<span id="coMultiRecCount">2</span>/6 คน)</span>
+                <button type="button" id="coMultiAddBtn" onclick="addMultiRecipient()" class="muji-btn-sage font-head font-bold text-[11px] px-3 py-1 rounded-full cursor-pointer">+ เพิ่มผู้รับ</button>
               </div>
               <div id="coMultiRecList" class="space-y-2.5"></div>
             </div>
 
-            <div class="space-y-2 pt-2 border-t border-[#E3D8C6]">
+            <div class="space-y-2 pt-2 border-t border-[#D4E2F6]">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-head font-extrabold text-[12.5px] text-[#382B22]">② จับคู่สินค้าให้ผู้รับแต่ละคน</span>
+                <span class="font-head font-extrabold text-[12.5px] text-[#071B45]">2. จับคู่สินค้าให้ผู้รับแต่ละคน</span>
                 <div class="flex items-center gap-1.5">
-                  <span id="coMultiAssignBadge" class="text-[10.5px] font-head font-bold px-2 py-0.5 rounded-full bg-[#FFF6E5] text-[#8A4B16] border border-[#E8CFA0]">จับคู่แล้ว 0/0</span>
-                  <button type="button" onclick="autoAssignMultiItems()" class="font-head font-bold text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#EFE8DC] text-[#382B22] border border-[#D8CBB8] cursor-pointer">⚡ แบ่งทีละคน</button>
+                  <span id="coMultiAssignBadge" class="text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FDF8E8] text-[#071B45] border border-[#D9B45B]">จับคู่แล้ว 0/0</span>
+                  <button type="button" onclick="autoAssignMultiItems()" class="font-head font-bold text-[10.5px] px-2.5 py-0.5 rounded-full bg-[#E9F1FD] text-[#1455A5] border border-[#C8DCF6] cursor-pointer">แบ่งทีละคนอัตโนมัติ</button>
                 </div>
               </div>
               <div id="coMultiAssignList" class="space-y-2"></div>
             </div>
           </div>
 
-          <div id="coBuyerWrap" class="hidden rounded-xl p-3 bg-[#FAF4E8] border border-[#E3D4BC] space-y-2">
+          <div id="coBuyerWrap" class="hidden rounded-xl p-3 bg-[#F4F8FF] border border-[#C8DCF6] space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="font-head font-extrabold text-[12px] text-[#563E2E]">② LINE ID ของคุณ (คนสั่งซื้อ — เก็บแต้มสะสม)</div>
-              <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-white text-[#7B6B5D] border border-[#E3D4BC]">เว้นว่างได้</span>
+              <div class="font-head font-extrabold text-[12px] text-[#071B45]">LINE ID ของคุณ (คนสั่งซื้อ — เก็บแต้มสะสม)</div>
+              <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-white text-[#526787] border border-[#D4E2F6]">เว้นว่างได้</span>
             </div>
-            <div class="text-[10.5px] text-[#7B6B5D] leading-snug">ใส่เพื่อสะสมแต้มเข้าบัตรของคุณและใช้โค้ดส่วนลด (ระบบจะไม่ส่งของขวัญให้ไอดีนี้)</div>
+            <div class="text-[10.5px] text-[#526787] leading-snug">ใส่เพื่อสะสมแต้มเข้าบัตรของคุณและใช้โค้ดส่วนลด (ระบบจะไม่ส่งของขวัญให้ไอดีนี้)</div>
             <div id="coBuyerRecentIds" class="flex items-center gap-1.5 flex-wrap"></div>
-            <input id="coBuyerId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ของคุณเอง (ไม่ใช่ ID เพื่อน)" oninput="checkSameFriendId()" class="w-full rounded-xl border border-[#DFD3C1] bg-white px-3 py-2 text-[12.5px] font-head font-semibold text-[#382B22] outline-none focus:border-[#6B4F3B]" />
+            <div class="ks-inp-wrap">
+              <span class="ks-inp-ico">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input id="coBuyerId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ของคุณเอง (ไม่ใช่ ID เพื่อน)" oninput="checkSameFriendId()" class="ks-inp-field" style="padding-top:9px;padding-bottom:9px;font-size:12.5px" />
+            </div>
             <div id="coSameIdWarn" class="hidden text-[11px] font-head font-bold text-[#9A3412] bg-[#FFF7ED] border border-[#FDBA74] rounded-xl px-2.5 py-1.5">
-              ⚠️ ไอดีเพื่อนกับไอดีคนสั่งซื้อเหมือนกันเลยครับ — ถ้าซื้อให้ตัวเองกดสลับเป็น <b>"👤 ซื้อให้ตัวเอง"</b> ด้านบนได้เลย
+              ไอดีเพื่อนกับไอดีคนสั่งซื้อเหมือนกันเลยครับ — ถ้าซื้อให้ตัวเองกดสลับเป็น <b>"ซื้อให้ตัวเอง"</b> ด้านบนได้เลย
             </div>
           </div>
         </div>
 
         <div class="muji-card p-3.5 space-y-2.5">
           <div class="flex items-center justify-between text-[12.5px]">
-            <span class="text-[#7B6B5D]">ยอดที่ต้องโอนสุทธิ</span>
-            <span id="s1NetTotal" class="font-head font-black text-[20px] text-[#B44B28]">0.00 บาท</span>
+            <span class="text-[#526787] font-head font-semibold">ยอดที่ต้องโอนสุทธิ</span>
+            <span id="s1NetTotal" class="font-head font-black text-[21px] text-[#DC2626]">0.00 บาท</span>
           </div>
-          <button type="button" onclick="proceedToPaymentStep()" class="muji-btn-primary w-full font-head font-extrabold text-[14px] py-3 shadow-md cursor-pointer">
-            ถัดไป: สแกนจ่าย &amp; แนบสลิป →
+          <button type="button" onclick="proceedToPaymentStep()" class="muji-btn-primary w-full font-head font-extrabold text-[14px] py-3.5 shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span>ถัดไป: สแกนจ่าย &amp; แนบสลิป</span>
+            <svg class="w-4 h-4 text-[#D9B45B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- STEP 2: หน้าโอนเงิน + แจกแจงรายละเอียดยอดโอนตรงเป๊ะ + แนบสลิป -->
+      <!-- STEP 2: หน้าโอนเงิน + ตรวจทานผู้รับ + แนบสลิป -->
       <div id="coStep2" class="hidden space-y-3.5 anim-sheet">
-        <div class="rounded-[20px] p-4 bg-[#6B4F3B] text-[#FFFDF9] space-y-2.5 shadow-md">
+        <div class="ks-co-pay-banner rounded-[22px] p-4 text-[#F4F8FF] space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[11px] opacity-85">ยอดที่ต้องโอนสุทธิ (ตรงตามใบสรุปด้านล่าง)</div>
-              <div class="font-head font-black text-[28px] leading-tight" id="s2PayAmount">0.00 ฿</div>
+              <div class="text-[11px] text-[#BFD8FA]">ยอดที่ต้องโอนสุทธิ (ตรงตามใบสรุปด้านล่าง)</div>
+              <div class="font-head font-black text-[28px] leading-tight text-white" id="s2PayAmount">0.00 ฿</div>
             </div>
-            <button type="button" onclick="copyPayAmount()" class="font-head font-bold text-[11.5px] px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/25 cursor-pointer">คัดลอกยอด</button>
+            <button type="button" onclick="copyPayAmount()" class="font-head font-bold text-[11.5px] px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-[#D9B45B]/60 inline-flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-[#D9B45B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>คัดลอกยอด</span>
+            </button>
           </div>
-          <div id="s2BreakdownMini" class="rounded-xl bg-black/15 px-3 py-2 text-[11px] space-y-0.5"></div>
+          <div id="s2BreakdownMini" class="rounded-xl bg-black/20 border border-white/10 px-3 py-2 text-[11px] space-y-0.5"></div>
           <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2 text-[11.5px]">
-            <span class="opacity-90 truncate">ผู้รับ: <b id="s2RecipientSummary">-</b></span>
-            <button type="button" onclick="goCheckoutStep(1)" class="underline font-head font-bold shrink-0 cursor-pointer">แก้ไข</button>
+            <span class="opacity-95 truncate">ผู้รับ: <b id="s2RecipientSummary" class="text-[#F4D88A]">-</b></span>
+            <button type="button" onclick="goCheckoutStep(1)" class="underline font-head font-bold text-[#9DD0FF] shrink-0 cursor-pointer">แก้ไข</button>
           </div>
         </div>
 
-        <div id="s2MultiReviewCard" class="hidden muji-card p-3.5 space-y-2.5 border-2 border-[#C5D6C0]">
+        <div id="s2MultiReviewCard" class="hidden muji-card p-3.5 space-y-2.5 border-2 border-[#398BDF]">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-head font-extrabold text-[13px] text-[#382B22]">👥 ตรวจสอบรายการแยกตามผู้รับก่อนโอน</div>
-            <button type="button" onclick="goCheckoutStep(1)" class="font-head font-bold text-[11px] text-[#6B4F3B] underline cursor-pointer">แก้ไขผู้รับ</button>
+            <div class="font-head font-extrabold text-[13px] text-[#071B45] inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#1455A5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>ตรวจสอบรายการแยกตามผู้รับก่อนโอน</span>
+            </div>
+            <button type="button" onclick="goCheckoutStep(1)" class="font-head font-bold text-[11px] text-[#1455A5] underline cursor-pointer">แก้ไขผู้รับ</button>
           </div>
           <div id="s2MultiReviewList" class="space-y-2"></div>
         </div>
 
-        <div id="s2FreeOrderBanner" class="hidden muji-card p-4 bg-[#ECFDF3] border-2 border-[#4ADE80] text-center space-y-1.5">
-          <div class="text-2xl leading-none">🎉</div>
-          <div class="font-head font-extrabold text-[14.5px] text-[#116435]">ยอดชำระ 0.00 บาท (แลกฟรีจากแต้มสะสม!)</div>
-          <div class="text-[11.5px] text-[#166534]">ไม่ต้องโอนเงินและไม่ต้องแนบสลิป กดปุ่ม <b>ยืนยันส่งออเดอร์</b> ด้านล่างได้เลยครับ</div>
+        <div id="s2FreeOrderBanner" class="hidden muji-card p-4 bg-[#EBF5FF] border-2 border-[#398BDF] text-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-[#1455A5] text-[#D9B45B] flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+          </div>
+          <div class="font-head font-extrabold text-[14.5px] text-[#071B45]">ยอดชำระ 0.00 บาท (แลกฟรีจากแต้มสะสม!)</div>
+          <div class="text-[11.5px] text-[#1455A5]">ไม่ต้องโอนเงินและไม่ต้องแนบสลิป กดปุ่ม <b>ยืนยันส่งออเดอร์</b> ด้านล่างได้เลยครับ</div>
         </div>
 
         <div id="s2QrPayCard" class="muji-card p-4 space-y-3.5 text-center">
           <div class="flex items-center justify-between gap-2 text-left">
-            <div>
-              <div class="font-head font-extrabold text-[14px] text-[#0F172A]">สแกน QR เพื่อโอนเข้าบัญชีร้าน</div>
-              <div class="text-[11px] text-[#7B6B5D]">รองรับทุกแอปธนาคารในไทย โอนตรงไม่มีค่าธรรมเนียม</div>
+            <div class="flex items-center gap-2">
+              <span class="muji-ico-chip">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+              </span>
+              <div>
+                <div class="font-head font-extrabold text-[14px] text-[#071B45]">สแกน QR เพื่อโอนเข้าบัญชีร้าน</div>
+                <div class="text-[11px] text-[#526787]">รองรับทุกแอปธนาคารในไทย โอนตรงไม่มีค่าธรรมเนียม</div>
+              </div>
             </div>
-            <span class="font-head font-extrabold text-[10.5px] px-2.5 py-1 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">PromptPay</span>
+            <span class="font-head font-extrabold text-[10.5px] px-2.5 py-1 rounded-full bg-[#EBF5FF] text-[#1455A5] border border-[#BBD8FA] shrink-0">PromptPay</span>
           </div>
 
           <div class="muji-qr-frame mx-auto max-w-[295px] p-2.5 space-y-2.5">
             <img id="promptpayQrImg" src="./qr.jpg" alt="QR ชำระเงินร้าน น.ส. เสาวนีย์ แก้วแก่นจันทร์" class="w-full h-auto max-h-[360px] mx-auto object-contain rounded-2xl bg-white shadow-sm" onerror="onShopQrError(this)" />
-            <div id="qrFallbackNote" class="hidden rounded-2xl bg-[#FFFDF9] border border-[#DFD2BE] p-4 space-y-1.5 text-center" style="display:none">
-              <div class="w-10 h-10 rounded-full bg-[#4A3B31] text-[#FACC15] font-head font-extrabold text-sm flex items-center justify-center mx-auto">K</div>
-              <div class="font-head font-extrabold text-[13px] text-[#1D4631]">สแกน QR เพื่อโอนเข้าบัญชี</div>
-              <div class="text-[11px] text-[#7B6B5D]">อัปโหลดรูป QR ใน Telegram <b>/admin</b> หรือวางไฟล์ <b>qr.jpg</b> ใน GitHub</div>
+            <div id="qrFallbackNote" class="hidden rounded-2xl bg-white border border-[#D4E2F6] p-4 space-y-1.5 text-center" style="display:none">
+              <div class="w-10 h-10 rounded-full bg-[#071B45] text-[#D9B45B] font-head font-extrabold text-sm flex items-center justify-center mx-auto">K</div>
+              <div class="font-head font-extrabold text-[13px] text-[#071B45]">สแกน QR เพื่อโอนเข้าบัญชี</div>
+              <div class="text-[11px] text-[#526787]">อัปโหลดรูป QR ในหลังบ้านหรือวางไฟล์ <b>qr.jpg</b></div>
             </div>
-            <div class="rounded-xl bg-[#FFFDF9] border border-[#E6DCCB] px-3 py-2 text-center space-y-0.5">
-              <div class="text-[10.5px] text-[#7B6B5D]">
-                <span data-cms-text="bankName">พร้อมเพย์ (ธนาคารกรุงศรีอยุธยา)</span> • <b data-cms-text="bankAccountMask" class="text-[#382B22]">XXX-XXX-4209</b>
+            <div class="rounded-xl bg-white border border-[#D4E2F6] px-3 py-2 text-center space-y-0.5">
+              <div class="text-[10.5px] text-[#526787]">
+                <span data-cms-text="bankName">พร้อมเพย์ (ธนาคารกรุงศรีอยุธยา)</span> • <b data-cms-text="bankAccountMask" class="text-[#071B45]">XXX-XXX-4209</b>
               </div>
-              <div class="font-head font-extrabold text-[12.5px] text-[#1D4631]" id="payAccNameDisp" data-cms-text="bankAccountName">น.ส. เสาวนีย์ แก้วแก่นจันทร์</div>
+              <div class="font-head font-extrabold text-[12.5px] text-[#1455A5]" id="payAccNameDisp" data-cms-text="bankAccountName">น.ส. เสาวนีย์ แก้วแก่นจันทร์</div>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="downloadShopQr()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 cursor-pointer">บันทึกรูป QR</button>
-            <button type="button" onclick="copyPayAmount()" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#382B22] cursor-pointer">คัดลอกยอดโอน</button>
+            <button type="button" onclick="downloadShopQr()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>บันทึกรูป QR</span>
+            </button>
+            <button type="button" onclick="copyPayAmount()" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#071B45] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-[#1455A5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>คัดลอกยอดโอน</span>
+            </button>
           </div>
 
-          <div id="bankAccRow" class="hidden rounded-xl p-2.5 bg-[#F6F1E9] border border-[#E3D8C6] flex items-center justify-between gap-2 text-left text-[11.5px]">
+          <div id="bankAccRow" class="hidden rounded-xl p-2.5 bg-[#F4F8FF] border border-[#D4E2F6] flex items-center justify-between gap-2 text-left text-[11.5px]">
             <div>
-              <div data-cms-text="bankName" class="text-[#7B6B5D] text-[10.5px]">พร้อมเพย์ / ธนาคาร</div>
-              <div id="bankAccText" data-cms-text="bankAccountNumber" class="font-head font-extrabold text-[#382B22] tracking-wide"></div>
+              <div data-cms-text="bankName" class="text-[#526787] text-[10.5px]">พร้อมเพย์ / ธนาคาร</div>
+              <div id="bankAccText" data-cms-text="bankAccountNumber" class="font-head font-extrabold text-[#071B45] tracking-wide"></div>
             </div>
-            <button type="button" onclick="copyBankNumber()" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#E3D8C6] text-[#6B4F3B] cursor-pointer">คัดลอกเลข</button>
+            <button type="button" onclick="copyBankNumber()" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#C8DCF6] text-[#1455A5] cursor-pointer">คัดลอกเลข</button>
           </div>
-        </div>
-
-        <div id="s2ShopeeAltCard" class="muji-shopee-card p-3.5 flex items-center justify-between gap-3">
-          <div class="min-w-0 text-left">
-            <div class="font-head font-extrabold text-[12.5px] text-[#9A2E14]">อยากจ่ายด้วย SPayLater / Shopee Coins / บัตรเครดิต?</div>
-            <div class="text-[11px] text-[#7C3A28] mt-0.5">กดสั่งซื้อผ่านหน้าร้าน Shopee ของเราได้ทันที (ราคาตามหน้าร้าน Shopee)</div>
-          </div>
-          <a id="s2ShopeeAltLink" href="https://th.shp.ee/9wGRcxjq" target="_blank" rel="noopener noreferrer" class="muji-shopee-btn font-head font-extrabold text-[11px] px-3 py-2 shrink-0 no-underline">ไปร้าน Shopee →</a>
         </div>
 
         <div id="s2SlipPayCard" class="muji-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="font-head font-extrabold text-[14px] text-[#0F172A]">แนบสลิปโอนเงิน</div>
-              <div class="text-[11px] text-[#7B6B5D]">แนบสลิปแล้วกดยืนยัน แอดมินจัดส่งใน 1–3 นาที</div>
+            <div class="flex items-center gap-2">
+              <span class="muji-ico-chip">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <div class="font-head font-extrabold text-[14px] text-[#071B45]">แนบสลิปโอนเงิน</div>
+                <div class="text-[11px] text-[#526787]">แนบสลิปแล้วกดยืนยัน แอดมินจัดส่งใน 1–3 นาที</div>
+              </div>
             </div>
-            <span id="slipStatusPill" class="font-head font-bold text-[10.5px] px-2.5 py-1 rounded-full bg-[#FAF4E8] text-[#7B6B5D] border border-[#E3D8C6]">รอแนบสลิป</span>
+            <span id="slipStatusPill" class="font-head font-bold text-[10.5px] px-2.5 py-1 rounded-full bg-[#FDF8E8] text-[#071B45] border border-[#D9B45B]">รอแนบสลิป</span>
           </div>
 
-          <label class="block rounded-2xl border-2 border-dashed border-[#D6C3A5] bg-[#FAF6EE] p-4 text-center cursor-pointer hover:bg-[#F3EBD9] transition">
+          <label class="block rounded-2xl border-2 border-dashed border-[#398BDF] bg-[#F4F8FF] p-5 text-center cursor-pointer hover:bg-[#E9F1FD] transition">
             <input id="slipFileInput" type="file" accept="image/*" class="hidden" onchange="onSlipFilePick(this)" />
             <div id="slipPreviewBox" class="space-y-1.5">
-              <div class="w-10 h-10 rounded-xl bg-white text-[#6B4F3B] flex items-center justify-center mx-auto border border-[#DFD3C1]">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <div class="w-11 h-11 rounded-2xl bg-white text-[#1455A5] flex items-center justify-center mx-auto border border-[#C8DCF6] shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </div>
-              <div class="font-head font-bold text-[13px] text-[#382B22]">แตะเพื่อเลือกรูปสลิปโอนเงินจากเครื่อง</div>
-              <div class="text-[11px] text-[#7B6B5D]">รองรับภาพหน้าจอสลิปทุกธนาคาร (JPG / PNG)</div>
+              <div class="font-head font-bold text-[13px] text-[#071B45]">แตะเพื่อเลือกรูปสลิปโอนเงินจากเครื่อง</div>
+              <div class="text-[11px] text-[#526787]">รองรับภาพหน้าจอสลิปทุกธนาคาร (JPG / PNG)</div>
             </div>
           </label>
         </div>
 
-        <label id="s2MultiConfirmWrap" class="hidden flex items-start gap-2.5 rounded-2xl p-3 bg-[#FFF6E5] border-2 border-[#F59E0B] text-[12px] text-[#563E2E] cursor-pointer">
-          <input id="s2MultiConfirmChk" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#15803D] shrink-0" />
+        <label id="s2MultiConfirmWrap" class="hidden flex items-start gap-2.5 rounded-2xl p-3 bg-[#FDF8E8] border-2 border-[#D9B45B] text-[12px] text-[#071B45] cursor-pointer">
+          <input id="s2MultiConfirmChk" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#1455A5] shrink-0" />
           <span class="font-head font-bold leading-snug">ตรวจสอบรายการด้านบนแล้วว่า <b>สินค้าตรงกับผู้รับทุกคน</b> (ของขวัญ LINE ส่งแล้วไม่สามารถดึงคืนหรือแก้ไขได้)</span>
         </label>
 
-        <button type="button" id="submitPayBtn" onclick="submitLiveOrder()" class="muji-btn-primary w-full font-head font-extrabold text-[14.5px] py-3.5 shadow-lg cursor-pointer">
-          ยืนยันแจ้งโอน &amp; ส่งออเดอร์
+        <button type="button" id="submitPayBtn" onclick="submitLiveOrder()" class="muji-btn-primary w-full font-head font-extrabold text-[14.5px] py-3.5 shadow-lg inline-flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-[#D9B45B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>ยืนยันแจ้งโอน &amp; ส่งออเดอร์</span>
         </button>
       </div>
 
-      <!-- STEP 3: ใบเสร็จสำเร็จ + รายละเอียดบิลครบ -->
+      <!-- STEP 3: ใบเสร็จสำเร็จ + ไทม์ไลน์ติดตามสด 4 ขั้นตอน -->
       <div id="coStep3" class="hidden space-y-3.5 anim-sheet">
         <div class="muji-card p-5 text-center space-y-3">
-          <div class="w-16 h-16 rounded-full bg-[#EEF3EC] border-2 border-[#7FA67A] text-[#3E5C3A] flex items-center justify-center mx-auto">
+          <div class="w-16 h-16 rounded-full bg-[#EBF5FF] border-2 border-[#398BDF] text-[#1455A5] flex items-center justify-center mx-auto shadow-sm">
             <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div>
-            <h2 class="font-head font-extrabold text-[18px] text-[#382B22] m-0">รับออเดอร์เรียบร้อยแล้ว!</h2>
-            <p class="text-[12px] text-[#7B6B5D] mt-1 mb-0">แอดมินกำลังตรวจสอบสลิปและจัดส่งของขวัญให้ใน 1–3 นาทีครับ</p>
+            <h2 class="font-head font-extrabold text-[18px] text-[#071B45] m-0">รับออเดอร์เรียบร้อยแล้ว!</h2>
+            <p class="text-[12px] text-[#526787] mt-1 mb-0">แอดมินกำลังตรวจสอบสลิปและจัดส่งของขวัญให้ใน 1–3 นาทีครับ</p>
           </div>
-          <div class="inline-flex items-center gap-2 rounded-2xl bg-[#F6F1E9] border border-[#E3D8C6] px-4 py-2">
-            <span class="text-[11px] text-[#7B6B5D]">เลขออเดอร์:</span>
-            <span id="s3OrderId" class="font-head font-black text-[15px] text-[#6B4F3B]">KS-000000</span>
-            <button type="button" onclick="copyTextSafe(document.getElementById('s3OrderId').textContent,'คัดลอกเลขออเดอร์แล้ว!')" class="font-head font-bold text-[11px] px-2 py-0.5 rounded-lg bg-white border border-[#E3D8C6] text-[#382B22] cursor-pointer">คัดลอก</button>
+          <div class="inline-flex items-center gap-2 rounded-2xl bg-[#F4F8FF] border border-[#C8DCF6] px-4 py-2">
+            <span class="text-[11px] text-[#526787]">เลขออเดอร์:</span>
+            <span id="s3OrderId" class="font-head font-black text-[15px] text-[#1455A5]">KS-000000</span>
+            <button type="button" onclick="copyTextSafe(document.getElementById('s3OrderId').textContent,'คัดลอกเลขออเดอร์แล้ว!')" class="font-head font-bold text-[11px] px-2.5 py-0.5 rounded-lg bg-white border border-[#C8DCF6] text-[#071B45] cursor-pointer">คัดลอก</button>
           </div>
-          <div id="s3ReceiptBreakdown" class="rounded-2xl p-3 bg-[#FAF6EE] border border-[#E3D8C6] text-left text-[11.5px] space-y-1"></div>
-          <div id="s3LiveDeliveryBox" class="rounded-2xl p-3.5 bg-[#EEF3EC] border border-[#C5D6C0] text-left text-[12px] space-y-2"></div>
+          <div id="s3ReceiptBreakdown" class="rounded-2xl p-3 bg-[#F4F8FF] border border-[#D4E2F6] text-left text-[11.5px] space-y-1"></div>
+          <div id="s3LiveDeliveryBox" class="rounded-2xl p-3 bg-[#F4F8FF] border border-[#C8DCF6] text-left text-[12px] space-y-2"></div>
           <div class="grid grid-cols-2 gap-2 pt-2">
-            <button type="button" onclick="openChatModal()" class="muji-card font-head font-bold text-[12.5px] py-2.5 text-[#382B22] cursor-pointer">ทักแชทแอดมิน</button>
+            <button type="button" onclick="openChatModal()" class="muji-card font-head font-bold text-[12.5px] py-2.5 text-[#071B45] cursor-pointer">ทักแชทแอดมิน</button>
             <button type="button" onclick="closeAllOverlays()" class="muji-btn-primary font-head font-bold text-[12.5px] py-2.5 cursor-pointer">กลับหน้าร้าน</button>
           </div>
         </div>
@@ -2626,7 +3069,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <button type="button" onclick="clearCartPromo()" class="font-head font-bold underline cursor-pointer">เอาออก</button>
         </div>
         <div id="cartBreakdownMini" class="text-[11.5px] text-[#6B5A4C] space-y-0.5 px-1"></div>
-        <div class="rounded-2xl p-3.5 text-white flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#132752,#0B1630);border:1px solid rgba(212,175,55,.35)">
+        <div class="rounded-2xl p-3.5 text-white flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#071B45,#1455A5);border:1.5px solid rgba(217,180,91,.55)">
           <div>
             <div class="font-head font-bold text-[12px] opacity-90">ยอดโอนสุทธิ</div>
             <div id="modalSavePill" class="inline-flex items-center gap-1 mt-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFFDF9] text-[#3E5C3A]">เหรียญแท้ 100%</div>
@@ -2875,7 +3318,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       recQrFile: null,
       slipFile: null,
       recipientSummary: "",
-      orderListOpen: true,
+      orderListOpen: false,
       recentIds: [],
       scanDrafts: [],
       scanFilesMap: {},
@@ -3010,9 +3453,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     function updateFloatingCartVisibility() {
       const wrap = document.getElementById("floatingCartWrap");
       const co = document.getElementById("viewCheckout");
-      if (!wrap) return;
-      const inCheckout = co && !co.classList.contains("hidden");
-      wrap.classList.toggle("hidden", inCheckout || app.cart.length === 0);
+      const inCheckout = Boolean(co && !co.classList.contains("hidden"));
+      document.body.classList.toggle("ks-in-checkout", inCheckout);
+      if (wrap) wrap.classList.toggle("hidden", inCheckout || app.cart.length === 0);
+      const mdBadge = document.getElementById("ksMdCartBadge");
+      const mdLbl = document.getElementById("ksMdCartLbl");
+      if (mdBadge && mdLbl) {
+        const t = getCartTotals();
+        mdBadge.textContent = String(t.cnt);
+        mdBadge.classList.toggle("show", t.cnt > 0);
+        mdLbl.innerHTML = t.cnt > 0 ? ('<span class="ks-md-sub">' + t.net + '฿</span>') : "ตะกร้า";
+      }
     }
 
     function normCatKey(cat, urlHint) {
@@ -3226,7 +3677,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const rawShopee = String(siteContent.shopeeUrl || "").trim();
       const shopeeUrl = (/^https?:\/\/(?:www\.)?shopee\.co\.th\/?$/i.test(rawShopee) ? "https://th.shp.ee/9wGRcxjq" : safeExternalUrl(rawShopee, "https://th.shp.ee/9wGRcxjq"));
       const lineUrl = safeExternalUrl(siteContent.lineOaUrl, "https://line.me");
-      ["shopeeMainLink", "footerShopeeLink", "s2ShopeeAltLink"].forEach(id => {
+      ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = shopeeUrl;
       });
@@ -4541,9 +4992,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       [1, 2, 3].forEach(n => {
         document.getElementById("coStep" + n).classList.toggle("hidden", n !== step);
         const ind = document.getElementById("stepInd" + n);
-        if (n === step) ind.className = "py-1.5 px-2 rounded-xl text-center bg-[#6B4F3B] text-[#FFFDF9] cursor-pointer";
-        else if (n < step) ind.className = "py-1.5 px-2 rounded-xl text-center bg-[#EEF3EC] text-[#3E5C3A] cursor-pointer";
-        else ind.className = "py-1.5 px-2 rounded-xl text-center bg-[#EFE8DC] text-[#7B6B5D]";
+        if (!ind) return;
+        ind.className = "ks-step-pill" + (n === step ? " active" : (n < step ? " done" : "")) + (n <= 2 ? " cursor-pointer" : "");
       });
       const titles = { 1: "ระบุผู้รับของขวัญ", 2: "สแกนจ่าย & แนบสลิป", 3: "ยืนยันออเดอร์สำเร็จ" };
       document.getElementById("coHeaderTitle").textContent = titles[step] || "ชำระเงิน";
@@ -4562,12 +5012,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const freeBanner = document.getElementById("s2FreeOrderBanner");
       const qrCard = document.getElementById("s2QrPayCard");
       const slipCard = document.getElementById("s2SlipPayCard");
-      const shpAlt = document.getElementById("s2ShopeeAltCard");
       const subBtn = document.getElementById("submitPayBtn");
       if (freeBanner) freeBanner.classList.toggle("hidden", !isFreeOrd);
       if (qrCard) qrCard.classList.toggle("hidden", isFreeOrd);
       if (slipCard) slipCard.classList.toggle("hidden", isFreeOrd);
-      if (shpAlt) shpAlt.classList.toggle("hidden", isFreeOrd);
       if (subBtn && !subBtn.disabled) subBtn.textContent = isFreeOrd ? "🎉 ยืนยันแลกฟรี & ส่งออเดอร์ทันที" : "ยืนยันแจ้งโอน & ส่งออเดอร์";
 
       const bd1 = document.getElementById("s1BreakdownBox");
@@ -4584,6 +5032,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
       const listEl = document.getElementById("s1OrderItems");
       listEl.classList.toggle("hidden", !app.orderListOpen);
+      const tglBtn = document.getElementById("s1ToggleListBtn");
+      if (tglBtn) tglBtn.textContent = app.orderListOpen ? "ซ่อนรายการ ▴" : ("ดูรายการ (" + t.cnt + ") ▾");
       listEl.innerHTML = app.cart.map(it => `
         <div class="flex items-center justify-between gap-2 text-[12px] py-1 border-b border-[#F3ECE0] last:border-0">
           <div class="flex items-center gap-2 min-w-0">
@@ -4980,9 +5430,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const selfBtn = document.getElementById("coSelfBtn");
       const friendBtn = document.getElementById("coFriendBtn");
       const multiBtn = document.getElementById("coMultiBtn");
-      if (selfBtn) selfBtn.className = "font-head font-bold text-[11.5px] sm:text-[12px] py-2 px-1 rounded-lg cursor-pointer transition whitespace-nowrap " + (isSelf ? "bg-[#FFFDF9] text-[#382B22] shadow-sm" : "text-[#7B6B5D]");
-      if (friendBtn) friendBtn.className = "font-head font-bold text-[11.5px] sm:text-[12px] py-2 px-1 rounded-lg cursor-pointer transition whitespace-nowrap " + (isFriend ? "bg-[#563E2E] text-white shadow-sm" : "text-[#7B6B5D]");
-      if (multiBtn) multiBtn.className = (canMulti ? "" : "hidden ") + "font-head font-bold text-[11.5px] sm:text-[12px] py-2 px-1 rounded-lg cursor-pointer transition whitespace-nowrap " + (isMulti ? "bg-[#15803D] text-white shadow-sm" : "text-[#7B6B5D]");
+      const gmBase = "font-head font-bold text-[11.5px] sm:text-[12px] py-2.5 px-1.5 rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ";
+      if (selfBtn) selfBtn.className = gmBase + (isSelf ? "muji-tab-on" : "text-[#526787]");
+      if (friendBtn) friendBtn.className = gmBase + (isFriend ? "muji-tab-on" : "text-[#526787]");
+      if (multiBtn) multiBtn.className = (canMulti ? "" : "hidden ") + gmBase + (isMulti ? "muji-tab-on" : "text-[#526787]");
 
       const buyerWrap = document.getElementById("coBuyerWrap");
       if (buyerWrap) buyerWrap.classList.toggle("hidden", isSelf);
@@ -7152,9 +7603,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v10.4.0";
-  if(window.__KS_STOREFRONT_V1040_ACTIVE__) return;
-  window.__KS_STOREFRONT_V1040_ACTIVE__ = true;
+  const APP_VER = "v10.5.0";
+  if(window.__KS_STOREFRONT_V1050_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1050_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -7553,7 +8004,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     // Update External Links (Shopee & LINE OA)
     const shopeeUrl = String(mergedTextMap.shopeeUrl || "").trim();
     const effectiveShopee = (/^https?:\/\//i.test(shopeeUrl) && !/^https?:\/\/(?:www\.)?shopee\.co\.th\/?$/i.test(shopeeUrl)) ? shopeeUrl : "https://th.shp.ee/9wGRcxjq";
-    ["shopeeMainLink", "footerShopeeLink", "s2ShopeeAltLink"].forEach(id => {
+    ["shopeeMainLink", "footerShopeeLink"].forEach(id => {
       const a = document.getElementById(id);
       if(a) a.href = effectiveShopee;
     });
@@ -8286,9 +8737,20 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '<div style="font-size:11px;color:#64748B;font-weight:600">' + c + ' เหรียญ • เหรียญแท้ 100% ส่งไว 1–3 นาที</div>' +
         '</div>' +
         '<div class="ks-pv-foot-btns">' +
+          '<button type="button" id="ks-v916-pv-fav" aria-label="ถูกใจ" title="บันทึกในรายการถูกใจ" style="width:42px;height:42px;border-radius:12px;border:1.5px solid ' + (isFavItem(cat, id) ? '#FB7185' : '#C8DCF6') + ';background:' + (isFavItem(cat, id) ? '#FFE4E6' : '#F4F8FF') + ';color:' + (isFavItem(cat, id) ? '#E11D48' : '#526787') + ';display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="' + (isFavItem(cat, id) ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>' +
           '<button type="button" id="ks-v916-pv-add" class="ks-pv-btn-cart">+ ใส่ตะกร้า</button>' +
-          '<button type="button" id="ks-v916-pv-buy" class="ks-pv-btn-buy">⚡ ซื้อเลย</button>' +
+          '<button type="button" id="ks-v916-pv-buy" class="ks-pv-btn-buy">ซื้อเลย</button>' +
         '</div>';
+      const pvFavBtn = document.getElementById("ks-v916-pv-fav");
+      if(pvFavBtn) pvFavBtn.onclick = () => {
+        const nowFav = toggleFavItem(Object.assign({ id, type: cat, title: title || itemObj.title || itemObj.name }, itemObj));
+        pvFavBtn.style.borderColor = nowFav ? '#FB7185' : '#C8DCF6';
+        pvFavBtn.style.background = nowFav ? '#FFE4E6' : '#F4F8FF';
+        pvFavBtn.style.color = nowFav ? '#E11D48' : '#526787';
+        const sv = pvFavBtn.querySelector("svg");
+        if(sv) sv.setAttribute("fill", nowFav ? "currentColor" : "none");
+        renderUnifiedHub();
+      };
       document.getElementById("ks-v916-pv-add").onclick = () => {
         addUnifiedItemToCart(itemObj);
         closePreviewLightbox();
@@ -8841,7 +9303,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       "@keyframes ksPvModalIn{0%{opacity:0;transform:scale(.96) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}",
       ".ks-pv-overlay{position:fixed;inset:0;background:rgba(9,16,32,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:1000005;display:none;align-items:center;justify-content:center;padding:12px}",
       ".ks-pv-shell{background:#F8FAFD;border:1px solid rgba(255,255,255,.85);border-radius:22px;max-width:940px;width:100%;height:min(88vh,740px);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;font-family:Prompt,'Noto Sans Thai',sans-serif;box-shadow:0 28px 70px rgba(6,13,28,.45);animation:ksPvModalIn .2s cubic-bezier(.22,1,.36,1)}",
-      ".ks-pv-hdr{background:linear-gradient(135deg,#0B1630 0%,#152B58 65%,#1B376E 100%);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;border-bottom:1.5px solid rgba(212,175,55,.35)}",
+      ".ks-pv-hdr{background:linear-gradient(135deg,#071B45 0%,#1455A5 68%,#0A2760 100%);color:#F4F8FF;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;border-bottom:1.5px solid rgba(217,180,91,.55)}",
       ".ks-pv-hdr-l{display:flex;align-items:center;gap:11px;min-width:0;flex:1}",
       ".ks-pv-hdr-thumb{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.94);padding:3px;object-fit:contain;flex-shrink:0;border:1.5px solid rgba(212,175,55,.55);box-shadow:0 4px 10px rgba(0,0,0,.22)}",
       ".ks-pv-hdr-title{font-size:15px;font-weight:800;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -9331,6 +9793,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         topLeftTag +
         '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" data-ks-managed="1" data-cat="' + esc(itemCat) + '" data-id="' + esc(it.id || "") + '" data-raw="' + esc(rawCardImg) + '" data-try="0" src="' + esc(img) + '" onload="if(this.naturalWidth>0&&this.naturalWidth<=2)window.KS_IMG_RECOVER(this)" onerror="window.KS_IMG_RECOVER(this)" alt="' + esc(it.title || it.name || "") + '">' +
         '<button type="button" class="ks916-pv-btn" data-idx="' + idx + '">' + SVG_ICONS.eye + ' ตัวอย่าง</button>' +
+        '<button type="button" class="ks916-fav-btn' + (isFavItem(itemCat, it.id) ? ' on' : '') + '" data-fidx="' + idx + '" aria-label="ถูกใจสินค้านี้">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="' + (isFavItem(itemCat, it.id) ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' +
+        '</button>' +
         '<div class="ks916-fx-row">' + initialFxHtml + '</div>' +
       '</div>' +
       '<div class="ks916-name">' + esc(it.title || it.name || it.id) + '</div>' +
@@ -9355,23 +9820,16 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     hub.dataset.shellReady = "1";
     hub.innerHTML =
-      '<div class="ks916-head">' +
-        '<div class="ks916-brand">' +
-          (getActiveLogo() ? '<img id="ks916-hub-logo" src="' + esc(getActiveLogo()) + '" alt="Shop Logo">' : '') +
-          '<div><div id="ks916-hub-title" class="ks916-brand-t">' + esc(liveCms.hubTitle || "ค้นหาได้เลย มีครบทุกลายใน LINE Store") + '</div><div id="ks916-hub-sub" class="ks916-brand-s">' + esc(liveCms.hubSubtitle || "หน้าเว็บแสดงเพียงบางส่วน พิมพ์ชื่อลายหรือวางลิงก์สั่งได้ทุกลายใน LINE") + '</div></div>' +
-        '</div>' +
-        '<span class="ks916-all-pill">✓ มีครบทุกลายใน LINE</span>' +
-      '</div>' +
       '<div class="ks916-cats" id="ks916-cats-box"></div>' +
-      '<div class="ks916-all-note" id="ks916-all-note-cta" role="button" tabindex="0" aria-label="แตะเพื่อพิมพ์ค้นหาสติกเกอร์ อิโมจิ หรือธีมทุกลายในแอป LINE">' +
-        '<div class="ks916-note-main">' +
-          '<div class="ks916-note-top">' +
-            '<span class="ks916-note-badge"><span class="ks916-pulse-dot"></span>มีครบทุกลายในแอป LINE</span>' +
-          '</div>' +
-          '<div class="ks916-note-title">หาลายที่ชอบไม่เจอ? พิมพ์ค้นหาได้เลย!</div>' +
-          '<div class="ks916-note-sub">หน้าเว็บโชว์แค่บางส่วน • ค้นได้ครบทั้งสติกเกอร์ อิโมจิ ธีม (ทางการ &amp; ครีเอเตอร์)</div>' +
+      '<div class="ks916-all-note" id="ks916-all-note-cta" role="button" tabindex="0" aria-label="ค้นหาสติกเกอร์ อิโมจิ หรือธีมทุกลายในแอป LINE" style="padding:8px 12px;margin-bottom:9px;border-radius:13px">' +
+        '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">' +
+          '<span class="ks916-pulse-dot" style="background:#D9B45B;box-shadow:0 0 0 0 rgba(217,180,91,.7)"></span>' +
+          '<div style="min-width:0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ค้นหาได้ทุกลายในแอป LINE (สติกเกอร์ • อิโมจิ • ธีม)</div>' +
         '</div>' +
-        '<span class="ks916-note-cta"><span>ค้นหาเลย</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>' +
+        '<button type="button" id="ks916-desk-fav-btn" onclick="event.stopPropagation();window.openFavoritesModal&&window.openFavoritesModal()" style="border:1px solid rgba(217,180,91,.65);background:linear-gradient(135deg,#071B45,#1455A5);color:#F4F8FF;border-radius:999px;padding:4px 10px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:5px;cursor:pointer;flex-shrink:0">' +
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="#FB7185" stroke="#FB7185" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' +
+          '<span>ถูกใจ (<span id="ks916-desk-fav-cnt">0</span>)</span>' +
+        '</button>' +
       '</div>' +
       '<div class="ks916-search" id="ks916-search-wrap">' +
         '<span style="color:#15803D;display:flex">' + SVG_ICONS.search + '</span>' +
@@ -9598,26 +10056,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
   function syncSearchNudgeVisibility(){
     const bar = document.getElementById("ks-v916-search-nudge");
-    if(!bar) return;
-    if(searchNudgeDismissed || searchQuery || isAnyOverlayOpen()){
-      bar.style.display = "none";
-      syncFloatingDockLayout();
-      return;
-    }
-    const hub = document.getElementById("ks-v916-hub");
-    const sWrap = document.getElementById("ks916-search-wrap");
-    if(!hub || !sWrap){
-      bar.style.display = "none";
-      syncFloatingDockLayout();
-      return;
-    }
-    const sRect = sWrap.getBoundingClientRect();
-    const hRect = hub.getBoundingClientRect();
-    // แสดงเมื่อลูกค้าเลื่อนเลยช่องค้นหาลงมาดูลายสติกเกอร์แล้ว และยังอยู่ในช่วงหน้ารายการสินค้า
-    const pastSearch = sRect.bottom < -120;
-    const stillInCatalog = hRect.bottom > 180;
-    bar.style.display = (pastSearch && stillInCatalog) ? "flex" : "none";
-    syncFloatingDockLayout();
+    if(bar) bar.style.display = "none";
   }
 
   function renderUnifiedHub(){
@@ -9880,6 +10319,15 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const it = currentDisplayList[Number(b.dataset.bidx)];
       if(it) addUnifiedItemToCart(it);
     });
+    resBox.querySelectorAll("[data-fidx]").forEach(b => b.onclick = (ev) => {
+      ev.stopPropagation();
+      const it = currentDisplayList[Number(b.dataset.fidx)];
+      if(!it) return;
+      const nowFav = toggleFavItem(it);
+      b.classList.toggle("on", nowFav);
+      const svg = b.querySelector("svg");
+      if(svg) svg.setAttribute("fill", nowFav ? "currentColor" : "none");
+    });
     hydrateVisibleCardFxBadges(hub);
     syncTopHubBtnVisibility();
   }
@@ -9904,6 +10352,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const clean = String(orderId || "").replace(/^#/, "").trim();
     if(!clean) return;
     activeReceiptOrderId = clean;
+    pushInWebNotif("new_" + clean.toUpperCase(), "order", "รับคำสั่งซื้อ #" + clean + " แล้ว", "ยอดชำระ " + (Number(total) || 0) + "฿ • กำลังตรวจสอบสลิปและจัดส่งใน 1–3 นาที", clean);
     if(!trackedOrders.some(x => x.orderId === clean)){
       trackedOrders.unshift({ orderId: clean, total: Number(total)||0, recipient: recipient || "", seenDone: false, createdAt: new Date().toLocaleString("th-TH") });
       saveTrackedOrders();
@@ -10186,51 +10635,356 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     syncFabVisibility();
   };
 
+  // =========================================================================
+  // 5B. FAVORITE WISHLIST + IN-WEB NOTIFICATIONS + 4-STEP ORDER TIMELINE + 5-BTN MOBILE DOCK
+  // =========================================================================
+  const LS_FAVS = "ks_v105_favorites_v1";
+  const LS_NOTIFS = "ks_v105_notifs_v1";
+  const LS_NOTIF_SEEN_EV = "ks_v105_notif_ev_v1";
+  let favItems = [];
+  let inWebNotifs = [];
+  let seenNotifKeys = {};
+  let activeOrdersTab = "orders";
+
+  try { const f = JSON.parse(localStorage.getItem(LS_FAVS) || "[]"); if(Array.isArray(f)) favItems = f; } catch(e){}
+  try { const n = JSON.parse(localStorage.getItem(LS_NOTIFS) || "[]"); if(Array.isArray(n)) inWebNotifs = n; } catch(e){}
+  try { const s = JSON.parse(localStorage.getItem(LS_NOTIF_SEEN_EV) || "{}"); if(s && typeof s === "object") seenNotifKeys = s; } catch(e){}
+
+  function saveFavs(){
+    try{ localStorage.setItem(LS_FAVS, JSON.stringify(favItems.slice(0, 80))); }catch(e){}
+    syncFavBadges();
+  }
+  function saveNotifs(){
+    try{ localStorage.setItem(LS_NOTIFS, JSON.stringify(inWebNotifs.slice(0, 40))); }catch(e){}
+    try{ localStorage.setItem(LS_NOTIF_SEEN_EV, JSON.stringify(seenNotifKeys)); }catch(e){}
+    updateOrdersHeaderDot();
+  }
+
+  function normFavCat(c){
+    const s = String(c || "").toLowerCase();
+    if(s === "theme" || s.includes("ธีม")) return "theme";
+    if(s === "sticon" || s === "emoji" || s.includes("อิโมจิ")) return "sticon";
+    return "sticker";
+  }
+
+  function isFavItem(cat, id){
+    const c = normFavCat(cat), sid = String(id || "");
+    if(!sid) return false;
+    return favItems.some(x => x && normFavCat(x.type) === c && String(x.id) === sid);
+  }
+
+  function toggleFavItem(it){
+    if(!it || !it.id) return false;
+    const c = normFavCat(it.type || it.cat || activeCat);
+    const sid = String(it.id);
+    const idx = favItems.findIndex(x => x && normFavCat(x.type) === c && String(x.id) === sid);
+    if(idx >= 0){
+      favItems.splice(idx, 1);
+      saveFavs();
+      if(typeof window.showToast === "function") window.showToast("ลบออกจากรายการถูกใจแล้ว");
+      return false;
+    }
+    const coins = Number(it.coins || it.c) || (c === "theme" ? 150 : 50);
+    favItems.unshift({
+      id: sid,
+      type: c,
+      title: String(it.title || it.name || sid),
+      coins,
+      price: Number(it.price || it.p || getCoinPrice(coins)),
+      img: it.rawImg || it.img || it.imgUrl || "",
+      url: it.url || it.lineUrl || "",
+      addedAt: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
+    });
+    saveFavs();
+    if(typeof window.showToast === "function") window.showToast("บันทึกเข้า \"รายการถูกใจ\" แล้ว ❤️");
+    return true;
+  }
+
+  function syncFavBadges(){
+    const cnt = favItems.length;
+    const mobB = document.getElementById("ksMdFavBadge");
+    if(mobB){ mobB.textContent = String(cnt); mobB.classList.toggle("show", cnt > 0); }
+    const deskCnt = document.getElementById("ks916-desk-fav-cnt");
+    if(deskCnt) deskCnt.textContent = String(cnt);
+  }
+
+  function ensureFavoritesModal(){
+    let bg = document.getElementById("ks-v105-fav-modal");
+    if(bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "ks-v105-fav-modal";
+    bg.style.cssText = "position:fixed;inset:0;background:rgba(4,16,43,.74);z-index:999996;display:none;align-items:flex-end;justify-content:center;padding:12px";
+    bg.innerHTML =
+      '<div style="background:#FFFFFF;border:1.5px solid #D4E2F6;border-radius:22px;max-width:480px;width:100%;max-height:84vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.38)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:12px">' +
+          '<div style="display:flex;align-items:center;gap:8px">' +
+            '<span style="width:32px;height:32px;border-radius:10px;background:#FFE4E6;color:#E11D48;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>' +
+            '<div><b style="font-size:15px;color:#071B45;display:block;line-height:1.15">รายการที่ถูกใจ</b><span id="ks-v105-fav-sub" style="font-size:11px;color:#526787">บันทึกไว้กดใส่ตะกร้าได้ทุกเมื่อ</span></div>' +
+          '</div>' +
+          '<button id="ks-v105-fav-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800">✕</button>' +
+        '</div>' +
+        '<div id="ks-v105-fav-list" style="display:flex;flex-direction:column;gap:9px"></div>' +
+      '</div>';
+    bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; setMobDockActive("home"); } });
+    document.body.appendChild(bg);
+    document.getElementById("ks-v105-fav-x").onclick = () => { bg.style.display = "none"; setMobDockActive("home"); };
+    return bg;
+  }
+
+  function renderFavoritesList(){
+    const box = document.getElementById("ks-v105-fav-list");
+    const sub = document.getElementById("ks-v105-fav-sub");
+    if(sub) sub.textContent = favItems.length ? ("บันทึกไว้ทั้งหมด " + favItems.length + " รายการ") : "ยังไม่มีรายการที่กดหัวใจ";
+    if(!box) return;
+    if(!favItems.length){
+      box.innerHTML = '<div style="text-align:center;padding:28px 12px;color:#526787;font-size:12.5px">ยังไม่มีสินค้าในรายการถูกใจครับ<br>แตะรูปหัวใจที่มุมการ์ดสินค้าเพื่อเก็บลายที่ชอบไว้ได้เลย</div>';
+      return;
+    }
+    box.innerHTML = favItems.map((it, idx) => {
+      const c = Number(it.coins || 50);
+      const p = getCoinPrice(c);
+      const img = toProxyUrl(it.img || "", it.type || "sticker", it.id);
+      const catTh = it.type === "theme" ? "ธีมไลน์" : (it.type === "sticon" ? "อิโมจิ" : "สติกเกอร์");
+      return '<div style="display:flex;align-items:center;gap:10px;border:1.5px solid #D4E2F6;border-radius:14px;padding:9px;background:#F4F8FF">' +
+        '<img referrerpolicy="no-referrer" src="' + esc(img) + '" data-cat="' + esc(it.type) + '" data-id="' + esc(it.id) + '" data-raw="' + esc(it.img || "") + '" onerror="window.KS_IMG_RECOVER(this)" data-fpv="' + idx + '" style="width:54px;height:54px;border-radius:11px;object-fit:contain;background:#FFFFFF;border:1px solid #D4E2F6;padding:3px;cursor:pointer;flex-shrink:0">' +
+        '<div style="min-width:0;flex:1">' +
+          '<div style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(it.title) + '</div>' +
+          '<div style="font-size:11px;color:#526787;margin-top:2px">' + catTh + ' • ' + c + ' เหรียญ • <b style="color:#DC2626">' + p + '฿</b></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">' +
+          '<button type="button" data-fadd="' + idx + '" style="border:1px solid rgba(217,180,91,.5);background:linear-gradient(135deg,#1455A5,#071B45);color:#fff;border-radius:9px;padding:5px 10px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;cursor:pointer">+ ตะกร้า</button>' +
+          '<button type="button" data-fdel="' + idx + '" style="border:1px solid #FECACA;background:#FEF2F2;color:#DC2626;border-radius:9px;padding:3px 10px;font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;cursor:pointer">ลบออก</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    box.querySelectorAll("[data-fpv]").forEach(el => el.onclick = () => {
+      const it = favItems[Number(el.dataset.fpv)];
+      if(it) window.KS_OPEN_PREVIEW(it.type, it.id, it.title, it);
+    });
+    box.querySelectorAll("[data-fadd]").forEach(b => b.onclick = () => {
+      const it = favItems[Number(b.dataset.fadd)];
+      if(it) addUnifiedItemToCart({ id: it.id, type: it.type, title: it.title, name: it.title, coins: it.coins, price: getCoinPrice(it.coins), rawImg: it.img, img: it.img, url: it.url });
+    });
+    box.querySelectorAll("[data-fdel]").forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.fdel);
+      favItems.splice(i, 1);
+      saveFavs();
+      renderFavoritesList();
+      renderUnifiedHub();
+    });
+  }
+
+  window.openFavoritesModal = function(){
+    const bg = ensureFavoritesModal();
+    renderFavoritesList();
+    bg.style.display = "flex";
+    setMobDockActive("fav");
+  };
+
+  function pushInWebNotif(dedupeKey, kind, title, body, orderId){
+    if(dedupeKey && seenNotifKeys[dedupeKey]) return;
+    if(dedupeKey) seenNotifKeys[dedupeKey] = Date.now();
+    inWebNotifs.unshift({
+      id: "ntf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+      kind: kind || "order",
+      title: String(title || ""),
+      body: String(body || ""),
+      orderId: String(orderId || ""),
+      at: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }),
+      read: false
+    });
+    saveNotifs();
+    try{
+      if(typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden){
+        new Notification(title, { body: body, icon: "https://kingstickerline.github.io/Shpo/favicon.png" });
+      }
+    }catch(e){}
+  }
+
+  window.ksRequestBrowserNotif = function(){
+    if(typeof Notification === "undefined"){
+      if(typeof window.showToast === "function") window.showToast("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือนนอกเว็บ (ใช้แจ้งเตือนในเว็บได้ปกติ)");
+      return;
+    }
+    if(Notification.permission === "granted"){
+      if(typeof window.showToast === "function") window.showToast("เปิดการแจ้งเตือนบนเครื่องไว้เรียบร้อยแล้วครับ");
+      return;
+    }
+    Notification.requestPermission().then(res => {
+      if(typeof window.showToast === "function"){
+        window.showToast(res === "granted" ? "เปิดแจ้งเตือนบนเครื่องสำเร็จ! เมื่อแอดมินส่งของเสร็จจะเด้งแจ้งทันที" : "ไม่ได้อนุญาตการแจ้งเตือน (ดูแจ้งเตือนในเว็บได้ตามปกติ)");
+      }
+      renderMyOrdersModalList();
+    }).catch(() => {});
+  };
+
+  window.ksReorderPastOrder = function(orderId){
+    const oid = String(orderId || "").toUpperCase();
+    const o = liveOrderMap[oid];
+    if(!o || !Array.isArray(o.items) || !o.items.length){
+      if(typeof window.showToast === "function") window.showToast("ไม่พบรายการสินค้าของออเดอร์นี้สำหรับซื้อซ้ำ");
+      return;
+    }
+    let added = 0;
+    o.items.forEach(it => {
+      if(!it) return;
+      const t = it.type || (/ธีม|theme/i.test(String(it.cat || "")) ? "theme" : (/อิโมจิ|emoji|sticon/i.test(String(it.cat || "")) ? "sticon" : "sticker"));
+      const coins = Number(it.coins || it.c || 50);
+      addUnifiedItemToCart({
+        id: it.id || ("re_" + Date.now() + "_" + added),
+        type: t,
+        title: it.title || it.name || "สินค้า LINE",
+        name: it.title || it.name || "สินค้า LINE",
+        coins,
+        price: getCoinPrice(coins),
+        rawImg: it.img || "",
+        img: it.img || "",
+        url: it.url || ""
+      });
+      added++;
+    });
+    if(added > 0){
+      const om = document.getElementById("ks-v916-orders-modal");
+      if(om) om.style.display = "none";
+      if(typeof window.openCartModal === "function") window.openCartModal();
+      if(typeof window.showToast === "function") window.showToast("เพิ่ม " + added + " รายการจาก #" + o.orderId + " ลงตะกร้าแล้ว (เลือกส่งให้ตัวเองหรือเพื่อนได้เลย)");
+    }
+  };
+
+  function setMobDockActive(tab){
+    document.querySelectorAll("#ks-mob-dock .ks-md-btn").forEach(b => {
+      b.classList.toggle("on", b.getAttribute("data-md") === tab);
+    });
+  }
+
+  window.ksMobDockNav = function(tab){
+    setMobDockActive(tab);
+    if(tab === "home"){
+      if(typeof window.closeAllOverlays === "function") window.closeAllOverlays();
+      const favM = document.getElementById("ks-v105-fav-modal");
+      if(favM) favM.style.display = "none";
+      const ordM = document.getElementById("ks-v916-orders-modal");
+      if(ordM) ordM.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if(tab === "search"){
+      const favM = document.getElementById("ks-v105-fav-modal");
+      if(favM) favM.style.display = "none";
+      const ordM = document.getElementById("ks-v916-orders-modal");
+      if(ordM) ordM.style.display = "none";
+      focusHubSearchBox(true);
+    } else if(tab === "fav"){
+      window.openFavoritesModal();
+    } else if(tab === "orders"){
+      window.openMyOrdersModal();
+    } else if(tab === "cart"){
+      if(typeof window.openCartModal === "function") window.openCartModal();
+    }
+  };
+
+  function buildOrderTimelineHtml(o){
+    const st = String((o && o.status) || "pending");
+    const hist = Array.isArray(o && o.statusHistory) ? o.statusHistory : [];
+    const findAt = (key) => {
+      const h = hist.find(x => x && x.status === key);
+      return h ? String(h.at || "") : "";
+    };
+    const isCancelled = st === "cancel";
+    const isDone = st === "done";
+    const isProc = st === "processing";
+    const hasAlert = Boolean(o && o.customerAlert && o.customerAlert.type === "allow_id");
+
+    const steps = [
+      {
+        title: "1. รับคำสั่งซื้อแล้ว",
+        sub: "ระบบสร้างเลขออเดอร์และบันทึกรายการเรียบร้อย",
+        at: findAt("created") || (o && o.createdAt) || "",
+        state: "done"
+      },
+      {
+        title: "2. ตรวจสอบการชำระเงิน",
+        sub: isCancelled ? (o.cancelReason || o.deliveryNote || "สลิปไม่ผ่านหรือยกเลิกรายการ") : (isProc || isDone ? "ยืนยันยอดชำระเรียบร้อย" : "กำลังตรวจสอบสลิปโอนเงิน"),
+        at: findAt("slip_uploaded") || (o && o.createdAt) || "",
+        state: isCancelled ? "err" : ((isProc || isDone) ? "done" : "curr")
+      },
+      {
+        title: "3. กำลังจัดส่งของขวัญ LINE",
+        sub: hasAlert ? "รอข้อมูลผู้รับ — กรุณาเปิดอนุญาตเพิ่มเพื่อนด้วย ID" : (isDone ? "ดำเนินการส่งของขวัญครบถ้วน" : (isProc ? "แอดมินกำลังกดส่งของขวัญเข้า LINE ให้ครับ" : "รอคิวจัดส่ง (ปกติ 1–3 นาที)")),
+        at: findAt("processing") || (o && o.processingAt) || "",
+        state: isCancelled ? "idle" : (hasAlert ? "err" : (isDone ? "done" : (isProc ? "curr" : "idle")))
+      },
+      {
+        title: "4. จัดส่งสำเร็จ",
+        sub: isDone ? ("ส่งของขวัญเรียบร้อย" + (Number(o && o.stampsAwarded) > 0 ? (" • รับ +" + o.stampsAwarded + " แต้มสะสม") : "")) : "รอการยืนยันจัดส่ง",
+        at: findAt("done") || (o && o.deliveredAt) || "",
+        state: isDone ? "done" : "idle"
+      }
+    ];
+
+    return '<div class="ks-tl-wrap">' +
+      steps.map((s, idx) => {
+        const ico = s.state === "done" ? "✓" : (s.state === "err" ? "!" : String(idx + 1));
+        return '<div class="ks-tl-step ' + s.state + '">' +
+          '<span class="ks-tl-dot">' + ico + '</span>' +
+          '<div style="min-width:0;flex:1">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+              '<b style="font-size:12px">' + esc(s.title) + '</b>' +
+              (s.at ? '<span style="font-size:10px;opacity:.75">' + esc(s.at) + '</span>' : '') +
+            '</div>' +
+            '<div style="font-size:11px;opacity:.82;margin-top:1px">' + esc(s.sub) + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("") +
+    '</div>';
+  }
+
   function buildDeliveryCardHtml(o){
-    if(!o) return '<div style="text-align:center;color:#6E5F51;font-size:12px">⏳ รอแอดมินตรวจสอบสลิปและส่งหลักฐานจัดส่งจาก Telegram (อัปเดตอัตโนมัติทุก 8 วินาที)...</div>';
+    if(!o) return '<div style="text-align:center;color:#526787;font-size:12px">รอแอดมินตรวจสอบสลิปและจัดส่งของขวัญ (อัปเดตอัตโนมัติทุก 8 วินาที)...</div>';
+    const tlHtml = buildOrderTimelineHtml(o);
+    const hasItems = Array.isArray(o.items) && o.items.length > 0;
+    const reorderBtnHtml = hasItems
+      ? '<button type="button" onclick="window.ksReorderPastOrder && window.ksReorderPastOrder(\'' + esc(o.orderId || "") + '\')" style="margin-top:6px;width:100%;border:1px solid #BBD8FA;background:#EBF5FF;color:#1455A5;border-radius:10px;padding:8px 10px;font-family:Prompt,sans-serif;font-weight:800;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>ซื้อซ้ำ / สั่งลายเดิมส่งให้เพื่อน</span></button>'
+      : '';
+
     if(o.customerAlert && o.customerAlert.type === "allow_id"){
-      return buildAllowIdAlertBoxHtml(o, true);
+      return tlHtml + buildAllowIdAlertBoxHtml(o, true);
     }
     if(o.status === "done"){
-      const proof = o.deliveryProofUrl ? ('<div style="text-align:center;margin:8px 0"><img src="' + esc(o.deliveryProofUrl) + '" onclick="openImageZoom(this.src)" alt="หลักฐานจัดส่ง" style="max-width:100%;max-height:280px;border-radius:12px;border:2px solid #86efac;cursor:zoom-in;display:block;margin:0 auto"><div style="font-size:10.5px;color:#3E5C3A;margin-top:4px">แตะที่รูปเพื่อขยายดูหลักฐานจัดส่งเต็มจอ</div></div>') : '';
-      const note = o.deliveryNote ? ('<div style="background:#fff;border:1px solid #C5D6C0;border-radius:10px;padding:8px 10px;margin:6px 0;color:#231f1a"><b>📝 ข้อความจากแอดมิน:</b> ' + esc(o.deliveryNote) + '</div>') : '';
+      const proof = o.deliveryProofUrl ? ('<div style="text-align:center;margin:8px 0"><img src="' + esc(o.deliveryProofUrl) + '" onclick="openImageZoom(this.src)" alt="หลักฐานจัดส่ง" style="max-width:100%;max-height:280px;border-radius:12px;border:2px solid #398BDF;cursor:zoom-in;display:block;margin:0 auto"><div style="font-size:10.5px;color:#1455A5;margin-top:4px">แตะที่รูปเพื่อขยายดูหลักฐานจัดส่งเต็มจอ</div></div>') : '';
+      const note = o.deliveryNote ? ('<div style="background:#fff;border:1px solid #C8DCF6;border-radius:10px;padding:8px 10px;margin:6px 0;color:#071B45"><b>ข้อความจากแอดมิน:</b> ' + esc(o.deliveryNote) + '</div>') : '';
       const guide = (Array.isArray(o.receiveGuide) ? o.receiveGuide : []).map(g => '<div style="margin-bottom:3px">' + esc(g) + '</div>').join("");
-      return '<div style="background:#E8F6EE;border:1.5px solid #7FA67A;border-radius:14px;padding:12px;space-y:6px">' +
-        '<div style="font-weight:800;font-size:14px;color:#145235;margin-bottom:4px">✅ จัดส่งของขวัญเรียบร้อยแล้ว! (' + esc(o.deliveredAt || "") + ')</div>' +
-        '<div style="font-size:12.5px;color:#1F4A2C;font-weight:600;margin-bottom:6px">' + esc(o.thankYouText || "ขอบคุณที่อุดหนุนร้าน Kingstickerline_sofast มากๆ นะครับ ❤️") + '</div>' +
+      return tlHtml + '<div style="background:#E8F6EE;border:1.5px solid #4ADE80;border-radius:14px;padding:12px">' +
+        '<div style="font-weight:800;font-size:13.5px;color:#145235;margin-bottom:4px">จัดส่งของขวัญเรียบร้อยแล้ว (' + esc(o.deliveredAt || "") + ')</div>' +
+        '<div style="font-size:12px;color:#1F4A2C;font-weight:600;margin-bottom:6px">' + esc(o.thankYouText || "ขอบคุณที่อุดหนุนร้าน Kingstickerline_sofast มากๆ นะครับ") + '</div>' +
         proof + note +
-        '<div style="background:#FFFDF9;border:1px solid #E3D8C6;border-radius:11px;padding:10px;margin-top:8px;font-size:11.5px;color:#382B22">' +
-          '<div style="font-weight:800;color:#6B4F3B;margin-bottom:4px">📌 วิธีรับสินค้า (กรณีของขวัญไม่เด้งในแชท LINE):</div>' +
+        '<div style="background:#FFFFFF;border:1px solid #D4E2F6;border-radius:11px;padding:10px;margin-top:8px;font-size:11.5px;color:#071B45">' +
+          '<div style="font-weight:800;color:#1455A5;margin-bottom:4px">วิธีรับสินค้า (กรณีของขวัญไม่เด้งในแชท LINE):</div>' +
           guide +
         '</div>' +
         (o.reviewed
-          ? '<div style="margin-top:8px;background:#FEF9C3;border:1px solid #FDE047;color:#854D0E;border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;text-align:center">💛 ขอบคุณสำหรับรีวิวของคุณมากๆ นะครับ!</div>'
-          : ('<button type="button" data-oid="' + esc(o.orderId || "") + '" data-rec="' + esc(o.recipientId || o.lineId || "") + '" onclick="window.openReviewModal && window.openReviewModal({orderId:this.getAttribute(\'data-oid\'), name:this.getAttribute(\'data-rec\')})" style="margin-top:8px;width:100%;border:none;background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;border-radius:10px;padding:9px 10px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(217,119,6,.28)">⭐ ได้รับของแล้ว! แตะให้คะแนน &amp; พิมพ์รีวิวร้านนี้</button>')) +
-        '<button type="button" onclick="openChatModal()" style="margin-top:6px;width:100%;border:none;background:#6B4F3B;color:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:12px;cursor:pointer">💬 ยังไม่พบสินค้า / สอบถามแอดมินทันที</button>' +
+          ? '<div style="margin-top:8px;background:#FDF8E8;border:1px solid #D9B45B;color:#071B45;border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;text-align:center">ขอบคุณสำหรับรีวิวของคุณมากๆ นะครับ</div>'
+          : ('<button type="button" data-oid="' + esc(o.orderId || "") + '" data-rec="' + esc(o.recipientId || o.lineId || "") + '" onclick="window.openReviewModal && window.openReviewModal({orderId:this.getAttribute(\'data-oid\'), name:this.getAttribute(\'data-rec\')})" style="margin-top:8px;width:100%;border:none;background:linear-gradient(135deg,#E5C36A,#D9B45B);color:#071B45;border-radius:10px;padding:9px 10px;font-family:Prompt,sans-serif;font-weight:800;font-size:12.5px;cursor:pointer">ให้คะแนน &amp; พิมพ์รีวิวร้านนี้</button>')) +
+        reorderBtnHtml +
+        '<button type="button" onclick="openChatModal()" style="margin-top:6px;width:100%;border:1px solid rgba(217,180,91,.45);background:linear-gradient(135deg,#1455A5,#071B45);color:#fff;border-radius:10px;padding:8px;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer">ยังไม่พบสินค้า / สอบถามแอดมินทันที</button>' +
       '</div>';
     }
     if(o.status === "cancel"){
-      return '<div style="background:#FDF2F2;border:1.5px solid #F5C6C6;border-radius:14px;padding:12px;color:#8E2217">' +
-        '<div style="font-weight:800;font-size:13.5px;margin-bottom:4px">⚠️ ออเดอร์ #' + esc(o.orderId) + ' มีข้อมูลต้องตรวจสอบเพิ่มเติม</div>' +
-        '<div style="font-size:12px;margin-bottom:8px">' + esc(o.deliveryNote || "กรุณาทักแชทแจ้งแอดมินเพื่อตรวจสอบสลิปหรือ LINE ID ครับ") + '</div>' +
-        '<button type="button" onclick="openChatModal()" style="width:100%;border:none;background:#B44B28;color:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:12px;cursor:pointer">💬 ทักแชทติดต่อแอดมินทันที</button>' +
+      return tlHtml + '<div style="background:#FDF2F2;border:1.5px solid #F87171;border-radius:14px;padding:12px;color:#991B1B">' +
+        '<div style="font-weight:800;font-size:13.5px;margin-bottom:4px">ออเดอร์ #' + esc(o.orderId) + ' ยกเลิก / ต้องตรวจสอบเพิ่มเติม</div>' +
+        '<div style="font-size:12px;margin-bottom:8px"><b>เหตุผล:</b> ' + esc(o.cancelReason || o.deliveryNote || "กรุณาทักแชทแจ้งแอดมินเพื่อตรวจสอบสลิปหรือ LINE ID ครับ") + '</div>' +
+        reorderBtnHtml +
+        '<button type="button" onclick="openChatModal()" style="margin-top:6px;width:100%;border:none;background:#DC2626;color:#fff;border-radius:10px;padding:8px;font-family:Prompt,sans-serif;font-weight:700;font-size:12px;cursor:pointer">ทักแชทติดต่อแอดมินทันที</button>' +
       '</div>';
     }
-    const pendingNote = o.deliveryNote ? ('<div style="background:#FFFDF9;border:1.5px solid #D97706;border-radius:10px;padding:8px 10px;margin-top:7px;color:#451A03"><b>💬 ข้อความจากแอดมิน:</b> ' + esc(o.deliveryNote) + '<div style="margin-top:6px"><button type="button" onclick="openChatModal()" style="border:none;background:#0F1E3D;color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">💬 ตอบกลับแอดมินทันที</button></div></div>') : '';
+    const pendingNote = o.deliveryNote ? ('<div style="background:#FFFDF9;border:1.5px solid #D9B45B;border-radius:10px;padding:8px 10px;margin-top:7px;color:#071B45"><b>ข้อความจากแอดมิน:</b> ' + esc(o.deliveryNote) + '<div style="margin-top:6px"><button type="button" onclick="openChatModal()" style="border:none;background:#1455A5;color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">ตอบกลับแอดมินทันที</button></div></div>') : '';
     let multiProgHtml = "";
     if(o.giftMode === "multi" && Array.isArray(o.recipients) && o.recipients.length){
       const doneCnt = o.recipients.filter(r => r && r.done).length;
-      multiProgHtml = '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #DFD2BE;display:flex;flex-direction:column;gap:4px">' +
-        '<div style="font-size:11px;font-weight:800;color:#145235">👥 ความคืบหน้าส่งหลายคน: ส่งแล้ว ' + doneCnt + '/' + o.recipients.length + ' คน</div>' +
-        o.recipients.map((r, i) => '<div style="font-size:11px;display:flex;justify-content:space-between;gap:6px"><span>' + (r.done ? '✅ ' : '⏳ ') + esc(r.label || ('ผู้รับคนที่ ' + (i+1))) + ' (' + esc(r.method === 'qr' ? 'รูป QR' : (r.value || '-')) + ')</span><b style="color:' + (r.done ? '#15803D' : '#92400E') + '">' + (r.done ? 'ส่งแล้ว' : 'รอส่ง') + '</b></div>').join("") +
+      multiProgHtml = '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #BBD8FA;display:flex;flex-direction:column;gap:4px">' +
+        '<div style="font-size:11px;font-weight:800;color:#1455A5">ความคืบหน้าส่งหลายคน: ส่งแล้ว ' + doneCnt + '/' + o.recipients.length + ' คน</div>' +
+        o.recipients.map((r, i) => '<div style="font-size:11px;display:flex;justify-content:space-between;gap:6px"><span>' + (r.done ? '✓ ' : '• ') + esc(r.label || ('ผู้รับคนที่ ' + (i+1))) + ' (' + esc(r.method === 'qr' ? 'รูป QR' : (r.value || '-')) + ')</span><b style="color:' + (r.done ? '#15803D' : '#1455A5') + '">' + (r.done ? 'ส่งแล้ว' : 'รอส่ง') + '</b></div>').join("") +
       '</div>';
     }
-    return '<div style="background:#FAF6EE;border:1px solid #E3D8C6;border-radius:12px;padding:11px;font-size:12px;color:#563E2E">' +
-      '<b>⏳ สถานะออเดอร์ #' + esc(o.orderId) + ':</b> กำลังตรวจสอบสลิปและจัดส่งของขวัญ (ปกติ 1–3 นาที)<br>' +
-      '<span style="font-size:11px;color:#7B6B5D">เมื่อแอดมินส่งหลักฐานจัดส่งจาก Telegram หน้านี้จะอัปเดตแสดงรูปหลักฐาน + วิธีรับของขวัญให้อัตโนมัติครับ</span>' +
-      multiProgHtml +
-      pendingNote +
-    '</div>';
+    return tlHtml + (multiProgHtml || pendingNote ? ('<div style="background:#F4F8FF;border:1px solid #C8DCF6;border-radius:12px;padding:10px;font-size:12px;color:#071B45">' + multiProgHtml + pendingNote + '</div>') : '') + reorderBtnHtml;
   }
 
   function renderStep3DeliveryStatus(){
@@ -10247,22 +11001,33 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(bg) return bg;
     bg = document.createElement("div");
     bg.id = "ks-v916-orders-modal";
-    bg.style.cssText = "position:fixed;inset:0;background:rgba(15,12,10,.72);z-index:999997;display:none;align-items:center;justify-content:center;padding:14px";
+    bg.style.cssText = "position:fixed;inset:0;background:rgba(4,16,43,.74);z-index:999997;display:none;align-items:center;justify-content:center;padding:14px";
     bg.innerHTML =
-      '<div style="background:#FFFDF9;border-radius:18px;max-width:480px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35)">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E3D8C6;padding-bottom:10px;margin-bottom:12px">' +
-          '<b style="font-size:15px;color:#382B22">📦 เช็กสถานะออเดอร์ &amp; หลักฐานจัดส่ง</b>' +
-          '<button id="ks-v916-ord-x" style="border:none;background:#EFE8DC;color:#382B22;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:700">✕</button>' +
+      '<div style="background:#FFFFFF;border:1.5px solid #D4E2F6;border-radius:20px;max-width:490px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.38)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:10px">' +
+          '<b style="font-size:15px;color:#071B45;display:inline-flex;align-items:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1455A5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>ติดตามออเดอร์ &amp; แจ้งเตือน</span></b>' +
+          '<button id="ks-v916-ord-x" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800">✕</button>' +
         '</div>' +
-        '<div style="display:flex;gap:6px;margin-bottom:12px">' +
-          '<input id="ks-v916-ord-inp" style="flex:1;border:1px solid #D8CBB8;border-radius:10px;padding:8px 10px;font-size:13px" placeholder="กรอกเลขออเดอร์ เช่น KS12345678">' +
-          '<button id="ks-v916-ord-go" style="border:none;background:#6B4F3B;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12.5px;cursor:pointer">ค้นหา</button>' +
+        '<div class="ks-ord-tabs">' +
+          '<button type="button" id="ksOrdTabOrders" class="ks-ord-tab on">ติดตามออเดอร์</button>' +
+          '<button type="button" id="ksOrdTabNotifs" class="ks-ord-tab">ศูนย์แจ้งเตือน <span id="ksOrdNotifCnt" style="display:none;background:#D9B45B;color:#071B45;padding:0 6px;border-radius:999px;font-size:10px">0</span></button>' +
+        '</div>' +
+        '<div id="ks-v916-ord-search-row" style="display:flex;gap:6px;margin-bottom:12px">' +
+          '<input id="ks-v916-ord-inp" style="flex:1;border:1.5px solid #C8DCF6;border-radius:11px;padding:8px 11px;font-size:13px" placeholder="กรอกเลขออเดอร์ เช่น KS12345678">' +
+          '<button id="ks-v916-ord-go" style="border:1px solid rgba(217,180,91,.5);background:linear-gradient(135deg,#1455A5,#071B45);color:#fff;border-radius:11px;padding:8px 14px;font-weight:800;font-size:12.5px;cursor:pointer">ค้นหา</button>' +
         '</div>' +
         '<div id="ks-v916-ord-list" style="display:flex;flex-direction:column;gap:10px"></div>' +
       '</div>';
-    bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; syncFabVisibility(); } });
+    bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; setMobDockActive("home"); syncFabVisibility(); } });
     document.body.appendChild(bg);
-    document.getElementById("ks-v916-ord-x").onclick = () => { bg.style.display = "none"; syncFabVisibility(); };
+    document.getElementById("ks-v916-ord-x").onclick = () => { bg.style.display = "none"; setMobDockActive("home"); syncFabVisibility(); };
+    document.getElementById("ksOrdTabOrders").onclick = () => { activeOrdersTab = "orders"; renderMyOrdersModalList(); };
+    document.getElementById("ksOrdTabNotifs").onclick = () => {
+      activeOrdersTab = "notifs";
+      inWebNotifs.forEach(n => { if(n) n.read = true; });
+      saveNotifs();
+      renderMyOrdersModalList();
+    };
     document.getElementById("ks-v916-ord-go").onclick = async () => {
       const val = document.getElementById("ks-v916-ord-inp").value.replace(/^#/, "").trim().toUpperCase();
       if(!val) return;
@@ -10274,9 +11039,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           trackedOrders.unshift({ orderId: d.order.orderId, total: d.order.total, recipient: d.order.lineId, seenDone: true });
           saveTrackedOrders();
         }
+        activeOrdersTab = "orders";
         renderMyOrdersModalList();
       } else {
-        document.getElementById("ks-v916-ord-list").innerHTML = '<div style="text-align:center;padding:16px;color:#B44B28;font-size:12.5px">ไม่พบเลขออเดอร์ #' + esc(val) + ' ในระบบครับ</div>';
+        document.getElementById("ks-v916-ord-list").innerHTML = '<div style="text-align:center;padding:16px;color:#DC2626;font-size:12.5px">ไม่พบเลขออเดอร์ #' + esc(val) + ' ในระบบครับ</div>';
       }
     };
     return bg;
@@ -10284,26 +11050,76 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
   function renderMyOrdersModalList(){
     const box = document.getElementById("ks-v916-ord-list");
+    const sRow = document.getElementById("ks-v916-ord-search-row");
+    const tOrd = document.getElementById("ksOrdTabOrders");
+    const tNtf = document.getElementById("ksOrdTabNotifs");
+    const nCntEl = document.getElementById("ksOrdNotifCnt");
+    const unreadNotifs = inWebNotifs.filter(n => n && !n.read).length;
+    if(tOrd) tOrd.classList.toggle("on", activeOrdersTab === "orders");
+    if(tNtf) tNtf.classList.toggle("on", activeOrdersTab === "notifs");
+    if(sRow) sRow.style.display = activeOrdersTab === "orders" ? "flex" : "none";
+    if(nCntEl){
+      nCntEl.textContent = String(unreadNotifs);
+      nCntEl.style.display = unreadNotifs > 0 ? "inline-block" : "none";
+    }
     if(!box) return;
+
+    if(activeOrdersTab === "notifs"){
+      const permGranted = typeof Notification !== "undefined" && Notification.permission === "granted";
+      const pushBar = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:13px;background:#F4F8FF;border:1px solid #C8DCF6;font-size:11.5px">' +
+        '<div><b style="color:#071B45;display:block">แจ้งเตือนบนเบราว์เซอร์</b><span style="color:#526787;font-size:10.5px">' + (permGranted ? 'เปิดใช้งานแล้ว — แจ้งเตือนทันทีเมื่อส่งของเสร็จ' : 'เปิดรับแจ้งเตือนเมื่อแอดมินจัดส่งของขวัญเสร็จ') + '</span></div>' +
+        '<button type="button" onclick="window.ksRequestBrowserNotif && window.ksRequestBrowserNotif()" style="border:none;background:' + (permGranted ? '#15803D' : '#1455A5') + ';color:#fff;border-radius:9px;padding:6px 10px;font-family:Prompt,sans-serif;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0">' + (permGranted ? 'เปิดแล้ว ✓' : 'เปิดแจ้งเตือน') + '</button>' +
+      '</div>';
+      if(!inWebNotifs.length){
+        box.innerHTML = pushBar + '<div style="text-align:center;padding:24px 12px;color:#526787;font-size:12.5px">ยังไม่มีประวัติแจ้งเตือนในเครื่องนี้ครับ</div>';
+        return;
+      }
+      box.innerHTML = pushBar + inWebNotifs.map(n => {
+        const tagColors = { done: "#15803D", stamp: "#D9B45B", promo: "#398BDF", alert: "#DC2626", order: "#1455A5" };
+        const col = tagColors[n.kind] || "#1455A5";
+        return '<div onclick="window.ksOpenNotifItem && window.ksOpenNotifItem(\'' + esc(n.orderId || "") + '\',\'' + esc(n.kind || "") + '\')" style="border:1.5px solid #D4E2F6;border-left:4px solid ' + col + ';border-radius:13px;padding:10px 12px;background:#FFFFFF;cursor:pointer">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+            '<b style="font-size:12.5px">' + esc(n.title) + '</b>' +
+            '<span style="font-size:10px;color:#526787">' + esc(n.at || "") + '</span>' +
+          '</div>' +
+          '<div style="font-size:11.5px;color:#526787;margin-top:2px">' + esc(n.body) + '</div>' +
+        '</div>';
+      }).join("");
+      return;
+    }
+
     if(!trackedOrders.length){
-      box.innerHTML = '<div style="text-align:center;padding:20px;color:#7B6B5D;font-size:12.5px">ยังไม่มีประวัติออเดอร์ในเครื่องนี้<br>สามารถกรอกเลขออเดอร์ด้านบนเพื่อเช็กสถานะและรับหลักฐานจัดส่งได้เลยครับ</div>';
+      box.innerHTML = '<div style="text-align:center;padding:22px 12px;color:#526787;font-size:12.5px">ยังไม่มีประวัติออเดอร์ในเครื่องนี้<br>สามารถกรอกเลขออเดอร์ด้านบนเพื่อเช็กสถานะไทม์ไลน์ 4 ขั้นตอนได้เลยครับ</div>';
       return;
     }
     box.innerHTML = trackedOrders.map(t => {
       const live = liveOrderMap[String(t.orderId || "").toUpperCase()] || { orderId: t.orderId, status: "pending", total: t.total, lineId: t.recipient };
-      return '<div style="border:1px solid #E3D8C6;border-radius:14px;padding:11px;background:#fff">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
-          '<b style="font-size:13.5px;color:#382B22">#' + esc(live.orderId) + ' • ' + (live.total || 0) + '฿</b>' +
-          '<span style="font-size:11px;color:#7B6B5D">' + esc(live.createdAt || t.createdAt || "") + '</span>' +
+      return '<div style="border:1.5px solid #D4E2F6;border-radius:15px;padding:11px;background:#FFFFFF">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+          '<b style="font-size:13.5px;color:#071B45">#' + esc(live.orderId) + ' • ' + (live.total || 0) + '฿</b>' +
+          '<span style="font-size:11px;color:#526787">' + esc(live.createdAt || t.createdAt || "") + '</span>' +
         '</div>' +
         buildDeliveryCardHtml(live) +
       '</div>';
     }).join("");
   }
 
+  window.ksOpenNotifItem = function(orderId, kind){
+    if(kind === "promo"){
+      const om = document.getElementById("ks-v916-orders-modal");
+      if(om) om.style.display = "none";
+      if(typeof window.openCartModal === "function") window.openCartModal();
+      return;
+    }
+    activeOrdersTab = "orders";
+    renderMyOrdersModalList();
+  };
+
   window.openMyOrdersModal = function(){
     const bg = ensureMyOrdersModal();
+    activeOrdersTab = "orders";
     bg.style.display = "flex";
+    setMobDockActive("orders");
     trackedOrders.forEach(t => { if(liveOrderMap[t.orderId.toUpperCase()] && liveOrderMap[t.orderId.toUpperCase()].status === "done") t.seenDone = true; });
     saveTrackedOrders();
     updateOrdersHeaderDot();
@@ -10314,7 +11130,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
   function updateOrdersHeaderDot(){
     const dot = document.getElementById("hdrOrdersDot");
-    if(!dot) return;
+    const mobDot = document.getElementById("ksMdOrdBadge");
     const urgentAlert = trackedOrders.some(t => {
       const lv = liveOrderMap[String(t.orderId || "").toUpperCase()];
       return lv && lv.customerAlert && lv.customerAlert.type === "allow_id";
@@ -10323,16 +11139,18 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const lv = liveOrderMap[String(t.orderId || "").toUpperCase()];
       return lv && lv.status === "done" && !t.seenDone;
     }).length;
-    if(urgentAlert){
-      dot.textContent = "!";
-      dot.style.background = "#DC2626";
-      dot.classList.remove("hidden");
-    } else if(newDone > 0){
-      dot.textContent = String(newDone);
-      dot.style.background = "#15803D";
-      dot.classList.remove("hidden");
-    } else {
-      dot.classList.add("hidden");
+    const unreadNotifs = inWebNotifs.filter(n => n && !n.read).length;
+    const badgeCount = Math.max(newDone, unreadNotifs);
+
+    if(dot){
+      if(urgentAlert){ dot.textContent = "!"; dot.style.background = "#DC2626"; dot.classList.remove("hidden"); }
+      else if(badgeCount > 0){ dot.textContent = String(badgeCount); dot.style.background = "#1455A5"; dot.classList.remove("hidden"); }
+      else { dot.classList.add("hidden"); }
+    }
+    if(mobDot){
+      if(urgentAlert){ mobDot.textContent = "!"; mobDot.className = "ks-md-badge show urgent"; }
+      else if(badgeCount > 0){ mobDot.textContent = String(badgeCount); mobDot.className = "ks-md-badge show"; }
+      else { mobDot.className = "ks-md-badge"; }
     }
   }
 
@@ -10348,9 +11166,20 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if(d && d.ok && Array.isArray(d.orders)){
         let freshAlertOrder = null;
         d.orders.forEach(o => {
-          liveOrderMap[String(o.orderId || "").toUpperCase()] = o;
+          const key = String(o.orderId || "").toUpperCase();
+          liveOrderMap[key] = o;
+          if(o.status === "processing"){
+            pushInWebNotif("proc_" + key, "order", "กำลังจัดส่งของขวัญ #" + o.orderId, "แอดมินตรวจสอบสลิปแล้วและกำลังส่งของขวัญเข้า LINE ให้ครับ", o.orderId);
+          }
+          if(o.status === "done"){
+            pushInWebNotif("done_" + key, "done", "จัดส่งสำเร็จ #" + o.orderId, "สติกเกอร์/ของขวัญของคุณถูกส่งเข้า LINE เรียบร้อยแล้วครับ", o.orderId);
+            if(Number(o.stampsAwarded || 0) > 0){
+              pushInWebNotif("stamp_" + key, "stamp", "ได้รับ +" + o.stampsAwarded + " แต้มสะสม!", "จากออเดอร์ #" + o.orderId + " ครบ 10 ดวงแลกฟรี 50 เหรียญหรือลด 20฿ ได้เลย", o.orderId);
+            }
+          }
           if(o && o.customerAlert && o.customerAlert.type === "allow_id" && o.customerAlert.id){
             if(!seenAlertIds[String(o.customerAlert.id)]) freshAlertOrder = o;
+            pushInWebNotif("alrt_" + o.customerAlert.id, "alert", "ต้องเปิดอนุญาตเพิ่มเพื่อน #" + o.orderId, o.customerAlert.title || "กรุณาเปิดอนุญาตเพิ่มเพื่อนด้วย ID ใน LINE", o.orderId);
           }
         });
         const modalCheck = document.getElementById("ks-v916-orders-modal");
@@ -10369,7 +11198,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         if(freshAlertOrder){
           markAlertSeen(freshAlertOrder.customerAlert.id);
           showUrgentAllowIdPopup(freshAlertOrder);
-          if(typeof window.showToast === "function") window.showToast("🔔 แอดมินแจ้งเตือน: กรุณาเปิดอนุญาตให้เพิ่มเพื่อนด้วย ID ใน LINE ครับ");
+          if(typeof window.showToast === "function") window.showToast("แอดมินแจ้งเตือน: กรุณาเปิดอนุญาตให้เพิ่มเพื่อนด้วย ID ใน LINE ครับ");
         }
       }
     }catch(e){}
@@ -10388,6 +11217,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(pv && pv.style.display === "flex") return true;
     const om = document.getElementById("ks-v916-orders-modal");
     if(om && om.style.display === "flex") return true;
+    const fm = document.getElementById("ks-v105-fav-modal");
+    if(fm && fm.style.display === "flex") return true;
     const al = document.getElementById("ks-v1033-allowid-modal");
     if(al && al.style.display === "flex") return true;
     const rvM = document.getElementById("ks-v1036-review-modal");
@@ -10443,32 +11274,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   function syncTopHubBtnVisibility(){
-    syncSearchNudgeVisibility();
-    const btn = ensureBackToStickersBtn();
-    const downBtn = document.getElementById("ks-v916-down-fab");
-    if(!btn) return;
-    if(isAnyOverlayOpen()){
-      btn.style.display = "none";
-      if(downBtn) downBtn.style.display = "none";
-      return;
-    }
-    const hub = document.getElementById("ks-v916-hub");
-    if(!hub){
-      btn.style.display = "none";
-      if(downBtn) downBtn.style.display = "none";
-      return;
-    }
-    const rect = hub.getBoundingClientRect();
-    // Show prominent right-side Back-to-Top button once scrolled down into products
-    btn.style.display = (rect.top < -140) ? "flex" : "none";
-    // Show "รีวิว / ข้อมูลร้าน" shortcut while browsing products & before reaching #secTrust
-    if(downBtn){
-      const trust = document.getElementById("secTrust") || document.getElementById("secReviews");
-      const trustRect = trust ? trust.getBoundingClientRect() : null;
-      const inCatalogArea = rect.top < 240 && (!trustRect || trustRect.top > window.innerHeight * 0.72);
-      downBtn.style.display = inCatalogArea ? "flex" : "none";
-    }
-    syncFloatingDockLayout();
+    const bar = document.getElementById("ks-v916-search-nudge");
+    if(bar) bar.style.display = "none";
+    const stack = document.getElementById("ks-v916-nav-stack");
+    if(stack) stack.style.display = "none";
   }
 
   function syncFabVisibility(){
@@ -10806,7 +11615,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     bindQuickLinkPreviewBar();
     loadPublicConfigAndCatalog();
     ensureChatDrawer();
-    ensureBackToStickersBtn();
+    syncFavBadges();
+    updateOrdersHeaderDot();
     window.addEventListener("scroll", syncTopHubBtnVisibility, { passive: true });
     window.addEventListener("resize", syncTopHubBtnVisibility, { passive: true });
     window.addEventListener("orientationchange", () => setTimeout(syncTopHubBtnVisibility, 180), { passive: true });
