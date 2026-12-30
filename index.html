@@ -885,24 +885,25 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         display: none !important;
       }
       #viewStorefront main {
-        padding-bottom: calc(106px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
       }
       #ks-mob-dock {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         align-items: center;
         position: fixed;
-        left: 10px;
-        right: 10px;
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 55;
-        padding: 6px 6px;
-        border-radius: 22px;
-        background: rgba(7, 27, 69, 0.96);
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
-        border: 1.5px solid rgba(217, 180, 91, 0.52);
-        box-shadow: 0 12px 32px rgba(7, 27, 69, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+        border-radius: 18px 18px 0 0;
+        background: rgba(7, 27, 69, 0.97);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        border: none;
+        border-top: 1.5px solid rgba(217, 180, 91, 0.55);
+        box-shadow: 0 -8px 24px rgba(7, 27, 69, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         font-family: var(--font-head);
       }
       body.ks-in-checkout #ks-mob-dock {
@@ -918,14 +919,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         align-items: center;
         justify-content: center;
         gap: 2px;
-        padding: 6px 2px;
-        border-radius: 15px;
+        padding: 5px 2px;
+        border-radius: 13px;
         cursor: pointer;
         font-family: var(--font-head);
         font-size: 10px;
         font-weight: 700;
         line-height: 1.1;
-        min-height: 48px;
+        min-height: 44px;
         transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
       }
       .ks-md-btn:active {
@@ -1800,8 +1801,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     html[data-ks-theme="dark"] #ks-v916-chat-list { background: #071B45 !important; color: #F4F8FF !important; }
     html[data-ks-theme="dark"] #ks-v916-chat-drawer > div:last-child { background: #0D2558 !important; border-top-color: #1E4487 !important; }
     html[data-ks-theme="dark"] #ks-v916-orders-modal b[style*="#382B22"],
+    html[data-ks-theme="dark"] #ks-v105-fav-modal b,
     html[data-ks-theme="dark"] #ks-v1036-review-modal div[style*="#0F1E3D"],
     html[data-ks-theme="dark"] #ks-v1036-review-modal label { color: #F4F8FF !important; }
+    html[data-ks-theme="dark"] #ks-v105-fav-sub { color: #9DB8E0 !important; }
     html[data-ks-theme="dark"] #ks-v916-orders-modal #ks-v916-ord-x,
     html[data-ks-theme="dark"] #ks-v105-fav-modal #ks-v105-fav-x,
     html[data-ks-theme="dark"] #ks-v1036-review-modal #ks-rv-close,
@@ -10032,6 +10035,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         cartClearPx = Math.max(0, Math.ceil(window.innerHeight - cRect.top));
       }
     }
+    const mobDock = document.getElementById("ks-mob-dock");
+    if(mobDock && mobDock.offsetHeight > 0 && getComputedStyle(mobDock).display !== "none"){
+      const mRect = mobDock.getBoundingClientRect();
+      if(mRect.height > 0 && mRect.top < window.innerHeight){
+        cartClearPx = Math.max(cartClearPx, Math.ceil(window.innerHeight - mRect.top));
+      }
+    }
 
     const nudgeVisible = Boolean(nudge && nudge.style.display !== "none");
     const gap = 10;
@@ -10690,7 +10700,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       type: c,
       title: String(it.title || it.name || sid),
       coins,
-      price: Number(it.price || it.p || getCoinPrice(coins)),
+      price: Number(it.price || it.p || coinPrice(coins)),
       img: it.rawImg || it.img || it.imgUrl || "",
       url: it.url || it.lineUrl || "",
       addedAt: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
@@ -10713,7 +10723,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(bg) return bg;
     bg = document.createElement("div");
     bg.id = "ks-v105-fav-modal";
-    bg.style.cssText = "position:fixed;inset:0;background:rgba(4,16,43,.74);z-index:999996;display:none;align-items:flex-end;justify-content:center;padding:12px";
+    bg.style.cssText = "position:fixed;inset:0;background:rgba(4,16,43,.74);z-index:999996;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px))";
     bg.innerHTML =
       '<div style="background:#FFFFFF;border:1.5px solid #D4E2F6;border-radius:22px;max-width:480px;width:100%;max-height:84vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.38)">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:12px">' +
@@ -10724,6 +10734,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '<button id="ks-v105-fav-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800">✕</button>' +
         '</div>' +
         '<div id="ks-v105-fav-list" style="display:flex;flex-direction:column;gap:9px"></div>' +
+        '<div id="ks-v105-fav-foot" style="display:none;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #D4E2F6">' +
+          '<button id="ks-v105-fav-addall" type="button" style="flex:1;border:1px solid rgba(217,180,91,.6);background:linear-gradient(135deg,#1455A5,#071B45);color:#fff;border-radius:12px;padding:10px 12px;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer">+ เพิ่มทั้งหมดลงตะกร้า</button>' +
+          '<button id="ks-v105-fav-clear" type="button" style="border:1px solid #FECACA;background:#FEF2F2;color:#DC2626;border-radius:12px;padding:10px 12px;font-family:Prompt,sans-serif;font-size:12px;font-weight:700;cursor:pointer">ล้างทั้งหมด</button>' +
+        '</div>' +
       '</div>';
     bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; setMobDockActive("home"); } });
     document.body.appendChild(bg);
@@ -10736,13 +10750,15 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const sub = document.getElementById("ks-v105-fav-sub");
     if(sub) sub.textContent = favItems.length ? ("บันทึกไว้ทั้งหมด " + favItems.length + " รายการ") : "ยังไม่มีรายการที่กดหัวใจ";
     if(!box) return;
+    const footEmpty = document.getElementById("ks-v105-fav-foot");
     if(!favItems.length){
+      if(footEmpty) footEmpty.style.display = "none";
       box.innerHTML = '<div style="text-align:center;padding:28px 12px;color:#526787;font-size:12.5px">ยังไม่มีสินค้าในรายการถูกใจครับ<br>แตะรูปหัวใจที่มุมการ์ดสินค้าเพื่อเก็บลายที่ชอบไว้ได้เลย</div>';
       return;
     }
     box.innerHTML = favItems.map((it, idx) => {
       const c = Number(it.coins || 50);
-      const p = getCoinPrice(c);
+      const p = coinPrice(c);
       const img = toProxyUrl(it.img || "", it.type || "sticker", it.id);
       const catTh = it.type === "theme" ? "ธีมไลน์" : (it.type === "sticon" ? "อิโมจิ" : "สติกเกอร์");
       return '<div style="display:flex;align-items:center;gap:10px;border:1.5px solid #D4E2F6;border-radius:14px;padding:9px;background:#F4F8FF">' +
@@ -10763,7 +10779,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     });
     box.querySelectorAll("[data-fadd]").forEach(b => b.onclick = () => {
       const it = favItems[Number(b.dataset.fadd)];
-      if(it) addUnifiedItemToCart({ id: it.id, type: it.type, title: it.title, name: it.title, coins: it.coins, price: getCoinPrice(it.coins), rawImg: it.img, img: it.img, url: it.url });
+      if(it) addUnifiedItemToCart({ id: it.id, type: it.type, title: it.title, name: it.title, coins: it.coins, price: coinPrice(it.coins), rawImg: it.img, img: it.img, url: it.url });
     });
     box.querySelectorAll("[data-fdel]").forEach(b => b.onclick = () => {
       const i = Number(b.dataset.fdel);
@@ -10772,6 +10788,32 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       renderFavoritesList();
       renderUnifiedHub();
     });
+    const foot = document.getElementById("ks-v105-fav-foot");
+    if(foot) foot.style.display = favItems.length ? "flex" : "none";
+    const addAllBtn = document.getElementById("ks-v105-fav-addall");
+    if(addAllBtn){
+      addAllBtn.textContent = "+ เพิ่มทั้งหมดลงตะกร้า (" + favItems.length + " รายการ)";
+      addAllBtn.onclick = () => {
+        if(!favItems.length) return;
+        favItems.forEach(it => {
+          addUnifiedItemToCart({ id: it.id, type: it.type, title: it.title, name: it.title, coins: it.coins, price: coinPrice(it.coins), rawImg: it.img, img: it.img, url: it.url });
+        });
+        const m = document.getElementById("ks-v105-fav-modal");
+        if(m) m.style.display = "none";
+        setMobDockActive("cart");
+        if(typeof window.openCartModal === "function") window.openCartModal();
+      };
+    }
+    const clrBtn = document.getElementById("ks-v105-fav-clear");
+    if(clrBtn){
+      clrBtn.onclick = () => {
+        favItems = [];
+        saveFavs();
+        renderFavoritesList();
+        renderUnifiedHub();
+        if(typeof window.showToast === "function") window.showToast("ล้างรายการถูกใจทั้งหมดแล้ว");
+      };
+    }
   }
 
   window.openFavoritesModal = function(){
@@ -10836,7 +10878,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         title: it.title || it.name || "สินค้า LINE",
         name: it.title || it.name || "สินค้า LINE",
         coins,
-        price: getCoinPrice(coins),
+        price: coinPrice(coins),
         rawImg: it.img || "",
         img: it.img || "",
         url: it.url || ""
