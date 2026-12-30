@@ -7597,43 +7597,73 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     };
   }
 
-  // ซิงก์สถานะร้าน เปิด/ปรับปรุง/ปิดร้าน + เรทเหรียญสดจาก Worker
+  // ซิงก์สถานะร้าน เปิด/คิวเยอะ/ปรับปรุง/ปิดร้าน + เรทเหรียญสดจาก Worker
   function renderShopStatusUi() {
     try {
       if (!document || !document.body) return;
       var oldBanner = document.getElementById("ksV840ShopStatusBanner");
       var oldOverlay = document.getElementById("ksV840ShopStatusOverlay");
-      if (SHOP_STATUS === "open") {
+      var dupOverlay = document.getElementById("ksV840ShopClosedOverlay");
+      if (dupOverlay) dupOverlay.remove();
+
+      if (SHOP_STATUS === "open" || !SHOP_STATUS) {
         if (oldBanner) oldBanner.remove();
         if (oldOverlay) oldOverlay.remove();
+        window.__KS_V840_DISMISSED_STATUS__ = false;
+        return;
+      }
+
+      if (SHOP_STATUS === "busy") {
+        if (oldOverlay) oldOverlay.remove();
+        var busyDesc = SHOP_STATUS_MSG || "ขณะนี้มีคิวสั่งซื้อจำนวนมาก อาจใช้เวลาจัดส่งนานกว่าปกติเล็กน้อยครับ";
+        if (!oldBanner) {
+          oldBanner = document.createElement("div");
+          oldBanner.id = "ksV840ShopStatusBanner";
+          document.body.insertBefore(oldBanner, document.body.firstChild);
+        }
+        oldBanner.style.cssText = "position:sticky;top:0;z-index:9990;padding:8px 14px;text-align:center;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:700;background:linear-gradient(90deg,#071B45,#1455A5);color:#FEF08A;border-bottom:1.5px solid #D9B45B;";
+        oldBanner.textContent = "⏳ คิวเยอะ — " + busyDesc;
         return;
       }
 
       var isMaint = SHOP_STATUS === "maintenance";
-      var title = isMaint ? "🛠️ กำลังปรับปรุงระบบชั่วคราว" : "🔴 ร้านปิดให้บริการชั่วคราว";
+      var title = isMaint ? "กำลังปรับปรุงระบบชั่วคราว" : "ร้านปิดให้บริการชั่วคราว";
+      var badgeTxt = isMaint ? "MAINTENANCE" : "SHOP CLOSED";
       var desc = SHOP_STATUS_MSG || (isMaint
-        ? "แอดมินกำลังอัปเดตระบบให้ดียิ่งขึ้น จะกลับมาเปิดรับออเดอร์ในอีกสักครู่ครับ"
+        ? "แอดมินกำลังอัปเดตระบบและเพิ่มสินค้าใหม่ จะกลับมาเปิดรับออเดอร์ในอีกสักครู่ครับ"
         : "ขณะนี้นอกเวลาทำการหรือร้านพักชั่วคราว คุณสามารถเลือกดูสินค้าไว้ก่อนได้ แต่ยังงดรับการโอนเงินชั่วคราวครับ");
 
       if (!oldBanner) {
         oldBanner = document.createElement("div");
         oldBanner.id = "ksV840ShopStatusBanner";
-        oldBanner.style.cssText = "position:sticky;top:0;z-index:9990;padding:8px 14px;text-align:center;font-family:Prompt,sans-serif;font-size:12px;font-weight:800;" +
-          (isMaint ? "background:#FEF7E6;color:#92400E;border-bottom:2px solid #F59E0B;" : "background:#FDF2F2;color:#991B1B;border-bottom:2px solid #DC2626;");
-        oldBanner.textContent = title + " — " + desc;
         document.body.insertBefore(oldBanner, document.body.firstChild);
+      }
+      oldBanner.style.cssText = "position:sticky;top:0;z-index:9990;padding:9px 14px;text-align:center;font-family:Prompt,sans-serif;font-size:12.5px;font-weight:800;" +
+        (isMaint
+          ? "background:linear-gradient(90deg,#78350F,#B45309);color:#FEF3C7;border-bottom:2px solid #F59E0B;"
+          : "background:linear-gradient(90deg,#7F1D1D,#B91C1C);color:#FEE2E2;border-bottom:2px solid #F87171;");
+      oldBanner.textContent = (isMaint ? "🛠️ " : "🔴 ") + title + " — " + desc;
+
+      if (window.__KS_V840_LAST_OVERLAY_STATUS__ !== SHOP_STATUS) {
+        window.__KS_V840_DISMISSED_STATUS__ = false;
+        window.__KS_V840_LAST_OVERLAY_STATUS__ = SHOP_STATUS;
+        if (oldOverlay) { oldOverlay.remove(); oldOverlay = null; }
       }
 
       if (!oldOverlay && !window.__KS_V840_DISMISSED_STATUS__) {
         oldOverlay = document.createElement("div");
         oldOverlay.id = "ksV840ShopStatusOverlay";
-        oldOverlay.style.cssText = "position:fixed;inset:0;z-index:99990;background:rgba(28,25,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
+        oldOverlay.style.cssText = "position:fixed;inset:0;z-index:99990;background:rgba(4,14,38,0.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;";
+        var icoSvg = isMaint
+          ? '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+          : '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
         oldOverlay.innerHTML =
-          '<div style="width:100%;max-width:380px;background:#FFFDF9;border:2px solid #D5BC94;border-radius:24px;padding:24px;text-align:center;font-family:Prompt,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.35);">' +
-            '<div style="width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1.5px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;margin:0 auto">' + (isMaint ? '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' : '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>') + '</div>' +
-            '<h2 style="margin:12px 0 6px;font-size:18px;font-weight:800;color:#382B22;">' + escHtml(title) + '</h2>' +
-            '<p style="margin:0 0 16px;font-size:13px;color:#6B5A4C;line-height:1.55;">' + escHtml(desc) + '</p>' +
-            '<button type="button" id="ksV840BrowseOnlyBtn" style="width:100%;border:none;background:#6B4F3B;color:#FFFDF9;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer;">👀 ขอเข้าดูสินค้าก่อน (งดรับโอนชั่วคราว)</button>' +
+          '<div style="width:100%;max-width:400px;background:linear-gradient(180deg,#FFFFFF,#F4F8FF);border:2px solid #D9B45B;border-radius:26px;padding:26px 22px;text-align:center;font-family:Prompt,sans-serif;box-shadow:0 24px 60px rgba(4,14,38,0.45);">' +
+            '<div style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1.5px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 10px 24px rgba(7,27,69,0.28);">' + icoSvg + '</div>' +
+            '<div style="margin-top:12px;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:0.6px;background:' + (isMaint ? '#FEF3C7;color:#92400E;border:1px solid #F59E0B' : '#FEE2E2;color:#991B1B;border:1px solid #F87171') + ';">' + badgeTxt + '</span></div>' +
+            '<h2 style="margin:10px 0 8px;font-size:19px;font-weight:800;color:#071B45;">' + escHtml(title) + '</h2>' +
+            '<p style="margin:0 0 18px;font-size:13.5px;color:#475569;line-height:1.6;white-space:pre-line;">' + escHtml(desc) + '</p>' +
+            '<button type="button" id="ksV840BrowseOnlyBtn" style="width:100%;border:1px solid rgba(217,180,91,0.55);background:linear-gradient(135deg,#1455A5,#071B45);color:#FFFFFF;border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(7,27,69,0.25);">เข้าดูสินค้าหน้าร้านไปก่อน (งดสั่งซื้อชั่วคราว)</button>' +
           '</div>';
         document.body.appendChild(oldOverlay);
         var btn = document.getElementById("ksV840BrowseOnlyBtn");
@@ -7644,6 +7674,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }
     } catch (_) {}
   }
+  window.__KS_SYNC_SHOP_STATUS_UI__ = function (st, msg) {
+    SHOP_STATUS = String(st || "open");
+    SHOP_STATUS_MSG = String(msg || "");
+    renderShopStatusUi();
+  };
 
   function syncShopStatusAndRates() {
     var fetcher = window.__ksV840RawFetch || window.fetch;
@@ -8308,25 +8343,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         if (typeof window.renderRateRail === "function") try { window.renderRateRail(); } catch (e) {}
       }
       var ov = document.getElementById("ksV840ShopClosedOverlay");
-      if (liveState.status === "closed" || liveState.status === "maintenance") {
-        if (!ov && document.body) {
-          ov = document.createElement("div");
-          ov.id = "ksV840ShopClosedOverlay";
-          ov.style.cssText = "position:fixed;inset:0;z-index:99980;background:rgba(31,24,19,0.88);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;";
-          ov.innerHTML =
-            '<div style="max-width:380px;width:100%;background:#FFFDF9;border:2px solid #D5BC94;border-radius:24px;padding:24px;text-align:center;">' +
-              '<div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#071B45,#1455A5);color:#FEF08A;border:1.5px solid #D9B45B;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 10px">' + (liveState.status === "maintenance" ? '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' : '<svg class="ks-i" style="width:32px;height:32px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>') + '</div>' +
-              '<div style="font-family:Prompt,sans-serif;font-weight:800;font-size:17px;color:#382B22;margin-bottom:8px;">' +
-                (liveState.status === "maintenance" ? "ร้านกำลังปรับปรุงระบบชั่วคราว" : "ร้านปิดให้บริการชั่วคราว") +
-              '</div>' +
-              '<div style="font-size:13.5px;color:#563E2E;line-height:1.6;white-space:pre-line;">' +
-                escHtml(liveState.statusMessage || "ขออภัยในความไม่สะดวกครับ กรุณากลับมาใหม่อีกครั้งเร็วๆ นี้") +
-              '</div>' +
-            '</div>';
-          document.body.appendChild(ov);
-        }
-      } else if (ov) {
-        ov.remove();
+      if (ov) ov.remove();
+      if (typeof window.__KS_SYNC_SHOP_STATUS_UI__ === "function") {
+        window.__KS_SYNC_SHOP_STATUS_UI__(liveState.status, liveState.statusMessage);
       }
     }).catch(function () {});
   }
