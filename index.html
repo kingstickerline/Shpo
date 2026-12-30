@@ -1330,14 +1330,19 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         </div>
 
         <div id="secReviews" class="space-y-2">
-          <div class="flex items-center justify-between px-0.5">
+          <div class="flex items-center justify-between gap-2 px-0.5 flex-wrap">
             <div class="flex items-center gap-2">
               <span class="muji-ico-chip bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A]">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </span>
-              <h2 data-cms-text="reviewsTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0">รีวิวจริงจากลูกค้าของร้าน</h2>
+              <div>
+                <h2 data-cms-text="reviewsTitle" class="font-head font-extrabold text-[14.5px] text-[#382B22] m-0 leading-tight">รีวิวจริงจากลูกค้าของร้าน</h2>
+                <span id="reviewsCountLbl" class="text-[10.5px] text-[#7B6B5D]">กำลังโหลดรีวิวจริง...</span>
+              </div>
             </div>
-            <span id="reviewsCountLbl" class="text-[10.5px] text-[#7B6B5D]">กำลังโหลดรีวิวจริง...</span>
+            <button type="button" onclick="window.openReviewModal && window.openReviewModal()" class="muji-btn-primary font-head font-bold text-[11.5px] px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+              <span>✍️ เขียนรีวิวร้าน</span>
+            </button>
           </div>
           <div id="reviewsRail" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
@@ -2432,38 +2437,55 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const seen = new Set();
       baseList.forEach(rv => {
         if (!rv || typeof rv !== "object") return;
+        if (rv.approved === false) return;
         const txt = String(rv.text || rv.comment || rv.message || rv.review || rv.content || "").trim();
         let img = String(rv.imageUrl || rv.imgUrl || rv.image || rv.photo || rv.img || "").trim();
         if (img.startsWith("/v7/")) img = API_BASE + img;
         if (!txt && !img) return;
         const name = String(rv.name || rv.author || rv.user || "ลูกค้าจริง").trim();
+        const rating = Math.max(1, Math.min(5, Math.round(Number(rv.rating || 5))));
         const key = name + "|" + txt + "|" + img;
         if (seen.has(key)) return;
         seen.add(key);
-        merged.push({ name, badge: String(rv.badge || rv.source || "รีวิวจริง ★ 5").trim(), text: txt, img });
+        merged.push({
+          name,
+          rating,
+          badge: String(rv.badge || rv.source || ("สั่งผ่านเว็บ ★ " + rating)).trim(),
+          text: txt,
+          img,
+          verified: rv.verified !== false,
+          createdAt: String(rv.createdAt || "").trim()
+        });
       });
 
       if (!merged.length) {
-        if (cntLbl) cntLbl.textContent = "กำลังโหลดรีวิวจริง...";
-        host.innerHTML = '<div class="muji-card px-4 py-5 text-[11.5px] text-[#7B6B5D] w-full text-center">⏳ กำลังดึงรีวิวจริงจากฐานข้อมูลของร้าน...</div>';
+        if (cntLbl) cntLbl.textContent = "ยังไม่มีรีวิว • มาเป็นคนแรกเลย!";
+        host.innerHTML = '<div class="muji-card px-4 py-5 text-[11.5px] text-[#7B6B5D] w-full text-center">ยังไม่มีรีวิวในระบบ กดปุ่ม <b>✍️ เขียนรีวิวร้าน</b> ด้านบนได้เลยครับ</div>';
         return;
       }
 
-      if (cntLbl) cntLbl.textContent = `${merged.length} รีวิว • เลื่อนอ่าน →`;
-      host.innerHTML = merged.map(rv => `
-        <article class="muji-card p-3.5 w-[245px] shrink-0 space-y-2 flex flex-col">
+      const avg = (merged.reduce((s, x) => s + x.rating, 0) / merged.length).toFixed(1);
+      if (cntLbl) cntLbl.textContent = `★ ${avg} (${merged.length} รีวิว) • เลื่อนอ่าน →`;
+      host.innerHTML = merged.map(rv => {
+        const starsStr = "★".repeat(rv.rating) + "☆".repeat(5 - rv.rating);
+        return `
+        <article class="muji-card p-3.5 w-[252px] shrink-0 space-y-2 flex flex-col">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-[11.5px] font-head font-extrabold text-[#382B22] truncate">${esc(rv.name)}</div>
-              <div class="text-[11px] leading-none text-[#F59E0B] tracking-tight mt-0.5">★★★★★</div>
+              <div class="text-[11.5px] leading-none text-[#F59E0B] tracking-tight mt-0.5">${starsStr}</div>
             </div>
             <span class="text-[10px] font-head font-bold px-2 py-0.5 rounded-full bg-[#EEF3EC] text-[#3E5C3A] border border-[#C5D6C0] shrink-0">${esc(rv.badge)}</span>
           </div>
           ${rv.img ? `<img src="${esc(rv.img)}" onclick="openImageZoom(this.src)" onerror="this.style.display='none'" alt="รีวิวลูกค้า" class="w-full h-28 object-cover rounded-xl border border-[#E3D8C6] cursor-zoom-in" />` : ""}
-          ${rv.text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0">${esc(rv.text)}</p>` : ""}
-          <div class="text-[10px] text-[#3E5C3A] font-head font-semibold mt-auto pt-1 border-t border-[#F1E8DA]">✓ ยืนยันการสั่งซื้อจริง</div>
+          ${rv.text ? `<p class="text-[11.5px] text-[#563E2E] leading-relaxed m-0 break-words">${esc(rv.text)}</p>` : ""}
+          <div class="flex items-center justify-between gap-1 text-[10px] text-[#3E5C3A] font-head font-semibold mt-auto pt-1.5 border-t border-[#F1E8DA]">
+            <span>${rv.verified ? "✓ ยืนยันการสั่งซื้อจริง" : "💬 รีวิวจากลูกค้าหน้าเว็บ"}</span>
+            ${rv.createdAt ? `<span class="text-[#8E7E6E] font-normal">${esc(rv.createdAt.split(" ")[0])}</span>` : ""}
+          </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     // สแกนรูปแคปหน้าจอด้วย OCR อัตโนมัติ + ล็อคราคาตายตัวห้ามลูกค้าแก้ไข
@@ -2816,13 +2838,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     function loadInitialBackendData() {
-      // โหลดเรทราคาสดจากหลังบ้าน
-      fetchJsonT(API_BASE + "/v7/admin/settings", {}, 7000)
+      // โหลดเรทราคาสดจาก API สาธารณะ (/v7/public-config — ไม่ติด PIN 401)
+      fetchJsonT(API_BASE + "/v7/public-config", {}, 7000)
         .then(d => {
-          const p = d && d.settings && d.settings.pricing;
-          if (p) {
+          const r = d && d.rates;
+          if (r && typeof r === "object") {
             [50, 70, 85, 100, 120, 130, 150].forEach(c => {
-              if (Number(p["c" + c]) > 0) LIVE_PRICING.coinToPrice[c] = Number(p["c" + c]);
+              if (Number(r[c]) > 0) LIVE_PRICING.coinToPrice[c] = Number(r[c]);
             });
             renderRateRail();
             renderScanDrafts();
@@ -2839,29 +2861,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           }
         }).catch(() => {});
 
-      // โหลดรีวิวจริงจากฐานข้อมูลเดิม
-      Promise.allSettled([
-        fetchJsonT(API_BASE + "/v7/reviews", {}, 7500),
-        fetchJsonT(API_BASE + "/reviews", {}, 7500)
-      ]).then(results => {
-        const list = [];
-        const seen = new Set();
-        results.forEach(r => {
-          if (r.status !== "fulfilled" || !r.value) return;
-          const v = r.value;
-          const arr = Array.isArray(v) ? v : (Array.isArray(v.items) ? v.items : (Array.isArray(v.reviews) ? v.reviews : []));
-          arr.forEach(rv => {
-            if (!rv || typeof rv !== "object") return;
-            const key = String(rv.name || "") + "|" + String(rv.text || rv.comment || "") + "|" + String(rv.imageUrl || rv.img || "");
-            if (seen.has(key)) return;
-            seen.add(key);
-            list.push(rv);
-          });
+      // โหลดรีวิวจริงจากฐานข้อมูล KV (ยิงครั้งเดียว ไม่ซ้ำซ้อน)
+      fetchJsonT(API_BASE + "/v7/reviews?_t=" + Date.now(), {}, 7500)
+        .then(v => {
+          const arr = Array.isArray(v) ? v : (Array.isArray(v && v.items) ? v.items : (Array.isArray(v && v.reviews) ? v.reviews : []));
+          app.realReviews = arr.filter(rv => rv && typeof rv === "object");
+          app.reviewsLoaded = true;
+          renderReviewsRail();
+        }).catch(() => {
+          app.reviewsLoaded = true;
+          renderReviewsRail();
         });
-        app.realReviews = list;
-        app.reviewsLoaded = true;
-        renderReviewsRail();
-      });
 
       // โหลดภาพสไลด์
       fetchJsonT(API_BASE + "/hero-slides", {}, 6500)
@@ -4528,7 +4538,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           var kl = String(k || "").toLowerCase();
           if (/slip|receipt|payment/.test(kl) && v) hasSlipField = true;
           if (/qr|recipient_qr/.test(kl) && v) hasQrField = true;
-          if (/^scan_/.test(kl) && v) existingScanCount++;
+          if (/scan/i.test(kl) && v) existingScanCount++;
         });
 
         if (!hasSlipField && hostApp) {
@@ -4912,7 +4922,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   function syncLockedPromptPayQr() {
     try {
       if (!LOCKED_QR_READY) return;
-      var qrImg = document.getElementById("shopQrImg");
+      var qrImg = document.getElementById("shopQrImg") || document.getElementById("promptpayQrImg");
       var step2 = document.getElementById("coStep2");
       if (!qrImg) return;
       if (step2 && step2.classList.contains("hidden")) return;
@@ -5802,9 +5812,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v10.3.5";
-  if(window.__KS_STOREFRONT_V1035_ACTIVE__) return;
-  window.__KS_STOREFRONT_V1035_ACTIVE__ = true;
+  const APP_VER = "v10.3.7";
+  if(window.__KS_STOREFRONT_V1037_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1037_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -6819,64 +6829,134 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     });
   }
 
+  let pvKeyHandler = null;
+  let pvChatBgMode = "blue";
+
+  function closePreviewLightbox(){
+    stopPvAudio();
+    const bg = document.getElementById("ks-v916-pv-modal");
+    if(bg) bg.style.display = "none";
+    if(pvKeyHandler){
+      window.removeEventListener("keydown", pvKeyHandler);
+      pvKeyHandler = null;
+    }
+    syncFabVisibility();
+  }
+
   function ensurePreviewLightbox(){
     let bg = document.getElementById("ks-v916-pv-modal");
     if(bg) return bg;
     bg = document.createElement("div");
     bg.id = "ks-v916-pv-modal";
-    bg.style.cssText = "position:fixed;inset:0;background:rgba(15,12,10,.78);z-index:999999;display:none;align-items:center;justify-content:center;padding:14px";
+    bg.className = "ks-pv-overlay";
     bg.innerHTML =
-      '<div style="background:#fff;border-radius:18px;max-width:780px;width:100%;max-height:90vh;overflow:auto;padding:16px 18px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35)">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ece5d9;padding-bottom:10px;margin-bottom:10px;gap:10px">' +
-          '<b id="ks-v916-pv-title" style="font-size:15.5px;color:#2c1d12">ตัวอย่างสินค้า</b>' +
-          '<button id="ks-v916-pv-close" style="border:none;background:#efe9df;color:#2c1d12;border-radius:9px;padding:6px 12px;cursor:pointer;font-weight:700">✕ ปิด</button>' +
+      '<div class="ks-pv-shell" role="dialog" aria-modal="true">' +
+        '<div class="ks-pv-hdr">' +
+          '<div class="ks-pv-hdr-l">' +
+            '<img id="ks-v916-pv-thumb" class="ks-pv-hdr-thumb" referrerpolicy="no-referrer" alt="" style="display:none">' +
+            '<div style="min-width:0;flex:1">' +
+              '<div id="ks-v916-pv-title" class="ks-pv-hdr-title">ตัวอย่างสินค้า</div>' +
+              '<div id="ks-v916-pv-badges" class="ks-pv-hdr-meta"></div>' +
+            '</div>' +
+          '</div>' +
+          '<button id="ks-v916-pv-close" type="button" class="ks-pv-close" aria-label="ปิด">✕</button>' +
         '</div>' +
-        '<div id="ks-v916-pv-badges" class="ks916-pv-badges" style="display:none"></div>' +
-        '<div id="ks-v916-pv-status" style="font-size:12.5px;color:#665e53;margin-bottom:10px"></div>' +
-        '<div id="ks-v916-pv-stage" class="ks916-pv-stage" style="display:none"></div>' +
-        '<div id="ks-v916-pv-zoom" style="display:none;text-align:center;margin-bottom:10px;background:#faf7f2;padding:10px;border-radius:12px;border:1px solid #e6dfd3"><img id="ks-v916-pv-zoom-img" style="max-width:100%;max-height:380px;object-fit:contain;border-radius:8px"></div>' +
-        '<div id="ks-v916-pv-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px"></div>' +
-        '<div id="ks-v916-pv-foot" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid #ece5d9;justify-content:space-between;align-items:center;gap:10px"></div>' +
+        '<div id="ks-v916-pv-body" class="ks-pv-body">' +
+          '<div id="ks-v916-pv-left" class="ks-pv-left">' +
+            '<div id="ks-v916-pv-stage"></div>' +
+            '<div id="ks-v916-pv-ctrl" class="ks-pv-ctrl" style="display:none"></div>' +
+            '<div id="ks-v916-pv-zoom" style="display:none;text-align:center;background:#faf7f2;padding:8px;border-radius:12px;border:1px solid #e6dfd3"><img id="ks-v916-pv-zoom-img" style="max-width:100%;max-height:360px;object-fit:contain;border-radius:8px"></div>' +
+          '</div>' +
+          '<div class="ks-pv-right">' +
+            '<div id="ks-v916-pv-status" class="ks-pv-grid-head">กำลังโหลดตัวอย่างจริง...</div>' +
+            '<div class="ks-pv-grid-scroll">' +
+              '<div id="ks-v916-pv-grid" class="ks-pv-grid"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div id="ks-v916-pv-foot" class="ks-pv-foot" style="display:none"></div>' +
       '</div>';
-    bg.addEventListener("click", e => { if(e.target === bg){ stopPvAudio(); bg.style.display = "none"; syncFabVisibility(); } });
+    bg.addEventListener("click", e => { if(e.target === bg) closePreviewLightbox(); });
     document.body.appendChild(bg);
-    document.getElementById("ks-v916-pv-close").onclick = () => { stopPvAudio(); bg.style.display = "none"; syncFabVisibility(); };
+    document.getElementById("ks-v916-pv-close").onclick = closePreviewLightbox;
     return bg;
   }
 
   window.KS_OPEN_PREVIEW = async function(type, id, title, itemObj, startIdx){
     stopPvAudio();
+    if(pvKeyHandler){ window.removeEventListener("keydown", pvKeyHandler); pvKeyHandler = null; }
     const bg = ensurePreviewLightbox();
     const cat = (type === "emoji" || type === "sticon") ? "sticon" : (type === "theme" ? "theme" : "sticker");
-    const grid = document.getElementById("ks-v916-pv-grid");
-    const zoomBox = document.getElementById("ks-v916-pv-zoom");
-    const stageBox = document.getElementById("ks-v916-pv-stage");
-    const badgesBox = document.getElementById("ks-v916-pv-badges");
-    const foot = document.getElementById("ks-v916-pv-foot");
-    zoomBox.style.display = "none";
-    stageBox.className = "ks916-pv-stage";
-    stageBox.style.display = "none";
-    stageBox.innerHTML = "";
-    badgesBox.style.display = "none";
-    badgesBox.innerHTML = "";
-
     const isTheme = cat === "theme";
-    grid.style.gridTemplateColumns = isTheme ? "repeat(auto-fill,minmax(145px,1fr))" : "repeat(auto-fill,minmax(84px,1fr))";
-    document.getElementById("ks-v916-pv-title").textContent = "ตัวอย่าง: " + (title || id);
-    document.getElementById("ks-v916-pv-status").textContent = "⏳ กำลังโหลดตัวอย่างจริง (เช็กอนิเมชันและเสียง) จาก LINE Store ไทย...";
-    grid.innerHTML = "";
+    const isEmoji = cat === "sticon";
 
-    if(itemObj && (itemObj.p || itemObj.price)){
-      const p = Number(itemObj.p || itemObj.price) || coinPrice(itemObj.c || itemObj.coins);
-      const c = Number(itemObj.c || itemObj.coins) || 50;
+    const thumbEl = document.getElementById("ks-v916-pv-thumb");
+    const titleEl = document.getElementById("ks-v916-pv-title");
+    const badgesBox = document.getElementById("ks-v916-pv-badges");
+    const leftPane = document.getElementById("ks-v916-pv-left");
+    const stageBox = document.getElementById("ks-v916-pv-stage");
+    const ctrlBox = document.getElementById("ks-v916-pv-ctrl");
+    const zoomBox = document.getElementById("ks-v916-pv-zoom");
+    const statusBox = document.getElementById("ks-v916-pv-status");
+    const grid = document.getElementById("ks-v916-pv-grid");
+    const foot = document.getElementById("ks-v916-pv-foot");
+
+    const catLabelTh = isTheme ? "ธีมไลน์" : (isEmoji ? "อิโมจิไลน์" : "สติกเกอร์ไลน์");
+    const mainThumb = (itemObj && (itemObj.img || itemObj.imgUrl || itemObj.rawImg)) ? toProxyUrl(itemObj.rawImg || itemObj.img || itemObj.imgUrl, cat, id) : toProxyUrl("", cat, id);
+    if(thumbEl && mainThumb){
+      thumbEl.src = mainThumb;
+      thumbEl.style.display = "block";
+    } else if(thumbEl){
+      thumbEl.style.display = "none";
+    }
+
+    titleEl.textContent = title || (catLabelTh + " #" + id);
+    badgesBox.innerHTML = '<span class="ks-pv-pill gold">' + catLabelTh + '</span><span class="ks-pv-pill">⏳ กำลังโหลด...</span>';
+    zoomBox.style.display = "none";
+    ctrlBox.style.display = "none";
+    ctrlBox.innerHTML = "";
+    leftPane.style.display = "flex";
+    stageBox.className = "";
+    stageBox.innerHTML =
+      '<div class="ks-line-room ks-line-bg-blue">' +
+        '<div class="ks-line-bar"><span>‹ ห้องแชท LINE</span><span style="opacity:.8">ตัวอย่างจริง</span></div>' +
+        '<div class="ks-line-canvas" style="align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700">⏳ กำลังโหลดลายด้านใน...</div>' +
+      '</div>';
+    statusBox.innerHTML = '<span>⏳ กำลังดึงลายทั้งหมดจาก LINE Store ไทย...</span>';
+    grid.className = "ks-pv-grid";
+    grid.style.gridTemplateColumns = "";
+    grid.innerHTML = Array.from({length: 12}).map(() => '<div style="height:84px;border-radius:14px;background:linear-gradient(90deg,#E8EEF7 25%,#F3F6FB 50%,#E8EEF7 75%);border:1px solid #E2E8F0"></div>').join("");
+
+    // Sticky Bottom Purchase Footer (always visible, never clipped!)
+    if(itemObj && (itemObj.p || itemObj.price || itemObj.c || itemObj.coins)){
+      const c = Number(itemObj.c || itemObj.coins) || (isTheme ? 150 : 50);
+      const p = Number(itemObj.p || itemObj.price) || coinPrice(c);
+      const STORE_WEB_MAP = { 50:31, 70:44, 85:55, 100:65, 120:79, 130:85, 150:99 };
+      const webP = Number(itemObj.web || itemObj.storeThb || STORE_WEB_MAP[c]) || Math.round(p * 1.55);
+      const saveP = Math.max(0, webP - p);
       foot.style.display = "flex";
-      foot.innerHTML = '<div><span style="font-size:12px;color:#665e53">' + c + ' เหรียญ • </span><b style="font-size:18px;color:#b92b27">' + p + ' บาท</b></div>' +
-        '<button type="button" id="ks-v916-pv-add" style="border:none;background:#5c3d28;color:#fff;border-radius:11px;padding:9px 18px;font-weight:800;font-size:13.5px;cursor:pointer">+ ใส่ตะกร้า (' + p + '฿)</button>';
+      foot.innerHTML =
+        '<div class="ks-pv-price-col">' +
+          '<div class="ks-pv-price-top">' +
+            '<span class="ks-pv-price-big">' + p + ' บาท</span>' +
+            (webP > p ? '<span class="ks-pv-price-web">เว็บ ' + webP + '฿</span>' : '') +
+            (saveP > 0 ? '<span class="ks-pv-save-chip">ประหยัด ' + saveP + '฿</span>' : '') +
+          '</div>' +
+          '<div style="font-size:11px;color:#64748B;font-weight:600">' + c + ' เหรียญ • เหรียญแท้ 100% ส่งไว 1–3 นาที</div>' +
+        '</div>' +
+        '<div class="ks-pv-foot-btns">' +
+          '<button type="button" id="ks-v916-pv-add" class="ks-pv-btn-cart">+ ใส่ตะกร้า</button>' +
+          '<button type="button" id="ks-v916-pv-buy" class="ks-pv-btn-buy">⚡ ซื้อเลย</button>' +
+        '</div>';
       document.getElementById("ks-v916-pv-add").onclick = () => {
-        stopPvAudio();
         addUnifiedItemToCart(itemObj);
-        bg.style.display = "none";
-        syncFabVisibility();
+        closePreviewLightbox();
+      };
+      document.getElementById("ks-v916-pv-buy").onclick = () => {
+        addUnifiedItemToCart(itemObj);
+        closePreviewLightbox();
+        if(typeof window.openCheckoutView === "function") window.openCheckoutView(1);
+        else if(typeof window.openCartModal === "function") window.openCartModal();
       };
     } else {
       foot.style.display = "none";
@@ -6884,60 +6964,60 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     bg.style.display = "flex";
     syncFabVisibility();
+
     try{
       const det = await fetchProductDetailSmart(cat, id);
       const list = (det && Array.isArray(det.items)) ? det.items : [];
       const storeLink = det.storeUrl;
 
-      // Sync card badge in background too if card is visible
+      // Sync card FX badge if visible on catalog
       const cardBox = document.querySelector('.ks916-imgbox[data-fx-cat="' + cat + '"][data-fx-id="' + String(id).replace(/"/g, '') + '"] .ks916-fx-row');
       if(cardBox){ const h = buildFxBadgesHtml(det); if(h) cardBox.innerHTML = h; }
 
-      // Render clear feature badges at top of preview!
-      const bParts = [];
-      if(det.hasAnimation) bParts.push('<span class="ks916-fx-pill ks916-fx-anim" style="font-size:11px;padding:3.5px 10px">' + SVG_ICONS.motion + ' ขยับได้ (มีอนิเมชัน)</span>');
-      if(det.hasSound) bParts.push('<span class="ks916-fx-pill ks916-fx-sound" style="font-size:11px;padding:3.5px 10px">' + SVG_ICONS.sound + ' มีเสียง (แตะเพื่อฟัง)</span>');
-      if(det.hasPopup) bParts.push('<span class="ks916-fx-pill ks916-fx-popup" style="font-size:11px;padding:3.5px 10px">💥 ป๊อปอัปเต็มจอ</span>');
-      if(!bParts.length){
-        const themeDispCnt = isTheme ? Math.min(4, selectMainThemePreviews(list, 4).length || list.length) : list.length;
-        bParts.push('<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3.5px 10px;border-radius:999px;background:#F3EDE2;color:#6B4F3B;border:1px solid #DFD2BE">' + (isTheme ? ("🎨 ธีมไลน์ • " + themeDispCnt + " ตัวอย่างหลัก") : "🖼️ ภาพนิ่ง") + '</span>');
-      }
-      badgesBox.innerHTML = bParts.join("");
-      badgesBox.style.display = "flex";
+      const themeScreens = isTheme ? selectMainThemePreviews(list, 4) : [];
+      const dispCount = isTheme ? (themeScreens.length || list.length) : list.length;
+
+      // Sleek header pills
+      const pills = ['<span class="ks-pv-pill gold">' + catLabelTh + ' • ' + dispCount + (isTheme ? ' ภาพหลัก' : ' ลาย') + '</span>'];
+      if(det.hasAnimation) pills.push('<span class="ks-pv-pill green">✨ ขยับได้</span>');
+      if(det.hasSound) pills.push('<span class="ks-pv-pill green">🔊 มีเสียง</span>');
+      if(det.hasPopup) pills.push('<span class="ks-pv-pill gold">💥 เต็มจอ</span>');
+      if(!det.hasAnimation && !det.hasSound && !det.hasPopup && !isTheme) pills.push('<span class="ks-pv-pill">🖼️ ภาพนิ่ง</span>');
+      if(storeLink) pills.push('<a target="_blank" rel="noopener" href="' + esc(storeLink) + '" class="ks-pv-pill link">LINE Store ↗</a>');
+      badgesBox.innerHTML = pills.join("");
 
       if(!list.length){
-        document.getElementById("ks-v916-pv-status").innerHTML = 'ไม่พบภาพตัวอย่างย่อย • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">เปิดดูบน LINE Store ↗</a>';
+        statusBox.innerHTML = '<span>ไม่พบภาพตัวอย่างย่อยในระบบ</span>' + (storeLink ? ('<a target="_blank" rel="noopener" href="' + esc(storeLink) + '" style="color:#0F1E3D;font-weight:800">เปิดดูบน LINE Store ↗</a>') : '');
+        leftPane.style.display = "none";
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748B;font-size:13px">ไม่พบภาพตัวอย่างย่อยของสินค้านี้ครับ</div>';
         return;
       }
 
+      // === MODE A: THEME PREVIEW (Sleek Phone Mockup + Screen Switcher) ===
       if(isTheme){
-        const themeScreens = selectMainThemePreviews(list, 4);
         const totalScreens = themeScreens.length;
         let curIdx = Math.max(0, Math.min(totalScreens - 1, Number(startIdx) || 0));
 
-        document.getElementById("ks-v916-pv-status").innerHTML =
-          'แสดง <b>' + totalScreens + ' ตัวอย่างหลัก</b> • ปัดซ้าย-ขวา หรือแตะภาพย่อด้านล่าง • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">LINE Store ↗</a>';
-
         stageBox.className = "ks916-theme-stage";
-        stageBox.style.display = "block";
+        stageBox.style.marginBottom = "0";
         stageBox.innerHTML =
           '<div class="ks916-theme-bar">' +
-            '<span id="ks-v916-theme-counter" class="ks916-theme-pill">ตัวอย่างที่ ' + (curIdx + 1) + ' / ' + totalScreens + '</span>' +
-            '<button type="button" id="ks-v916-theme-zoom-btn" class="ks916-theme-zoom">🔍 แตะภาพเพื่อขยายเต็มจอ</button>' +
+            '<span id="ks-v916-theme-counter" class="ks916-theme-pill">หน้าจอที่ ' + (curIdx + 1) + ' / ' + totalScreens + '</span>' +
+            '<button type="button" id="ks-v916-theme-zoom-btn" class="ks916-theme-zoom">🔍 ขยายเต็มจอ</button>' +
           '</div>' +
           '<div class="ks916-theme-viewport" id="ks-v916-theme-vp">' +
             (totalScreens > 1 ? '<button type="button" id="ks-v916-theme-prev" class="ks916-theme-arrow left" aria-label="ภาพก่อนหน้า">‹</button>' : '') +
-            '<div class="ks916-phone-mockup">' +
+            '<div class="ks916-phone-mockup" style="width:205px">' +
               '<div class="ks916-phone-notch"></div>' +
-              '<div class="ks916-phone-screen">' +
+              '<div class="ks916-phone-screen" style="max-height:365px">' +
                 '<img id="ks-v916-theme-main" referrerpolicy="no-referrer" src="' + esc(themeScreens[curIdx].imgUrl) + '" alt="ตัวอย่างธีมไลน์">' +
               '</div>' +
             '</div>' +
             (totalScreens > 1 ? '<button type="button" id="ks-v916-theme-next" class="ks916-theme-arrow right" aria-label="ภาพถัดไป">›</button>' : '') +
           '</div>';
 
-        grid.style.gridTemplateColumns = "repeat(" + Math.min(4, Math.max(1, totalScreens)) + ", 1fr)";
-        grid.style.gap = "8px";
+        statusBox.innerHTML = '<span>🎨 เลือกดูตัวอย่างหน้าจอธีม (<b>' + totalScreens + ' หน้าจอ</b>) • แตะภาพมือถือเพื่อซูม</span>';
+        grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
         grid.innerHTML = themeScreens.map((sc, ti) =>
           '<button type="button" class="ks916-theme-thumb' + (ti === curIdx ? ' active' : '') + '" data-tidx="' + ti + '">' +
             '<span class="ks916-theme-tnum">' + (ti + 1) + '</span>' +
@@ -6951,19 +7031,15 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           const mainIm = document.getElementById("ks-v916-theme-main");
           const cntEl = document.getElementById("ks-v916-theme-counter");
           if(mainIm) mainIm.src = themeScreens[curIdx].imgUrl;
-          if(cntEl) cntEl.textContent = "ตัวอย่างที่ " + (curIdx + 1) + " / " + totalScreens;
+          if(cntEl) cntEl.textContent = "หน้าจอที่ " + (curIdx + 1) + " / " + totalScreens;
           grid.querySelectorAll(".ks916-theme-thumb").forEach((el, i) => el.classList.toggle("active", i === curIdx));
         };
 
         const openThemeZoom = () => {
           const u = themeScreens[curIdx] && themeScreens[curIdx].imgUrl;
           if(!u) return;
-          if(typeof window.openImageZoom === "function"){
-            window.openImageZoom(u);
-          } else {
-            document.getElementById("ks-v916-pv-zoom-img").src = u;
-            zoomBox.style.display = "block";
-          }
+          if(typeof window.openImageZoom === "function") window.openImageZoom(u);
+          else { document.getElementById("ks-v916-pv-zoom-img").src = u; zoomBox.style.display = "block"; }
         };
 
         const mainImgEl = document.getElementById("ks-v916-theme-main");
@@ -6978,69 +7054,116 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           btn.onclick = () => showThemeIdx(Number(btn.dataset.tidx));
         });
 
-        const vp = document.getElementById("ks-v916-theme-vp");
-        if(vp && totalScreens > 1){
-          let sx = 0, sy = 0;
-          vp.addEventListener("touchstart", ev => {
-            if(ev.touches && ev.touches[0]){ sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; }
-          }, { passive: true });
-          vp.addEventListener("touchend", ev => {
-            if(!ev.changedTouches || !ev.changedTouches[0]) return;
-            const dx = ev.changedTouches[0].clientX - sx;
-            const dy = ev.changedTouches[0].clientY - sy;
-            if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)){
-              showThemeIdx(dx < 0 ? (curIdx + 1) : (curIdx - 1));
-            }
-          }, { passive: true });
-        }
+        pvKeyHandler = (ev) => {
+          if(ev.key === "Escape") closePreviewLightbox();
+          else if(ev.key === "ArrowLeft") showThemeIdx(curIdx - 1);
+          else if(ev.key === "ArrowRight") showThemeIdx(curIdx + 1);
+        };
+        window.addEventListener("keydown", pvKeyHandler);
         return;
       }
 
-      // Interactive LINE Chat Stage for Stickers & Emojis (Plays real APNG animation + real .m4a sound!)
-      const interactiveTip = det.hasSound
-        ? "แตะที่ลายด้านล่างเพื่อลองดูขยับ + ฟังเสียงจริงได้เลยครับ"
-        : (det.hasAnimation ? "แตะที่ลายด้านล่างเพื่อลองเล่นอนิเมชันขยับได้ครับ" : "แตะที่ลายด้านล่างเพื่อดูขยายในห้องแชท LINE");
-      document.getElementById("ks-v916-pv-status").innerHTML = 'พบทั้งหมด <b>' + list.length + ' ลาย</b> • ' + interactiveTip + ' • <a target="_blank" rel="noopener" href="' + storeLink + '" style="color:#5c3d28;font-weight:700">LINE Store ↗</a>';
+      // === MODE B: STICKERS & EMOJIS (Live LINE Chat Simulator + Background Switcher + Prev/Next) ===
+      const nowTime = new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false });
+      const bgClassMap = { blue: "ks-line-bg-blue", dark: "ks-line-bg-dark", light: "ks-line-bg-light" };
 
-      stageBox.style.display = "block";
       stageBox.innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;margin-bottom:8px;flex-wrap:wrap">' +
-          '<span>💬 ตัวอย่างในห้องแชท LINE</span>' +
-          '<div style="display:flex;gap:6px">' +
-            (det.hasAnimation ? '<button type="button" id="ks-v916-replay-anim" style="border:none;background:rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">▶ เล่นขยับอีกครั้ง</button>' : '') +
-            (det.hasSound ? '<button type="button" id="ks-v916-replay-snd" style="border:none;background:#1f6f4a;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">🔊 ฟังเสียงอีกครั้ง</button>' : '') +
+        '<div id="ks-line-room" class="ks-line-room ' + (bgClassMap[pvChatBgMode] || "ks-line-bg-blue") + '">' +
+          '<div class="ks-line-bar">' +
+            '<span>‹ แชท LINE</span>' +
+            '<div class="ks-line-sw" id="ks-line-bg-sw">' +
+              '<button type="button" data-bg="blue" class="' + (pvChatBgMode === "blue" ? "on" : "") + '">ฟ้า</button>' +
+              '<button type="button" data-bg="dark" class="' + (pvChatBgMode === "dark" ? "on" : "") + '">มืด</button>' +
+              '<button type="button" data-bg="light" class="' + (pvChatBgMode === "light" ? "on" : "") + '">สว่าง</button>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:flex-end;align-items:flex-end;gap:8px">' +
-          '<div style="font-size:10px;opacity:.9;text-align:right;line-height:1.2">อ่านแล้ว<br>เมื่อสักครู่</div>' +
-          '<div id="ks-v916-stage-bubble" style="width:142px;height:142px;border-radius:16px;background:rgba(255,255,255,.24);padding:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.25)"></div>' +
+          '<div class="ks-line-canvas">' +
+            '<div class="ks-line-in">' +
+              '<div class="ks-line-av">👑</div>' +
+              '<div class="ks-line-in-b">' + (isEmoji ? 'ลองส่งอิโมจินี้ในแชทให้ดูหน่อยสิ~ ✨' : 'ส่งลายนี้มาดูในแชทหน่อยสิ~ ✨') + '</div>' +
+            '</div>' +
+            (isEmoji
+              ? ('<div class="ks-line-out">' +
+                  '<div class="ks-line-ts">อ่านแล้ว<br>' + nowTime + '</div>' +
+                  '<div id="ks-v916-emoji-inline" class="ks-line-emoji-b"><span>น่ารักมาก</span><img id="ks-v916-emoji-sm" referrerpolicy="no-referrer" alt=""><span>เลย!</span></div>' +
+                '</div>')
+              : '') +
+            '<div class="ks-line-out">' +
+              '<div class="ks-line-ts">อ่านแล้ว<br>' + nowTime + '</div>' +
+              '<div id="ks-v916-stage-bubble" class="ks-line-stk-wrap" style="' + (isEmoji ? 'width:94px;height:94px' : '') + '" title="แตะเพื่อเล่นซ้ำ"></div>' +
+            '</div>' +
+          '</div>' +
         '</div>';
 
+      ctrlBox.style.display = "flex";
+      ctrlBox.innerHTML =
+        '<div class="ks-pv-nav">' +
+          '<button type="button" id="ks-pv-prev" aria-label="ลายก่อนหน้า">‹</button>' +
+          '<span id="ks-pv-counter" class="ks-pv-idx-pill">1 / ' + list.length + '</span>' +
+          '<button type="button" id="ks-pv-next" aria-label="ลายถัดไป">›</button>' +
+        '</div>' +
+        '<div class="ks-pv-fx-btns">' +
+          (det.hasAnimation ? '<button type="button" id="ks-v916-replay-anim" class="ks-pv-fx-btn anim">▶ เล่นขยับ</button>' : '') +
+          (det.hasSound ? '<button type="button" id="ks-v916-replay-snd" class="ks-pv-fx-btn snd">🔊 ฟังเสียง</button>' : '') +
+        '</div>';
+
+      const tipTxt = det.hasSound
+        ? "แตะที่ลายเพื่อดูขยับ + ฟังเสียงจริง"
+        : (det.hasAnimation ? "แตะที่ลายเพื่อดูอนิเมชันขยับในแชท" : "แตะที่ลายด้านล่างเพื่อลองส่งในห้องแชท LINE");
+      statusBox.innerHTML = '<span><b>ทั้งหมด ' + list.length + ' ลาย</b> • ' + tipTxt + '</span>';
+
       const tileSndBadge = det.hasSound
-        ? '<span style="position:absolute;bottom:3px;right:3px;width:18px;height:18px;border-radius:999px;background:rgba(21,115,71,.9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;pointer-events:none">🔊</span>'
+        ? '<span style="position:absolute;bottom:4px;right:4px;width:18px;height:18px;border-radius:999px;background:rgba(21,128,61,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;pointer-events:none">🔊</span>'
         : '';
 
       grid.innerHTML = list.map((st, idx) =>
-        '<button type="button" class="ks916-pv-tile' + (idx === 0 ? ' active' : '') + '" data-pvidx="' + idx + '" style="min-height:84px">' +
-          '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(st.imgUrl || st.animUrl || st.popupUrl) + '" style="max-width:100%;max-height:76px;object-fit:contain;border-radius:6px" onerror="var p=this.closest(\'button\');if(p&&' + (st.isProbed ? 'true' : 'false') + ')p.style.display=\'none\'">' +
+        '<button type="button" class="ks916-pv-tile' + (idx === 0 ? ' active' : '') + '" data-pvidx="' + idx + '">' +
+          '<span class="ks-pv-idx">' + (idx + 1) + '</span>' +
+          '<img referrerpolicy="no-referrer" loading="lazy" src="' + esc(st.imgUrl || st.animUrl || st.popupUrl) + '" style="max-width:100%;max-height:74px;object-fit:contain;border-radius:6px" onerror="var p=this.closest(\'button\');if(p&&' + (st.isProbed ? 'true' : 'false') + ')p.style.display=\'none\'">' +
           tileSndBadge +
         '</button>'
       ).join("");
 
+      const bgSw = document.getElementById("ks-line-bg-sw");
+      if(bgSw){
+        bgSw.onclick = (ev) => {
+          const b = ev.target.closest("button[data-bg]");
+          if(!b) return;
+          pvChatBgMode = b.dataset.bg || "blue";
+          const rm = document.getElementById("ks-line-room");
+          if(rm) rm.className = "ks-line-room " + (bgClassMap[pvChatBgMode] || "ks-line-bg-blue");
+          bgSw.querySelectorAll("button[data-bg]").forEach(x => x.classList.toggle("on", x.dataset.bg === pvChatBgMode));
+        };
+      }
+
       let activeIdx = 0;
-      const playTile = (idx, triggerSound) => {
-        const st = list[idx];
+      const playTile = (idx, triggerSound, scrollTile) => {
+        const nextI = ((idx % list.length) + list.length) % list.length;
+        const st = list[nextI];
         if(!st) return;
-        activeIdx = idx;
+        activeIdx = nextI;
+        const cntEl = document.getElementById("ks-pv-counter");
+        if(cntEl) cntEl.textContent = (nextI + 1) + " / " + list.length;
+
         const bubble = document.getElementById("ks-v916-stage-bubble");
         const primaryAnim = st.popupUrl || st.animUrl || st.imgUrl;
         const secondAnim = st.animFallbackUrl || st.imgUrl || primaryAnim;
         const staticFb = st.imgUrl || secondAnim;
         const liveSrc = primaryAnim + (primaryAnim.includes("?") ? "&" : "?") + "_r=" + Date.now();
+
+        if(isEmoji){
+          const smIm = document.getElementById("ks-v916-emoji-sm");
+          if(smIm) smIm.src = liveSrc;
+          const emb = document.getElementById("ks-v916-emoji-inline");
+          if(emb){ emb.style.animation = "none"; void emb.offsetWidth; emb.style.animation = "ksPvPopIn .18s ease-out"; }
+        }
+
         if(bubble){
+          bubble.style.animation = "none";
+          void bubble.offsetWidth;
+          bubble.style.animation = "ksPvPopIn .18s ease-out";
           const im = document.createElement("img");
           im.setAttribute("referrerpolicy", "no-referrer");
-          im.style.cssText = "max-width:100%;max-height:100%;object-fit:contain";
           let step = 0;
           im.onerror = () => {
             step++;
@@ -7055,25 +7178,42 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           bubble.innerHTML = "";
           bubble.appendChild(im);
         }
-        grid.querySelectorAll(".ks916-pv-tile").forEach((el, i) => el.classList.toggle("active", i === idx));
+        grid.querySelectorAll(".ks916-pv-tile").forEach((el, i) => {
+          const on = i === nextI;
+          el.classList.toggle("active", on);
+          if(on && scrollTile && el.scrollIntoView){
+            try{ el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }catch(e){}
+          }
+        });
         if(triggerSound && (st.soundUrl || st.rawSoundUrl || st.proxySoundUrl)){
           playPvSoundUrl(st.soundUrl, st.rawSoundUrl, st.proxySoundUrl);
         }
       };
 
-      playTile(0, false);
+      playTile(0, false, false);
       const bubbleEl = document.getElementById("ks-v916-stage-bubble");
-      if(bubbleEl) bubbleEl.onclick = () => playTile(activeIdx, true);
+      if(bubbleEl) bubbleEl.onclick = () => playTile(activeIdx, true, false);
+      const prevBtn = document.getElementById("ks-pv-prev");
+      if(prevBtn) prevBtn.onclick = () => playTile(activeIdx - 1, true, true);
+      const nextBtn = document.getElementById("ks-pv-next");
+      if(nextBtn) nextBtn.onclick = () => playTile(activeIdx + 1, true, true);
       const repAnimBtn = document.getElementById("ks-v916-replay-anim");
-      if(repAnimBtn) repAnimBtn.onclick = () => playTile(activeIdx, det.hasSound);
+      if(repAnimBtn) repAnimBtn.onclick = () => playTile(activeIdx, det.hasSound, false);
       const repSndBtn = document.getElementById("ks-v916-replay-snd");
-      if(repSndBtn) repSndBtn.onclick = () => playTile(activeIdx, true);
+      if(repSndBtn) repSndBtn.onclick = () => playTile(activeIdx, true, false);
 
       grid.querySelectorAll("[data-pvidx]").forEach(btn => {
-        btn.onclick = () => playTile(Number(btn.dataset.pvidx), true);
+        btn.onclick = () => playTile(Number(btn.dataset.pvidx), true, false);
       });
+
+      pvKeyHandler = (ev) => {
+        if(ev.key === "Escape") closePreviewLightbox();
+        else if(ev.key === "ArrowLeft") playTile(activeIdx - 1, true, true);
+        else if(ev.key === "ArrowRight") playTile(activeIdx + 1, true, true);
+      };
+      window.addEventListener("keydown", pvKeyHandler);
     }catch(e){
-      document.getElementById("ks-v916-pv-status").textContent = "โหลดภาพตัวอย่างไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
+      statusBox.textContent = "โหลดภาพตัวอย่างไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
     }
   };
 
@@ -7354,6 +7494,91 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       ".ks916-pv-stage{background:linear-gradient(180deg,#7494C0 0%,#86A7D3 100%);border-radius:14px;padding:11px 12px;margin-bottom:10px;color:#fff}",
       ".ks916-pv-tile{background:#faf7f2;border:1.5px solid #e6dfd3;border-radius:11px;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.12s}",
       ".ks916-pv-tile.active{border-color:#6B4F3B;background:#FDF5E6;box-shadow:0 0 0 2px rgba(107,79,59,.22)}",
+      ".ks916-pv-tile{background:#FFFFFF;border:1.5px solid #E4EAF3;border-radius:14px;padding:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease,background .14s ease;min-height:86px}",
+      ".ks916-pv-tile:hover{border-color:#93B0E8;background:#F8FAFF;transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,30,61,.08)}",
+      ".ks916-pv-tile.active{border:2px solid #0F1E3D;background:#EEF4FF;box-shadow:0 0 0 3px rgba(15,30,61,.14),0 6px 14px rgba(15,30,61,.12)}",
+      ".ks916-pv-tile .ks-pv-idx{position:absolute;top:4px;left:5px;font-size:9px;font-weight:700;color:#94A3B8;line-height:1;pointer-events:none}",
+      ".ks916-pv-tile.active .ks-pv-idx{color:#0F1E3D}",
+      "@keyframes ksPvPopIn{0%{opacity:0;transform:scale(.82) translateY(6px)}100%{opacity:1;transform:scale(1) translateY(0)}}",
+      "@keyframes ksPvModalIn{0%{opacity:0;transform:scale(.96) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}",
+      ".ks-pv-overlay{position:fixed;inset:0;background:rgba(9,16,32,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:1000005;display:none;align-items:center;justify-content:center;padding:12px}",
+      ".ks-pv-shell{background:#F8FAFD;border:1px solid rgba(255,255,255,.85);border-radius:22px;max-width:940px;width:100%;height:min(88vh,740px);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;font-family:Prompt,'Noto Sans Thai',sans-serif;box-shadow:0 28px 70px rgba(6,13,28,.45);animation:ksPvModalIn .2s cubic-bezier(.22,1,.36,1)}",
+      ".ks-pv-hdr{background:linear-gradient(135deg,#0B1630 0%,#152B58 65%,#1B376E 100%);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;border-bottom:1.5px solid rgba(212,175,55,.35)}",
+      ".ks-pv-hdr-l{display:flex;align-items:center;gap:11px;min-width:0;flex:1}",
+      ".ks-pv-hdr-thumb{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.94);padding:3px;object-fit:contain;flex-shrink:0;border:1.5px solid rgba(212,175,55,.55);box-shadow:0 4px 10px rgba(0,0,0,.22)}",
+      ".ks-pv-hdr-title{font-size:15px;font-weight:800;color:#fff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".ks-pv-hdr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px}",
+      ".ks-pv-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.14);color:#E2E8F0;border:1px solid rgba(255,255,255,.18);text-decoration:none}",
+      ".ks-pv-pill.gold{background:rgba(212,175,55,.22);color:#FEF08A;border-color:rgba(212,175,55,.45)}",
+      ".ks-pv-pill.green{background:rgba(22,163,74,.28);color:#BBF7D0;border-color:rgba(134,239,172,.45)}",
+      ".ks-pv-pill.link:hover{background:rgba(255,255,255,.24);color:#fff}",
+      ".ks-pv-close{width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.14s}",
+      ".ks-pv-close:hover{background:rgba(255,255,255,.24);transform:scale(1.05)}",
+      ".ks-pv-body{flex:1;min-height:0;display:flex;flex-direction:row;overflow:hidden;background:#F3F6FB}",
+      ".ks-pv-left{width:330px;flex-shrink:0;background:#FFFFFF;border-right:1px solid #DCE3EF;padding:14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}",
+      ".ks-pv-right{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:#F3F6FB}",
+      ".ks-pv-grid-head{padding:10px 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#5B677B;border-bottom:1px solid #E3E9F3;background:#F8FAFD;flex-shrink:0}",
+      ".ks-pv-grid-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 14px;-webkit-overflow-scrolling:touch}",
+      ".ks-pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}",
+      ".ks-line-room{border-radius:18px;overflow:hidden;border:1px solid #CBD5E1;box-shadow:0 8px 22px rgba(15,30,61,.1);display:flex;flex-direction:column}",
+      ".ks-line-bar{background:rgba(15,23,42,.26);backdrop-filter:blur(6px);padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;font-size:11.5px;font-weight:700}",
+      ".ks-line-bg-blue{background:linear-gradient(180deg,#6E92C2 0%,#83A6D4 100%)}",
+      ".ks-line-bg-dark{background:linear-gradient(180deg,#161B22 0%,#1F2630 100%)}",
+      ".ks-line-bg-light{background:linear-gradient(180deg,#EDF2F7 0%,#E2E8F0 100%)}",
+      ".ks-line-bg-light .ks-line-bar{background:rgba(15,30,61,.85);color:#fff}",
+      ".ks-line-bg-light .ks-line-ts{color:#64748B !important}",
+      ".ks-line-sw{display:inline-flex;gap:3px;background:rgba(0,0,0,.22);padding:2px;border-radius:999px}",
+      ".ks-line-sw button{border:none;background:transparent;color:rgba(255,255,255,.8);border-radius:999px;padding:2.5px 7px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:.12s}",
+      ".ks-line-sw button.on{background:#fff;color:#0F1E3D;box-shadow:0 1px 4px rgba(0,0,0,.2)}",
+      ".ks-line-canvas{padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px;min-height:224px;justify-content:space-between}",
+      ".ks-line-in{display:flex;align-items:flex-end;gap:7px}",
+      ".ks-line-av{width:28px;height:28px;border-radius:999px;background:linear-gradient(135deg,#FDE047,#F59E0B);color:#0F1E3D;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.15)}",
+      ".ks-line-in-b{background:#fff;color:#1E293B;font-size:11.5px;font-weight:600;padding:7px 11px;border-radius:16px 16px 16px 4px;box-shadow:0 2px 8px rgba(0,0,0,.1);max-width:78%;line-height:1.35}",
+      ".ks-line-out{display:flex;justify-content:flex-end;align-items:flex-end;gap:7px}",
+      ".ks-line-ts{font-size:9.5px;color:rgba(255,255,255,.9);text-align:right;line-height:1.25;flex-shrink:0;font-weight:600}",
+      ".ks-line-stk-wrap{width:154px;height:154px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;animation:ksPvPopIn .18s ease-out}",
+      ".ks-line-stk-wrap img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}",
+      ".ks-line-emoji-b{background:#85E249;color:#111827;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:16px 16px 4px 16px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(0,0,0,.14);animation:ksPvPopIn .18s ease-out}",
+      ".ks-line-emoji-b img{width:26px;height:26px;object-fit:contain;display:inline-block}",
+      ".ks-pv-ctrl{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}",
+      ".ks-pv-nav{display:inline-flex;align-items:center;gap:6px}",
+      ".ks-pv-nav button{width:30px;height:30px;border-radius:9px;border:1px solid #CBD5E1;background:#fff;color:#0F1E3D;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s}",
+      ".ks-pv-nav button:hover{background:#0F1E3D;color:#fff;border-color:#0F1E3D}",
+      ".ks-pv-idx-pill{font-size:11.5px;font-weight:800;color:#0F1E3D;background:#EEF2FA;padding:4px 10px;border-radius:999px;border:1px solid #D5DFEF}",
+      ".ks-pv-fx-btns{display:flex;gap:5px;flex-wrap:wrap}",
+      ".ks-pv-fx-btn{border:none;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:4px;transition:.12s}",
+      ".ks-pv-fx-btn.anim{background:#EEF2FA;color:#0F1E3D;border:1px solid #C7D7EE}",
+      ".ks-pv-fx-btn.anim:hover{background:#0F1E3D;color:#fff}",
+      ".ks-pv-fx-btn.snd{background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;box-shadow:0 3px 10px rgba(22,163,74,.25)}",
+      ".ks-pv-foot{background:#FFFFFF;border-top:1px solid #DCE3EF;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;box-shadow:0 -4px 18px rgba(15,30,61,.06)}",
+      ".ks-pv-price-col{display:flex;flex-direction:column;gap:1px;min-width:0}",
+      ".ks-pv-price-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
+      ".ks-pv-price-big{font-size:21px;font-weight:900;color:#DC2626;line-height:1.1}",
+      ".ks-pv-price-web{font-size:11.5px;color:#94A3B8;text-decoration:line-through}",
+      ".ks-pv-save-chip{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#ECFDF3;color:#15803D;border:1px solid #A7EBC3}",
+      ".ks-pv-foot-btns{display:flex;align-items:center;gap:8px;flex-shrink:0}",
+      ".ks-pv-btn-cart{border:none;background:linear-gradient(135deg,#132752,#0B1630);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(15,30,61,.22);transition:.14s}",
+      ".ks-pv-btn-cart:hover{filter:brightness(1.12)}",
+      ".ks-pv-btn-buy{border:none;background:linear-gradient(135deg,#06C755,#15803D);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(6,199,85,.28);transition:.14s}",
+      ".ks-pv-btn-buy:hover{filter:brightness(1.08)}",
+      "@media(max-width:819px){",
+      "  .ks-pv-overlay{padding:0;align-items:flex-end}",
+      "  .ks-pv-shell{max-width:100%;height:92vh;max-height:92vh;border-radius:22px 22px 0 0}",
+      "  .ks-pv-hdr{padding:11px 13px}",
+      "  .ks-pv-hdr-thumb{width:36px;height:36px;border-radius:10px}",
+      "  .ks-pv-hdr-title{font-size:13.5px}",
+      "  .ks-pv-body{flex-direction:column}",
+      "  .ks-pv-left{width:100%;border-right:none;border-bottom:1px solid #DCE3EF;padding:10px 12px;gap:8px;overflow:visible;flex-shrink:0}",
+      "  .ks-line-canvas{min-height:152px;padding:9px 10px 10px;gap:6px}",
+      "  .ks-line-stk-wrap{width:118px;height:118px}",
+      "  .ks-pv-grid-head{padding:7px 12px;font-size:11px}",
+      "  .ks-pv-grid-scroll{padding:9px 11px}",
+      "  .ks-pv-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}",
+      "  .ks916-pv-tile{min-height:74px;padding:5px;border-radius:11px}",
+      "  .ks-pv-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}",
+      "  .ks-pv-price-big{font-size:18px}",
+      "  .ks-pv-btn-cart,.ks-pv-btn-buy{padding:9px 12px;font-size:12px;border-radius:11px}",
+      "}",
       ".ks916-theme-stage{background:linear-gradient(180deg,#F7F1E7 0%,#ECE1CF 100%);border:1px solid #E2D4BE;border-radius:16px;padding:12px 10px 14px;margin-bottom:10px}",
       ".ks916-theme-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:0 2px}",
       ".ks916-theme-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3.5px 10px;border-radius:999px;background:#382B22;color:#FEF08A}",
@@ -8408,6 +8633,189 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     syncFabVisibility();
   }
 
+  // =========================================================================
+  // 5B. CUSTOMER REVIEW SUBMISSION MODAL (Verified Order + Quick Tags + Stars)
+  // =========================================================================
+  let rvSelectedStar = 5;
+  const RV_STAR_LABELS = {
+    1: "1 ดาว — ต้องปรับปรุง",
+    2: "2 ดาว — พอใช้",
+    3: "3 ดาว — ปานกลาง",
+    4: "4 ดาว — ดีมาก ชอบเลย!",
+    5: "5 ดาว — ประทับใจมาก ส่งไวสุดๆ ❤️"
+  };
+  const RV_QUICK_TAGS = [
+    "ส่งไวมาก 1–3 นาที ⚡",
+    "เหรียญแท้ 100% มั่นใจได้",
+    "ราคาถูกกว่าซื้อในไลน์เยอะ",
+    "แอดมินตอบไว ใจดีมาก",
+    "ส่งให้แฟน/เพื่อนสะดวกสุดๆ",
+    "ค้นหาลายง่าย มีครบทุกลาย"
+  ];
+
+  function updateReviewStarUi(){
+    const box = document.getElementById("ks-rv-stars");
+    const lbl = document.getElementById("ks-rv-star-lbl");
+    if(box){
+      box.querySelectorAll("button[data-star]").forEach(b => {
+        const s = Number(b.getAttribute("data-star") || 5);
+        b.style.color = s <= rvSelectedStar ? "#F59E0B" : "#CBD5E1";
+        b.style.transform = s === rvSelectedStar ? "scale(1.15)" : "scale(1)";
+      });
+    }
+    if(lbl) lbl.textContent = RV_STAR_LABELS[rvSelectedStar] || "";
+  }
+
+  function ensureReviewModal(){
+    let bg = document.getElementById("ks-v1036-review-modal");
+    if(bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "ks-v1036-review-modal";
+    bg.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.74);backdrop-filter:blur(4px);z-index:1000006;display:none;align-items:center;justify-content:center;padding:14px";
+    bg.innerHTML =
+      '<div style="background:#FFFDF9;border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.4)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E3D8C6;padding-bottom:10px;margin-bottom:12px">' +
+          '<div>' +
+            '<div style="font-weight:800;font-size:15.5px;color:#0F1E3D">✍️ เขียนรีวิวร้าน Kingstickerline</div>' +
+            '<div style="font-size:11px;color:#64748B">รีวิวของคุณจะช่วยยืนยันความน่าเชื่อถือให้ลูกค้าท่านอื่นครับ</div>' +
+          '</div>' +
+          '<button id="ks-rv-close" type="button" style="border:none;background:#EFE8DC;color:#382B22;border-radius:9px;padding:5px 11px;cursor:pointer;font-weight:800">✕</button>' +
+        '</div>' +
+        '<div style="text-align:center;background:#FAF6EE;border:1px solid #E6DCCB;border-radius:14px;padding:12px;margin-bottom:11px">' +
+          '<div style="font-size:12px;font-weight:700;color:#563E2E;margin-bottom:4px">ให้คะแนนความพึงพอใจ</div>' +
+          '<div id="ks-rv-stars" style="display:flex;justify-content:center;gap:6px">' +
+            [1,2,3,4,5].map(n => '<button type="button" data-star="' + n + '" style="border:none;background:transparent;font-size:32px;line-height:1;cursor:pointer;transition:transform .12s;padding:2px">★</button>').join("") +
+          '</div>' +
+          '<div id="ks-rv-star-lbl" style="font-size:12px;font-weight:800;color:#B45309;margin-top:4px"></div>' +
+        '</div>' +
+        '<div style="margin-bottom:9px">' +
+          '<div style="font-size:11.5px;font-weight:700;color:#382B22;margin-bottom:5px">แตะเพิ่มข้อความด่วน:</div>' +
+          '<div id="ks-rv-tags" style="display:flex;flex-wrap:wrap;gap:5px">' +
+            RV_QUICK_TAGS.map(t => '<button type="button" data-tag="' + esc(t) + '" style="border:1px solid #D8CBB8;background:#fff;color:#382B22;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer">+ ' + esc(t) + '</button>').join("") +
+          '</div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px">' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;font-weight:700;color:#382B22;margin-bottom:3px">ชื่อที่แสดงในรีวิว</label>' +
+            '<input id="ks-rv-name" type="text" maxlength="32" placeholder="เช่น น้องมิ้นท์ / k***m" style="width:100%;border:1px solid #D8CBB8;border-radius:10px;padding:8px 10px;font-size:13px;background:#fff">' +
+          '</div>' +
+          '<div>' +
+            '<label style="display:block;font-size:11.5px;font-weight:700;color:#382B22;margin-bottom:3px">เลขออเดอร์ (ถ้ามี)</label>' +
+            '<input id="ks-rv-oid" type="text" maxlength="24" placeholder="เช่น KS12345678" style="width:100%;border:1px solid #D8CBB8;border-radius:10px;padding:8px 10px;font-size:13px;background:#fff;text-transform:uppercase">' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-bottom:10px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">' +
+            '<label style="font-size:11.5px;font-weight:700;color:#382B22">พิมพ์ข้อความรีวิวของคุณ *</label>' +
+            '<span id="ks-rv-cnt" style="font-size:10.5px;color:#7B6B5D">0 / 400</span>' +
+          '</div>' +
+          '<textarea id="ks-rv-text" rows="3" maxlength="400" placeholder="เล่าประสบการณ์การสั่งซื้อ เช่น ส่งไวมาก เหรียญแท้ ได้รับของครบครับ..." style="width:100%;border:1px solid #D8CBB8;border-radius:12px;padding:9px 11px;font-size:13.5px;background:#fff;resize:vertical"></textarea>' +
+        '</div>' +
+        '<button id="ks-rv-submit" type="button" style="width:100%;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:12px;padding:11px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.28)">⭐ ส่งรีวิวขึ้นหน้าร้านเลย</button>' +
+      '</div>';
+    bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; syncFabVisibility(); } });
+    document.body.appendChild(bg);
+
+    document.getElementById("ks-rv-close").onclick = () => { bg.style.display = "none"; syncFabVisibility(); };
+    document.getElementById("ks-rv-stars").onclick = e => {
+      const btn = e.target.closest("button[data-star]");
+      if(!btn) return;
+      rvSelectedStar = Math.max(1, Math.min(5, Number(btn.getAttribute("data-star") || 5)));
+      updateReviewStarUi();
+    };
+    document.getElementById("ks-rv-tags").onclick = e => {
+      const btn = e.target.closest("button[data-tag]");
+      if(!btn) return;
+      const tag = btn.getAttribute("data-tag") || "";
+      const ta = document.getElementById("ks-rv-text");
+      if(!ta || !tag) return;
+      const cur = ta.value.trim();
+      ta.value = cur ? (cur + " " + tag) : tag;
+      ta.value = ta.value.slice(0, 400);
+      const cnt = document.getElementById("ks-rv-cnt");
+      if(cnt) cnt.textContent = ta.value.length + " / 400";
+      ta.focus();
+    };
+    document.getElementById("ks-rv-text").oninput = function(){
+      const cnt = document.getElementById("ks-rv-cnt");
+      if(cnt) cnt.textContent = this.value.length + " / 400";
+    };
+    document.getElementById("ks-rv-submit").onclick = async function(){
+      const btn = this;
+      const name = String((document.getElementById("ks-rv-name") || {}).value || "").trim();
+      const orderId = String((document.getElementById("ks-rv-oid") || {}).value || "").replace(/^#/, "").trim().toUpperCase();
+      const text = String((document.getElementById("ks-rv-text") || {}).value || "").trim();
+      if(text.length < 4){
+        if(typeof window.showToast === "function") window.showToast("⚠️ กรุณาพิมพ์ข้อความรีวิวอย่างน้อย 4 ตัวอักษรครับ");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "⏳ กำลังบันทึกรีวิว...";
+      try{
+        const devId = (typeof app !== "undefined" && app && app.deviceId) ? app.deviceId : "";
+        const r = await origFetch(WORKER_BASE + "/v7/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, orderId, rating: rvSelectedStar, text, deviceId: devId })
+        });
+        const d = await r.json().catch(() => null);
+        if(!r.ok || !d || !d.ok){
+          if(typeof window.showToast === "function") window.showToast("⚠️ " + ((d && d.error) || "ส่งรีวิวไม่สำเร็จ กรุณาลองใหม่ครับ"));
+          return;
+        }
+        document.getElementById("ks-rv-text").value = "";
+        const cnt = document.getElementById("ks-rv-cnt");
+        if(cnt) cnt.textContent = "0 / 400";
+        bg.style.display = "none";
+        syncFabVisibility();
+        if(orderId && liveOrderMap[orderId]){
+          liveOrderMap[orderId].reviewed = true;
+          renderStep3DeliveryStatus();
+          const om = document.getElementById("ks-v916-orders-modal");
+          if(om && om.style.display === "flex") renderMyOrdersModalList();
+        }
+        if(d.review && d.review.approved !== false && typeof app !== "undefined" && app){
+          if(!Array.isArray(app.realReviews)) app.realReviews = [];
+          app.realReviews.unshift(d.review);
+          if(typeof renderReviewsRail === "function") renderReviewsRail();
+        }
+        if(typeof window.showToast === "function"){
+          window.showToast(d.pendingApproval
+            ? "✅ ส่งรีวิวแล้ว! รอแอดมินตรวจสอบสักครู่จะขึ้นหน้าเว็บครับ ❤️"
+            : "⭐ ขอบคุณสำหรับรีวิวครับ! แสดงขึ้นหน้าร้านเรียบร้อยแล้ว ❤️");
+        }
+      }catch(e){
+        if(typeof window.showToast === "function") window.showToast("⚠️ เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่อีกครั้งครับ");
+      }finally{
+        btn.disabled = false;
+        btn.textContent = "⭐ ส่งรีวิวขึ้นหน้าร้านเลย";
+      }
+    };
+    return bg;
+  }
+
+  window.openReviewModal = function(opts){
+    const bg = ensureReviewModal();
+    rvSelectedStar = 5;
+    updateReviewStarUi();
+    const o = opts && typeof opts === "object" ? opts : {};
+    const nameEl = document.getElementById("ks-rv-name");
+    const oidEl = document.getElementById("ks-rv-oid");
+    const cleanName = String(o.name || "").replace(/^(?:เพื่อน\s*)?id\s*[:：]\s*/i, "").trim();
+    if(nameEl){
+      if(cleanName && !/^รูป\s*qr|https?:/i.test(cleanName)) nameEl.value = cleanName;
+      else if(!nameEl.value && typeof app !== "undefined" && app && Array.isArray(app.recentIds) && app.recentIds[0]) nameEl.value = app.recentIds[0];
+    }
+    if(oidEl){
+      if(o.orderId) oidEl.value = String(o.orderId).replace(/^#/, "").trim().toUpperCase();
+      else if(!oidEl.value && trackedOrders.length && trackedOrders[0].orderId) oidEl.value = trackedOrders[0].orderId;
+    }
+    const om = document.getElementById("ks-v916-orders-modal");
+    if(om) om.style.display = "none";
+    bg.style.display = "flex";
+    syncFabVisibility();
+  };
+
   function buildDeliveryCardHtml(o){
     if(!o) return '<div style="text-align:center;color:#6E5F51;font-size:12px">⏳ รอแอดมินตรวจสอบสลิปและส่งหลักฐานจัดส่งจาก Telegram (อัปเดตอัตโนมัติทุก 8 วินาที)...</div>';
     if(o.customerAlert && o.customerAlert.type === "allow_id"){
@@ -8425,7 +8833,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '<div style="font-weight:800;color:#6B4F3B;margin-bottom:4px">📌 วิธีรับสินค้า (กรณีของขวัญไม่เด้งในแชท LINE):</div>' +
           guide +
         '</div>' +
-        '<button type="button" onclick="openChatModal()" style="margin-top:8px;width:100%;border:none;background:#6B4F3B;color:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:12px;cursor:pointer">💬 ยังไม่พบสินค้า / สอบถามแอดมินทันที</button>' +
+        (o.reviewed
+          ? '<div style="margin-top:8px;background:#FEF9C3;border:1px solid #FDE047;color:#854D0E;border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;text-align:center">💛 ขอบคุณสำหรับรีวิวของคุณมากๆ นะครับ!</div>'
+          : ('<button type="button" data-oid="' + esc(o.orderId || "") + '" data-rec="' + esc(o.recipientId || o.lineId || "") + '" onclick="window.openReviewModal && window.openReviewModal({orderId:this.getAttribute(\'data-oid\'), name:this.getAttribute(\'data-rec\')})" style="margin-top:8px;width:100%;border:none;background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;border-radius:10px;padding:9px 10px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(217,119,6,.28)">⭐ ได้รับของแล้ว! แตะให้คะแนน &amp; พิมพ์รีวิวร้านนี้</button>')) +
+        '<button type="button" onclick="openChatModal()" style="margin-top:6px;width:100%;border:none;background:#6B4F3B;color:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:12px;cursor:pointer">💬 ยังไม่พบสินค้า / สอบถามแอดมินทันที</button>' +
       '</div>';
     }
     if(o.status === "cancel"){
@@ -8600,6 +9011,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(om && om.style.display === "flex") return true;
     const al = document.getElementById("ks-v1033-allowid-modal");
     if(al && al.style.display === "flex") return true;
+    const rvM = document.getElementById("ks-v1036-review-modal");
+    if(rvM && rvM.style.display === "flex") return true;
     return false;
   }
 
