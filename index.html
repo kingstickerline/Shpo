@@ -3421,6 +3421,114 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       .ks-wheel-center-btn { width: 68px; height: 68px; font-size: 17px; }
     }
   </style>
+
+  <style id="ks-v109-festive-banner-css">
+    #ksFestiveBanner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 14px 14px 18px;
+      background: radial-gradient(circle at 50% 10%, #5C0F1C 0%, #340811 58%, #1C0408 100%);
+      border: 1.5px solid rgba(245, 201, 84, 0.55);
+      box-shadow: 0 14px 36px rgba(52, 8, 17, 0.36), inset 0 1px 0 rgba(255, 232, 163, 0.22);
+      color: #FFFDF7;
+      text-align: center;
+      font-family: var(--font-head);
+    }
+    #ksFestiveBanner.theme-royal {
+      background: radial-gradient(circle at 50% 10%, #164494 0%, #092154 58%, #04102B 100%);
+      border-color: rgba(217, 180, 91, 0.6);
+      box-shadow: 0 14px 36px rgba(4, 16, 43, 0.38), inset 0 1px 0 rgba(125, 211, 252, 0.22);
+    }
+    #ksFestiveBanner.ks-fest-hidden { display: none !important; }
+    #ksFestiveFireworks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ks-fest-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .ks-fest-garland-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: -4px auto 0;
+      position: relative;
+    }
+    .ks-fest-garland-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    @keyframes ksBulbTwinkle {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px #FFE58F); }
+      50% { opacity: 0.48; filter: drop-shadow(0 0 2px #F5C44F); }
+    }
+    .ks-fest-bulb-a { animation: ksBulbTwinkle 1.6s ease-in-out infinite; }
+    .ks-fest-bulb-b { animation: ksBulbTwinkle 1.6s ease-in-out 0.8s infinite; }
+    .ks-fest-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .ks-fest-pills {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+    .ks-fest-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 235, 190, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF9EB;
+      max-width: 100%;
+    }
+    .ks-fest-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35), 0 0 10px #FF6B6B;
+      flex-shrink: 0;
+    }
+    .ks-fest-time {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      color: #FEF08A;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 480px) {
+      #ksFestiveBanner { padding: 10px 10px 14px; border-radius: 20px; }
+      .ks-fest-pill { padding: 7px 14px; font-size: 12px; }
+      .ks-fest-time { font-size: 14px; }
+    }
+  </style>
 </head>
 <body class="min-h-screen">
 
@@ -3482,6 +3590,24 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     </header>
 
     <main class="px-3.5 lg:px-6 pt-3.5 lg:pt-5 pb-32 space-y-4 lg:space-y-5">
+
+      <!-- แบนเนอร์เทศกาล ธงราวไฟ + เอฟเฟคพลุ + นับถอยหลัง (เปิด/ปิด/ปรับแต่งจากหลังบ้านได้ 100%) -->
+      <section id="ksFestiveBanner" aria-label="แบนเนอร์เทศกาลและนับถอยหลัง">
+        <canvas id="ksFestiveFireworks"></canvas>
+        <div class="ks-fest-inner">
+          <div class="ks-fest-garland-wrap" id="ksFestGarlandBox"></div>
+          <div class="ks-fest-pills">
+            <div id="ksFestStatusPill" class="ks-fest-pill">
+              <span class="ks-fest-dot"></span>
+              <span id="ksFestStatusTxt">เปิดให้บริการทุกวัน • ส่งไว 1–3 นาที</span>
+            </div>
+            <div id="ksFestTimerPill" class="ks-fest-pill">
+              <span id="ksFestTimerLabel">สู่ปีใหม่ 2570</span>
+              <span id="ksFestTimerVal" class="ks-fest-time">--:--:--</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- สไลด์ภาพจากหลังบ้าน -->
       <section id="heroSlidesWrap" class="hidden rounded-[20px] overflow-hidden border border-[#E3D8C6] shadow-sm relative bg-[#382B22]"></section>
@@ -6135,6 +6261,271 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         { id: "p8", type: "discount", discount: 20, stamps: 0, label: "ฟรี 50C (20฿)",  shortLabel: "ฟรี 20฿", icon: "crown" }
       ]
     };
+    function getClientFingerprintHash() {
+      try {
+        if (window.__KS_FP_HASH__) return window.__KS_FP_HASH__;
+        const parts = [
+          screen.width + "x" + screen.height + "x" + screen.colorDepth,
+          String(window.devicePixelRatio || 1),
+          String(navigator.platform || ""),
+          String(navigator.hardwareConcurrency || 0),
+          String(navigator.maxTouchPoints || 0),
+          String(navigator.language || ""),
+          String((Intl && Intl.DateTimeFormat ? Intl.DateTimeFormat().resolvedOptions().timeZone : "") || "")
+        ];
+        try {
+          const c = document.createElement("canvas");
+          c.width = 120; c.height = 24;
+          const x = c.getContext("2d");
+          if (x) {
+            x.textBaseline = "top";
+            x.font = "14px Arial";
+            x.fillStyle = "#1455A5";
+            x.fillText("KS_FP_2027", 2, 2);
+            parts.push(c.toDataURL().slice(-40));
+          }
+        } catch (_) {}
+        const raw = parts.join("|");
+        let h1 = 0x811c9dc5, h2 = 0x01000193;
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 16777619) >>> 0;
+          h2 = Math.imul(h2 ^ (ch + i), 2246822519) >>> 0;
+        }
+        window.__KS_FP_HASH__ = "fp_" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+        return window.__KS_FP_HASH__;
+      } catch (_) { return ""; }
+    }
+
+    const festiveState = {
+      cfg: {
+        enabled: true,
+        fireworks: true,
+        showCountdown: true,
+        theme: "red_gold",
+        garlandText: "HAPPY NEW YEAR",
+        garlandYear: "2027",
+        statusText: "เปิดให้บริการทุกวัน • ส่งไว 1–3 นาที",
+        countdownLabel: "สู่ปีใหม่ 2570",
+        targetIso: "2027-01-01T00:00:00+07:00",
+        doneText: "🎉 สวัสดีปีใหม่ 2570! ขอให้เฮงๆ ปังๆ ตลอดปี"
+      },
+      rafId: 0,
+      timerId: 0,
+      rockets: [],
+      sparks: []
+    };
+
+    function renderFestiveGarlandSvg(mainText, yearText) {
+      const box = document.getElementById("ksFestGarlandBox");
+      if (!box) return;
+      const tMain = String(mainText || "HAPPY NEW YEAR").trim();
+      const tYear = String(yearText || "").trim();
+      const chars = [];
+      for (const ch of tMain) chars.push({ ch, isYear: false });
+      if (tYear) {
+        if (chars.length) chars.push({ ch: " ", isYear: false });
+        for (const ch of tYear) chars.push({ ch, isYear: true });
+      }
+      const W = 560, H = 74;
+      const padX = 24;
+      const usableW = W - padX * 2;
+      const total = Math.max(1, chars.length);
+      const curveY = (t) => 8 + Math.sin(t * Math.PI) * 20;
+
+      let bulbsSvg = "";
+      const bulbCount = 11;
+      for (let i = 0; i < bulbCount; i++) {
+        const t = i / (bulbCount - 1);
+        const bx = padX + t * usableW;
+        const by = curveY(t);
+        const cls = (i % 2 === 0) ? "ks-fest-bulb-a" : "ks-fest-bulb-b";
+        bulbsSvg += `<circle class="${cls}" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.6" fill="#FFF2B2"/>`;
+      }
+
+      let lettersSvg = "";
+      for (let i = 0; i < total; i++) {
+        const item = chars[i];
+        if (item.ch === " ") continue;
+        const t = total === 1 ? 0.5 : (i / (total - 1));
+        const x = padX + 8 + t * (usableW - 16);
+        const topY = curveY(t);
+        const hangY = topY + 26;
+        const slopeDeg = Math.cos(t * Math.PI) * 9;
+        const fill = item.isYear ? "url(#ksFestRedGrad)" : "url(#ksFestGoldGrad)";
+        lettersSvg += `<line x1="${x.toFixed(1)}" y1="${topY.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(hangY - 12).toFixed(1)}" stroke="#E6B84C" stroke-width="1.2" opacity="0.85"/>`;
+        lettersSvg += `<text x="${x.toFixed(1)}" y="${hangY.toFixed(1)}" text-anchor="middle" fill="${fill}" stroke="#4A0E14" stroke-width="0.9" font-family="Prompt,sans-serif" font-weight="900" font-size="22" transform="rotate(${slopeDeg.toFixed(1)} ${x.toFixed(1)} ${hangY.toFixed(1)})">${esc(item.ch)}</text>`;
+      }
+
+      box.innerHTML = `<svg class="ks-fest-garland-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+        <defs>
+          <linearGradient id="ksFestGoldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF7C8"/>
+            <stop offset="55%" stop-color="#F5C954"/>
+            <stop offset="100%" stop-color="#C88E24"/>
+          </linearGradient>
+          <linearGradient id="ksFestRedGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF8FA3"/>
+            <stop offset="50%" stop-color="#F43F5E"/>
+            <stop offset="100%" stop-color="#BE123C"/>
+          </linearGradient>
+        </defs>
+        <path d="M 10 6 Q ${W / 2} 48 ${W - 10} 6" fill="none" stroke="#F4C753" stroke-width="1.8" opacity="0.9"/>
+        ${bulbsSvg}
+        ${lettersSvg}
+      </svg>`;
+    }
+
+    function stopFestiveFireworks() {
+      if (festiveState.rafId) {
+        cancelAnimationFrame(festiveState.rafId);
+        festiveState.rafId = 0;
+      }
+      const cvs = document.getElementById("ksFestiveFireworks");
+      if (cvs) {
+        const ctx = cvs.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
+      }
+    }
+
+    function startFestiveFireworks() {
+      stopFestiveFireworks();
+      const banner = document.getElementById("ksFestiveBanner");
+      const cvs = document.getElementById("ksFestiveFireworks");
+      if (!banner || !cvs || !festiveState.cfg.enabled || !festiveState.cfg.fireworks) return;
+      const ctx = cvs.getContext("2d");
+      if (!ctx) return;
+
+      const resize = () => {
+        const r = banner.getBoundingClientRect();
+        cvs.width = Math.max(300, Math.round(r.width));
+        cvs.height = Math.max(110, Math.round(r.height));
+      };
+      resize();
+
+      const palette = festiveState.cfg.theme === "royal_gold"
+        ? ["#FEF08A", "#7DD3FC", "#FFFFFF", "#F59E0B", "#60A5FA"]
+        : ["#FFE8A3", "#FF6B6B", "#F5C44F", "#FFFFFF", "#FDA4AF"];
+
+      const spawnBurst = (bx, by) => {
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        const count = 24 + Math.floor(Math.random() * 14);
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
+          const spd = 1.1 + Math.random() * 2.6;
+          festiveState.sparks.push({
+            x: bx, y: by,
+            px: bx, py: by,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            color: col,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.012
+          });
+        }
+        if (festiveState.sparks.length > 260) festiveState.sparks.splice(0, festiveState.sparks.length - 260);
+      };
+
+      // Initial welcoming bursts on left & right sides (matching reference photo!)
+      spawnBurst(cvs.width * 0.18, cvs.height * 0.55);
+      setTimeout(() => { if (festiveState.rafId) spawnBurst(cvs.width * 0.82, cvs.height * 0.48); }, 450);
+
+      let lastBurstAt = performance.now();
+      function loop(now) {
+        if (!festiveState.cfg.enabled || !festiveState.cfg.fireworks) { stopFestiveFireworks(); return; }
+        if (banner.offsetWidth && Math.abs(cvs.width - banner.offsetWidth) > 20) resize();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+        ctx.fillRect(0, 0, cvs.width, cvs.height);
+        ctx.globalCompositeOperation = "lighter";
+
+        if (now - lastBurstAt > 1150 + Math.random() * 900) {
+          lastBurstAt = now;
+          const sideX = Math.random() < 0.5 ? (0.08 + Math.random() * 0.28) : (0.64 + Math.random() * 0.28);
+          spawnBurst(cvs.width * sideX, cvs.height * (0.28 + Math.random() * 0.48));
+        }
+
+        for (let i = festiveState.sparks.length - 1; i >= 0; i--) {
+          const s = festiveState.sparks[i];
+          s.px = s.x; s.py = s.y;
+          s.x += s.vx; s.y += s.vy;
+          s.vx *= 0.965; s.vy = s.vy * 0.965 + 0.032;
+          s.alpha -= s.decay;
+          if (s.alpha <= 0.02) { festiveState.sparks.splice(i, 1); continue; }
+          ctx.beginPath();
+          ctx.moveTo(s.px, s.py);
+          ctx.lineTo(s.x, s.y);
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = Math.max(0, s.alpha);
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        festiveState.rafId = requestAnimationFrame(loop);
+      }
+      festiveState.rafId = requestAnimationFrame(loop);
+    }
+
+    function updateFestiveCountdownTick() {
+      const pill = document.getElementById("ksFestTimerPill");
+      const lblEl = document.getElementById("ksFestTimerLabel");
+      const valEl = document.getElementById("ksFestTimerVal");
+      if (!pill || !valEl) return;
+      const c = festiveState.cfg;
+      if (!c.enabled || !c.showCountdown) {
+        pill.style.display = "none";
+        return;
+      }
+      pill.style.display = "";
+      const targetMs = Date.parse(c.targetIso || "2027-01-01T00:00:00+07:00");
+      if (!isFinite(targetMs)) {
+        pill.style.display = "none";
+        return;
+      }
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        if (lblEl) lblEl.textContent = c.doneText || "🎉 สวัสดีปีใหม่ 2570!";
+        valEl.textContent = "";
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = n => String(n).padStart(2, "0");
+      if (lblEl) lblEl.textContent = c.countdownLabel || "สู่ปีใหม่ 2570";
+      valEl.textContent = (days > 0 ? (days + " วัน ") : "") + `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function applyFestiveBannerConfig(incoming) {
+      if (incoming && typeof incoming === "object") {
+        festiveState.cfg = Object.assign({}, festiveState.cfg, incoming);
+      }
+      const c = festiveState.cfg;
+      const banner = document.getElementById("ksFestiveBanner");
+      if (!banner) return;
+      banner.classList.toggle("ks-fest-hidden", c.enabled === false);
+      banner.classList.toggle("theme-royal", c.theme === "royal_gold");
+      if (c.enabled === false) {
+        stopFestiveFireworks();
+        if (festiveState.timerId) { clearInterval(festiveState.timerId); festiveState.timerId = 0; }
+        return;
+      }
+      renderFestiveGarlandSvg(c.garlandText, c.garlandYear);
+      const stPill = document.getElementById("ksFestStatusPill");
+      const stTxt = document.getElementById("ksFestStatusTxt");
+      if (stTxt) stTxt.textContent = c.statusText || "";
+      if (stPill) stPill.style.display = (c.statusText && String(c.statusText).trim()) ? "" : "none";
+      updateFestiveCountdownTick();
+      if (!festiveState.timerId) {
+        festiveState.timerId = setInterval(updateFestiveCountdownTick, 1000);
+      }
+      if (c.fireworks !== false) startFestiveFireworks();
+      else stopFestiveFireworks();
+    }
+    window.applyFestiveBannerConfig = applyFestiveBannerConfig;
+
     const wheelState = {
       cfg: JSON.parse(JSON.stringify(DEFAULT_WHEEL_CFG)),
       angle: 0,
@@ -6236,6 +6627,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if (subEl) subEl.textContent = c.subtitle || DEFAULT_WHEEL_CFG.subtitle;
       if (cardTitleEl) cardTitleEl.textContent = c.title || "วงล้อเสี่ยงโชค";
       drawLuckyWheelCanvas(wheelState.angle);
+      applyFestiveBannerConfig(festiveState.cfg);
     }
     window.applyLuckyWheelConfig = applyLuckyWheelConfig;
 
@@ -6516,7 +6908,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     function syncLuckyStatusFromServer(lineIdOpt) {
       const lid = String(lineIdOpt || (document.getElementById("luckyIdInput") || {}).value || app.recentIds[0] || "").trim();
-      const url = `${API_BASE}/v7/lucky-status?deviceId=${encodeURIComponent(app.deviceId)}&lineId=${encodeURIComponent(lid)}`;
+      const url = `${API_BASE}/v7/lucky-status?deviceId=${encodeURIComponent(app.deviceId)}&fpHash=${encodeURIComponent(getClientFingerprintHash())}&lineId=${encodeURIComponent(lid)}`;
       fetchJsonT(url, {}, 7000)
         .then(d => {
           if (d && d.ok && d.wheelConfig) applyLuckyWheelConfig(d.wheelConfig);
@@ -6732,11 +7124,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         }
       };
 
-      fetchJsonT(API_BASE + "/v7/lucky-spin", {
+      fetch(API_BASE + "/v7/lucky-spin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lineId: lid, deviceId: app.deviceId })
-      }, 9000)
+        body: JSON.stringify({ lineId: lid, deviceId: app.deviceId, fpHash: getClientFingerprintHash() })
+      })
+        .then(r => r.json().catch(() => ({ ok: false, error: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้" })))
         .then(d => {
           if (d && d.ok) {
             const pType = d.prizeType || (Number(d.stamps || 0) > 0 ? "stamp" : (Number(d.discount || 0) > 0 ? "discount" : "salt"));
@@ -6758,19 +7151,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           }
         })
         .catch(() => {
-          const prizes = (wheelState.cfg && wheelState.cfg.prizes) || DEFAULT_WHEEL_CFG.prizes;
-          const idx = Math.floor(Math.random() * prizes.length);
-          const pick = prizes[idx] || { type: "discount", discount: 2 };
-          finishPrize({
-            prizeType: pick.type || "discount",
-            prizeIndex: idx,
-            code: pick.type === "discount" ? ("WL" + (pick.discount || 2) + "-" + Math.floor(1000 + Math.random() * 9000)) : "",
-            discount: Number(pick.discount || 0),
-            stamps: Number(pick.stamps || 0),
-            label: pick.label || "",
-            lineId: lid,
-            alreadySpun: false
-          });
+          app.luckySpinning = false;
+          syncLuckyUi();
+          showToast("⚠️ สัญญาณขัดข้อง กรุณากดหมุนใหม่อีกครั้งครับ");
         });
     }
 
@@ -6780,6 +7163,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         code: app.luckyWon.code,
         discount: Number(app.luckyWon.discount || 0),
         minOrder: Math.max(0, Number((wheelState.cfg && wheelState.cfg.minOrder) || 0)),
+        lockedLineId: String(app.luckyWon.lineId || "").trim().toLowerCase(),
         source: "lucky",
         date: getThaiDateStr()
       };
@@ -7054,7 +7438,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         .then(d => {
           const disc = Number((d && (d.discount || d.amount || d.value || d.val)) || 0);
           if (d && d.ok && disc > 0) {
-            app.appliedPromo = { code, discount: disc, minOrder: Number(d.minOrder || d.min || 0), source: d.source || "promo", date: getThaiDateStr() };
+            app.appliedPromo = { code, discount: disc, minOrder: Number(d.minOrder || d.min || 0), lockedLineId: String(d.lockedLineId || d.lineId || "").trim().toLowerCase(), source: d.source || "promo", date: getThaiDateStr() };
             document.getElementById("coPromoInput").value = "";
             saveCartStorage();
             syncCartUi();
@@ -7623,6 +8007,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       app.buyerSummary = app.giftMode === "friend"
         ? String((document.getElementById("coBuyerId") || {}).value || "").trim().replace(/^@+/, "")
         : "";
+      if (app.appliedPromo && app.appliedPromo.source === "lucky" && app.appliedPromo.lockedLineId && (!wheelState.cfg || wheelState.cfg.strictLineIdLock !== false)) {
+        const reqLid = String(app.appliedPromo.lockedLineId).trim().toLowerCase().replace(/^@+/, "");
+        const enteredRec = app.idMethod === "id" ? String((document.getElementById("coLineId") || {}).value || "").trim().toLowerCase().replace(/^@+/, "") : "";
+        const enteredBuyer = String(app.buyerSummary || "").trim().toLowerCase().replace(/^@+/, "");
+        if (enteredRec !== reqLid && enteredBuyer !== reqLid) {
+          return showToast(`🔒 โค้ดวงล้อ ${app.appliedPromo.code} ล็อคเฉพาะ LINE ID: ${reqLid} เท่านั้น กรุณาใส่ ID ให้ตรงหรือยกเลิกโค้ดก่อนครับ`);
+        }
+      }
       goCheckoutStep(2);
     }
 
@@ -13628,6 +14020,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if(coWrap) coWrap.style.display = hideCoBox ? "none" : "";
 
       // 2) Sync Lucky Wheel Config, Floating Button & Option-4 Card Visibility from Admin Tab 8B
+      if(fullPubCfg && fullPubCfg.festive && typeof window.applyFestiveBannerConfig === "function"){
+        window.applyFestiveBannerConfig(fullPubCfg.festive);
+      }
       if(fullPubCfg && fullPubCfg.luckyConfig && typeof window.applyLuckyWheelConfig === "function"){
         window.applyLuckyWheelConfig(fullPubCfg.luckyConfig);
       } else if(fullPubCfg && typeof fullPubCfg.luckyEnabled === "boolean" && typeof window.applyLuckyWheelConfig === "function"){
