@@ -3570,6 +3570,229 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       .ks-hf-sep { font-size: 11px; }
     }
   </style>
+
+  <style id="ks-v109-dark-contrast-fix">
+    /* === HIGH-CONTRAST DARK MODE FIX FOR ALL STOREFRONT VIEWS & MODALS === */
+    html[data-ks-theme="dark"] {
+      --text-main: #F8FAFC;
+      --text-muted: #C2D7F5;
+    }
+
+    /* 1. Unmapped light Tailwind backgrounds -> dark glass surfaces */
+    html[data-ks-theme="dark"] .bg-\[\#EBF5FF\] {
+      background-color: rgba(37, 99, 235, 0.24) !important;
+      border-color: rgba(96, 165, 250, 0.52) !important;
+      color: #EBF4FF !important;
+    }
+    html[data-ks-theme="dark"] .bg-\[\#FDF8E8\] {
+      background-color: rgba(217, 180, 91, 0.20) !important;
+      border-color: rgba(217, 180, 91, 0.62) !important;
+      color: #FEF3C7 !important;
+    }
+    html[data-ks-theme="dark"] .bg-\[\#FAF7F2\],
+    html[data-ks-theme="dark"] .bg-\[\#FFF2EC\] {
+      background-color: rgba(15, 38, 86, 0.88) !important;
+      border-color: #2A56A6 !important;
+    }
+
+    /* 2. High-contrast Tailwind text remaps (greens, reds, ambers, muted slate/brown) */
+    html[data-ks-theme="dark"] .text-\[\#526787\],
+    html[data-ks-theme="dark"] .text-\[\#64748B\],
+    html[data-ks-theme="dark"] .text-\[\#7B6B5D\],
+    html[data-ks-theme="dark"] .text-\[\#6B5A4C\],
+    html[data-ks-theme="dark"] .text-\[\#8E7E6E\],
+    html[data-ks-theme="dark"] .text-\[\#9A8B7C\] {
+      color: #C5DAF7 !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#15803D\],
+    html[data-ks-theme="dark"] .text-\[\#16A34A\],
+    html[data-ks-theme="dark"] .text-\[\#526E4D\] {
+      color: #86EFAC !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#DC2626\],
+    html[data-ks-theme="dark"] .text-\[\#991B1B\],
+    html[data-ks-theme="dark"] .text-\[\#B44B28\],
+    html[data-ks-theme="dark"] .text-\[\#EE4D2D\] {
+      color: #FF8E8E !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#92400E\],
+    html[data-ks-theme="dark"] .text-\[\#D97706\],
+    html[data-ks-theme="dark"] .text-\[\#B45309\],
+    html[data-ks-theme="dark"] .text-\[\#8A4B16\],
+    html[data-ks-theme="dark"] .text-\[\#9A3412\] {
+      color: #FDE68A !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#1455A5\] {
+      color: #93C5FD !important;
+    }
+
+    /* 3. Dynamic Modals, Overlays, Chat, Orders, Favorites, Reviews, App Guide, Flash Promos */
+    html[data-ks-theme="dark"] #ksV840ShopStatusOverlay > div,
+    html[data-ks-theme="dark"] #ksV891PopupModal > div,
+    html[data-ks-theme="dark"] #ks916-kw-modal-bg .ks916-kw-modal {
+      background: #0D2558 !important;
+      border-color: #D9B45B !important;
+      color: #F8FAFC !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-down-fab {
+      background: rgba(13, 37, 88, 0.95) !important;
+      color: #F8FAFC !important;
+      border-color: #398BDF !important;
+    }
+    html[data-ks-theme="dark"] .ks916-alert-btn.ghost,
+    html[data-ks-theme="dark"] #ks916-kw-close {
+      background: #173775 !important;
+      color: #F8FAFC !important;
+      border-color: #398BDF !important;
+    }
+    html[data-ks-theme="dark"] .ks916-ql-theme-strip {
+      background: #0B214F !important;
+      border-color: #244F99 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-src-tag {
+      background: rgba(22, 163, 74, 0.24) !important;
+      color: #86EFAC !important;
+      border-color: rgba(74, 222, 128, 0.52) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-src-tag.live {
+      background: rgba(37, 99, 235, 0.28) !important;
+      color: #93C5FD !important;
+      border-color: rgba(96, 165, 250, 0.55) !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-pv-zoom {
+      background: #0B214F !important;
+      border-color: #244F99 !important;
+    }
+
+    /* 4. Global inline-style light surfaces -> dark surfaces (protecting QR, images, LINE room) */
+    html[data-ks-theme="dark"] [style*="background:#FAF7F2"],
+    html[data-ks-theme="dark"] [style*="background:#faf7f2"],
+    html[data-ks-theme="dark"] [style*="background:#FAF6EE"],
+    html[data-ks-theme="dark"] [style*="background:#FFFDF9"],
+    html[data-ks-theme="dark"] [style*="background:#F4F8FF"],
+    html[data-ks-theme="dark"] [style*="background:#F7F9FC"],
+    html[data-ks-theme="dark"] [style*="background:#E9F1FD"],
+    html[data-ks-theme="dark"] [style*="background:#EFE8DC"] {
+      background: #102B63 !important;
+      border-color: #244F99 !important;
+      color: #F8FAFC !important;
+    }
+    html[data-ks-theme="dark"] [style*="background:#EBF5FF"] {
+      background: rgba(37, 99, 235, 0.24) !important;
+      border-color: rgba(96, 165, 250, 0.52) !important;
+      color: #EBF4FF !important;
+    }
+    html[data-ks-theme="dark"] [style*="background:#FDF8E8"] {
+      background: rgba(217, 180, 91, 0.22) !important;
+      border-color: rgba(217, 180, 91, 0.62) !important;
+      color: #FEF3C7 !important;
+    }
+    html[data-ks-theme="dark"] [style*="background:#FEF2F2"],
+    html[data-ks-theme="dark"] [style*="background:#FDF2F2"] {
+      background: rgba(220, 38, 38, 0.22) !important;
+      border-color: rgba(248, 113, 113, 0.55) !important;
+      color: #FECACA !important;
+    }
+    html[data-ks-theme="dark"] [style*="background:#DCFCE7"],
+    html[data-ks-theme="dark"] [style*="background:#E8F6EE"] {
+      background: rgba(22, 163, 74, 0.22) !important;
+      border-color: rgba(74, 222, 128, 0.52) !important;
+      color: #BBF7D0 !important;
+    }
+    html[data-ks-theme="dark"] [style*="background:#FFE4E6"] {
+      background: rgba(225, 29, 72, 0.24) !important;
+      color: #FDA4AF !important;
+    }
+    html[data-ks-theme="dark"] :is(#ks-v916-orders-modal, #ks-v105-fav-modal, #ks-v106-app-modal, #ks-v106-promo-modal, #ks-v1036-review-modal, #ks-v1033-allowid-modal, #ks-v916-chat-drawer, #ksV840ShopStatusOverlay, #ksV891PopupModal, #s3LiveDeliveryBox) :is(div, button, span, p, a)[style*="background:#FFFFFF"],
+    html[data-ks-theme="dark"] :is(#ks-v916-orders-modal, #ks-v105-fav-modal, #ks-v106-app-modal, #ks-v106-promo-modal, #ks-v1036-review-modal, #ks-v1033-allowid-modal, #ks-v916-chat-drawer, #ksV840ShopStatusOverlay, #ksV891PopupModal, #s3LiveDeliveryBox) :is(div, button, span, p, a)[style*="background:#fff"] {
+      background: #102B63 !important;
+      border-color: #2654A3 !important;
+      color: #F8FAFC !important;
+    }
+
+    /* 5. Global inline-style dark text colors -> crisp high-contrast light colors */
+    html[data-ks-theme="dark"] [style*="color:#071B45"],
+    html[data-ks-theme="dark"] [style*="color:#0F1E3D"],
+    html[data-ks-theme="dark"] [style*="color:#382B22"],
+    html[data-ks-theme="dark"] [style*="color:#563E2E"],
+    html[data-ks-theme="dark"] [style*="color:#6B4F3B"],
+    html[data-ks-theme="dark"] [style*="color:#4A3828"],
+    html[data-ks-theme="dark"] [style*="color:#4B382A"],
+    html[data-ks-theme="dark"] [style*="color:#231f1a"] {
+      color: #F8FAFC !important;
+    }
+    html[data-ks-theme="dark"] [style*="color:#526787"],
+    html[data-ks-theme="dark"] [style*="color:#475569"],
+    html[data-ks-theme="dark"] [style*="color:#64748B"],
+    html[data-ks-theme="dark"] [style*="color:#7B6B5D"],
+    html[data-ks-theme="dark"] [style*="color:#6e5e4d"],
+    html[data-ks-theme="dark"] [style*="color:#85776A"] {
+      color: #C8DCF7 !important;
+    }
+    html[data-ks-theme="dark"] [style*="color:#1455A5"] {
+      color: #93C5FD !important;
+    }
+    html[data-ks-theme="dark"] [style*="color:#15803D"],
+    html[data-ks-theme="dark"] [style*="color:#145235"],
+    html[data-ks-theme="dark"] [style*="color:#1F4A2C"] {
+      color: #86EFAC !important;
+    }
+    html[data-ks-theme="dark"] [style*="color:#DC2626"],
+    html[data-ks-theme="dark"] [style*="color:#991B1B"],
+    html[data-ks-theme="dark"] [style*="color:#B44B28"],
+    html[data-ks-theme="dark"] [style*="color:#9A4B2C"] {
+      color: #FF8E8E !important;
+    }
+    html[data-ks-theme="dark"] [style*="color:#B45309"],
+    html[data-ks-theme="dark"] [style*="color:#92400E"] {
+      color: #FDE68A !important;
+    }
+
+    /* 6. PROTECT bright Gold / Yellow / White-bubble elements so text stays dark & crisp! */
+    html[data-ks-theme="dark"] #stampBadgeMini,
+    html[data-ks-theme="dark"] #cartCountBadge,
+    html[data-ks-theme="dark"] .ks-v10-hero-cta,
+    html[data-ks-theme="dark"] .ks-vip-eyebrow,
+    html[data-ks-theme="dark"] #ks-v102-claim-btn:not(.claimed),
+    html[data-ks-theme="dark"] .ks-wheel-cta-btn,
+    html[data-ks-theme="dark"] .ks-hdr-promo-badge,
+    html[data-ks-theme="dark"] .bg-\[\#D4AF37\],
+    html[data-ks-theme="dark"] .bg-\[\#F5C954\],
+    html[data-ks-theme="dark"] [style*="background:#D9B45B"],
+    html[data-ks-theme="dark"] [style*="background:linear-gradient(135deg,#FCE38A,#D9B45B)"],
+    html[data-ks-theme="dark"] [style*="background: linear-gradient(135deg, #FCE38A, #D9B45B)"],
+    html[data-ks-theme="dark"] #ks-v916-search-nudge .ks916-nudge-go,
+    html[data-ks-theme="dark"] #ks-v916-orders-modal #ksOrdNotifCnt {
+      color: #071B45 !important;
+    }
+    html[data-ks-theme="dark"] .ks-line-in-b {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+    html[data-ks-theme="dark"] .ks-line-emoji-b {
+      background: #85E249 !important;
+      color: #111827 !important;
+    }
+    html[data-ks-theme="dark"] .ks-line-sw button.on {
+      background: #FFFFFF !important;
+      color: #0F1E3D !important;
+    }
+    html[data-ks-theme="dark"] #ks-v106-promo-modal .ks-fp-card.frame-fire .ks-fp-pct,
+    html[data-ks-theme="dark"] #ks-v106-promo-modal .ks-fp-card.frame-gold .ks-fp-pct,
+    html[data-ks-theme="dark"] #ks-v106-promo-modal .ks-fp-card.frame-royal .ks-fp-pct {
+      color: #FEF08A !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card [style*="color:#071B45"],
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar .ks-vip-ico {
+      color: #071B45 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v1033-allowid-modal [style*="background:linear-gradient(135deg,#FFFBEB,#FEF3C7)"] {
+      background: linear-gradient(135deg, rgba(217, 180, 91, 0.24), rgba(180, 83, 9, 0.22)) !important;
+      border-color: #D9B45B !important;
+      color: #FEF3C7 !important;
+    }
+  </style>
+
 </head>
 <body class="min-h-screen">
 
