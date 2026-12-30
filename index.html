@@ -61,6 +61,76 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <meta name="googlebot" content="index, follow" />
   <meta name="author" content="KINGSTICKERLINE" />
   <meta name="theme-color" content="#0D182E" />
+<!-- KS_THEME_BOOT_START -->
+<script id="ksThemeBoot">
+(function () {
+  var KEY = "ks_theme_mode";
+  function readMode() {
+    try {
+      var v = localStorage.getItem(KEY);
+      if (v === "dark" || v === "light") return v;
+    } catch (e) {}
+    return "light";
+  }
+  function syncMeta(mode) {
+    try {
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", mode === "dark" ? "#070D1B" : "#0D182E");
+    } catch (e) {}
+  }
+  function syncButtons(mode) {
+    var isDark = mode === "dark";
+    var btns = document.querySelectorAll("[data-ks-theme-btn]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.setAttribute("aria-pressed", isDark ? "true" : "false");
+      b.setAttribute("title", isDark ? "สลับเป็นโหมดสว่าง" : "สลับเป็นโหมดมืด");
+      var ic = b.querySelector(".ks-th-ico");
+      var tx = b.querySelector(".ks-th-txt");
+      if (ic) {
+        ic.innerHTML = isDark
+          ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
+      if (tx) tx.textContent = isDark ? "สว่าง" : "มืด";
+    }
+  }
+  function applyMode(mode, save) {
+    var m = mode === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-ks-theme", m);
+    if (save) {
+      try { localStorage.setItem(KEY, m); } catch (e) {}
+    }
+    syncMeta(m);
+    syncButtons(m);
+    try { window.dispatchEvent(new CustomEvent("ks-theme-change", { detail: { mode: m } })); } catch (e) {}
+    return m;
+  }
+  window.KS_GET_THEME = function () {
+    return document.documentElement.getAttribute("data-ks-theme") === "dark" ? "dark" : "light";
+  };
+  window.KS_SET_THEME = function (mode) { return applyMode(mode, true); };
+  window.KS_TOGGLE_THEME = function () {
+    var next = window.KS_GET_THEME() === "dark" ? "light" : "dark";
+    applyMode(next, true);
+    if (typeof window.showToast === "function") {
+      try { window.showToast(next === "dark" ? "🌙 เปิดโหมดมืดแล้ว" : "☀️ เปิดโหมดสว่างแล้ว"); } catch (e) {}
+    }
+    return next;
+  };
+  applyMode(readMode(), false);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { syncButtons(window.KS_GET_THEME()); });
+  }
+  window.addEventListener("storage", function (ev) {
+    if (ev && ev.key === KEY && (ev.newValue === "dark" || ev.newValue === "light")) {
+      applyMode(ev.newValue, false);
+    }
+  });
+})();
+</script>
+<!-- KS_THEME_BOOT_END -->
+
   <link rel="canonical" href="https://kingstickerline.github.io/Shpo/" />
 
   <!-- Open Graph & Social Share + Google Mobile Thumbnail Card -->
@@ -741,7 +811,643 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }
     }
   </style>
+  <style id="ks-v1038-theme-system">
+    /* === HEADER 3-BUTTON UNIFIED BAR (Balanced on PC & Mobile!) === */
+    #ksMainHeader {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ks-hdr-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px;
+      border-radius: 999px;
+      background: #F1F5FA;
+      border: 1px solid #DCE3EF;
+      box-shadow: inset 0 1px 2px rgba(15, 30, 61, 0.04);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ks-hdr-btn {
+      height: 32px;
+      padding: 0 12px;
+      line-height: 1;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .ks-hdr-orders {
+      background: linear-gradient(135deg, #FFFDF2, #FEF3C7);
+      color: #78350F;
+      border: 1px solid #F59E0B;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.14);
+    }
+    .ks-hdr-chat {
+      background: linear-gradient(135deg, #132752, #0B1630);
+      color: #FFFFFF;
+      border: 1px solid #D4AF37;
+      box-shadow: 0 2px 8px rgba(15, 30, 61, 0.22);
+    }
+    .ks-hdr-theme {
+      background: #FFFFFF;
+      color: #0F1E3D;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 2px 6px rgba(15, 30, 61, 0.06);
+    }
+    .ks-hdr-theme:hover {
+      background: #EEF2FA;
+      border-color: #93B0E8;
+    }
+    @media (max-width: 480px) {
+      .ks-hdr-actions {
+        gap: 4px;
+        padding: 2.5px;
+      }
+      #viewStorefront header .ks-hdr-btn {
+        height: 29px !important;
+        padding: 0 8.5px !important;
+        font-size: 10.5px !important;
+        gap: 3px !important;
+      }
+    }
 
+    /* === ROYAL MIDNIGHT DARK MODE (html[data-ks-theme="dark"]) === */
+    html[data-ks-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #070D1B;
+      --bg-card: #101B30;
+      --bg-soft: #172540;
+      --border-main: #253655;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --primary: #1E3A70;
+      --primary-hover: #284C91;
+      --sage-bg: rgba(22, 163, 74, 0.16);
+      --sage-border: rgba(74, 222, 128, 0.36);
+      --sage-text: #86EFAC;
+      --price-color: #FF6B6B;
+    }
+    html[data-ks-theme="dark"],
+    html[data-ks-theme="dark"] body {
+      background: radial-gradient(circle at top center, #11203D 0%, #091224 46%, #050A15 100%) !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] #ksMainHeader {
+      background: rgba(9, 17, 34, 0.92) !important;
+      border-bottom-color: #243554 !important;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42) !important;
+    }
+    html[data-ks-theme="dark"] .ks-hdr-actions {
+      background: #142038 !important;
+      border-color: #293C5E !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+    }
+    html[data-ks-theme="dark"] .ks-hdr-orders {
+      background: linear-gradient(135deg, #3A2910, #2A1D0A) !important;
+      color: #FDE68A !important;
+      border-color: rgba(245, 158, 11, 0.65) !important;
+    }
+    html[data-ks-theme="dark"] .ks-hdr-orders svg {
+      color: #FCD34D !important;
+    }
+    html[data-ks-theme="dark"] .ks-hdr-chat {
+      background: linear-gradient(135deg, #1E3A70, #12264D) !important;
+      color: #FFFFFF !important;
+      border-color: #D4AF37 !important;
+    }
+    html[data-ks-theme="dark"] .ks-hdr-theme {
+      background: linear-gradient(135deg, #27354F, #1A263D) !important;
+      color: #FEF08A !important;
+      border-color: rgba(250, 204, 21, 0.55) !important;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.14);
+    }
+    html[data-ks-theme="dark"] .ks-hdr-theme:hover {
+      background: #304161 !important;
+    }
+
+    /* Core Cards & Surfaces */
+    html[data-ks-theme="dark"] .muji-card {
+      background: #101B30 !important;
+      border-color: #253655 !important;
+      color: #F1F5F9 !important;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32) !important;
+    }
+    html[data-ks-theme="dark"] .muji-btn-primary {
+      background: linear-gradient(135deg, #234585 0%, #162E5C 100%) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(147, 197, 253, 0.25) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    }
+    html[data-ks-theme="dark"] .muji-btn-sage {
+      background: rgba(22, 163, 74, 0.16) !important;
+      color: #86EFAC !important;
+      border-color: rgba(74, 222, 128, 0.38) !important;
+    }
+    html[data-ks-theme="dark"] .muji-btn-sage:hover {
+      background: rgba(22, 163, 74, 0.26) !important;
+    }
+    html[data-ks-theme="dark"] .muji-ico-chip {
+      background: #1A2B4C !important;
+      color: #FDE047 !important;
+      border-color: #2F4773 !important;
+    }
+    html[data-ks-theme="dark"] .muji-tab-on {
+      background: linear-gradient(135deg, #25488A, #162E5C) !important;
+      color: #FEF08A !important;
+      border-color: rgba(212, 175, 55, 0.6) !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-hero {
+      background: linear-gradient(135deg, #0D1B38 0%, #193163 55%, #0D1E42 100%) !important;
+      border-color: rgba(212, 175, 55, 0.5) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-stamp-card {
+      background: linear-gradient(145deg, #132854 0%, #1E3B76 100%) !important;
+      border-color: rgba(212, 175, 55, 0.55) !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card {
+      background: linear-gradient(145deg, #2B1F11 0%, #3E2813 100%) !important;
+      border-color: #C2862F !important;
+      color: #FEF3C7 !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36) !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card [data-cms-text="luckyCardTitle"] {
+      color: #FEF3C7 !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card #luckySubMini {
+      color: #FCD34D !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card #luckyCtaMini {
+      color: #FDBA74 !important;
+    }
+    html[data-ks-theme="dark"] .ks-v10-lucky-card > div:first-child > span:first-child {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #FDBA74 !important;
+    }
+    html[data-ks-theme="dark"] #rateRail > button {
+      background: #101B30 !important;
+      border-color: #26395B !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+    html[data-ks-theme="dark"] #rateRail > button:hover {
+      border-color: #60A5FA !important;
+    }
+    html[data-ks-theme="dark"] .muji-shopee-card {
+      background: linear-gradient(135deg, #2B1715 0%, #171825 60%, #2E1814 100%) !important;
+      border-color: #7C3427 !important;
+    }
+    html[data-ks-theme="dark"] .muji-shopee-card .bg-white\/85 {
+      background: rgba(15, 23, 42, 0.55) !important;
+      border-color: #6B2E22 !important;
+      color: #FED7AA !important;
+    }
+    html[data-ks-theme="dark"] #viewCheckout {
+      background: #070D1B !important;
+    }
+    html[data-ks-theme="dark"] #viewCheckout header {
+      background: rgba(9, 17, 34, 0.94) !important;
+      border-color: #243554 !important;
+    }
+    html[data-ks-theme="dark"] #viewStorefront footer {
+      background: linear-gradient(180deg, #0D172B 0%, #070D1B 100%) !important;
+      border-color: #243554 !important;
+    }
+
+    /* KEEP PAYMENT QR PURE WHITE BACKGROUND FOR 100% BANKING APP SCANNING */
+    html[data-ks-theme="dark"] .muji-qr-frame {
+      background: #13203A !important;
+      border-color: #36507F !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
+    }
+    html[data-ks-theme="dark"] #promptpayQrImg,
+    html[data-ks-theme="dark"] #shopQrImg {
+      background: #FFFFFF !important;
+      padding: 8px !important;
+      border-radius: 16px !important;
+    }
+
+    /* Tailwind Utility Color Remaps inside Dark Mode */
+    html[data-ks-theme="dark"] .bg-\[\#FFFDF9\],
+    html[data-ks-theme="dark"] .bg-\[\#FFFDF9\]\/95,
+    html[data-ks-theme="dark"] #viewStorefront .bg-white,
+    html[data-ks-theme="dark"] #viewCheckout .bg-white,
+    html[data-ks-theme="dark"] #rateModal .bg-white,
+    html[data-ks-theme="dark"] #stampModal .bg-white,
+    html[data-ks-theme="dark"] #luckyModal .bg-white,
+    html[data-ks-theme="dark"] #cartBackdrop .bg-white,
+    html[data-ks-theme="dark"] #chatModal .bg-white {
+      background-color: #16233B !important;
+    }
+    html[data-ks-theme="dark"] .bg-\[\#F6F1E9\],
+    html[data-ks-theme="dark"] .bg-\[\#FAF6EE\],
+    html[data-ks-theme="dark"] .bg-\[\#FAF4E8\],
+    html[data-ks-theme="dark"] .bg-\[\#FAF3E6\],
+    html[data-ks-theme="dark"] .bg-\[\#EFE8DC\],
+    html[data-ks-theme="dark"] .bg-\[\#EFE6D6\] {
+      background-color: #152238 !important;
+    }
+    html[data-ks-theme="dark"] .bg-\[\#EEF3EC\],
+    html[data-ks-theme="dark"] .bg-\[\#ECFDF3\],
+    html[data-ks-theme="dark"] .bg-\[\#E6F2E4\],
+    html[data-ks-theme="dark"] .bg-\[\#F4F8F3\] {
+      background-color: rgba(22, 163, 74, 0.16) !important;
+    }
+    html[data-ks-theme="dark"] .bg-\[\#FDF2F2\],
+    html[data-ks-theme="dark"] .bg-\[\#FFF2EC\] {
+      background-color: rgba(220, 38, 38, 0.16) !important;
+    }
+    html[data-ks-theme="dark"] .bg-\[\#FFF6E5\],
+    html[data-ks-theme="dark"] .bg-\[\#FFF7ED\],
+    html[data-ks-theme="dark"] .bg-\[\#FEF3C7\] {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+
+    html[data-ks-theme="dark"] .text-\[\#382B22\],
+    html[data-ks-theme="dark"] .text-\[\#0F172A\],
+    html[data-ks-theme="dark"] .text-\[\#0F1E3D\],
+    html[data-ks-theme="dark"] .text-\[\#563E2E\],
+    html[data-ks-theme="dark"] .text-\[\#6B4F3B\] {
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#7B6B5D\],
+    html[data-ks-theme="dark"] .text-\[\#6B5A4C\],
+    html[data-ks-theme="dark"] .text-\[\#8E7E6E\],
+    html[data-ks-theme="dark"] .text-\[\#9A8B7C\] {
+      color: #94A3B8 !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#3E5C3A\],
+    html[data-ks-theme="dark"] .text-\[\#2F4A2C\],
+    html[data-ks-theme="dark"] .text-\[\#2F5B2B\],
+    html[data-ks-theme="dark"] .text-\[\#116435\],
+    html[data-ks-theme="dark"] .text-\[\#166534\],
+    html[data-ks-theme="dark"] .text-\[\#1D4631\],
+    html[data-ks-theme="dark"] .text-\[\#1F6F4A\],
+    html[data-ks-theme="dark"] .text-\[\#6A7F66\] {
+      color: #86EFAC !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#B44B28\] {
+      color: #FF7B7B !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#8A4B16\],
+    html[data-ks-theme="dark"] .text-\[\#9A3412\],
+    html[data-ks-theme="dark"] .text-\[\#B45309\] {
+      color: #FCD34D !important;
+    }
+    html[data-ks-theme="dark"] .text-\[\#9A2E14\],
+    html[data-ks-theme="dark"] .text-\[\#7C3A28\],
+    html[data-ks-theme="dark"] .text-\[\#D93F21\] {
+      color: #FDBA74 !important;
+    }
+
+    html[data-ks-theme="dark"] .border-\[\#E3D8C6\],
+    html[data-ks-theme="dark"] .border-\[\#DFD3C1\],
+    html[data-ks-theme="dark"] .border-\[\#DFD3C0\],
+    html[data-ks-theme="dark"] .border-\[\#DFD2BE\],
+    html[data-ks-theme="dark"] .border-\[\#E6DCCB\],
+    html[data-ks-theme="dark"] .border-\[\#EAE0D0\],
+    html[data-ks-theme="dark"] .border-\[\#EFE8DC\],
+    html[data-ks-theme="dark"] .border-\[\#D8CBB8\],
+    html[data-ks-theme="dark"] .border-\[\#D6C3A5\],
+    html[data-ks-theme="dark"] .border-\[\#E3D4BC\],
+    html[data-ks-theme="dark"] .border-\[\#E8CFA0\],
+    html[data-ks-theme="dark"] .border-\[\#DCE3EF\] {
+      border-color: #273857 !important;
+    }
+    html[data-ks-theme="dark"] .border-\[\#C5D6C0\],
+    html[data-ks-theme="dark"] .border-\[\#7FA67A\] {
+      border-color: rgba(74, 222, 128, 0.38) !important;
+    }
+    html[data-ks-theme="dark"] .border-\[\#F5C6C6\] {
+      border-color: rgba(248, 113, 113, 0.42) !important;
+    }
+    html[data-ks-theme="dark"] input,
+    html[data-ks-theme="dark"] textarea,
+    html[data-ks-theme="dark"] select {
+      background-color: #0D1629 !important;
+      color: #F1F5F9 !important;
+      border-color: #2D4166 !important;
+    }
+    html[data-ks-theme="dark"] input::placeholder,
+    html[data-ks-theme="dark"] textarea::placeholder {
+      color: #64748B !important;
+    }
+    html[data-ks-theme="dark"] details.muji-faq {
+      background: #142038 !important;
+      border-color: #263858 !important;
+    }
+    /* Keep cart/checkout product thumbnails on soft light backing so black-text stickers stay readable */
+    html[data-ks-theme="dark"] #cartItemsList img,
+    html[data-ks-theme="dark"] #s1OrderItems img {
+      background: #EEF2F7 !important;
+    }
+
+    /* Unified Catalog Hub (#ks-v916-hub) in Dark Mode */
+    html[data-ks-theme="dark"] #ks-v916-hub {
+      background: #101B30 !important;
+      border-color: #253655 !important;
+      color: #F1F5F9 !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-brand-t,
+    html[data-ks-theme="dark"] .ks916-sec-title,
+    html[data-ks-theme="dark"] .ks916-name {
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-brand-s,
+    html[data-ks-theme="dark"] .ks916-sec-sub {
+      color: #94A3B8 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-cat {
+      background: #15233D !important;
+      border-color: #273A5C !important;
+      color: #CBD5E1 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-cat:hover {
+      background: #1B2D4E !important;
+      border-color: #4D73B5 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-cat.on {
+      background: linear-gradient(135deg, #214380, #12264D) !important;
+      color: #FFFFFF !important;
+      border-color: #D4AF37 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-search {
+      background: #0B1426 !important;
+      border-color: #2B4066 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-search:focus-within {
+      background: #0F1B33 !important;
+      border-color: #4ADE80 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-search input {
+      background: transparent !important;
+      color: #F8FAFC !important;
+      border: none !important;
+    }
+    html[data-ks-theme="dark"] .ks916-clr {
+      background: #233352 !important;
+      color: #E2E8F0 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-chip {
+      background: #15233D !important;
+      border-color: #2A3F66 !important;
+      color: #E2E8F0 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-chip:hover {
+      background: #1E3257 !important;
+      border-color: #60A5FA !important;
+      color: #FFFFFF !important;
+    }
+    html[data-ks-theme="dark"] .ks916-chip.on {
+      background: #2563EB !important;
+      border-color: #60A5FA !important;
+      color: #FFFFFF !important;
+    }
+    html[data-ks-theme="dark"] .ks916-chip-mode {
+      background: #172540 !important;
+      border-color: #2F466E !important;
+      color: #FEF08A !important;
+    }
+    html[data-ks-theme="dark"] .ks916-modes {
+      background: #0B1426 !important;
+      border-color: #253655 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-mode {
+      color: #94A3B8 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-mode:hover {
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #F8FAFC !important;
+    }
+    html[data-ks-theme="dark"] .ks916-mode.on {
+      background: #1C2E52 !important;
+      color: #FEF08A !important;
+      border-color: #365287 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-mode .m-cnt {
+      background: #1E2E4A !important;
+      color: #CBD5E1 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-mode.on .m-cnt {
+      background: #D4AF37 !important;
+      color: #0B1630 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-mode-new {
+      background: linear-gradient(135deg, #3D1D14, #4E2316) !important;
+      color: #FDBA74 !important;
+      border-color: #EA580C !important;
+    }
+    html[data-ks-theme="dark"] .ks916-all-note {
+      background: linear-gradient(135deg, #0D2B1D 0%, #102A24 55%, #2B2411 100%) !important;
+      border-color: #22C55E !important;
+      color: #DCFCE7 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-note-title {
+      color: #BBF7D0 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-note-sub {
+      color: #86EFAC !important;
+    }
+    html[data-ks-theme="dark"] .ks916-all-pill {
+      background: rgba(22, 163, 74, 0.2) !important;
+      color: #86EFAC !important;
+      border-color: rgba(74, 222, 128, 0.4) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-sec-bar {
+      border-bottom-color: #253655 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-card {
+      background: #152238 !important;
+      border-color: #263858 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-card:hover {
+      border-color: #60A5FA !important;
+    }
+    html[data-ks-theme="dark"] .ks916-card-new {
+      background: linear-gradient(180deg, #2D1E19 0%, #152238 46%) !important;
+      border-color: #EA580C !important;
+    }
+    /* Keep soft light matte behind transparent LINE sticker images so black ink stays visible! */
+    html[data-ks-theme="dark"] .ks916-imgbox {
+      background: linear-gradient(180deg, #EEF2F7, #E2E8F0) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-card .ks916-price,
+    html[data-ks-theme="dark"] .ks916-card b[style*="#b92b27"],
+    html[data-ks-theme="dark"] .ks916-card span[style*="#DC2626"],
+    html[data-ks-theme="dark"] .ks916-card [style*="color:#B44B28"] {
+      color: #FF7B7B !important;
+    }
+    html[data-ks-theme="dark"] .ks916-buy {
+      background: linear-gradient(135deg, #25488A, #162E5C) !important;
+      border: 1px solid rgba(147, 197, 253, 0.28) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-less-btn {
+      background: #172540 !important;
+      border-color: #2F456D !important;
+      color: #CBD5E1 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-jump-btn {
+      background: rgba(22, 163, 74, 0.16) !important;
+      border-color: rgba(74, 222, 128, 0.4) !important;
+      color: #86EFAC !important;
+    }
+    html[data-ks-theme="dark"] .ks916-smart-alert.switched {
+      background: rgba(22, 163, 74, 0.16) !important;
+      border-color: rgba(74, 222, 128, 0.45) !important;
+      color: #BBF7D0 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-smart-alert.hint {
+      background: rgba(245, 158, 11, 0.14) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #FDE68A !important;
+    }
+    html[data-ks-theme="dark"] .ks916-smart-alert.warn {
+      background: rgba(220, 38, 38, 0.16) !important;
+      border-color: rgba(248, 113, 113, 0.45) !important;
+      color: #FECACA !important;
+    }
+    html[data-ks-theme="dark"] .ks916-kw-modal {
+      background: #101B30 !important;
+      border-color: #2D4166 !important;
+      color: #F1F5F9 !important;
+    }
+
+    /* New-User Promo Bar in Dark Mode */
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar {
+      background: linear-gradient(135deg, #0D2B1D 0%, #2B2110 100%) !important;
+      border-color: rgba(74, 222, 128, 0.45) !important;
+    }
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar div[style*="color:#0F172A"] {
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar div[style*="color:#166534"] {
+      color: #86EFAC !important;
+    }
+    html[data-ks-theme="dark"] #ks-v102-new-promo-bar b[style*="background:#fff"] {
+      background: #0F1B33 !important;
+      color: #86EFAC !important;
+      border-color: #4ADE80 !important;
+    }
+
+    /* Preview Modal v10.3.7 in Dark Mode */
+    html[data-ks-theme="dark"] .ks-pv-shell {
+      background: #0D1629 !important;
+      border-color: #2A3D61 !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-body,
+    html[data-ks-theme="dark"] .ks-pv-right {
+      background: #0B1324 !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-left {
+      background: #101B30 !important;
+      border-color: #243554 !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-grid-head {
+      background: #111D34 !important;
+      border-color: #243554 !important;
+      color: #CBD5E1 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-pv-tile {
+      background: #EEF2F7 !important;
+      border-color: #334A73 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-pv-tile.active {
+      background: #FFFFFF !important;
+      border-color: #F4C95D !important;
+      box-shadow: 0 0 0 3px rgba(244, 201, 93, 0.28) !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-nav button {
+      background: #172540 !important;
+      border-color: #2D4166 !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-idx-pill {
+      background: #172540 !important;
+      border-color: #2D4166 !important;
+      color: #FEF08A !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-fx-btn.anim {
+      background: #1A2D50 !important;
+      border-color: #365287 !important;
+      color: #93C5FD !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-foot {
+      background: #101B30 !important;
+      border-top-color: #253655 !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-price-big {
+      color: #FF6B6B !important;
+    }
+    html[data-ks-theme="dark"] .ks-pv-save-chip {
+      background: rgba(22, 163, 74, 0.2) !important;
+      color: #86EFAC !important;
+      border-color: rgba(74, 222, 128, 0.4) !important;
+    }
+    html[data-ks-theme="dark"] .ks916-theme-stage {
+      background: linear-gradient(180deg, #16233D 0%, #0F1A30 100%) !important;
+      border-color: #283C61 !important;
+    }
+    html[data-ks-theme="dark"] .ks916-theme-zoom,
+    html[data-ks-theme="dark"] .ks916-theme-arrow {
+      background: #1C2E52 !important;
+      border-color: #39558A !important;
+      color: #F1F5F9 !important;
+    }
+
+    /* Chat Drawer, Orders Modal, Review Modal, Allow-ID Modal, FABs in Dark Mode */
+    html[data-ks-theme="dark"] #ks-v916-chat-drawer {
+      background: #101B30 !important;
+      border-color: #2B4066 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-chat-list {
+      background: #0B1324 !important;
+      color: #E2E8F0 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-chat-drawer > div:last-child {
+      background: #101B30 !important;
+      border-top-color: #243554 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-orders-modal > div,
+    html[data-ks-theme="dark"] #ks-v1036-review-modal > div,
+    html[data-ks-theme="dark"] #ks-v1033-allowid-modal > div {
+      background: #101B30 !important;
+      border: 1px solid #2A3D61 !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-orders-modal b[style*="#382B22"],
+    html[data-ks-theme="dark"] #ks-v1036-review-modal div[style*="#0F1E3D"],
+    html[data-ks-theme="dark"] #ks-v1036-review-modal label {
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-orders-modal #ks-v916-ord-x,
+    html[data-ks-theme="dark"] #ks-v1036-review-modal #ks-rv-close,
+    html[data-ks-theme="dark"] #ks-v1033-allowid-modal #ks-v1033-allowid-x {
+      background: #1D2D4B !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v1036-review-modal div[style*="background:#FAF6EE"] {
+      background: #16243F !important;
+      border-color: #2B4066 !important;
+    }
+    html[data-ks-theme="dark"] #ks-rv-tags button {
+      background: #16243F !important;
+      border-color: #2D436B !important;
+      color: #E2E8F0 !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-down-fab {
+      background: rgba(16, 27, 48, 0.96) !important;
+      border-color: #365287 !important;
+      color: #FEF08A !important;
+    }
+    html[data-ks-theme="dark"] #ks-v916-top-fab {
+      background: linear-gradient(135deg, #1E3E7A, #0F2347) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
+    }
+  </style>
 
 
 
@@ -978,7 +1684,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <div id="viewStorefront" class="w-full max-w-[1380px] mx-auto min-h-screen">
 
     <!-- 1. Header แถวเดียว + โลโก้ King -->
-    <header class="sticky top-0 z-30 px-3.5 lg:px-6 py-2.5 border-b border-[#DCE3EF] shadow-[0_2px_12px_rgba(15,30,61,0.05)]" style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);">
+    <header id="ksMainHeader" class="sticky top-0 z-30 px-3 lg:px-6 py-2.5 border-b border-[#DCE3EF] shadow-[0_2px_12px_rgba(15,30,61,0.05)]">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="muji-logo-badge w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
@@ -1000,20 +1706,20 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             <div data-cms-text="shopTagline" class="text-[10.5px] text-[#7B6B5D] truncate">เหรียญแท้ 100% • ส่งเป็นของขวัญ 1–3 นาที</div>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="hdrOrdersBtn" onclick="openMyOrdersModal()" class="ks-hdr-btn ks-hdr-orders font-head text-[11px] sm:text-[11.5px] font-extrabold px-2.5 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer relative transition active:scale-95">
+        <div class="ks-hdr-actions shrink-0" role="group" aria-label="เมนูลัดหน้าร้าน">
+          <button type="button" id="hdrOrdersBtn" onclick="openMyOrdersModal()" class="ks-hdr-btn ks-hdr-orders font-head text-[11px] sm:text-[11.5px] font-extrabold rounded-full inline-flex items-center justify-center gap-1 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap">
             <svg class="w-3.5 h-3.5 text-[#9A5B13] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             <span>ออเดอร์</span>
             <span id="hdrOrdersDot" class="hidden min-w-[16px] h-[16px] px-1 rounded-full bg-[#15803D] text-white text-[9.5px] font-extrabold inline-flex items-center justify-center shadow-sm">!</span>
           </button>
-          <button type="button" id="hdrChatBtn" onclick="window.toggleChatDrawer?window.toggleChatDrawer():openChatModal()" class="ks-hdr-btn ks-hdr-chat font-head text-[11px] sm:text-[11.5px] font-extrabold px-2.5 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap">
+          <button type="button" id="hdrChatBtn" onclick="window.toggleChatDrawer?window.toggleChatDrawer():openChatModal()" class="ks-hdr-btn ks-hdr-chat font-head text-[11px] sm:text-[11.5px] font-extrabold rounded-full inline-flex items-center justify-center gap-1 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap">
             <svg class="w-3.5 h-3.5 text-[#FEF08A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span>แชท</span>
             <span id="ks-v916-chat-badge" style="display:none;position:absolute;top:-5px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#DC2626;color:#fff;font-size:9.5px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 2px 6px rgba(220,38,38,.45)">0</span>
           </button>
-          <button type="button" id="hdrStampBtn" onclick="openStampModal()" class="ks-hdr-btn ks-hdr-stamp font-head text-[11px] sm:text-[11.5px] font-extrabold px-2.5 py-1.5 rounded-full inline-flex items-center gap-1 cursor-pointer relative transition active:scale-95">
-            <svg class="w-3.5 h-3.5 text-[#1F6F4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            <span>แต้ม</span>
+          <button type="button" id="hdrThemeBtn" data-ks-theme-btn="1" onclick="window.KS_TOGGLE_THEME && window.KS_TOGGLE_THEME()" aria-pressed="false" title="สลับเป็นโหมดมืด" class="ks-hdr-btn ks-hdr-theme font-head text-[11px] sm:text-[11.5px] font-extrabold rounded-full inline-flex items-center justify-center gap-1 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap">
+            <span class="ks-th-ico inline-flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span class="ks-th-txt">มืด</span>
           </button>
         </div>
       </div>
@@ -5812,9 +6518,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v10.3.7";
-  if(window.__KS_STOREFRONT_V1037_ACTIVE__) return;
-  window.__KS_STOREFRONT_V1037_ACTIVE__ = true;
+  const APP_VER = "v10.3.8";
+  if(window.__KS_STOREFRONT_V1038_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1038_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -6830,7 +7536,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   let pvKeyHandler = null;
-  let pvChatBgMode = "blue";
+  let pvChatBgMode = (window.KS_GET_THEME && window.KS_GET_THEME() === "dark") ? "dark" : "blue";
+  window.addEventListener("ks-theme-change", function(ev){ if(ev && ev.detail && (ev.detail.mode === "dark" || ev.detail.mode === "light")){ pvChatBgMode = ev.detail.mode === "dark" ? "dark" : "blue"; } });
 
   function closePreviewLightbox(){
     stopPvAudio();
