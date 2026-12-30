@@ -5802,9 +5802,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 <script>
 
 (function(){
-  const APP_VER = "v10.3.2";
-  if(window.__KS_STOREFRONT_V1032_ACTIVE__) return;
-  window.__KS_STOREFRONT_V1032_ACTIVE__ = true;
+  const APP_VER = "v10.3.5";
+  if(window.__KS_STOREFRONT_V1035_ACTIVE__) return;
+  window.__KS_STOREFRONT_V1035_ACTIVE__ = true;
 
   const WORKER_BASE = "https://kingsticker-api.rarkzaza12346.workers.dev";
   const PERMANENT_LOGO = window.KS_PERMANENT_LOGO || "";
@@ -8317,8 +8317,102 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     pollMyOrdersStatus();
   };
 
+  const LS_SEEN_ALERTS_KEY = "ks_v1033_seen_alerts";
+  let seenAlertIds = {};
+  try{
+    const sa = JSON.parse(localStorage.getItem(LS_SEEN_ALERTS_KEY) || "{}");
+    if(sa && typeof sa === "object") seenAlertIds = sa;
+  }catch(e){ seenAlertIds = {}; }
+  function markAlertSeen(alertId){
+    if(!alertId) return;
+    seenAlertIds[String(alertId)] = Date.now();
+    try{ localStorage.setItem(LS_SEEN_ALERTS_KEY, JSON.stringify(seenAlertIds)); }catch(e){}
+  }
+
+  window.KS_CONFIRM_ALLOW_ID_OPENED = async function(orderId, btnEl){
+    const oid = String(orderId || "").replace(/^#/, "").trim();
+    const lv = oid ? (liveOrderMap[oid.toUpperCase()] || {}) : {};
+    const rec = lv.recipientId || lv.lineId || "";
+    const msg = "✅ เปิดอนุญาตให้เพิ่มเพื่อนด้วย ID เรียบร้อยแล้วครับ" + (oid ? (" (ออเดอร์ #" + oid + (rec ? (" • ผู้รับ: " + rec) : "") + ")") : "") + " รบกวนแอดมินลองค้นหาส่งของขวัญใหม่อีกครั้งนะครับ";
+    if(btnEl){ btnEl.disabled = true; btnEl.textContent = "⏳ กำลังแจ้งแอดมิน..."; }
+    try{
+      hasEverChatted = true;
+      try{ localStorage.setItem(LS_HAS_CHATTED, "1"); }catch(e){}
+      const r = await origFetch(WORKER_BASE + "/v7/chat/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: chatSid, conversationId: chatSid, message: msg, text: msg, name: rec || "ลูกค้าหน้าร้าน", lineId: rec })
+      });
+      const d = await r.json().catch(() => null);
+      if(d && Array.isArray(d.messages)){ chatMessages = d.messages; markChatAllRead(); renderStoreChatMsgs(); }
+      const pop = document.getElementById("ks-v1033-allowid-modal");
+      if(pop) pop.style.display = "none";
+      if(typeof window.showToast === "function") window.showToast("✅ แจ้งแอดมินเรียบร้อย! แอดมินจะรีบกดส่งของขวัญให้ทันทีครับ");
+      if(typeof window.openChatModal === "function") window.openChatModal();
+    }catch(e){
+      if(typeof window.showToast === "function") window.showToast("⚠️ ส่งแจ้งเตือนไม่สำเร็จ กรุณากดเปิดแชทเพื่อแจ้งแอดมินครับ");
+    }finally{
+      if(btnEl){ btnEl.disabled = false; btnEl.textContent = "✅ เปิดอนุญาตแล้ว! แจ้งแอดมินทันที"; }
+    }
+  };
+
+  function buildAllowIdAlertBoxHtml(o, compact){
+    const al = (o && o.customerAlert) || {};
+    const oidStr = String((o && o.orderId) || al.orderId || "").trim();
+    const steps = (Array.isArray(al.steps) && al.steps.length) ? al.steps : [
+      "1. เปิดแอป LINE → หน้าหลัก → แตะรูปเฟือง ตั้งค่า (⚙️) มุมขวาบน",
+      "2. เข้าเมนู โปรไฟล์ (Profile)",
+      "3. เปิดสวิตช์ \"อนุญาตให้เพิ่มเพื่อนด้วย ID\" ให้เป็นสีเขียว ✅",
+      "4. เปิดเสร็จแล้วกดปุ่มด้านล่างเพื่อแจ้งแอดมินส่งของขวัญทันทีครับ"
+    ];
+    const isFriend = o && o.giftMode === "friend";
+    const hdrLabel = oidStr ? ("🔔 แจ้งเตือนด่วนจากแอดมิน (#" + esc(oidStr) + ")") : "🔔 แจ้งเตือนด่วนจากแอดมิน";
+    return '<div style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #F59E0B;border-radius:14px;padding:' + (compact ? '12px' : '14px') + ';color:#451A03;text-align:left">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">' +
+        '<span style="font-weight:800;font-size:13.5px;color:#B45309">' + hdrLabel + '</span>' +
+        (al.createdAt ? ('<span style="font-size:10px;color:#92400E">' + esc(al.createdAt) + '</span>') : '') +
+      '</div>' +
+      '<div style="font-weight:800;font-size:13px;color:#991B1B;margin-bottom:6px">' + esc(al.title || (isFriend ? "⚠️ แอดมินหา ID เพื่อนไม่พบ! กรุณาให้เพื่อนเปิดอนุญาตเพิ่มเพื่อนด้วย ID" : "⚠️ แอดมินหา LINE ID ไม่พบ! กรุณาเปิดอนุญาตเพิ่มเพื่อนด้วย ID")) + '</div>' +
+      '<div style="background:#FFFFFF;border:1px solid #FCD34D;border-radius:11px;padding:9px 11px;font-size:11.5px;color:#382B22;line-height:1.55;margin-bottom:9px">' +
+        steps.map(s => '<div style="margin-bottom:3px">' + esc(s) + '</div>').join("") +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr;gap:6px">' +
+        '<button type="button" data-oid="' + esc(oidStr) + '" onclick="window.KS_CONFIRM_ALLOW_ID_OPENED(this.getAttribute(\'data-oid\'), this)" style="width:100%;border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:11px;padding:10px 12px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,.28)">✅ เปิดอนุญาตแล้ว! แจ้งแอดมินทันที</button>' +
+        '<button type="button" onclick="var p=document.getElementById(\'ks-v1033-allowid-modal\');if(p)p.style.display=\'none\';openChatModal();" style="width:100%;border:1px solid #D97706;background:#FFFFFF;color:#92400E;border-radius:11px;padding:8px 12px;font-weight:700;font-size:12px;cursor:pointer">💬 ทักแชทสอบถาม / ส่งข้อมูลเพิ่ม</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function showUrgentAllowIdPopup(o){
+    if(!o || !o.customerAlert) return;
+    let bg = document.getElementById("ks-v1033-allowid-modal");
+    if(!bg){
+      bg = document.createElement("div");
+      bg.id = "ks-v1033-allowid-modal";
+      bg.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(4px);z-index:1000005;display:none;align-items:center;justify-content:center;padding:14px";
+      bg.innerHTML =
+        '<div style="background:#FFFDF9;border-radius:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:14px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.45)">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 2px">' +
+            '<b style="font-size:14.5px;color:#991B1B">🔔 แอดมินส่งแจ้งเตือนถึงคุณ!</b>' +
+            '<button id="ks-v1033-allowid-x" style="border:none;background:#EFE8DC;color:#382B22;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:800">✕ ปิด</button>' +
+          '</div>' +
+          '<div id="ks-v1033-allowid-body"></div>' +
+        '</div>';
+      bg.addEventListener("click", e => { if(e.target === bg){ bg.style.display = "none"; syncFabVisibility(); } });
+      document.body.appendChild(bg);
+      document.getElementById("ks-v1033-allowid-x").onclick = () => { bg.style.display = "none"; syncFabVisibility(); };
+    }
+    const bd = document.getElementById("ks-v1033-allowid-body");
+    if(bd) bd.innerHTML = buildAllowIdAlertBoxHtml(o, false);
+    bg.style.display = "flex";
+    syncFabVisibility();
+  }
+
   function buildDeliveryCardHtml(o){
     if(!o) return '<div style="text-align:center;color:#6E5F51;font-size:12px">⏳ รอแอดมินตรวจสอบสลิปและส่งหลักฐานจัดส่งจาก Telegram (อัปเดตอัตโนมัติทุก 8 วินาที)...</div>';
+    if(o.customerAlert && o.customerAlert.type === "allow_id"){
+      return buildAllowIdAlertBoxHtml(o, true);
+    }
     if(o.status === "done"){
       const proof = o.deliveryProofUrl ? ('<div style="text-align:center;margin:8px 0"><img src="' + esc(o.deliveryProofUrl) + '" onclick="openImageZoom(this.src)" alt="หลักฐานจัดส่ง" style="max-width:100%;max-height:280px;border-radius:12px;border:2px solid #86efac;cursor:zoom-in;display:block;margin:0 auto"><div style="font-size:10.5px;color:#3E5C3A;margin-top:4px">แตะที่รูปเพื่อขยายดูหลักฐานจัดส่งเต็มจอ</div></div>') : '';
       const note = o.deliveryNote ? ('<div style="background:#fff;border:1px solid #C5D6C0;border-radius:10px;padding:8px 10px;margin:6px 0;color:#231f1a"><b>📝 ข้อความจากแอดมิน:</b> ' + esc(o.deliveryNote) + '</div>') : '';
@@ -8341,9 +8435,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '<button type="button" onclick="openChatModal()" style="width:100%;border:none;background:#B44B28;color:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:12px;cursor:pointer">💬 ทักแชทติดต่อแอดมินทันที</button>' +
       '</div>';
     }
+    const pendingNote = o.deliveryNote ? ('<div style="background:#FFFDF9;border:1.5px solid #D97706;border-radius:10px;padding:8px 10px;margin-top:7px;color:#451A03"><b>💬 ข้อความจากแอดมิน:</b> ' + esc(o.deliveryNote) + '<div style="margin-top:6px"><button type="button" onclick="openChatModal()" style="border:none;background:#0F1E3D;color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">💬 ตอบกลับแอดมินทันที</button></div></div>') : '';
     return '<div style="background:#FAF6EE;border:1px solid #E3D8C6;border-radius:12px;padding:11px;font-size:12px;color:#563E2E">' +
       '<b>⏳ สถานะออเดอร์ #' + esc(o.orderId) + ':</b> กำลังตรวจสอบสลิปและจัดส่งของขวัญ (ปกติ 1–3 นาที)<br>' +
       '<span style="font-size:11px;color:#7B6B5D">เมื่อแอดมินส่งหลักฐานจัดส่งจาก Telegram หน้านี้จะอัปเดตแสดงรูปหลักฐาน + วิธีรับของขวัญให้อัตโนมัติครับ</span>' +
+      pendingNote +
     '</div>';
   }
 
@@ -8429,12 +8525,21 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   function updateOrdersHeaderDot(){
     const dot = document.getElementById("hdrOrdersDot");
     if(!dot) return;
+    const urgentAlert = trackedOrders.some(t => {
+      const lv = liveOrderMap[String(t.orderId || "").toUpperCase()];
+      return lv && lv.customerAlert && lv.customerAlert.type === "allow_id";
+    });
     const newDone = trackedOrders.filter(t => {
       const lv = liveOrderMap[String(t.orderId || "").toUpperCase()];
       return lv && lv.status === "done" && !t.seenDone;
     }).length;
-    if(newDone > 0){
+    if(urgentAlert){
+      dot.textContent = "!";
+      dot.style.background = "#DC2626";
+      dot.classList.remove("hidden");
+    } else if(newDone > 0){
       dot.textContent = String(newDone);
+      dot.style.background = "#15803D";
       dot.classList.remove("hidden");
     } else {
       dot.classList.add("hidden");
@@ -8451,7 +8556,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if(!r.ok) return;
       const d = await r.json();
       if(d && d.ok && Array.isArray(d.orders)){
-        d.orders.forEach(o => { liveOrderMap[String(o.orderId || "").toUpperCase()] = o; });
+        let freshAlertOrder = null;
+        d.orders.forEach(o => {
+          liveOrderMap[String(o.orderId || "").toUpperCase()] = o;
+          if(o && o.customerAlert && o.customerAlert.type === "allow_id" && o.customerAlert.id){
+            if(!seenAlertIds[String(o.customerAlert.id)]) freshAlertOrder = o;
+          }
+        });
         const modalCheck = document.getElementById("ks-v916-orders-modal");
         if(modalCheck && modalCheck.style.display === "flex"){
           let changed = false;
@@ -8465,6 +8576,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         renderStep3DeliveryStatus();
         const modal = document.getElementById("ks-v916-orders-modal");
         if(modal && modal.style.display === "flex") renderMyOrdersModalList();
+        if(freshAlertOrder){
+          markAlertSeen(freshAlertOrder.customerAlert.id);
+          showUrgentAllowIdPopup(freshAlertOrder);
+          if(typeof window.showToast === "function") window.showToast("🔔 แอดมินแจ้งเตือน: กรุณาเปิดอนุญาตให้เพิ่มเพื่อนด้วย ID ใน LINE ครับ");
+        }
       }
     }catch(e){}
   }
@@ -8482,6 +8598,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(pv && pv.style.display === "flex") return true;
     const om = document.getElementById("ks-v916-orders-modal");
     if(om && om.style.display === "flex") return true;
+    const al = document.getElementById("ks-v1033-allowid-modal");
+    if(al && al.style.display === "flex") return true;
     return false;
   }
 
@@ -8737,6 +8855,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             chatUnread = Math.max(0, nextA - chatSeenCount);
           }
           updateChatBadge();
+        }
+        if(d.activeAlert && d.activeAlert.type === "allow_id" && d.activeAlert.id && !seenAlertIds[String(d.activeAlert.id)]){
+          markAlertSeen(d.activeAlert.id);
+          showUrgentAllowIdPopup({ orderId: d.activeAlert.orderId || "", customerAlert: d.activeAlert });
+          if(typeof window.showToast === "function") window.showToast("🔔 แอดมินแจ้งเตือน: กรุณาเปิดอนุญาตให้เพิ่มเพื่อนด้วย ID ใน LINE ครับ");
         }
       }
     }catch(e){}
