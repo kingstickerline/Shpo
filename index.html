@@ -3793,6 +3793,241 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
   </style>
 
+
+  <style id="ks-v1096-promo-card-css">
+    /* === OPTION 2: LUXURY ANIMATED FLASH SALE CARD (NEXT TO STAMP CARD) === */
+    @keyframes ksPromoShimmer {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      42%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    @keyframes ksPromoTagTilt {
+      0%, 66%, 100% { transform: rotate(0deg) scale(1); }
+      72% { transform: rotate(-11deg) scale(1.09); }
+      79% { transform: rotate(10deg) scale(1.11); }
+      86% { transform: rotate(-7deg) scale(1.06); }
+      93% { transform: rotate(5deg) scale(1.02); }
+    }
+    @keyframes ksPromoCardRing {
+      0% { transform: scale(0.84); opacity: 0.85; }
+      72% { transform: scale(1.42); opacity: 0; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    @keyframes ksPromoLiveDot {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.75); }
+      55% { transform: scale(1.15); opacity: 0.9; box-shadow: 0 0 0 6px rgba(254, 240, 138, 0); }
+    }
+    @keyframes ksPromoTimerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.36); }
+      50% { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0); }
+    }
+
+    .ks-promo-bento-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      isolation: isolate;
+    }
+    .ks-promo-bento-card:hover {
+      transform: translateY(-2px);
+    }
+    .ks-promo-bento-card:active {
+      transform: scale(0.98);
+    }
+    .ks-promo-bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 46%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,248,220,0.22) 50%, rgba(255,255,255,0) 100%);
+      animation: ksPromoShimmer 3.9s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ks-promo-bento-card::after {
+      content: '';
+      position: absolute;
+      top: -36px;
+      right: -30px;
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, rgba(253, 224, 71, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Theme 1: Fire Sale (Ruby-Crimson & Warm Gold) */
+    .ks-promo-bento-card.theme-fire {
+      background: linear-gradient(142deg, #7F111D 0%, #B91C1C 52%, #DC2626 100%) !important;
+      border: 1.5px solid #F5C84C !important;
+      box-shadow: 0 10px 26px rgba(185, 28, 28, 0.30), inset 0 1px 0 rgba(255, 245, 210, 0.28) !important;
+      color: #FFFFFF !important;
+    }
+    /* Theme 2: Royal Deal (Navy-Sapphire & Champagne Gold) */
+    .ks-promo-bento-card.theme-royal {
+      background: linear-gradient(142deg, #071B45 0%, #1455A5 58%, #1E40AF 100%) !important;
+      border: 1.5px solid #D9B45B !important;
+      box-shadow: 0 10px 26px rgba(7, 27, 69, 0.28), inset 0 1px 0 rgba(255, 245, 210, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    /* Theme 3: Luxury VIP Gold (Obsidian & Champagne Gold) */
+    .ks-promo-bento-card.theme-gold {
+      background: linear-gradient(142deg, #161311 0%, #2E2212 56%, #4B3516 100%) !important;
+      border: 1.5px solid #F4C753 !important;
+      box-shadow: 0 10px 26px rgba(28, 20, 10, 0.34), inset 0 1px 0 rgba(254, 240, 138, 0.30) !important;
+      color: #FFFDF7 !important;
+    }
+
+    .ks-pc-top, .ks-pc-mid, .ks-pc-foot {
+      position: relative;
+      z-index: 2;
+    }
+    .ks-pc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ks-pc-ico-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      color: #FEF08A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .ks-pc-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(253, 224, 71, 0.8);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ks-promo-bento-card.has-deals .ks-pc-ring {
+      animation: ksPromoCardRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .ks-promo-bento-card.has-deals .ks-pc-ico-svg {
+      animation: ksPromoTagTilt 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.55));
+    }
+    .ks-pc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-head);
+      font-size: 10px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FEF08A 0%, #F5C84C 100%);
+      color: #5C1016 !important;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ks-promo-bento-card.theme-royal .ks-pc-badge,
+    .ks-promo-bento-card.theme-gold .ks-pc-badge {
+      color: #071B45 !important;
+    }
+    .ks-pc-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      background: #DC2626;
+      flex-shrink: 0;
+      display: none;
+    }
+    .ks-promo-bento-card.has-deals .ks-pc-dot {
+      display: inline-block;
+      animation: ksPromoLiveDot 1.5s infinite;
+    }
+    .ks-pc-title {
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .ks-pc-sub {
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: rgba(255, 245, 224, 0.90) !important;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ks-pc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ks-pc-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.30);
+      border: 1px solid rgba(253, 224, 71, 0.48);
+      color: #FEF08A !important;
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.15px;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .ks-pc-timer-pill.urgent {
+      background: rgba(127, 29, 29, 0.72);
+      border-color: #FEF08A;
+      animation: ksPromoTimerPulse 1.7s infinite;
+    }
+    .ks-pc-cta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FEF08A !important;
+    }
+    @media (max-width: 420px) {
+      .ks-promo-bento-card { padding: 12px; gap: 7px; }
+      .ks-pc-ico-wrap { width: 34px; height: 34px; border-radius: 11px; }
+      .ks-pc-title { font-size: 12.8px; }
+      .ks-pc-timer-pill { font-size: 9.8px; padding: 3.5px 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ks-promo-bento-card::before,
+      .ks-promo-bento-card.has-deals .ks-pc-ring,
+      .ks-promo-bento-card.has-deals .ks-pc-ico-svg,
+      .ks-promo-bento-card.has-deals .ks-pc-dot { animation: none !important; }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen">
 
@@ -3945,7 +4180,37 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
         </button>
 
-        <button type="button" id="ksLuckyCardBtn" onclick="openLuckyModal()" class="ks-v10-lucky-card ks-wheel-entry-card text-left rounded-[20px] p-3.5 flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
+                <button type="button" id="ksPromoBentoCard" onclick="window.openFlashPromosModal && window.openFlashPromosModal()" class="ks-promo-bento-card theme-fire">
+          <div class="ks-pc-top">
+            <span class="ks-pc-ico-wrap" aria-hidden="true">
+              <span class="ks-pc-ring"></span>
+              <svg class="ks-pc-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span id="ksPromoCardBadge" class="ks-pc-badge">
+              <span class="ks-pc-dot"></span>
+              <span id="ksPromoCardBadgeTxt">HOT DEAL</span>
+            </span>
+          </div>
+          <div class="ks-pc-mid">
+            <div id="ksPromoCardTitle" class="ks-pc-title">สินค้าลดราคาพิเศษ</div>
+            <div id="ksPromoCardSub" class="ks-pc-sub">ดีลเด็ดลดแรงเฉพาะหน้าเว็บ มีเวลาจำกัด!</div>
+          </div>
+          <div class="ks-pc-foot">
+            <div id="ksPromoCardTimerPill" class="ks-pc-timer-pill hidden">
+              <span class="inline-flex items-center gap-1 min-w-0 truncate">
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/></svg>
+                <span id="ksPromoCardTimerTxt" class="truncate">--:--:--</span>
+              </span>
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div id="ksPromoCardCtaRow" class="ks-pc-cta-row">
+              <span id="ksPromoCardCtaTxt">ดูสินค้าลดราคาทั้งหมด</span>
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" id="ksLuckyCardBtn" onclick="openLuckyModal()" style="display:none" class="ks-v10-lucky-card ks-wheel-entry-card text-left rounded-[20px] p-3.5 flex flex-col justify-between gap-2.5 active:scale-[0.98] transition cursor-pointer">
           <div class="flex items-center justify-between gap-1">
             <span class="ks-mini-wheel-ico shrink-0" aria-hidden="true">
               <svg class="ks-mini-wheel-spin" viewBox="0 0 64 64" width="38" height="38">
@@ -7068,10 +7333,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const subEl = document.getElementById("ksWheelModalSub");
       const cardTitleEl = document.getElementById("luckyCardTitleTxt");
 
-      if (lkCard) lkCard.style.display = enabled ? "" : "none";
-      if (bento) {
-        bento.classList.toggle("grid-cols-1", !enabled);
-        bento.classList.toggle("grid-cols-2", enabled);
+      if (typeof window.syncPromoBentoCard === "function") {
+        window.syncPromoBentoCard();
+      } else {
+        if (lkCard) lkCard.style.display = "none";
       }
       if (fab) {
         const showFab = enabled && c.showFloating !== false && !wheelState.fabDismissed;
@@ -14596,6 +14861,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           }
           applyLiveCmsFromConfig(d);
           renderNewUserPromoBanner(d.newUserPromo || null, d);
+          if(typeof window.syncPromoBentoCard === "function") window.syncPromoBentoCard(d.promoCard || null);
           applyCheckoutQrOnly();
         }
       }
@@ -14950,8 +15216,110 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     return (d > 0 ? (d + " วัน ") : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
   }
 
+  const DEFAULT_PROMO_CARD_CFG = {
+    enabled: true,
+    mode: "promo",
+    title: "สินค้าลดราคาพิเศษ",
+    subtitle: "ดีลเด็ดลดแรงเฉพาะหน้าเว็บ มีเวลาจำกัด!",
+    badgeText: "",
+    ctaText: "ดูสินค้าลดราคาทั้งหมด",
+    emptySubtitle: "กำลังอัปเดตดีลลดราคารอบใหม่เร็วๆ นี้",
+    theme: "fire",
+    showCountdown: true
+  };
+  let promoCardCfgState = Object.assign({}, DEFAULT_PROMO_CARD_CFG);
+  let promoBentoTickHandle = null;
+
+  function getActiveFlashPromosNow(){
+    const now = Date.now();
+    return flashPromosList.filter(p => p && p.active !== false && (!p.endsAtMs || p.endsAtMs > now));
+  }
+
+  function updatePromoBentoCountdown(){
+    const pill = document.getElementById("ksPromoCardTimerPill");
+    const txt = document.getElementById("ksPromoCardTimerTxt");
+    const ctaRow = document.getElementById("ksPromoCardCtaRow");
+    if(!pill || !txt || !ctaRow) return;
+    const cfg = promoCardCfgState || DEFAULT_PROMO_CARD_CFG;
+    const active = getActiveFlashPromosNow();
+    const timed = active.filter(p => Number(p.endsAtMs) > Date.now()).sort((a, b) => Number(a.endsAtMs) - Number(b.endsAtMs));
+    const nearest = timed[0] || null;
+    if(cfg.showCountdown !== false && nearest && Number(nearest.endsAtMs) > Date.now()){
+      const diff = Number(nearest.endsAtMs) - Date.now();
+      txt.textContent = "เหลือ " + formatCountdownText(Number(nearest.endsAtMs));
+      pill.classList.toggle("urgent", diff < 3600000 * 6);
+      pill.classList.remove("hidden");
+      ctaRow.classList.add("hidden");
+    } else {
+      pill.classList.add("hidden");
+      ctaRow.classList.remove("hidden");
+    }
+  }
+
+  window.syncPromoBentoCard = function(cfgOpt){
+    if(cfgOpt && typeof cfgOpt === "object"){
+      promoCardCfgState = Object.assign({}, DEFAULT_PROMO_CARD_CFG, cfgOpt);
+    } else if(pubConfig && pubConfig.promoCard && typeof pubConfig.promoCard === "object"){
+      promoCardCfgState = Object.assign({}, DEFAULT_PROMO_CARD_CFG, pubConfig.promoCard);
+    }
+    const cfg = promoCardCfgState;
+    const promoCard = document.getElementById("ksPromoBentoCard");
+    const lkCard = document.getElementById("ksLuckyCardBtn");
+    const bento = document.getElementById("ksMemberBentoGrid");
+
+    const mode = (cfg.mode === "wheel") ? "wheel" : "promo";
+    const enabled = cfg.enabled !== false;
+    const wheelEnabled = !pubConfig || pubConfig.luckyEnabled !== false;
+
+    const showPromo = enabled && mode === "promo";
+    const showWheelCard = enabled && mode === "wheel" && wheelEnabled;
+    const hasSecond = showPromo || showWheelCard;
+
+    if(promoCard) promoCard.style.display = showPromo ? "" : "none";
+    if(lkCard) lkCard.style.display = showWheelCard ? "" : "none";
+    if(bento){
+      bento.classList.toggle("grid-cols-1", !hasSecond);
+      bento.classList.toggle("grid-cols-2", hasSecond);
+    }
+    if(!promoCard || !showPromo) return;
+
+    const active = getActiveFlashPromosNow();
+    const cnt = active.length;
+    const th = (cfg.theme === "royal" || cfg.theme === "gold") ? cfg.theme : "fire";
+    promoCard.classList.remove("theme-fire", "theme-royal", "theme-gold");
+    promoCard.classList.add("theme-" + th);
+    promoCard.classList.toggle("has-deals", cnt > 0);
+
+    const tEl = document.getElementById("ksPromoCardTitle");
+    const sEl = document.getElementById("ksPromoCardSub");
+    const bTxt = document.getElementById("ksPromoCardBadgeTxt");
+    const cTxt = document.getElementById("ksPromoCardCtaTxt");
+
+    if(tEl) tEl.textContent = String(cfg.title || DEFAULT_PROMO_CARD_CFG.title);
+    if(sEl){
+      sEl.textContent = cnt > 0
+        ? String(cfg.subtitle || DEFAULT_PROMO_CARD_CFG.subtitle)
+        : String(cfg.emptySubtitle || cfg.subtitle || DEFAULT_PROMO_CARD_CFG.emptySubtitle);
+    }
+    if(bTxt){
+      const customB = String(cfg.badgeText || "").trim();
+      bTxt.textContent = customB ? customB : (cnt > 0 ? ("ลด " + cnt + " ลาย") : "รอโปรใหม่");
+    }
+    if(cTxt) cTxt.textContent = String(cfg.ctaText || DEFAULT_PROMO_CARD_CFG.ctaText);
+
+    const modalTitle = document.querySelector("#ks-v106-promo-modal b");
+    if(modalTitle && cfg.title) modalTitle.textContent = String(cfg.title);
+
+    updatePromoBentoCountdown();
+    if(!promoBentoTickHandle){
+      promoBentoTickHandle = setInterval(() => {
+        if(!document.hidden) updatePromoBentoCountdown();
+      }, 1000);
+    }
+  };
+
   function syncFlashPromoBadges(){
-    const active = flashPromosList.filter(p => p && p.active !== false && (!p.endsAtMs || p.endsAtMs > Date.now()));
+    const active = getActiveFlashPromosNow();
     const cnt = active.length;
     const mobBtn = document.getElementById("ksMdPromoBtn");
     const mobBadge = document.getElementById("ksMdPromoBadge");
@@ -14962,6 +15330,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
     const deskB = document.getElementById("hdrPromoBadge");
     if(deskB) deskB.textContent = cnt > 0 ? ("-" + cnt + " ดีล") : "SALE";
+    if(typeof window.syncPromoBentoCard === "function") window.syncPromoBentoCard();
   }
 
   async function loadFlashPromos(){
@@ -15097,6 +15466,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     renderFlashPromosGrid();
     bg.style.display = "flex";
     setMobDockActive("promo");
+    if(typeof window.syncPromoBentoCard === "function") window.syncPromoBentoCard();
     loadFlashPromos();
   };
 
