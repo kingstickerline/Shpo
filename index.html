@@ -4912,7 +4912,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="downloadShopQr()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 inline-flex items-center justify-center gap-1.5 cursor-pointer">
+            <button type="button" id="downloadQrBtn" onclick="downloadShopQr()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 inline-flex items-center justify-center gap-1.5 cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>บันทึกรูป QR</span>
             </button>
@@ -5164,7 +5164,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     </div>
   </div>
 
-  <div id="cartBackdrop" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
+  <div id="cartBackdrop" class="hidden fixed inset-0 z-[1000000] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
         <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">รายการในตะกร้า (<span id="modalCartCnt">0</span>)</div>
@@ -5520,14 +5520,26 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     function scrollToEl(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      let el = document.getElementById(id);
+      if ((id === "secCatalog" || id === "mainCatalogWrap") || (el && getComputedStyle(el).display === "none")) {
+        const hub = document.getElementById("ks-v916-hub");
+        if (hub) el = hub;
+      }
+      if (!el) return;
+      const hdr = document.getElementById("ksMainHeader") || document.querySelector("#viewStorefront header");
+      const offset = (hdr ? hdr.offsetHeight : 64) + 14;
+      const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+      window.scrollTo({ top: targetY, behavior: "smooth" });
     }
 
     function focusMainSearchBox() {
-      scrollToEl("secCatalog");
+      if (typeof window.ksFocusHubSearch === "function") {
+        window.ksFocusHubSearch();
+        return;
+      }
+      scrollToEl("ks-v916-hub");
       setTimeout(() => {
-        const inp = document.getElementById("searchBox");
+        const inp = document.getElementById("ks916-search-inp") || document.getElementById("searchBox");
         if (inp) { try { inp.focus(); } catch (_) {} }
       }, 320);
     }
@@ -5748,24 +5760,242 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }
     }
 
-    function downloadShopQr() {
+    function openInPageQrSaveModal(dataUrl, amtText, accName, canShareFile, fileObj) {
+      let bg = document.getElementById("ks-qr-save-modal");
+      if (!bg) {
+        bg = document.createElement("div");
+        bg.id = "ks-qr-save-modal";
+        bg.style.cssText = "position:fixed;inset:0;z-index:1000015;background:rgba(7,27,69,0.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;";
+        bg.innerHTML =
+          '<div style="width:100%;max-width:360px;background:#FFFFFF;border-radius:24px;border:1.5px solid #D9B45B;padding:16px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,0.45);font-family:Prompt,sans-serif">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">' +
+              '<div style="font-weight:800;font-size:14.5px;color:#071B45">บันทึกรูป QR ลงเครื่อง</div>' +
+              '<button type="button" id="ksQrSaveCloseX" style="width:30px;height:30px;border-radius:999px;border:none;background:#E9F1FD;color:#071B45;font-weight:900;cursor:pointer">✕</button>' +
+            '</div>' +
+            '<div style="background:#FFFBEB;border:1.5px solid #F5C84C;color:#78350F;border-radius:13px;padding:8px 10px;font-size:11.5px;font-weight:700;margin-bottom:10px;line-height:1.4">' +
+              '👆 <b>แตะค้างที่รูป QR ด้านล่าง 1 วินาที</b> แล้วเลือก <b>"บันทึกรูปภาพ"</b> (ไม่หลุดจากหน้าแนบสลิปครับ)' +
+            '</div>' +
+            '<div style="background:#FFFFFF;border:1.5px solid #C8DCF6;border-radius:16px;padding:8px;margin-bottom:12px">' +
+              '<img id="ksQrSaveModalImg" alt="QR ชำระเงิน" style="width:100%;max-height:54vh;object-fit:contain;border-radius:12px;display:block;margin:0 auto;-webkit-touch-callout:default" />' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:8px">' +
+              '<button type="button" id="ksQrSaveShareBtn" style="display:none;width:100%;border:none;border-radius:13px;padding:10px 14px;background:linear-gradient(135deg,#1455A5,#071B45);color:#FFFFFF;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer">📤 เปิดเมนูบันทึกรูปของเครื่อง</button>' +
+              '<button type="button" id="ksQrSaveDoneBtn" style="width:100%;border:none;border-radius:13px;padding:11px 14px;background:linear-gradient(135deg,#16A34A,#15803D);color:#FFFFFF;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer">✓ เซฟรูปแล้ว กลับไปแนบสลิป</button>' +
+            '</div>' +
+          '</div>';
+        bg.addEventListener("click", ev => { if (ev.target === bg) bg.style.display = "none"; });
+        document.body.appendChild(bg);
+        document.getElementById("ksQrSaveCloseX").onclick = () => { bg.style.display = "none"; };
+        document.getElementById("ksQrSaveDoneBtn").onclick = () => {
+          bg.style.display = "none";
+          const slipCard = document.getElementById("s2SlipPayCard");
+          if (slipCard) slipCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+      }
+      const im = document.getElementById("ksQrSaveModalImg");
+      if (im) im.src = dataUrl;
+      const shBtn = document.getElementById("ksQrSaveShareBtn");
+      if (shBtn) {
+        if (canShareFile && fileObj) {
+          shBtn.style.display = "block";
+          shBtn.onclick = async () => {
+            try {
+              await navigator.share({ files: [fileObj], title: "QR ชำระเงิน " + (amtText || "") });
+              bg.style.display = "none";
+            } catch (_) {}
+          };
+        } else {
+          shBtn.style.display = "none";
+        }
+      }
+      bg.style.display = "flex";
+    }
+
+    async function buildDownloadableQrSlipPng(imgEl, srcUrl) {
+      const loadImgFromUrl = (u, useCors) => new Promise((resolve, reject) => {
+        const im = new Image();
+        if (useCors) im.crossOrigin = "anonymous";
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = u;
+      });
+
+      let qrBitmapImg = null;
+      let rawBlob = null;
+      try {
+        if (srcUrl.startsWith("data:image/")) {
+          qrBitmapImg = await loadImgFromUrl(srcUrl, false);
+        } else {
+          const resp = await fetch(srcUrl, { mode: "cors", cache: "force-cache" });
+          if (resp.ok) {
+            rawBlob = await resp.blob();
+            const objU = URL.createObjectURL(rawBlob);
+            try {
+              qrBitmapImg = await loadImgFromUrl(objU, false);
+            } finally {
+              setTimeout(() => URL.revokeObjectURL(objU), 4000);
+            }
+          }
+        }
+      } catch (_) {}
+
+      if (!qrBitmapImg && imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+        try { qrBitmapImg = imgEl; } catch (_) {}
+      }
+      if (!qrBitmapImg) return null;
+
+      try {
+        const isLockedQr = imgEl && imgEl.dataset && imgEl.dataset.ksQrLocked === "1";
+        const t = getCartTotals();
+        const amtNum = Number(t && t.net || 0);
+        const amtLabel = amtNum > 0 ? (amtNum.toFixed(2) + " บาท") : "";
+        const accName = String((document.getElementById("payAccNameDisp") || {}).textContent || (siteContent && siteContent.bankAccountName) || "").trim();
+        const bankLbl = String((siteContent && siteContent.bankName) || "PromptPay").trim();
+
+        const cw = 720;
+        const iw = qrBitmapImg.naturalWidth || qrBitmapImg.width || 360;
+        const ih = qrBitmapImg.naturalHeight || qrBitmapImg.height || 360;
+        const drawW = isLockedQr ? 500 : 600;
+        const drawH = Math.min(820, Math.round(drawW * (ih / Math.max(1, iw))));
+        const headerH = isLockedQr ? 116 : 96;
+        const footerH = amtLabel ? 148 : 94;
+        const ch = headerH + drawH + footerH;
+
+        const cv = document.createElement("canvas");
+        cv.width = cw;
+        cv.height = ch;
+        const cx = cv.getContext("2d");
+
+        // Clean pure white background for 100% bank app scanning
+        cx.fillStyle = "#FFFFFF";
+        cx.fillRect(0, 0, cw, ch);
+
+        // Top Royal Navy Header Strip
+        cx.fillStyle = "#071B45";
+        cx.fillRect(0, 0, cw, headerH - 12);
+        cx.fillStyle = "#D9B45B";
+        cx.fillRect(0, headerH - 12, cw, 5);
+
+        cx.textAlign = "center";
+        cx.fillStyle = "#FFFFFF";
+        cx.font = "800 30px Prompt, sans-serif";
+        cx.fillText("KINGSTICKERLINE", cw / 2, 46);
+        cx.fillStyle = "#FEF08A";
+        cx.font = "700 20px Prompt, sans-serif";
+        cx.fillText(isLockedQr ? "Thai QR PromptPay • ล็อคยอดอัตโนมัติ" : "Thai QR PromptPay • สแกนจ่ายได้ทุกธนาคาร", cw / 2, 80);
+
+        // Draw QR code centered on pure white
+        const qrX = Math.round((cw - drawW) / 2);
+        const qrY = headerH + 8;
+        cx.drawImage(qrBitmapImg, qrX, qrY, drawW, drawH);
+
+        // Bottom Amount + Account Info
+        let curY = qrY + drawH + 46;
+        if (amtLabel) {
+          cx.fillStyle = "#DC2626";
+          cx.font = "900 38px Prompt, sans-serif";
+          cx.fillText("ยอดโอน " + amtLabel, cw / 2, curY);
+          curY += 42;
+        }
+        if (accName) {
+          cx.fillStyle = "#071B45";
+          cx.font = "700 24px Prompt, sans-serif";
+          cx.fillText(accName.slice(0, 44), cw / 2, curY);
+          curY += 32;
+        }
+        cx.fillStyle = "#526787";
+        cx.font = "600 18px Prompt, sans-serif";
+        cx.fillText(bankLbl.slice(0, 48), cw / 2, curY);
+
+        const dataUrl = cv.toDataURL("image/png");
+        const blob = await new Promise(resolve => cv.toBlob(b => resolve(b), "image/png"));
+        return { blob, dataUrl, amtLabel, accName };
+      } catch (_) {
+        if (rawBlob) {
+          const dataUrl = await new Promise(resolve => {
+            const rd = new FileReader();
+            rd.onload = () => resolve(String(rd.result || ""));
+            rd.onerror = () => resolve("");
+            rd.readAsDataURL(rawBlob);
+          });
+          return { blob: rawBlob, dataUrl, amtLabel: "", accName: "" };
+        }
+        return null;
+      }
+    }
+
+    async function downloadShopQr() {
       const img = document.getElementById("promptpayQrImg");
       const src = img && !img.classList.contains("hidden") ? String(img.currentSrc || img.src || "") : "";
-      if (!src) return showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ กรุณาอัปโหลดใน Telegram /admin หรือวางไฟล์ qr.jpg");
+      if (!src) return showToast("ยังไม่มีรูป QR สำหรับบันทึกครับ");
+
+      const dlBtn = document.getElementById("downloadQrBtn");
+      const origHtml = dlBtn ? dlBtn.innerHTML : "";
+      if (dlBtn) {
+        dlBtn.disabled = true;
+        dlBtn.textContent = "⏳ กำลังเตรียมรูป QR...";
+      }
+
       try {
-        const a = document.createElement("a");
-        a.href = src;
-        a.download = "kingstickerline-promptpay-qr.jpg";
-        if (!src.startsWith("data:image/")) {
-          a.target = "_blank";
-          a.rel = "noopener";
+        const built = await buildDownloadableQrSlipPng(img, src);
+        const t = getCartTotals();
+        const amtTag = (t && Number(t.net) > 0) ? ("-" + Number(t.net).toFixed(0) + "thb") : "";
+        const fileName = "kingstickerline-qr" + amtTag + ".png";
+        const ua = navigator.userAgent || "";
+        const isInApp = /Line\/|FBAN|FBAV|Instagram|TikTok|BytedanceWebview|MicroMessenger/i.test(ua);
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+        if (built && built.blob) {
+          let fileObj = null;
+          let canShareFile = false;
+          try {
+            fileObj = new File([built.blob], fileName, { type: "image/png" });
+            canShareFile = Boolean(navigator.share && navigator.canShare && navigator.canShare({ files: [fileObj] }));
+          } catch (_) {}
+
+          // 1) Best 1-tap mobile UX (iPhone Safari/Chrome & Android Chrome): Native Share Sheet ("บันทึกรูปภาพ") without leaving Checkout!
+          if (isMobile && !isInApp && canShareFile && fileObj) {
+            try {
+              await navigator.share({
+                files: [fileObj],
+                title: "QR ชำระเงิน KINGSTICKERLINE",
+                text: built.amtLabel ? ("ยอดโอนสุทธิ " + built.amtLabel) : "QR พร้อมเพย์ร้าน KINGSTICKERLINE"
+              });
+              showToast("✅ เลือก \"บันทึกรูปภาพ\" เพื่อเซฟลงอัลบั้มได้เลยครับ");
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === "AbortError") return;
+            }
+          }
+
+          // 2) Desktop PC & Android browsers supporting direct Blob download (no new tab!)
+          if (!isIOS && !isInApp) {
+            try {
+              const objUrl = URL.createObjectURL(built.blob);
+              const a = document.createElement("a");
+              a.href = objUrl;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(() => { a.remove(); URL.revokeObjectURL(objUrl); }, 1500);
+              showToast("✅ บันทึกรูป QR ลงเครื่องเรียบร้อยแล้วครับ");
+              return;
+            } catch (_) {}
+          }
+
+          // 3) In-App Browsers (LINE / FB / IG / TikTok) & fallback: Stay on page with crisp DataURL modal (1-second long press saves!)
+          openInPageQrSaveModal(built.dataUrl || src, built.amtLabel, built.accName, canShareFile, fileObj);
+          return;
         }
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 500);
-        showToast(src.startsWith("data:image/") ? "บันทึกรูป QR เรียบร้อยแล้วครับ" : "เปิดรูป QR แล้ว — กดค้างที่รูปเพื่อบันทึกลงเครื่องได้เลยครับ");
-      } catch (_) {
-        showToast("แตะค้างที่รูป QR เพื่อบันทึกลงอัลบั้มได้เลยครับ");
+
+        // Fallback if CORS fetch failed: still open in-page modal instead of leaving checkout to _blank!
+        openInPageQrSaveModal(src, "", "", false, null);
+      } finally {
+        if (dlBtn) {
+          dlBtn.disabled = false;
+          dlBtn.innerHTML = origHtml;
+        }
       }
     }
 
@@ -7968,6 +8198,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     function removeCartIdx(idx) {
+      const wasMulti = app.giftMode === "multi";
       app.cart.splice(idx, 1);
       if (app.giftMode === "multi" && app.cart.length < 2) {
         app.giftMode = "self";
@@ -7976,12 +8207,37 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       syncCartUi();
       if (typeof syncGiftModeButtonsAvailability === "function") syncGiftModeButtonsAvailability();
       if (app.giftMode === "multi" && typeof renderMultiRecipientUi === "function") renderMultiRecipientUi();
+
+      const coView = document.getElementById("viewCheckout");
+      const inCheckout = Boolean(coView && !coView.classList.contains("hidden"));
+      if (inCheckout && app.checkoutStep !== 3) {
+        if (!app.cart.length) {
+          closeAllOverlays();
+          showToast("ตะกร้าว่างแล้ว กลับหน้าร้านครับ");
+          return;
+        }
+        if (app.checkoutStep === 2) {
+          if (wasMulti || app.giftMode === "multi") {
+            app.multiConfirmedGroups = [];
+            goCheckoutStep(1);
+            showToast("⚠️ รายการสินค้าเปลี่ยนแปลง กรุณาตรวจสอบผู้รับอีกครั้งครับ");
+          } else {
+            syncCheckoutSummary();
+            if (typeof window.KS_APPLY_CHECKOUT_QR === "function") window.KS_APPLY_CHECKOUT_QR();
+          }
+        }
+      }
     }
 
     function clearCartPromo() {
       app.appliedPromo = null;
       saveCartStorage();
       syncCartUi();
+      const coView = document.getElementById("viewCheckout");
+      if (coView && !coView.classList.contains("hidden") && app.checkoutStep === 2) {
+        syncCheckoutSummary();
+        if (typeof window.KS_APPLY_CHECKOUT_QR === "function") window.KS_APPLY_CHECKOUT_QR();
+      }
       showToast("ยกเลิกโค้ดส่วนลดแล้ว");
     }
 
@@ -8046,6 +8302,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     function openCartModal() {
+      ["ks-v105-fav-modal", "ks-v916-orders-modal", "ks-v106-promo-modal", "ks-v106-app-modal"].forEach(mid => {
+        const mEl = document.getElementById(mid);
+        if (mEl) mEl.style.display = "none";
+      });
       syncCartUi();
       document.getElementById("cartBackdrop").classList.remove("hidden");
     }
@@ -8619,7 +8879,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       r.readAsDataURL(f);
     }
 
-    function proceedToPaymentStep() {
+    async function proceedToPaymentStep() {
       if (!app.cart.length) return showToast("กรุณาเลือกสินค้าอย่างน้อย 1 ชิ้นก่อนครับ");
 
       const revCard = document.getElementById("s2MultiReviewCard");
@@ -8708,8 +8968,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         if (revCard) revCard.classList.remove("hidden");
         if (confWrap) confWrap.classList.remove("hidden");
         if (confChk) confChk.checked = false;
-        if (typeof window.ksRecheckPromoBeforeStep2 === "function") {
-          window.ksRecheckPromoBeforeStep2(groups.map(g => g.method === "id" ? g.value : "").filter(Boolean), app.buyerSummary);
+        if (app.appliedPromo && app.appliedPromo.code && typeof window.ksRecheckPromoBeforeStep2 === "function") {
+          try {
+            await Promise.race([
+              window.ksRecheckPromoBeforeStep2(groups.map(g => g.method === "id" ? g.value : "").filter(Boolean), app.buyerSummary),
+              new Promise(r => setTimeout(r, 3200))
+            ]);
+          } catch (_) {}
         }
         goCheckoutStep(2, true);
         return;
@@ -8748,9 +9013,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           return showToast(`🔒 โค้ดวงล้อ ${app.appliedPromo.code} ล็อคเฉพาะ LINE ID: ${reqLid} เท่านั้น กรุณาใส่ ID ให้ตรงหรือยกเลิกโค้ดก่อนครับ`);
         }
       }
-      if (typeof window.ksRecheckPromoBeforeStep2 === "function") {
+      if (app.appliedPromo && app.appliedPromo.code && typeof window.ksRecheckPromoBeforeStep2 === "function") {
         const _sLid = app.idMethod === "id" ? String((document.getElementById("coLineId") || {}).value || "").trim().replace(/^@+/, "") : "";
-        window.ksRecheckPromoBeforeStep2(_sLid ? [_sLid] : [], app.buyerSummary);
+        try {
+          await Promise.race([
+            window.ksRecheckPromoBeforeStep2(_sLid ? [_sLid] : [], app.buyerSummary),
+            new Promise(r => setTimeout(r, 3200))
+          ]);
+        } catch (_) {}
       }
       goCheckoutStep(2, true);
     }
@@ -8965,9 +9235,39 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         app.cart = [];
         app.appliedPromo = null;
         app.slipFile = null;
+        app.recQrFile = null;
+        app.recipientSummary = "";
+        app.buyerSummary = "";
         app.multiRecipients = [];
         app.multiConfirmedGroups = [];
         app.giftMode = "self";
+        try {
+          const slipInp = document.getElementById("slipFileInput");
+          if (slipInp) slipInp.value = "";
+          const slipPrev = document.getElementById("slipPreviewBox");
+          if (slipPrev) {
+            slipPrev.innerHTML = '<div class="w-11 h-11 rounded-2xl bg-white text-[#1455A5] flex items-center justify-center mx-auto border border-[#C8DCF6] shadow-sm"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div class="font-head font-bold text-[13px] text-[#071B45]">แตะเพื่อเลือกรูปสลิปโอนเงินจากเครื่อง</div><div class="text-[11px] text-[#526787]">รองรับภาพหน้าจอสลิปทุกธนาคาร (JPG / PNG)</div>';
+          }
+          const slipPill = document.getElementById("slipStatusPill");
+          if (slipPill) {
+            slipPill.textContent = "รอแนบสลิป";
+            slipPill.className = "font-head font-bold text-[10.5px] px-2.5 py-1 rounded-full bg-[#FDF8E8] text-[#071B45] border border-[#D9B45B]";
+          }
+          const recQrInp = document.getElementById("coRecQrInput");
+          if (recQrInp) recQrInp.value = "";
+          const recQrPrev = document.getElementById("coQrPreview");
+          if (recQrPrev) {
+            recQrPrev.innerHTML = '<div class="w-11 h-11 rounded-2xl bg-white border border-[#C8DCF6] text-[#1455A5] flex items-center justify-center mx-auto shadow-sm"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg></div><div id="coQrLabelTitle" class="font-head font-bold text-[12.5px] text-[#071B45]">แตะเพื่อเลือกรูป QR โค้ดไลน์ผู้รับ</div><div class="text-[11px] text-[#526787]">แอดมินหาเจอ 100% แม้ปิดค้นหา ID ไว้</div>';
+          }
+          const mChk = document.getElementById("s2MultiConfirmChk");
+          if (mChk) mChk.checked = false;
+          const mRev = document.getElementById("s2MultiReviewCard");
+          if (mRev) mRev.classList.add("hidden");
+          const mWrap = document.getElementById("s2MultiConfirmWrap");
+          if (mWrap) mWrap.classList.add("hidden");
+          const ppImg = document.getElementById("promptpayQrImg");
+          if (ppImg) ppImg.dataset.ksQrUrl = "";
+        } catch (_) {}
         saveCartStorage();
         syncCartUi();
         goCheckoutStep(3);
@@ -9863,6 +10163,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   function syncLockedPromptPayQr() {
+    return; // Handled centrally by applyCheckoutQrOnly()
     try {
       if (!LOCKED_QR_READY) return;
       var qrImg = document.getElementById("shopQrImg") || document.getElementById("promptpayQrImg");
@@ -10382,6 +10683,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   function syncLockedPromptPayQr(forceRefresh) {
+    return; // Handled centrally by applyCheckoutQrOnly()
     try {
       var coView = document.getElementById("viewCheckout"), step2 = document.getElementById("coStep2");
       var onStep2 = Boolean(coView && !coView.classList.contains("hidden") && step2 && !step2.classList.contains("hidden"));
@@ -11368,11 +11670,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const wantLocked = Boolean(baseSource) && (pubConfig.qrMode !== "image_only");
 
     let targetUrl = "";
+    let fallbackExternalUrl = "";
     let isLocked = false;
     if(wantLocked && amt > 0){
       const payload = buildLockedQrPayloadLocal(baseSource, amt);
       if(payload){
-        targetUrl = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&ecc=M&margin=12&data=" + encodeURIComponent(payload);
+        targetUrl = WORKER_BASE + "/v7/qr-render?data=" + encodeURIComponent(payload);
+        fallbackExternalUrl = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&ecc=M&margin=12&data=" + encodeURIComponent(payload);
         isLocked = true;
       }
     }
@@ -11381,11 +11685,19 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     if(targetUrl){
-      qrImg.onerror = null;
+      qrImg.crossOrigin = "anonymous";
+      qrImg.onerror = fallbackExternalUrl ? function(){
+        if(qrImg.dataset.ksQrFallbackUsed === "1") return;
+        qrImg.dataset.ksQrFallbackUsed = "1";
+        qrImg.removeAttribute("crossorigin");
+        qrImg.src = fallbackExternalUrl;
+      } : null;
       qrImg.classList.remove("hidden");
       qrImg.style.display = "block";
       if(qrImg.dataset.ksQrUrl !== targetUrl){
+        qrImg.dataset.ksQrFallbackUsed = "0";
         qrImg.dataset.ksQrUrl = targetUrl;
+        qrImg.dataset.ksQrLocked = isLocked ? "1" : "0";
         qrImg.src = targetUrl;
       }
       if(!isLocked) setTimeout(() => tryAutoDecodeFromCheckoutQr(qrImg), 400);
@@ -11409,6 +11721,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
   }
 
+  window.KS_APPLY_CHECKOUT_QR = applyCheckoutQrOnly;
   if(typeof window.goCheckoutStep === "function"){
     const origGoStep = window.goCheckoutStep;
     window.goCheckoutStep = function(step){
@@ -13135,6 +13448,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   let typingPhState = { cat: "", phraseIdx: 0, charIdx: 0, deleting: false };
   let searchNudgeDismissed = false;
 
+  window.ksFocusHubSearch = function(){ focusHubSearchBox(true); };
   function focusHubSearchBox(shouldScroll){
     const hub = document.getElementById("ks-v916-hub");
     const wrap = document.getElementById("ks916-search-wrap");
@@ -14134,9 +14448,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   window.ksMobDockNav = function(tab){
     setMobDockActive(tab);
     const closeSubModals = () => {
-      ["ks-v105-fav-modal", "ks-v916-orders-modal", "ks-v106-promo-modal", "ks-v106-app-modal"].forEach(mid => {
+      ["ks-v105-fav-modal", "ks-v916-orders-modal", "ks-v106-promo-modal", "ks-v106-app-modal", "ks-qr-save-modal"].forEach(mid => {
         const el = document.getElementById(mid);
         if(el) el.style.display = "none";
+      });
+      ["cartBackdrop", "rateModal", "stampModal", "luckyModal", "previewModal"].forEach(mid => {
+        const el = document.getElementById(mid);
+        if(el) el.classList.add("hidden");
       });
     };
     if(tab === "home"){
@@ -14153,8 +14471,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       closeSubModals();
       window.openFavoritesModal();
     } else if(tab === "orders"){
+      closeSubModals();
       window.openMyOrdersModal();
     } else if(tab === "cart"){
+      closeSubModals();
       if(typeof window.openCartModal === "function") window.openCartModal();
     }
   };
