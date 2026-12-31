@@ -4630,7 +4630,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         <button type="button" onclick="goCheckoutStep(1)" id="stepInd1" class="ks-step-pill active cursor-pointer">
           <span class="ks-snum">1</span><span>ระบุผู้รับ</span>
         </button>
-        <button type="button" onclick="goCheckoutStep(2)" id="stepInd2" class="ks-step-pill cursor-pointer">
+        <button type="button" onclick="if(app.checkoutStep===1){proceedToPaymentStep();}else if(app.checkoutStep===2){goCheckoutStep(2,true);}" id="stepInd2" class="ks-step-pill cursor-pointer">
           <span class="ks-snum">2</span><span>โอน &amp; สลิป</span>
         </button>
         <button type="button" id="stepInd3" class="ks-step-pill">
@@ -8071,7 +8071,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       closeAllOverlays();
     }
 
-    function goCheckoutStep(step) {
+    function goCheckoutStep(step, fromValidated) {
+      if (step === 2 && !fromValidated) {
+        const hasValidMulti = app.giftMode === "multi" && Array.isArray(app.multiConfirmedGroups) && app.multiConfirmedGroups.length >= 2;
+        const hasValidSingle = app.giftMode !== "multi" && Boolean(String(app.recipientSummary || "").trim() && String(app.recipientSummary || "").trim() !== "-");
+        if (!hasValidMulti && !hasValidSingle) {
+          return proceedToPaymentStep();
+        }
+      }
       app.checkoutStep = step;
       [1, 2, 3].forEach(n => {
         document.getElementById("coStep" + n).classList.toggle("hidden", n !== step);
@@ -8701,7 +8708,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         if (revCard) revCard.classList.remove("hidden");
         if (confWrap) confWrap.classList.remove("hidden");
         if (confChk) confChk.checked = false;
-        goCheckoutStep(2);
+        if (typeof window.ksRecheckPromoBeforeStep2 === "function") {
+          window.ksRecheckPromoBeforeStep2(groups.map(g => g.method === "id" ? g.value : "").filter(Boolean), app.buyerSummary);
+        }
+        goCheckoutStep(2, true);
         return;
       }
 
@@ -8738,7 +8748,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           return showToast(`🔒 โค้ดวงล้อ ${app.appliedPromo.code} ล็อคเฉพาะ LINE ID: ${reqLid} เท่านั้น กรุณาใส่ ID ให้ตรงหรือยกเลิกโค้ดก่อนครับ`);
         }
       }
-      goCheckoutStep(2);
+      if (typeof window.ksRecheckPromoBeforeStep2 === "function") {
+        const _sLid = app.idMethod === "id" ? String((document.getElementById("coLineId") || {}).value || "").trim().replace(/^@+/, "") : "";
+        window.ksRecheckPromoBeforeStep2(_sLid ? [_sLid] : [], app.buyerSummary);
+      }
+      goCheckoutStep(2, true);
     }
 
     function copyPayAmount() {
@@ -8767,6 +8781,25 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     async function submitLiveOrder() {
       const _tCheck = getCartTotals();
+      if (app.giftMode === "multi") {
+        const multiReady = Array.isArray(app.multiConfirmedGroups) && app.multiConfirmedGroups.length >= 2;
+        if (!multiReady) {
+          goCheckoutStep(1);
+          showToast("⚠️ กรุณากรอกข้อมูลผู้รับทั้ง 2 คนขึ้นไป และจับคู่สินค้าให้ครบแล้วกด 'ถัดไป' ก่อนส่งออเดอร์ครับ");
+          return;
+        }
+      } else {
+        const hasSingleRec = Boolean(
+          (app.idMethod === "qr" && app.recQrFile) ||
+          (app.idMethod === "link" && /line\.me\/ti\/p\/|lin\.ee\//i.test(String((document.getElementById("coLineLink") || {}).value || "").trim())) ||
+          (app.idMethod === "id" && /^[a-zA-Z0-9._-]{3,40}$/.test(String((document.getElementById("coLineId") || {}).value || "").trim().replace(/^@+/, "")))
+        );
+        if (!hasSingleRec || !String(app.recipientSummary || "").trim() || String(app.recipientSummary || "").trim() === "-") {
+          goCheckoutStep(1);
+          showToast("⚠️ กรุณาระบุ LINE ID, ลิงก์ หรือแนบรูป QR ผู้รับของขวัญให้เรียบร้อยก่อนส่งออเดอร์ครับ");
+          return;
+        }
+      }
       const isMulti = app.giftMode === "multi" && Array.isArray(app.multiConfirmedGroups) && app.multiConfirmedGroups.length >= 2;
       if (isMulti) {
         const confChk = document.getElementById("s2MultiConfirmChk");
@@ -14760,8 +14793,23 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const minOrd = Math.max(0, Number(cfg.minOrder || 40));
       const text = String(cfg.bannerText || ("โปรลูกค้าใหม่! สั่งครั้งแรก" + (minOrd > 0 ? ("ครบ " + minOrd + "฿ ") : " ") + "ลดทันที " + disc + "฿"));
 
-      const claimNewUserCode = () => {
+      const claimNewUserCode = async () => {
         try{
+          const devId = (typeof app !== "undefined" && app && app.deviceId) ? String(app.deviceId) : "";
+          const lid = (typeof document !== "undefined" && document.getElementById("coLineId")) ? String(document.getElementById("coLineId").value || "").trim().replace(/^@+/, "") : "";
+          const bid = (typeof document !== "undefined" && document.getElementById("coBuyerId")) ? String(document.getElementById("coBuyerId").value || "").trim().replace(/^@+/, "") : "";
+          const chkUrl = WORKER_BASE + "/v7/promo/check?code=" + encodeURIComponent(code) + "&deviceId=" + encodeURIComponent(devId) + (lid ? ("&lineId=" + encodeURIComponent(lid)) : "") + (bid ? ("&buyerId=" + encodeURIComponent(bid)) : "");
+          const r = await origFetch(chkUrl, { cache: "no-store" });
+          const d = await r.json().catch(() => null);
+          if(d && d.ok === false){
+            if(typeof app !== "undefined" && app && app.appliedPromo && String(app.appliedPromo.code || "").toUpperCase() === code){
+              app.appliedPromo = null;
+              if(typeof saveCartStorage === "function") saveCartStorage();
+              if(typeof syncCartUi === "function") syncCartUi();
+            }
+            if(typeof showToast === "function") showToast("⚠️ " + (d.error || "คุณเคยใช้สิทธิ์โปรลูกค้าใหม่นี้ไปแล้วครับ"));
+            return;
+          }
           if(typeof app !== "undefined" && app){
             app.appliedPromo = { code, discount: disc, minOrder: minOrd, source: "new_user", date: (typeof getThaiDateStr === "function" ? getThaiDateStr() : "") };
             if(typeof saveCartStorage === "function") saveCartStorage();
@@ -14771,6 +14819,32 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           const cb = document.getElementById("ks-v102-claim-btn");
           if(cb){ cb.classList.add("claimed"); cb.innerHTML = '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>เก็บโค้ด ' + esc(code) + ' แล้ว</span>'; }
         }catch(e){}
+      };
+
+      window.ksRecheckPromoBeforeStep2 = async function(recIds, buyerIdVal){
+        try{
+          if(typeof app === "undefined" || !app || !app.appliedPromo || !app.appliedPromo.code) return;
+          const pCode = String(app.appliedPromo.code || "").trim().toUpperCase();
+          if(!pCode || pCode === "STAMP20") return;
+          const tNow = typeof getCartTotals === "function" ? getCartTotals() : { sub: 0 };
+          const lidCheck = (Array.isArray(recIds) && recIds[0]) ? String(recIds[0]) : "";
+          const bidCheck = String(buyerIdVal || "");
+          const u = WORKER_BASE + "/v7/promo/check?code=" + encodeURIComponent(pCode) +
+            "&deviceId=" + encodeURIComponent(app.deviceId || "") +
+            "&subTotal=" + encodeURIComponent(tNow.sub || 0) +
+            (lidCheck ? ("&lineId=" + encodeURIComponent(lidCheck)) : "") +
+            (bidCheck ? ("&buyerId=" + encodeURIComponent(bidCheck)) : "");
+          const r = await origFetch(u, { cache: "no-store" });
+          const d = await r.json().catch(() => null);
+          if(d && d.ok === false){
+            app.appliedPromo = null;
+            if(typeof saveCartStorage === "function") saveCartStorage();
+            if(typeof syncCartUi === "function") syncCartUi();
+            if(typeof syncCheckoutSummary === "function") syncCheckoutSummary();
+            if(typeof applyCheckoutQrOnly === "function") applyCheckoutQrOnly();
+            if(typeof showToast === "function") showToast("⚠️ ยกเลิกโค้ด " + pCode + " อัตโนมัติ: " + (d.error || "ไม่สามารถใช้โค้ดนี้ได้"));
+          }
+        }catch(_){}
       };
 
       // 3a) Checkout Step 1 Quick-Tap Chip (visible if checkout promo box isn't hidden)
