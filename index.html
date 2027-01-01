@@ -4849,26 +4849,22 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             <div data-cms-text="shopTagline" class="ks-brand-sub truncate">สติกเกอร์ LINE • อิโมจิ • ธีม • จัดส่งไว</div>
           </div>
         </div>
-        <nav class="ks-desk-nav hidden lg:flex items-center gap-1" aria-label="เมนูหลักคอมพิวเตอร์">
-          <button type="button" onclick="window.ksMobDockNav && window.ksMobDockNav('home')" class="ks-dnav-btn on" data-dnav="home">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18v2H3z"/><path d="M4 16L2 7l5 4 5-6 5 6 5-4-2 9H4z"/></svg>
-            <span>หน้าหลัก</span>
-          </button>
-          <button type="button" onclick="window.ksMobDockNav && window.ksMobDockNav('search')" class="ks-dnav-btn" data-dnav="search">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <nav class="ks-desk-nav hidden lg:flex items-center gap-1" aria-label="เลือกโหมดหลัก">
+          <button type="button" onclick="window.ksSwitchMainMode && window.ksSwitchMainMode('search')" class="ks-dnav-btn on" data-dnav="search" data-mode="search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span>ค้นหา</span>
           </button>
-          <button type="button" onclick="window.ksMobDockNav && window.ksMobDockNav('promo')" class="ks-dnav-btn" data-dnav="promo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1" fill="currentColor"/></svg>
-            <span>โปรโมชั่น</span>
-          </button>
-          <button type="button" onclick="window.ksMobDockNav ? window.ksMobDockNav('cart') : openCartModal()" class="ks-dnav-btn ks-dnav-cart" data-dnav="cart">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6.2"/></svg>
-            <span>ตะกร้า</span>
-            <span id="ksDeskCartBadge" class="ks-dnav-badge">0</span>
+          <button type="button" onclick="window.ksSwitchMainMode && window.ksSwitchMainMode('scan')" class="ks-dnav-btn" data-dnav="scan" data-mode="scan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg>
+            <span>วาง / สแกน</span>
           </button>
         </nav>
         <div class="ks-hdr-actions shrink-0" role="group" aria-label="เมนูลัดหน้าร้าน">
+          <button type="button" id="hdrCartBtn" onclick="openCartModal()" class="ks-hdr-btn hidden lg:inline-flex font-head text-[11.5px] font-extrabold rounded-full items-center justify-center gap-1.5 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap" style="background:linear-gradient(135deg,#FEF08A,#D9B45B);color:#071B45;border:1px solid #FFFFFF">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6.2"/></svg>
+            <span>ตะกร้า</span>
+            <span id="ksDeskCartBadge" class="ks-dnav-badge" style="margin-left:1px">0</span>
+          </button>
           <button type="button" id="hdrPromoBtn" onclick="window.openFlashPromosModal && window.openFlashPromosModal()" class="ks-hdr-btn ks-hdr-promo hidden lg:inline-flex font-head text-[11.5px] font-extrabold rounded-full items-center justify-center gap-1.5 cursor-pointer relative transition active:scale-95 shrink-0 whitespace-nowrap">
             <span class="ks-promo-pulse-ic inline-flex items-center text-[#FEF08A]"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
             <span>โปรลดราคา</span>
@@ -4966,28 +4962,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <div id="ksHfDoneMsg" class="ks-hf-done-msg hidden"></div>
         </div>
 
-        <!-- 4 Quick Category Tiles (มาใหม่ / ทางการ / ครีเอเตอร์ / ธีม LINE) -->
-        <div class="ks-rkb-qgrid relative z-10">
-          <button type="button" onclick="window.ksJumpCatalogTab && window.ksJumpCatalogTab('sticker','new')" class="ks-rkb-qtile">
-            <span class="ks-rkb-qico q-new"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FDE047" stroke="#92400E" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-            <span>มาใหม่</span>
-          </button>
-          <button type="button" onclick="window.ksJumpCatalogTab && window.ksJumpCatalogTab('sticker','official')" class="ks-rkb-qtile">
-            <span class="ks-rkb-qico q-off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <span>ทางการ</span>
-          </button>
-          <button type="button" onclick="window.ksJumpCatalogTab && window.ksJumpCatalogTab('sticker','creator')" class="ks-rkb-qtile">
-            <span class="ks-rkb-qico q-cre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-            <span>ครีเอเตอร์</span>
-          </button>
-          <button type="button" onclick="window.ksJumpCatalogTab && window.ksJumpCatalogTab('theme','all')" class="ks-rkb-qtile">
-            <span class="ks-rkb-qico q-thm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6Z"/></svg></span>
-            <span>ธีม LINE</span>
-          </button>
-        </div>
+        <!-- Removed 4-mode top tile grid: streamlined to 2 modes (ค้นหา & วาง/สแกน) -->
 
         <div class="relative z-10 pt-0.5">
-          <button type="button" onclick="scrollToEl('secQuickOrder')" class="ks-v10-hero-sec w-full font-head font-bold text-[12.5px] sm:text-[13.5px] py-2.5 px-4 flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" onclick="window.ksSwitchMainMode ? window.ksSwitchMainMode('scan') : scrollToEl('secQuickOrder')" class="ks-v10-hero-sec w-full font-head font-bold text-[12.5px] sm:text-[13.5px] py-2.5 px-4 flex items-center justify-center gap-2 cursor-pointer">
             <svg class="w-4 h-4 text-[#FEF08A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span data-cms-text="btnQuickOrder">สั่งด่วน: วางลิงก์ LINE หรือ สแกนรูปแคปหน้าจอ</span>
           </button>
@@ -5101,32 +5079,68 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       </section>
 
       <!-- Royal King Blue: วงล้อโปรโมชั่น + แถวสินค้าขายดี & มาใหม่ (ซิงก์ข้อมูลจริงจาก Worker 100%) -->
-      <section id="ksRoyalWheelBanner" onclick="openLuckyModal()" class="ks-rkb-wheel-banner cursor-pointer" role="button" tabindex="0">
-        <div class="ks-rkb-wb-left">
-          <div class="ks-rkb-wb-wheel" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="54" height="54" class="ks-mini-wheel-spin">
-              <circle cx="32" cy="32" r="30" fill="#0B3B99" stroke="#FDE047" stroke-width="3.2"/>
-              <path d="M32 32 L32 4 A28 28 0 0 1 51.8 12.2 Z" fill="#2B95FF"/>
-              <path d="M32 32 L51.8 12.2 A28 28 0 0 1 60 32 Z" fill="#FEF08A"/>
-              <path d="M32 32 L60 32 A28 28 0 0 1 51.8 51.8 Z" fill="#EC4899"/>
-              <path d="M32 32 L51.8 51.8 A28 28 0 0 1 32 60 Z" fill="#38BDF8"/>
-              <path d="M32 32 L32 60 A28 28 0 0 1 12.2 51.8 Z" fill="#F59E0B"/>
-              <path d="M32 32 L12.2 51.8 A28 28 0 0 1 4 32 Z" fill="#60A5FA"/>
-              <path d="M32 32 L4 32 A28 28 0 0 1 12.2 12.2 Z" fill="#22C55E"/>
-              <path d="M32 32 L12.2 12.2 A28 28 0 0 1 32 4 Z" fill="#FFFFFF"/>
-              <circle cx="32" cy="32" r="10" fill="#071B45" stroke="#FDE047" stroke-width="2.5"/>
-              <polygon points="32,26 33.7,29.8 37.8,30.2 34.7,32.9 35.6,37 32,34.8 28.4,37 29.3,32.9 26.2,30.2 30.3,29.8" fill="#FEF08A"/>
-            </svg>
+      <section id="ksRoyalWheelBanner" onclick="openLuckyModal()" class="ks-wheel-spotlight-v112 cursor-pointer" role="button" tabindex="0" aria-label="หมุนวงล้อลุ้นรางวัลฟรี">
+        <div class="ks-ws-shimmer" aria-hidden="true"></div>
+        <div class="ks-ws-stage" aria-hidden="true">
+          <div class="ks-ws-halo"></div>
+          <div class="ks-ws-pin">
+            <svg viewBox="0 0 32 38" width="26" height="30"><path d="M16 37L3 10C1.4 6.5 3.9 2 7.8 2H24.2C28.1 2 30.6 6.5 29 10L16 37Z" fill="#FEF08A" stroke="#7C1118" stroke-width="2.4"/><circle cx="16" cy="12" r="4" fill="#DC2626"/></svg>
           </div>
-          <div class="min-w-0">
-            <div class="inline-flex items-center gap-1 text-[10px] font-head font-extrabold px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#071B45] mb-1">
-              <span class="inline-flex items-center gap-1"><svg class="ks-i" viewBox="0 0 24 24" fill="#F5C84C" stroke="#071B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18v2H3z"/><path d="M4 16L2 7l5 4 5-6 5 6 5-4-2 9H4z"/></svg> วงล้อโปรโมชั่น</span>
-            </div>
-            <div class="font-head font-extrabold text-[15px] sm:text-[17px] text-white leading-tight">หมุนวงล้อ รับส่วนลดพิเศษ!</div>
-            <div class="text-[11px] sm:text-[12px] text-[#DCEEFF] mt-0.5">ลุ้นรับโค้ดส่วนลดและแต้มสะสมฟรีทุกวัน ใช้ลดได้ทันทีในตะกร้า</div>
+          <svg class="ks-ws-wheel" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="ksSpotGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF7C2"/>
+                <stop offset="50%" stop-color="#F5C84C"/>
+                <stop offset="100%" stop-color="#B07A14"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="57" fill="#6E0E17" stroke="url(#ksSpotGold)" stroke-width="4.5"/>
+            <path d="M60 60 L60 7 A53 53 0 0 1 97.5 22.5 Z" fill="#D91E2A"/>
+            <path d="M60 60 L97.5 22.5 A53 53 0 0 1 113 60 Z" fill="#FFF4D4"/>
+            <path d="M60 60 L113 60 A53 53 0 0 1 97.5 97.5 Z" fill="#1455A5"/>
+            <path d="M60 60 L97.5 97.5 A53 53 0 0 1 60 113 Z" fill="#FDE047"/>
+            <path d="M60 60 L60 113 A53 53 0 0 1 22.5 97.5 Z" fill="#D91E2A"/>
+            <path d="M60 60 L22.5 97.5 A53 53 0 0 1 7 60 Z" fill="#FFF4D4"/>
+            <path d="M60 60 L7 60 A53 53 0 0 1 22.5 22.5 Z" fill="#1455A5"/>
+            <path d="M60 60 L22.5 22.5 A53 53 0 0 1 60 7 Z" fill="#FDE047"/>
+            <g fill="#FFFDF4" font-family="Prompt, sans-serif" font-weight="900" font-size="7.5" text-anchor="middle">
+              <text x="74" y="27" transform="rotate(22.5 74 27)">ฟรี 50C</text>
+              <text x="95" y="47" fill="#7C1118" transform="rotate(67.5 95 47)">ลด 5฿</text>
+              <text x="94" y="75" transform="rotate(112.5 94 75)">+1 ดวง</text>
+              <text x="74" y="96" fill="#071B45" transform="rotate(157.5 74 96)">ลด 3฿</text>
+              <text x="46" y="95" transform="rotate(202.5 46 95)">ลด 2฿</text>
+              <text x="25" y="75" fill="#7C1118" transform="rotate(247.5 25 75)">ลด 1฿</text>
+              <text x="26" y="46" transform="rotate(292.5 26 46)">โบนัส</text>
+              <text x="46" y="27" fill="#071B45" transform="rotate(337.5 46 27)">แจ็คพอต</text>
+            </g>
+            <circle cx="60" cy="60" r="52.5" fill="none" stroke="#8C141E" stroke-width="4.5"/>
+            <circle cx="60" cy="60" r="54.8" fill="none" stroke="url(#ksSpotGold)" stroke-width="1.8"/>
+            <g class="ks-ws-lights" fill="#FFFCE8">
+              <circle cx="60" cy="6.2" r="2.6"/><circle cx="87" cy="13.5" r="2.6"/><circle cx="106.5" cy="33" r="2.6"/><circle cx="113.8" cy="60" r="2.6"/>
+              <circle cx="106.5" cy="87" r="2.6"/><circle cx="87" cy="106.5" r="2.6"/><circle cx="60" cy="113.8" r="2.6"/><circle cx="33" cy="106.5" r="2.6"/>
+              <circle cx="13.5" cy="87" r="2.6"/><circle cx="6.2" cy="60" r="2.6"/><circle cx="13.5" cy="33" r="2.6"/><circle cx="33" cy="13.5" r="2.6"/>
+            </g>
+          </svg>
+          <div class="ks-ws-hub">หมุน!</div>
+        </div>
+
+        <div class="ks-ws-body">
+          <div class="ks-ws-live-tag">
+            <span class="ks-ws-dot"></span>
+            <span>หมุนฟรีทุกวัน • แจกรางวัลจริงใช้ลดได้ทันที</span>
+          </div>
+          <div id="ksWsSpotTitle" class="ks-ws-title font-head">วงล้อลุ้น <span>ฟรี 50 เหรียญ</span> &amp; โค้ดส่วนลด!</div>
+          <div class="ks-ws-chips">
+            <span class="ks-ws-chip gold">แจ็คพอต ฟรี 50 เหรียญ (20฿)</span>
+            <span class="ks-ws-chip gold">โค้ดส่วนลด 1฿ – 5฿</span>
+            <span class="ks-ws-chip">+1 แต้มสะสม</span>
           </div>
         </div>
-        <span class="ks-rkb-wb-cta font-head">เล่นเลย →</span>
+
+        <div class="ks-ws-cta-wrap">
+          <span class="ks-ws-cta font-head">กดหมุนวงล้อเลย →</span>
+          <span class="ks-ws-subcta">แตะ 1 ครั้ง รู้ผลทันที</span>
+        </div>
       </section>
 
       <!-- Live Crown Showcases: สินค้าขายดี & สติกเกอร์มาใหม่ (ดึงสดจากฐานข้อมูลร้านจริง) -->
@@ -5881,7 +5895,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[85vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
         <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">ตารางเรทเหรียญแท้ 100%</div>
-        <button type="button" onclick="closeModal('rateModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer"></button>
+        <button type="button" onclick="closeModal('rateModal')" aria-label="ปิดหน้าต่าง" class="ks-x-fixed w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] inline-flex items-center justify-center font-bold text-sm cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="rateModalBody" class="p-3.5 space-y-2 overflow-y-auto flex-1"></div>
       <div class="p-3.5 border-t border-[#E3D8C6]">
@@ -5894,7 +5908,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
         <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">บัตรสะสมแต้มสมาชิก</div>
-        <button type="button" onclick="closeModal('stampModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer"></button>
+        <button type="button" onclick="closeModal('stampModal')" aria-label="ปิดหน้าต่าง" class="ks-x-fixed w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] inline-flex items-center justify-center font-bold text-sm cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="p-4 space-y-3 overflow-y-auto">
         <div class="flex gap-1.5">
@@ -5931,7 +5945,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
   <!-- ปุ่มวงล้อเสี่ยงโชคหมุนโชว์ลอยติดขอบจอ (ปรับซ้าย/ขวา/ซ่อนได้จากหลังบ้าน) -->
   <div id="ks-wheel-fab" class="ks-wheel-fab pos-left" aria-label="วงล้อเสี่ยงโชคหมุนฟรี">
-    <button type="button" class="ks-wheel-fab-x" onclick="event.stopPropagation();window.ksDismissWheelFab && window.ksDismissWheelFab()" aria-label="ซ่อนปุ่มวงล้อชั่วคราว" title="ซ่อนชั่วคราว"></button>
+    <button type="button" class="ks-wheel-fab-x ks-x-fixed" onclick="event.stopPropagation();window.ksDismissWheelFab && window.ksDismissWheelFab()" aria-label="ซ่อนปุ่มวงล้อชั่วคราว" title="ซ่อนชั่วคราว"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <button type="button" class="ks-wheel-fab-btn" onclick="openLuckyModal()">
       <span class="ks-wheel-fab-halo"></span>
       <span class="ks-wheel-fab-disc-wrap">
@@ -5983,7 +5997,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <svg id="ksWheelSoundIcoOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <svg id="ksWheelSoundIcoOff" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
-        <button type="button" onclick="if(!app.luckySpinning)closeModal('luckyModal')" class="ks-wheel-circle-btn" aria-label="ปิดหน้าต่างวงล้อ"></button>
+        <button type="button" onclick="if(!app.luckySpinning)closeModal('luckyModal')" class="ks-wheel-circle-btn ks-x-fixed" aria-label="ปิดหน้าต่างวงล้อ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
 
       <div class="text-center px-2">
@@ -6048,7 +6062,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
       <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
         <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">รายการในตะกร้า (<span id="modalCartCnt">0</span>)</div>
-        <button type="button" onclick="closeModal('cartBackdrop')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer"></button>
+        <button type="button" onclick="closeModal('cartBackdrop')" aria-label="ปิดหน้าต่างตะกร้า" class="ks-x-fixed w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] inline-flex items-center justify-center font-bold text-sm cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="cartItemsList" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 bg-[#F6F1E9]"></div>
       <div class="p-3.5 border-t border-[#E3D8C6] bg-[#FFFDF9] space-y-2.5">
@@ -6077,7 +6091,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-4 py-3 border-b border-[#E3D8C6] flex items-center justify-between gap-2">
         <div id="prevTitle" class="font-head font-extrabold text-[14px] text-[#382B22] truncate">ตัวอย่างสินค้า</div>
-        <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm shrink-0 cursor-pointer"></button>
+        <button type="button" onclick="closePreviewModal()" aria-label="ปิดหน้าต่างตัวอย่าง" class="ks-x-fixed w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] inline-flex items-center justify-center font-bold text-sm shrink-0 cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="prevBody" class="p-3.5 overflow-y-auto flex-1 bg-[#FFFDF9]"></div>
       <div id="prevFoot" class="p-3.5 border-t border-[#E3D8C6] bg-[#FAF6EE] space-y-2">
@@ -6107,7 +6121,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <div class="font-head font-extrabold text-[14px] text-[#382B22]">แชทคุยกับแอดมิน</div>
           <div class="text-[10.5px] text-[#7B6B5D]">สอบถามสินค้า แจ้งปัญหา หรือตามออเดอร์ได้เลยครับ</div>
         </div>
-        <button type="button" onclick="closeModal('chatModal')" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] font-bold text-sm cursor-pointer"></button>
+        <button type="button" onclick="closeModal('chatModal')" aria-label="ปิดหน้าต่างแชท" class="ks-x-fixed w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] inline-flex items-center justify-center font-bold text-sm cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="chatMessagesBox" class="p-3.5 space-y-2 overflow-y-auto flex-1 bg-[#F6F1E9] min-h-[240px]"></div>
       <form onsubmit="event.preventDefault(); sendChatMessage();" class="p-3 border-t border-[#E3D8C6] bg-[#FFFDF9] flex gap-2">
@@ -6658,7 +6672,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           '<div style="width:100%;max-width:360px;background:#FFFFFF;border-radius:24px;border:1.5px solid #D9B45B;padding:16px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,0.45);font-family:Prompt,sans-serif">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">' +
               '<div style="font-weight:800;font-size:14.5px;color:#071B45">บันทึกรูป QR ลงเครื่อง</div>' +
-              '<button type="button" id="ksQrSaveCloseX" style="width:30px;height:30px;border-radius:999px;border:none;background:#E9F1FD;color:#071B45;font-weight:900;cursor:pointer"></button>' +
+              '<button type="button" id="ksQrSaveCloseX" aria-label="ปิด" class="ks-x-fixed" style="width:32px;height:32px;border-radius:999px;border:none;background:#E9F1FD;color:#071B45;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
             '</div>' +
             '<div style="background:#FFFBEB;border:1.5px solid #F5C84C;color:#78350F;border-radius:13px;padding:8px 10px;font-size:11.5px;font-weight:700;margin-bottom:10px;line-height:1.4">' +
               '<svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v6"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.8-5.9-2.2L3.3 16.9a2 2 0 0 1 2.8-2.8L8 16"/></svg> <b>แตะค้างที่รูป QR ด้านล่าง 1 วินาที</b> แล้วเลือก <b>"บันทึกรูปภาพ"</b> (ไม่หลุดจากหน้าแนบสลิปครับ)' +
@@ -13165,7 +13179,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
               '<div id="ks-v916-pv-badges" class="ks-pv-hdr-meta"></div>' +
             '</div>' +
           '</div>' +
-          '<button id="ks-v916-pv-close" type="button" class="ks-pv-close" aria-label="ปิด"></button>' +
+          '<button id="ks-v916-pv-close" type="button" class="ks-pv-close ks-x-fixed" aria-label="ปิด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div id="ks-v916-pv-body" class="ks-pv-body">' +
           '<div id="ks-v916-pv-left" class="ks-pv-left">' +
@@ -13990,7 +14004,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       '<div class="ks916-kw-modal">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">' +
           '<div style="font-weight:800;font-size:15px"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> ตั้งค่าคำค้นฮิต &amp; โหมดคำค้นฮิต</span></div>' +
-          '<button type="button" id="ks916-kw-close" style="border:none;background:#EFE8DC;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer"></button>' +
+          '<button type="button" id="ks916-kw-close" aria-label="ปิด" class="ks-x-fixed" style="border:none;background:#EFE8DC;color:#382B22;width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div style="font-size:11.5px;color:#7B6B5D;margin-bottom:10px;line-height:1.45">เลือกหมวดและโหมด แล้วพิมพ์คำค้นฮิตคั่นด้วยเครื่องหมายจุลภาค (<b>,</b>) กดบันทึกเพื่อลองใช้ทันที หรือกดคัดลอกโค้ดไปวางทับใน <b>index.html</b> เพื่อให้ลูกค้าทุกคนเห็นตรงกันครับ</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">' +
@@ -14118,15 +14132,63 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     return mergeUniqueItems([localAll, liveAll, liveCre, liveOff]);
   }
 
-  async function fetchLiveSearchSub(cat, subP, q, lim){
+  let liveSearchOffset = 0;
+  let liveSearchHasMore = false;
+  let liveSearchLoadingMore = false;
+
+  async function fetchLiveSearchMeta(cat, subP, q, lim, off){
     const sr = await origFetch(
       WORKER_BASE + "/v7/line-search?cat=" + encodeURIComponent(cat) +
       "&sub=" + encodeURIComponent(subP) +
       "&q=" + encodeURIComponent(q) +
-      "&limit=" + encodeURIComponent(String(lim || 36))
+      "&limit=" + encodeURIComponent(String(lim || 48)) +
+      "&offset=" + encodeURIComponent(String(off || 0))
     );
     const sd = await sr.json();
-    return (sd && sd.ok && Array.isArray(sd.items)) ? sd.items : [];
+    const items = (sd && sd.ok && Array.isArray(sd.items)) ? sd.items : [];
+    const totalFound = Number((sd && sd.totalFound) || items.length);
+    const hasMore = Boolean(sd && (sd.hasMore || ((Number(off || 0) + items.length) < totalFound) || items.length >= (lim || 48)));
+    return { items, totalFound, hasMore };
+  }
+
+  async function fetchLiveSearchSub(cat, subP, q, lim, off){
+    const meta = await fetchLiveSearchMeta(cat, subP, q, lim, off);
+    return meta.items;
+  }
+
+  async function loadMoreLiveSearch(){
+    if(liveSearchLoadingMore || !searchQuery) return;
+    liveSearchLoadingMore = true;
+    renderUnifiedHub();
+    try{
+      const nextOff = liveSearchOffset + 48;
+      const subParam = activeSub === "official" ? "OFFICIAL" : (activeSub === "creator" ? "CREATORS" : "ALL");
+      const [mMain, mCre] = await Promise.allSettled([
+        fetchLiveSearchMeta(activeCat, subParam, searchQuery, 48, nextOff),
+        subParam === "ALL" ? fetchLiveSearchMeta(activeCat, "CREATORS", searchQuery, 48, nextOff) : Promise.resolve({ items: [], hasMore: false })
+      ]);
+      const mainRes = mMain.status === "fulfilled" ? mMain.value : { items: [], hasMore: false };
+      const creRes = mCre.status === "fulfilled" ? mCre.value : { items: [], hasMore: false };
+      const tagSub = (arr, fallbackSub) => (arr || []).map(it => {
+        const st = String(it.subtype || "").toLowerCase();
+        return Object.assign({}, it, { subtype: (st === "official" || st === "creator") ? st : fallbackSub });
+      });
+      const addedMain = tagSub(mainRes.items, subParam === "OFFICIAL" ? "official" : "creator");
+      const addedCre = tagSub(creRes.items, "creator");
+      const addedOff = addedMain.filter(x => x.subtype === "official");
+      const addedCreAll = mergeUniqueItems([addedCre, addedMain.filter(x => x.subtype !== "official")]);
+
+      const beforeLen = (searchBuckets.all || []).length;
+      searchBuckets.official = mergeUniqueItems([searchBuckets.official, addedOff]);
+      searchBuckets.creator = mergeUniqueItems([searchBuckets.creator, addedCreAll]);
+      searchBuckets.all = mergeUniqueItems([searchBuckets.all, addedMain, addedCreAll]);
+      liveSearchItems = searchBuckets.all;
+      liveSearchOffset = nextOff;
+      liveSearchHasMore = Boolean((mainRes.hasMore || creRes.hasMore) && searchBuckets.all.length > beforeLen);
+      visibleLimit = Math.max(visibleLimit + HUB_PAGE_STEP, searchBuckets.all.length);
+    }catch(e){}
+    liveSearchLoadingMore = false;
+    renderUnifiedHub();
   }
 
   async function executeUnifiedSearch(qRaw, opts){
@@ -14174,6 +14236,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     searchLoading = true;
+    liveSearchOffset = 0;
+    liveSearchHasMore = false;
+    liveSearchLoadingMore = false;
     liveSearchItems = [];
     searchBuckets = { all: [], official: [], creator: [] };
     renderUnifiedHub();
@@ -14196,14 +14261,19 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         }
       } else {
         const [rAll, rCre, rOff] = await Promise.allSettled([
-          fetchLiveSearchSub(activeCat, "ALL", q, 36),
-          fetchLiveSearchSub(activeCat, "CREATORS", q, 36),
-          fetchLiveSearchSub(activeCat, "OFFICIAL", q, 24)
+          fetchLiveSearchMeta(activeCat, "ALL", q, 48, 0),
+          fetchLiveSearchMeta(activeCat, "CREATORS", q, 48, 0),
+          fetchLiveSearchMeta(activeCat, "OFFICIAL", q, 36, 0)
         ]);
         if(mySeq !== searchSeq) return;
-        const arrAll = rAll.status === "fulfilled" ? rAll.value : [];
-        const arrCre = rCre.status === "fulfilled" ? rCre.value : [];
-        const arrOff = rOff.status === "fulfilled" ? rOff.value : [];
+        const arrAll = rAll.status === "fulfilled" ? rAll.value.items : [];
+        const arrCre = rCre.status === "fulfilled" ? rCre.value.items : [];
+        const arrOff = rOff.status === "fulfilled" ? rOff.value.items : [];
+        liveSearchHasMore = Boolean(
+          (rAll.status === "fulfilled" && rAll.value.hasMore) ||
+          (rCre.status === "fulfilled" && rCre.value.hasMore) ||
+          (rOff.status === "fulfilled" && rOff.value.hasMore)
+        );
 
         const tagSub = (arr, fallbackSub) => arr.map(it => {
           const st = String(it.subtype || "").toLowerCase();
@@ -14404,6 +14474,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
   // === ROYAL KING BLUE v11: HERO SEARCH + QUICK CATEGORY JUMPS + LIVE CROWN SHELVES ===
   window.ksHeroRunSearch = function(){
+    if(typeof window.ksSwitchMainMode === "function") window.ksSwitchMainMode("search", { noScroll: true });
     const hi = document.getElementById("ksHeroSearchInp");
     const q = String((hi && hi.value) || "").trim();
     const sInp = document.getElementById("ks916-search-inp");
@@ -14614,7 +14685,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       '<span class="ks916-pulse-dot"></span>' +
       '<span class="ks916-nudge-txt">ยังไม่เจอลายที่ใช่? ค้นหาได้ทุกลายใน LINE</span>' +
       '<span class="ks916-nudge-go">ค้นหาเลย</span>' +
-      '<button type="button" class="ks916-nudge-x" id="ks916-nudge-close" aria-label="ปิดแถบแนะนำ"></button>';
+      '<button type="button" class="ks916-nudge-x ks-x-fixed" id="ks916-nudge-close" aria-label="ปิดแถบแนะนำ"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
     bar.onclick = (ev) => {
       if(ev.target && ev.target.id === "ks916-nudge-close"){
         ev.stopPropagation();
@@ -14817,9 +14888,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         const shownList = displayList.slice(0, visibleLimit);
         const remCnt = Math.max(0, displayList.length - shownList.length);
         bodyHtml += '<div class="ks916-grid">' + shownList.map((it, i) => renderCardHtml(it, it._src, i)).join("") + '</div>';
-        if(remCnt > 0 || visibleLimit > HUB_PAGE_INITIAL){
+        if(remCnt > 0 || liveSearchHasMore || visibleLimit > HUB_PAGE_INITIAL){
           bodyHtml += '<div class="ks916-pager">' +
             (remCnt > 0 ? '<button type="button" class="ks916-more-btn" id="ks916-more-btn">+ ดูลายเพิ่มเติม (เหลือ ' + remCnt + ' ลาย)</button>' : '') +
+            (liveSearchHasMore ? '<button type="button" class="ks916-more-btn" id="ks916-live-more-btn" ' + (liveSearchLoadingMore ? 'disabled' : '') + ' style="background:linear-gradient(135deg,#15803D,#0F5C2C)">' + (liveSearchLoadingMore ? 'กำลังดึงลายเพิ่มจาก LINE Store...' : '+ โหลดลายเพิ่มจาก LINE Store') + '</button>' : '') +
             (visibleLimit > HUB_PAGE_INITIAL ? '<button type="button" class="ks916-less-btn" id="ks916-less-btn">▲ ย่อเหลือ ' + HUB_PAGE_INITIAL + ' ลาย</button>' : '') +
             '<button type="button" class="ks916-jump-btn" id="ks916-jump-info">↓ รีวิว &amp; ข้อมูลร้าน</button>' +
           '</div>';
@@ -14912,6 +14984,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     const moreBtn = resBox.querySelector("#ks916-more-btn");
     if(moreBtn) moreBtn.onclick = () => { visibleLimit += HUB_PAGE_STEP; renderUnifiedHub(); };
+    const liveMoreBtn = resBox.querySelector("#ks916-live-more-btn");
+    if(liveMoreBtn) liveMoreBtn.onclick = () => { loadMoreLiveSearch(); };
     const lessBtn = resBox.querySelector("#ks916-less-btn");
     if(lessBtn) lessBtn.onclick = () => {
       visibleLimit = HUB_PAGE_INITIAL;
@@ -15118,7 +15192,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             '<div style="font-weight:800;font-size:15.5px;color:#0F1E3D"><span style="display:inline-flex;align-items:center;gap:6px"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> เขียนรีวิวร้าน Kingstickerline</span></div>' +
             '<div style="font-size:11px;color:#64748B">รีวิวของคุณจะช่วยยืนยันความน่าเชื่อถือให้ลูกค้าท่านอื่นครับ</div>' +
           '</div>' +
-          '<button id="ks-rv-close" type="button" style="border:none;background:#EFE8DC;color:#382B22;border-radius:9px;padding:5px 11px;cursor:pointer;font-weight:800"></button>' +
+          '<button id="ks-rv-close" type="button" aria-label="ปิด" class="ks-x-fixed" style="border:none;background:#EFE8DC;color:#382B22;border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div style="text-align:center;background:#FAF6EE;border:1px solid #E6DCCB;border-radius:14px;padding:12px;margin-bottom:11px">' +
           '<div style="font-size:12px;font-weight:700;color:#563E2E;margin-bottom:4px">ให้คะแนนความพึงพอใจ</div>' +
@@ -15341,7 +15415,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             '<span style="width:32px;height:32px;border-radius:10px;background:#FFE4E6;color:#E11D48;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>' +
             '<div><b style="font-size:15px;color:#071B45;display:block;line-height:1.15">รายการที่ถูกใจ</b><span id="ks-v105-fav-sub" style="font-size:11px;color:#526787">บันทึกไว้กดใส่ตะกร้าได้ทุกเมื่อ</span></div>' +
           '</div>' +
-          '<button id="ks-v105-fav-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800"></button>' +
+          '<button id="ks-v105-fav-x" type="button" aria-label="ปิด" class="ks-x-fixed" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div id="ks-v105-fav-list" style="display:flex;flex-direction:column;gap:9px"></div>' +
         '<div id="ks-v105-fav-foot" style="display:none;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #D4E2F6">' +
@@ -15530,6 +15604,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if(tab === "search"){
       closeSubModals();
+      if(typeof window.ksSwitchMainMode === "function") window.ksSwitchMainMode("search", { noScroll: true });
       focusHubSearchBox(true);
     } else if(tab === "promo"){
       closeSubModals();
@@ -15679,7 +15754,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       '<div style="background:#FFFFFF;border:1.5px solid #D4E2F6;border-radius:20px;max-width:490px;width:100%;max-height:88vh;overflow:auto;padding:16px;font-family:Prompt,\'Noto Sans Thai\',sans-serif;box-shadow:0 24px 54px rgba(7,27,69,.38)">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:10px">' +
           '<b style="font-size:15px;color:#071B45;display:inline-flex;align-items:center;gap:7px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1455A5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>ติดตามออเดอร์ &amp; แจ้งเตือน</span></b>' +
-          '<button id="ks-v916-ord-x" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800"></button>' +
+          '<button id="ks-v916-ord-x" type="button" aria-label="ปิด" class="ks-x-fixed" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div class="ks-ord-tabs">' +
           '<button type="button" id="ksOrdTabOrders" class="ks-ord-tab on">ติดตามออเดอร์</button>' +
@@ -17055,7 +17130,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             '<span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#EF4444,#F97316);color:#FEF08A;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(239,68,68,.35)"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>' +
             '<div><b style="font-size:15.5px;color:#071B45;display:block;line-height:1.15">โปรโมชั่นสินค้าลดราคาพิเศษ</b><span id="ks-v106-promo-sub" style="font-size:11px;color:#526787">สินค้าราคาพิเศษมีเวลาจำกัด หยิบใส่ตะกร้าลดทันที</span></div>' +
           '</div>' +
-          '<button id="ks-v106-promo-x" type="button" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;padding:6px 11px;cursor:pointer;font-weight:800"></button>' +
+          '<button id="ks-v106-promo-x" type="button" aria-label="ปิด" class="ks-x-fixed" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
         '<div id="ks-v106-promo-body"></div>' +
       '</div>';
@@ -17200,5 +17275,415 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
 </script>
 <!-- KS_STOREFRONT_PATCH_END -->
+
+<!-- === KS_V11_2_COMPLETE_UPGRADE_START === -->
+<style id="ks-v112-complete-css">
+  #viewStorefront {
+    max-width: 100% !important;
+  }
+  #viewStorefront > main {
+    max-width: 1580px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding-left: clamp(10px, 2vw, 28px) !important;
+    padding-right: clamp(10px, 2vw, 28px) !important;
+  }
+  .ks-hdr-inner {
+    max-width: 1580px !important;
+  }
+
+  #ks-top-2modes {
+    position: sticky;
+    top: calc(62px + env(safe-area-inset-top, 0px));
+    z-index: 48;
+    width: 100%;
+    margin: 0 auto 14px;
+    padding: 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(7, 27, 69, 0.96) 0%, rgba(16, 61, 140, 0.96) 100%);
+    border: 1.5px solid rgba(217, 180, 91, 0.68);
+    box-shadow: 0 10px 28px rgba(7, 27, 69, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  @media (min-width: 1024px) {
+    #ks-top-2modes {
+      display: none !important;
+    }
+  }
+  .ks-2m-btn {
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: transparent;
+    color: rgba(244, 248, 255, 0.88);
+    font-family: var(--font-head);
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-2m-btn.on {
+    background: linear-gradient(135deg, #FEF08A 0%, #D9B45B 100%);
+    color: #071B45;
+    border-color: #FFFFFF;
+    box-shadow: 0 5px 16px rgba(217, 180, 91, 0.48);
+  }
+  .ks-2m-btn:active { transform: scale(0.97); }
+
+  body.ks-mode-search #secQuickOrder {
+    display: none !important;
+  }
+  body.ks-mode-search #ks-v916-hub {
+    width: 100% !important;
+    min-height: 62dvh;
+  }
+  body.ks-mode-scan #ksBentoTop,
+  body.ks-mode-scan #ksRoyalShowcases,
+  body.ks-mode-scan #ks-v916-hub,
+  body.ks-mode-scan #ksRateRailSection {
+    display: none !important;
+  }
+  body.ks-mode-scan #secQuickOrder {
+    display: block !important;
+    width: 100% !important;
+    min-height: calc(100dvh - 190px);
+  }
+  body.ks-mode-scan #secQuickOrder .ks-qo-body {
+    padding: clamp(16px, 2.5vw, 28px) !important;
+    gap: 16px !important;
+  }
+  body.ks-mode-scan #secQuickOrder .ks-qo-dropzone {
+    padding: clamp(30px, 6vh, 64px) 18px !important;
+  }
+  @media (min-width: 1440px) {
+    .ks916-grid {
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    }
+  }
+
+  #ksRoyalWheelBanner.ks-wheel-spotlight-v112 {
+    position: relative;
+    width: 100%;
+    border-radius: 26px;
+    padding: 18px clamp(16px, 2.6vw, 32px);
+    background:
+      radial-gradient(circle at 18% 50%, rgba(254, 240, 138, 0.34), transparent 44%),
+      radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.32), transparent 48%),
+      linear-gradient(135deg, #6E0E17 0%, #B31826 42%, #0B2D7A 82%, #071B45 100%) !important;
+    border: 2px solid #F5C84C !important;
+    box-shadow: 0 18px 42px rgba(7, 27, 69, 0.34), 0 0 28px rgba(245, 200, 76, 0.22), inset 0 1px 0 rgba(255, 248, 214, 0.48) !important;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  #ksRoyalWheelBanner.ks-wheel-spotlight-v112.theme-royal {
+    background:
+      radial-gradient(circle at 18% 50%, rgba(254, 240, 138, 0.34), transparent 44%),
+      radial-gradient(circle at 85% 20%, rgba(57, 139, 223, 0.4), transparent 48%),
+      linear-gradient(135deg, #071B45 0%, #1455A5 54%, #082054 100%) !important;
+  }
+  #ksRoyalWheelBanner.ks-wheel-spotlight-v112:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 48px rgba(7, 27, 69, 0.4), 0 0 34px rgba(245, 200, 76, 0.42) !important;
+  }
+  .ks-ws-shimmer {
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(105deg, transparent 15%, rgba(255, 248, 214, 0.16) 50%, transparent 85%);
+    transform: translateX(-140%);
+    animation: ks916Shimmer 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .ks-ws-stage {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .ks-ws-halo {
+    position: absolute;
+    inset: -14px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(245, 200, 76, 0.25) 54%, transparent 72%);
+    animation: ksFabHalo 2.1s ease-in-out infinite;
+  }
+  .ks-ws-wheel {
+    width: 118px;
+    height: 118px;
+    animation: ksSpinSlow 9.5s linear infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+  }
+  .ks-ws-pin {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+  }
+  .ks-ws-hub {
+    position: absolute;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FFF7C2 0%, #F5C84C 55%, #B88418 100%);
+    border: 2.5px solid #5C0C14;
+    color: #5C0C14;
+    font-family: var(--font-head);
+    font-size: 11.5px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+  }
+  .ks-ws-body {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ks-ws-live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 3.5px 11px;
+    border-radius: 999px;
+    background: rgba(7, 27, 69, 0.55);
+    border: 1px solid rgba(254, 240, 138, 0.65);
+    color: #FEF08A;
+    font-family: var(--font-head);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .ks-ws-dot {
+    width: 7.5px;
+    height: 7.5px;
+    border-radius: 999px;
+    background: #4ADE80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
+    animation: ks916PulseDot 1.6s infinite;
+  }
+  .ks-ws-title {
+    font-size: clamp(17px, 2.4vw, 24px);
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  .ks-ws-title span {
+    color: #FEF08A;
+  }
+  .ks-ws-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .ks-ws-chip {
+    padding: 3.5px 10px;
+    border-radius: 999px;
+    font-family: var(--font-head);
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(7, 27, 69, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #E6F2FF;
+  }
+  .ks-ws-chip.gold {
+    background: rgba(245, 200, 76, 0.2);
+    border-color: rgba(254, 240, 138, 0.72);
+    color: #FEF08A;
+  }
+  .ks-ws-cta-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .ks-ws-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: 2px solid #FFF9DB;
+    background: linear-gradient(180deg, #FFF3B0 0%, #F5C84C 54%, #D99B22 100%);
+    color: #4A0E14;
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(245, 200, 76, 0.55);
+    animation: ksSalePulse 2.1s infinite;
+  }
+  .ks-ws-subcta {
+    font-family: var(--font-head);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FDE68A;
+  }
+  @media (max-width: 760px) {
+    #ksRoyalWheelBanner.ks-wheel-spotlight-v112 {
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 14px;
+    }
+    .ks-ws-stage { width: 96px; height: 96px; }
+    .ks-ws-wheel { width: 92px; height: 92px; }
+    .ks-ws-hub { width: 32px; height: 32px; font-size: 10px; }
+    .ks-ws-cta-wrap { grid-column: 1 / -1; width: 100%; }
+    .ks-ws-cta { width: 100%; padding: 11px 16px; font-size: 14px; }
+  }
+
+  .ks-x-fixed {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .ks-x-fixed svg {
+    display: block;
+    pointer-events: none;
+  }
+  .ks-x-fixed:hover {
+    transform: rotate(90deg) scale(1.06);
+  }
+  html[data-ks-theme="dark"] .ks-x-fixed:not(.ks-wheel-circle-btn):not(.ks-wheel-fab-x):not(.ks-pv-close) {
+    background: #173775 !important;
+    color: #F4F8FF !important;
+    border: 1px solid rgba(217, 180, 91, 0.5) !important;
+  }
+</style>
+
+<script id="ks-v112-complete-js">
+(function () {
+  "use strict";
+
+  const CLOSE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  const CLOSE_SVG_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+  function ensureAllCloseButtonsHaveX() {
+    const selectors = [
+      'button[onclick*="closeModal"]',
+      'button[onclick*="closePreviewModal"]',
+      'button[onclick*="ksDismissWheelFab"]',
+      '#ksQrSaveCloseX', '#ks-v916-pv-close', '#ks916-kw-close', '#ks916-nudge-close',
+      '#ks-rv-close', '#ks-v105-fav-x', '#ks-v916-ord-x', '#ks-v106-promo-x',
+      '#ks-v106-app-x', '#ks-v916-chat-x', '.ks-pv-close', '.ks-wheel-fab-x'
+    ];
+    document.querySelectorAll(selectors.join(",")).forEach((btn) => {
+      const txt = (btn.textContent || "").trim();
+      if (!btn.querySelector("svg") && (txt === "" || txt === "✕" || txt === "×" || txt === "X")) {
+        const isSmall = btn.classList.contains("ks-wheel-fab-x") || btn.classList.contains("ks916-nudge-x");
+        btn.innerHTML = isSmall ? CLOSE_SVG_SM : CLOSE_SVG;
+        btn.classList.add("ks-x-fixed");
+      }
+    });
+  }
+
+  window.ksSwitchMainMode = function (mode, opts) {
+    opts = opts || {};
+    const m = mode === "scan" ? "scan" : "search";
+    document.body.classList.toggle("ks-mode-search", m === "search");
+    document.body.classList.toggle("ks-mode-scan", m === "scan");
+
+    document.querySelectorAll('#ks-top-2modes .ks-2m-btn, #ksMainHeader .ks-desk-nav .ks-dnav-btn').forEach((b) => {
+      b.classList.toggle("on", b.dataset.mode === m);
+    });
+
+    if (!opts.noScroll) {
+      const target = m === "scan"
+        ? document.getElementById("secQuickOrder")
+        : (document.getElementById("ks-v916-hub") || document.getElementById("viewStorefront"));
+      if (target) {
+        const hdr = document.getElementById("ksMainHeader");
+        const bar = document.getElementById("ks-top-2modes");
+        const offset = (hdr ? hdr.offsetHeight : 64) + (bar && bar.offsetParent ? bar.offsetHeight + 10 : 12);
+        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset), behavior: "smooth" });
+      }
+    }
+  };
+
+  function mountMobileTwoModeBar() {
+    const mainEl = document.querySelector("#viewStorefront > main");
+    if (!mainEl) return;
+
+    const rateRail = document.getElementById("rateRail");
+    if (rateRail && rateRail.closest("section")) {
+      rateRail.closest("section").id = "ksRateRailSection";
+    }
+
+    if (!document.getElementById("ks-top-2modes")) {
+      const nav = document.createElement("div");
+      nav.id = "ks-top-2modes";
+      nav.setAttribute("role", "tablist");
+      nav.setAttribute("aria-label", "เลือกโหมดค้นหาหรือวางสแกน");
+      nav.innerHTML =
+        '<button type="button" class="ks-2m-btn on" data-mode="search" onclick="window.ksSwitchMainMode('search')">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+          '<span>ค้นหา</span>' +
+        '</button>' +
+        '<button type="button" class="ks-2m-btn" data-mode="scan" onclick="window.ksSwitchMainMode('scan')">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg>' +
+          '<span>วาง / สแกน</span>' +
+        '</button>';
+      mainEl.prepend(nav);
+    }
+
+    document.body.classList.add("ks-mode-search");
+  }
+
+  function syncWheelSpotlightTheme() {
+    const spot = document.getElementById("ksRoyalWheelBanner");
+    const modal = document.getElementById("luckyModal");
+    if (spot && modal) {
+      spot.classList.toggle("theme-royal", modal.classList.contains("theme-royal"));
+    }
+  }
+
+  function bootV112() {
+    mountMobileTwoModeBar();
+    ensureAllCloseButtonsHaveX();
+    syncWheelSpotlightTheme();
+
+    const mo = new MutationObserver(() => {
+      ensureAllCloseButtonsHaveX();
+      syncWheelSpotlightTheme();
+    });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootV112);
+  } else {
+    bootV112();
+  }
+})();
+</script>
+<!-- === KS_V11_2_COMPLETE_UPGRADE_END === -->
+
 </body>
 </html>
