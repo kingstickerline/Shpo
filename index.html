@@ -4818,6 +4818,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     html[data-ks-theme="dark"] .ks-chat-prof-bar input { background: #071B45 !important; border-color: #244F99 !important; color: #F4F8FF !important; }
   </style>
 
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 </head>
 <body class="min-h-screen">
 
@@ -6670,9 +6671,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     function updatePaymentQrDisplay() {
+      if (typeof window.KS_APPLY_CHECKOUT_QR === "function") {
+        window.KS_APPLY_CHECKOUT_QR(true);
+        return;
+      }
       const img = document.getElementById("promptpayQrImg");
       const fb = document.getElementById("qrFallbackNote");
       if (!img) return;
+      if (img.dataset.ksQrLocked === "1") return;
       const custom = String(siteContent.qrImageUrl || "").trim();
       const target = custom || QR_CANDIDATES[0];
       if (!custom && img.dataset.qrAllFailed === "1") return;
@@ -9380,6 +9386,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       if (slipCard) slipCard.classList.toggle("hidden", isFreeOrd);
       if (subBtn && !subBtn.disabled) subBtn.textContent = isFreeOrd ? "ยืนยันแลกฟรี & ส่งออเดอร์ทันที" : "ยืนยันแจ้งโอน & ส่งออเดอร์";
 
+      if (app.checkoutStep === 2 && typeof window.KS_APPLY_CHECKOUT_QR === "function") {
+        window.KS_APPLY_CHECKOUT_QR();
+      }
       const bd1 = document.getElementById("s1BreakdownBox");
       if (bd1) bd1.innerHTML = buildBreakdownHtml(t);
 
@@ -12656,6 +12665,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     return m ? Number(m[1]) : 0;
   }
 
+  const DEFAULT_MERCHANT_QR_FALLBACK = "00020101021130700016A0000006770101120115010753600107930021507000060306501703083309046753037645802TH6212070833090467630462A0";
+
   async function tryAutoDecodeFromCheckoutQr(imgEl){
     if(autoDecodedQrPayload || (pubConfig && (pubConfig.promptpayPayload || pubConfig.promptpayId))) return;
     if(!imgEl || !imgEl.complete || !imgEl.naturalWidth) return;
@@ -12666,22 +12677,41 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         if(found && found[0] && found[0].rawValue && found[0].rawValue.startsWith("000201")){
           autoDecodedQrPayload = found[0].rawValue.trim();
           if(pubConfig && !pubConfig.promptpayPayload) pubConfig.promptpayPayload = autoDecodedQrPayload;
-          applyCheckoutQrOnly();
+          applyCheckoutQrOnly(true);
+          return;
+        }
+      }catch(e){}
+    }
+    if(typeof window.jsQR === "function"){
+      try{
+        const cv = document.createElement("canvas");
+        const w = Math.min(800, imgEl.naturalWidth || 600);
+        const h = Math.round(w * ((imgEl.naturalHeight || 600) / Math.max(1, imgEl.naturalWidth || 600)));
+        cv.width = w; cv.height = h;
+        const cx = cv.getContext("2d");
+        cx.drawImage(imgEl, 0, 0, w, h);
+        const idata = cx.getImageData(0, 0, w, h);
+        const code = window.jsQR(idata.data, w, h, { inversionAttempts: "attemptBoth" });
+        if(code && code.data && String(code.data).startsWith("000201")){
+          autoDecodedQrPayload = String(code.data).trim();
+          if(pubConfig && !pubConfig.promptpayPayload) pubConfig.promptpayPayload = autoDecodedQrPayload;
+          applyCheckoutQrOnly(true);
         }
       }catch(e){}
     }
   }
 
-  function applyCheckoutQrOnly(){
+  function applyCheckoutQrOnly(forceReapply){
     const fb = document.getElementById("qrFallbackNote");
     if(fb){ fb.classList.add("hidden"); fb.style.setProperty("display", "none", "important"); }
 
     const qrImg = document.getElementById("promptpayQrImg");
-    if(!qrImg || !pubConfig) return;
+    if(!qrImg) return;
 
+    const cfg = pubConfig || {};
     const amt = getCheckoutNetAmount();
-    const baseSource = pubConfig.promptpayPayload || pubConfig.promptpayId || autoDecodedQrPayload || "";
-    const wantLocked = Boolean(baseSource) && (pubConfig.qrMode !== "image_only");
+    const baseSource = String(cfg.promptpayPayload || cfg.promptpayId || autoDecodedQrPayload || DEFAULT_MERCHANT_QR_FALLBACK || "").trim();
+    const wantLocked = Boolean(baseSource) && (cfg.qrMode !== "image_only");
 
     let targetUrl = "";
     let fallbackExternalUrl = "";
@@ -12690,28 +12720,39 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const payload = buildLockedQrPayloadLocal(baseSource, amt);
       if(payload){
         targetUrl = WORKER_BASE + "/v7/qr-render?data=" + encodeURIComponent(payload);
-        fallbackExternalUrl = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&ecc=M&margin=12&data=" + encodeURIComponent(payload);
+        fallbackExternalUrl = "https://quickchart.io/qr?size=420&ecLevel=M&margin=2&text=" + encodeURIComponent(payload);
         isLocked = true;
       }
     }
-    if(!targetUrl && pubConfig.hasQrImage){
-      targetUrl = WORKER_BASE + "/v7/qr-image?t=" + (pubConfig.qrUpdatedAt || 1);
+    if(!targetUrl && cfg.hasQrImage){
+      targetUrl = WORKER_BASE + "/v7/qr-image?t=" + (cfg.qrUpdatedAt || 1);
     }
 
     if(targetUrl){
       qrImg.crossOrigin = "anonymous";
       qrImg.onerror = fallbackExternalUrl ? function(){
-        if(qrImg.dataset.ksQrFallbackUsed === "1") return;
+        if(qrImg.dataset.ksQrFallbackUsed === "1"){
+          if(cfg.hasQrImage && qrImg.dataset.ksQrStaticUsed !== "1"){
+            qrImg.dataset.ksQrStaticUsed = "1";
+            qrImg.src = WORKER_BASE + "/v7/qr-image?t=" + (cfg.qrUpdatedAt || 1);
+          }
+          return;
+        }
         qrImg.dataset.ksQrFallbackUsed = "1";
         qrImg.removeAttribute("crossorigin");
         qrImg.src = fallbackExternalUrl;
       } : null;
       qrImg.classList.remove("hidden");
       qrImg.style.display = "block";
-      if(qrImg.dataset.ksQrUrl !== targetUrl){
+      const curSrc = String(qrImg.getAttribute("src") || qrImg.src || "");
+      const needsSet = forceReapply || (qrImg.dataset.ksQrUrl !== targetUrl) || (curSrc !== targetUrl && qrImg.dataset.ksQrFallbackUsed !== "1");
+      if(needsSet){
         qrImg.dataset.ksQrFallbackUsed = "0";
+        qrImg.dataset.ksQrStaticUsed = "0";
         qrImg.dataset.ksQrUrl = targetUrl;
+        qrImg.dataset.loadedSrc = targetUrl;
         qrImg.dataset.ksQrLocked = isLocked ? "1" : "0";
+        qrImg.setAttribute("data-ks-locked-qr", isLocked ? "1" : "0");
         qrImg.src = targetUrl;
       }
       if(!isLocked) setTimeout(() => tryAutoDecodeFromCheckoutQr(qrImg), 400);
@@ -12723,10 +12764,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           if(!badge){
             badge = document.createElement("div");
             badge.id = "ks-v916-qr-lock-pill";
-            badge.style.cssText = "display:inline-flex;align-items:center;gap:5px;background:#e8f6ee;color:#145235;border:1px solid #86efac;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;margin:2px auto 6px;font-family:Prompt,sans-serif";
+            badge.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#DCFCE7,#BBF7D0);color:#145235;border:1.5px solid #4ADE80;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:800;margin:0 auto 10px;font-family:Prompt,sans-serif;box-shadow:0 3px 10px rgba(22,163,74,.16)";
             parent.insertBefore(badge, qrImg);
           }
-          badge.textContent = "ล็อคยอดโอนสุทธิ " + amt.toFixed(2) + " บาทแล้ว";
+          badge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>ล็อคยอดโอนสุทธิ ' + amt.toFixed(2) + ' บาทอัตโนมัติ</span>';
           badge.style.display = "inline-flex";
         } else if(badge){
           badge.style.display = "none";
