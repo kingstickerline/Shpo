@@ -4884,33 +4884,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       </div>
     </header>
 
-    <!-- Full-Width Edge-to-Edge Top 2-Mode Switcher (ค้นหา | วาง/สแกน) with Clean Spacing Below Shop Bar -->
-    <div id="ks-top-2modes-wrap" role="region" aria-label="แถบเลือกโหมดหลัก">
-      <div id="ks-top-2modes" role="tablist">
-        <button type="button" class="ks-2m-btn ks-2m-search on" data-mode="search" role="tab" aria-selected="true">
-          <span class="ks-2m-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="7.5" fill="rgba(56,189,248,0.28)" stroke="currentColor" stroke-width="2.3"/>
-              <path d="m20.5 20.5-4.3-4.3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M8.5 8.5a3.5 3.5 0 0 1 4.2-.6" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span>ค้นหาลาย LINE STORE</span>
-        </button>
-        <button type="button" class="ks-2m-btn ks-2m-scan" data-mode="scan" role="tab" aria-selected="false">
-          <span class="ks-2m-ico">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <rect x="6.5" y="7.5" width="11" height="9" rx="2" fill="rgba(253,224,71,0.28)" stroke="currentColor" stroke-width="2"/>
-              <path d="M3 7V5a2 2 0 0 1 2-2h2.5M16.5 3H19a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2.5M7.5 21H5a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-              <line x1="9" y1="12" x2="15" y2="12" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span>วางลิงก์ / สแกนรูป</span>
-          <span class="ks-2m-hot-pill">สั่งด่วน</span>
-        </button>
-      </div>
-    </div>
-
     <!-- Animated Royal Live Highlight Ticker (ขยับไหลลื่น หยุดอัตโนมัติเมื่อแตะ/วางเมาส์) -->
     <div id="ks-live-marquee" aria-label="จุดเด่นของร้าน">
       <div class="ks-mq-track">
@@ -5001,7 +4974,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         <!-- Removed 4-mode top tile grid: streamlined to 2 modes (ค้นหา & วาง/สแกน) -->
 
         <div class="relative z-10 pt-1">
-          <button type="button" onclick="window.ksSwitchMainMode ? window.ksSwitchMainMode('scan') : scrollToEl('secQuickOrder')" class="ks-hero-link-pop w-full font-head font-extrabold text-[12.5px] sm:text-[13.5px] py-2.5 px-3.5 flex items-center justify-between gap-2.5 cursor-pointer">
+          <button type="button" onclick="window.ksScrollToQuickOrder ? window.ksScrollToQuickOrder() : scrollToEl('secQuickOrder')" class="ks-hero-link-pop w-full font-head font-extrabold text-[12.5px] sm:text-[13.5px] py-2.5 px-3.5 flex items-center justify-between gap-2.5 cursor-pointer">
             <span class="flex items-center gap-2.5 min-w-0">
               <span class="ks-hlp-ico shrink-0" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -5278,7 +5251,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             <div class="ks-qo-inp-row">
               <div class="ks-qo-inp-wrap">
                 <span class="ks-qo-in-ico"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-                <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="ks-qo-inp" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
+                <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="ks-qo-inp ks-qo-inp-has-paste" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
+                <button type="button" onclick="window.ksPasteIntoInput && window.ksPasteIntoInput('quickLinkInput', true)" class="ks-paste-mini-btn" title="วางลิงก์จากคลิปบอร์ด">วาง</button>
               </div>
               <button type="button" onclick="lookupQuickLink()" class="ks-qo-check-btn">
                 <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -5460,25 +5434,49 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   <!-- แถบเมนูด้านล่าง 5 ปุ่มสำหรับมือถือ (รองรับ iOS / Android / Safe Area) -->
   <nav id="ks-mob-dock" aria-label="เมนูหลักมือถือ">
     <button type="button" class="ks-md-btn on" data-md="home" onclick="window.ksMobDockNav && window.ksMobDockNav('home')">
-      <span class="ks-md-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18v2H3z"/><path d="M4 16L2 7l5 4 5-6 5 6 5-4-2 9H4z"/></svg></span>
-      <span>หน้าหลัก</span>
+      <span class="ks-md-ind" aria-hidden="true"></span>
+      <span class="ks-md-ico">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M3 18.5h18v2H3z" fill="currentColor" opacity="0.25"/>
+          <path d="M4 16.5L2.5 7.5l5 3.8L12 5l4.5 6.3 5-3.8-1.5 9H4z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M4 19.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="ks-md-lbl">หน้าหลัก</span>
     </button>
     <button type="button" class="ks-md-btn" data-md="search" onclick="window.ksMobDockNav && window.ksMobDockNav('search')">
-      <span class="ks-md-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-      <span>ค้นหา</span>
+      <span class="ks-md-ind" aria-hidden="true"></span>
+      <span class="ks-md-ico">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7.2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.1"/>
+          <path d="m20.5 20.5-4.3-4.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="ks-md-lbl">ค้นหา</span>
     </button>
     <button type="button" class="ks-md-btn ks-md-promo-btn" data-md="promo" id="ksMdPromoBtn" onclick="window.ksMobDockNav && window.ksMobDockNav('promo')">
+      <span class="ks-md-ind" aria-hidden="true"></span>
       <span class="ks-md-ico ks-md-promo-ico">
         <span class="ks-promo-ring"></span>
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1" fill="currentColor"/><circle cx="14.5" cy="14.5" r="1" fill="currentColor"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2.5 12.5V3h9.5l8.59 8.59a2 2 0 0 1 0 2.82z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="7.5" cy="8" r="1.4" fill="currentColor"/>
+        </svg>
       </span>
       <span class="ks-md-badge ks-md-promo-badge" id="ksMdPromoBadge">โปร!</span>
-      <span>โปรโมชั่น</span>
+      <span class="ks-md-lbl">โปรโมชั่น</span>
     </button>
     <button type="button" class="ks-md-btn" data-md="cart" onclick="window.ksMobDockNav && window.ksMobDockNav('cart')">
-      <span class="ks-md-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6.2"/></svg></span>
+      <span class="ks-md-ind" aria-hidden="true"></span>
+      <span class="ks-md-ico">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M6.2 7H22l-1.8 8.6a2 2 0 0 1-2 1.6H9.4a2 2 0 0 1-2-1.6L5.2 3.5H2.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.5" cy="20.2" r="1.4" fill="currentColor"/>
+          <circle cx="17.8" cy="20.2" r="1.4" fill="currentColor"/>
+        </svg>
+      </span>
       <span class="ks-md-badge" id="ksMdCartBadge">0</span>
-      <span id="ksMdCartLbl">ตะกร้า</span>
+      <span class="ks-md-lbl" id="ksMdCartLbl">ตะกร้า</span>
     </button>
   </nav>
 
@@ -5621,7 +5619,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
                 <span class="ks-inp-ico">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
                 </span>
-                <input id="coLineId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ภาษาอังกฤษ เช่น somchai.99" oninput="validateLineIdInput(this.value);checkSameFriendId();" class="ks-inp-field" />
+                <input id="coLineId" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="พิมพ์ LINE ID ภาษาอังกฤษ เช่น somchai.99" oninput="validateLineIdInput(this.value);checkSameFriendId();" class="ks-inp-field ks-inp-has-paste" />
+                <button type="button" onclick="window.ksPasteIntoInput && window.ksPasteIntoInput('coLineId')" class="ks-paste-mini-btn" title="วาง LINE ID">วาง</button>
               </div>
               <div id="coIdFeedback" class="text-[11px] text-[#526787] px-1">ใส่เป็น LINE ID ภาษาอังกฤษ/ตัวเลข ไม่ใช่ชื่อโปรไฟล์ครับ</div>
               <label class="ks-switch-row">
@@ -5651,7 +5650,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
                 <span class="ks-inp-ico">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </span>
-                <input id="coLineLink" type="url" placeholder="วางลิงก์ https://line.me/ti/p/xxxxx" oninput="validateLineLinkInput(this.value)" class="ks-inp-field" />
+                <input id="coLineLink" type="url" placeholder="วางลิงก์ https://line.me/ti/p/xxxxx" oninput="validateLineLinkInput(this.value)" class="ks-inp-field ks-inp-has-paste" />
+                <button type="button" onclick="window.ksPasteIntoInput && window.ksPasteIntoInput('coLineLink')" class="ks-paste-mini-btn" title="วางลิงก์ LINE">วาง</button>
               </div>
               <div id="coLinkFeedback" class="text-[11px] text-[#526787] px-1">เข้า LINE → เพิ่มเพื่อน → QR โค้ดของฉัน → คัดลอกลิงก์มาวางที่นี่</div>
             </div>
@@ -5754,42 +5754,57 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <div class="text-[11.5px] text-[#1455A5]">ไม่ต้องโอนเงินและไม่ต้องแนบสลิป กดปุ่ม <b>ยืนยันส่งออเดอร์</b> ด้านล่างได้เลยครับ</div>
         </div>
 
-        <div id="s2QrPayCard" class="muji-card p-4 space-y-3.5 text-center">
+        <div id="s2QrPayCard" class="muji-card ks-pay-qr-card p-4 space-y-3.5 text-center">
           <div class="flex items-center justify-between gap-2 text-left">
-            <div class="flex items-center gap-2">
-              <span class="muji-ico-chip">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+            <div class="flex items-center gap-2.5">
+              <span class="ks-co-ico-badge">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
               </span>
               <div>
-                <div class="font-head font-extrabold text-[14px] text-[#071B45]">สแกน QR เพื่อโอนเข้าบัญชีร้าน</div>
-                <div class="text-[11px] text-[#526787]">รองรับทุกแอปธนาคารในไทย โอนตรงไม่มีค่าธรรมเนียม</div>
+                <div class="font-head font-extrabold text-[14.5px] text-[#071B45] leading-tight">สแกน QR ชำระเงิน (พร้อมเพย์)</div>
+                <div class="text-[11px] text-[#526787]">รองรับทุกแอปธนาคารในไทย • โอนตรงฟรีค่าธรรมเนียม</div>
               </div>
             </div>
-            <span class="font-head font-extrabold text-[10.5px] px-2.5 py-1 rounded-full bg-[#EBF5FF] text-[#1455A5] border border-[#BBD8FA] shrink-0">PromptPay</span>
+            <span class="ks-pp-badge shrink-0">PromptPay</span>
           </div>
 
-          <div class="muji-qr-frame mx-auto max-w-[295px] p-2.5 space-y-2.5">
-            <img id="promptpayQrImg" src="./qr.jpg" alt="QR ชำระเงินร้าน น.ส. เสาวนีย์ แก้วแก่นจันทร์" class="w-full h-auto max-h-[360px] mx-auto object-contain rounded-2xl bg-white shadow-sm" onerror="onShopQrError(this)" />
-            <div id="qrFallbackNote" class="hidden rounded-2xl bg-white border border-[#D4E2F6] p-4 space-y-1.5 text-center" style="display:none">
-              <div class="w-10 h-10 rounded-full bg-[#071B45] text-[#D9B45B] font-head font-extrabold text-sm flex items-center justify-center mx-auto">K</div>
-              <div class="font-head font-extrabold text-[13px] text-[#071B45]">สแกน QR เพื่อโอนเข้าบัญชี</div>
-              <div class="text-[11px] text-[#526787]">อัปโหลดรูป QR ในหลังบ้านหรือวางไฟล์ <b>qr.jpg</b></div>
+          <div class="ks-qr-bank-shell mx-auto max-w-[308px]">
+            <div class="ks-qr-bank-top">
+              <span class="inline-flex items-center gap-1.5 font-head font-extrabold text-[11.5px] text-white">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>THAI QR PAYMENT</span>
+              </span>
+              <span class="text-[10px] font-head font-bold text-[#FEF08A]">บัญชีร้านยืนยันแล้ว</span>
             </div>
-            <div class="rounded-xl bg-white border border-[#D4E2F6] px-3 py-2 text-center space-y-0.5">
+
+            <div class="ks-qr-scan-stage">
+              <span class="ks-qrb tl" aria-hidden="true"></span>
+              <span class="ks-qrb tr" aria-hidden="true"></span>
+              <span class="ks-qrb bl" aria-hidden="true"></span>
+              <span class="ks-qrb br" aria-hidden="true"></span>
+              <img id="promptpayQrImg" src="./qr.jpg" alt="QR ชำระเงินร้าน น.ส. เสาวนีย์ แก้วแก่นจันทร์" class="w-full h-auto max-h-[340px] mx-auto object-contain rounded-xl bg-white" onerror="onShopQrError(this)" />
+              <div id="qrFallbackNote" class="hidden rounded-2xl bg-white border border-[#D4E2F6] p-4 space-y-1.5 text-center" style="display:none">
+                <div class="w-10 h-10 rounded-full bg-[#071B45] text-[#D9B45B] font-head font-extrabold text-sm flex items-center justify-center mx-auto">K</div>
+                <div class="font-head font-extrabold text-[13px] text-[#071B45]">สแกน QR เพื่อโอนเข้าบัญชี</div>
+                <div class="text-[11px] text-[#526787]">อัปโหลดรูป QR ในหลังบ้านหรือวางไฟล์ <b>qr.jpg</b></div>
+              </div>
+            </div>
+
+            <div class="ks-qr-acc-box">
               <div class="text-[10.5px] text-[#526787]">
                 <span data-cms-text="bankName">พร้อมเพย์ (ธนาคารกรุงศรีอยุธยา)</span> • <b data-cms-text="bankAccountMask" class="text-[#071B45]">XXX-XXX-4209</b>
               </div>
-              <div class="font-head font-extrabold text-[12.5px] text-[#1455A5]" id="payAccNameDisp" data-cms-text="bankAccountName">น.ส. เสาวนีย์ แก้วแก่นจันทร์</div>
+              <div class="font-head font-extrabold text-[13px] text-[#0E63E0] mt-0.5" id="payAccNameDisp" data-cms-text="bankAccountName">น.ส. เสาวนีย์ แก้วแก่นจันทร์</div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="downloadQrBtn" onclick="downloadShopQr()" class="muji-btn-sage font-head font-bold text-[12px] py-2.5 px-3 inline-flex items-center justify-center gap-1.5 cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="downloadQrBtn" onclick="downloadShopQr()" class="ks-pay-act-primary font-head font-extrabold text-[12.5px] py-2.5 px-3 inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>บันทึกรูป QR</span>
             </button>
-            <button type="button" onclick="copyPayAmount()" class="muji-card font-head font-bold text-[12px] py-2.5 px-3 text-[#071B45] inline-flex items-center justify-center gap-1.5 cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-[#1455A5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <button type="button" onclick="copyPayAmount()" class="ks-pay-act-sec font-head font-extrabold text-[12.5px] py-2.5 px-3 inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>คัดลอกยอดโอน</span>
             </button>
           </div>
@@ -5799,6 +5814,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
               <div data-cms-text="bankName" class="text-[#526787] text-[10.5px]">พร้อมเพย์ / ธนาคาร</div>
               <div id="bankAccText" data-cms-text="bankAccountNumber" class="font-head font-extrabold text-[#071B45] tracking-wide"></div>
             </div>
+            <button type="button" onclick="copyBankNumber()" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#C8DCF6] text-[#1455A5] cursor-pointer">คัดลอกเลข</button>
+          </div>
+        </div>
             <button type="button" onclick="copyBankNumber()" class="font-head font-bold text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#C8DCF6] text-[#1455A5] cursor-pointer">คัดลอกเลข</button>
           </div>
         </div>
@@ -5834,10 +5852,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <span class="font-head font-bold leading-snug">ตรวจสอบรายการด้านบนแล้วว่า <b>สินค้าตรงกับผู้รับทุกคน</b> (ของขวัญ LINE ส่งแล้วไม่สามารถดึงคืนหรือแก้ไขได้)</span>
         </label>
 
-        <button type="button" id="submitPayBtn" onclick="submitLiveOrder()" class="muji-btn-primary w-full font-head font-extrabold text-[14.5px] py-3.5 shadow-lg inline-flex items-center justify-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-[#D9B45B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>ยืนยันแจ้งโอน &amp; ส่งออเดอร์</span>
-        </button>
+        <div class="space-y-2">
+          <button type="button" id="submitPayBtn" onclick="submitLiveOrder()" class="ks-pay-submit-btn w-full font-head font-extrabold text-[15px] py-3.5 px-4 inline-flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5 text-[#FEF08A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>ยืนยันแจ้งโอน &amp; ส่งออเดอร์</span>
+          </button>
+          <div class="flex items-center justify-center gap-3 text-[10.5px] font-head font-semibold text-[#526787]">
+            <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-[#16A34A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> ตรวจสลิปอัตโนมัติ</span>
+            <span>•</span>
+            <span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-[#0E63E0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> จัดส่งไวเข้า LINE</span>
+          </div>
+        </div>
       </div>
 
       <!-- STEP 3: ใบเสร็จสำเร็จ + ไทม์ไลน์ติดตามสด 4 ขั้นตอน -->
@@ -6044,31 +6069,45 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     </div>
   </div>
 
-  <div id="cartBackdrop" class="hidden fixed inset-0 z-[1000000] bg-black/55 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-2.5">
-    <div class="anim-sheet w-full max-w-md muji-card overflow-hidden flex flex-col max-h-[86vh]">
-      <div class="px-4 py-3.5 border-b border-[#E3D8C6] flex items-center justify-between">
-        <div class="font-head font-extrabold text-[14.5px] text-[#382B22]">รายการในตะกร้า (<span id="modalCartCnt">0</span>)</div>
-        <button type="button" onclick="closeModal('cartBackdrop')" aria-label="ปิดหน้าต่างตะกร้า" class="ks-x-fixed w-8 h-8 rounded-full bg-[#EFE8DC] text-[#382B22] inline-flex items-center justify-center font-bold text-sm cursor-pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <div id="cartBackdrop" class="hidden fixed inset-0 z-[1000000] bg-[#04102B]/65 backdrop-blur-[4px] flex items-end sm:items-center justify-center p-0 sm:p-3" onclick="if(event.target===this)closeModal('cartBackdrop')">
+    <div class="anim-sheet w-full max-w-md ks-cart-shell overflow-hidden flex flex-col max-h-[88dvh] sm:max-h-[86vh]">
+      <div class="ks-cart-hdr px-4 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="ks-cart-hdr-ico shrink-0">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6.2"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="font-head font-extrabold text-[15px] text-white leading-tight flex items-center gap-2">
+              <span>ตะกร้าสินค้า</span>
+              <span class="ks-cart-cnt-pill"><span id="modalCartCnt">0</span> ชิ้น</span>
+            </div>
+            <div class="text-[10.5px] text-[#BFD8FA] leading-tight mt-0.5">เหรียญแท้ 100% • ส่งเป็นของขวัญได้ทั้งตัวเองและเพื่อน</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('cartBackdrop')" aria-label="ปิดหน้าต่างตะกร้า" class="ks-x-fixed ks-cart-close-btn w-8 h-8 rounded-full inline-flex items-center justify-center cursor-pointer shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <div id="cartItemsList" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 bg-[#F6F1E9]"></div>
-      <div class="p-3.5 border-t border-[#E3D8C6] bg-[#FFFDF9] space-y-2.5">
-        <div id="cartPromoRow" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[11.5px] bg-[#EEF3EC] border border-[#C5D6C0] text-[#3E5C3A]">
+      <div id="cartItemsList" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 ks-cart-body"></div>
+      <div class="ks-cart-foot p-3.5 space-y-2.5">
+        <div id="cartPromoRow" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[11.5px] bg-[#EBF5FF] border border-[#93C5FD] text-[#0E63E0]">
           <span id="cartPromoTxt" class="font-head font-bold"></span>
           <button type="button" onclick="clearCartPromo()" class="font-head font-bold underline cursor-pointer">เอาออก</button>
         </div>
-        <div id="cartBreakdownMini" class="text-[11.5px] text-[#6B5A4C] space-y-0.5 px-1"></div>
-        <div class="rounded-2xl p-3.5 text-white flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#071B45,#1455A5);border:1.5px solid rgba(217,180,91,.55)">
+        <div id="cartBreakdownMini" class="text-[11.5px] text-[#526787] space-y-0.5 px-1"></div>
+        <div class="ks-cart-summary-card">
           <div>
-            <div class="font-head font-bold text-[12px] opacity-90">ยอดโอนสุทธิ</div>
-            <div id="modalSavePill" class="inline-flex items-center gap-1 mt-1 text-[10.5px] font-head font-bold px-2.5 py-0.5 rounded-full bg-[#FFFDF9] text-[#3E5C3A]">เหรียญแท้ 100%</div>
+            <div class="font-head font-bold text-[11.5px] text-[#BFD8FA]">ยอดโอนสุทธิ</div>
+            <div id="modalSavePill" class="inline-flex items-center gap-1 mt-1 text-[10px] font-head font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-[#FEF08A] border border-[#F5C84C]/55">เหรียญแท้ 100%</div>
           </div>
           <div class="text-right">
-            <div id="modalTotalTxt" class="font-head font-black text-[22px] leading-none">0฿</div>
-            <div class="text-[10px] opacity-85 mt-1">+ รับแต้มสะสม</div>
+            <div id="modalTotalTxt" class="font-head font-black text-[24px] leading-none text-white tracking-tight">0฿</div>
+            <div class="text-[10px] text-[#FEF08A] font-head font-semibold mt-1">+ สะสมแต้มครบ 10 แลกฟรี!</div>
           </div>
         </div>
-        <div id="cartMultiHint" class="hidden rounded-xl px-3 py-2 text-[11px] font-head font-semibold bg-[#FAF4E8] border border-[#E3D4BC] text-[#563E2E] leading-snug"></div>
-        <button type="button" onclick="openCheckoutView(1)" class="muji-btn-sage w-full font-head font-extrabold text-[13.5px] py-3 cursor-pointer">ไปหน้าชำระเงิน &amp; ระบุผู้รับ →</button>
+        <div id="cartMultiHint" class="hidden rounded-xl px-3 py-2 text-[11px] font-head font-semibold bg-[#EFF6FF] border border-[#BFDBFE] text-[#1455A5] leading-snug"></div>
+        <button type="button" onclick="openCheckoutView(1)" class="ks-cart-go-btn w-full font-head font-extrabold text-[14px] py-3.5 px-4 inline-flex items-center justify-center gap-2 cursor-pointer">
+          <span>ไปหน้าชำระเงิน &amp; ระบุผู้รับ</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -9219,7 +9258,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         deskCartB.style.display = t.cnt > 0 ? "inline-flex" : "none";
       }
       if (!t.cnt) {
-        listEl.innerHTML = '<div class="text-center py-10 text-xs text-[#526787]">ยังไม่มีสินค้าในตะกร้าครับ</div>';
+        listEl.innerHTML = '<div class="ks-cart-empty text-center py-9 px-4 space-y-2.5">' +
+          '<div class="ks-cart-empty-ico mx-auto"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h3l2.2 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6.2"/></svg></div>' +
+          '<div class="font-head font-extrabold text-[14px] text-[#071B45]">ตะกร้าของคุณยังว่างอยู่</div>' +
+          '<div class="text-[11.5px] text-[#526787]">เลือกสติกเกอร์ อิโมจิ หรือธีมที่ชอบใส่ตะกร้าได้เลยครับ</div>' +
+          '<button type="button" onclick="closeModal(\'cartBackdrop\');scrollToEl(\'ks-v916-hub\')" class="muji-btn-primary font-head font-bold text-[12px] px-5 py-2 cursor-pointer">เลือกชมลายทั้งหมด</button>' +
+        '</div>';
       } else {
         const grouped = [];
         const gMap = new Map();
@@ -17313,9 +17357,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
 
 
-<!-- === KS_V11_3_LUXURY_MOTION_UPGRADE_START === -->
-<style id="ks-v113-luxury-css">
-  /* Premium inline SVG icon sizing */
+<!-- === KS_V11_4_PRO_POLISH_START === -->
+<style id="ks-v114-pro-css">
   .ks-pi {
     width: 15px;
     height: 15px;
@@ -17324,134 +17367,81 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     flex-shrink: 0;
   }
 
-  /* 1. Full-Screen Responsive Storefront + Clean Breathing Room Below Shop Bar */
+  /* 1. FLUSH HEADER -> LIVE MARQUEE -> BIG BLUE HERO (ZERO WASTED GAP!) */
   #viewStorefront {
     max-width: 100% !important;
-    padding-top: calc(64px + env(safe-area-inset-top, 0px)) !important;
-  }
-  @media (min-width: 1024px) {
-    #viewStorefront {
-      padding-top: 76px !important;
-    }
+    padding-top: var(--ks-hdr-h, 58px) !important;
   }
   .ks-hdr-inner {
     max-width: 1580px !important;
   }
+  #ksMainHeader.ks-fixed-hdr {
+    border-bottom: 1.5px solid rgba(253, 224, 71, 0.52) !important;
+  }
+
+  /* Live Marquee flush directly under Shop Name Bar */
+  #ks-live-marquee {
+    width: 100%;
+    overflow: hidden;
+    margin: 0 !important;
+    background: linear-gradient(90deg, #071F56 0%, #1045A8 50%, #071F56 100%);
+    border-bottom: 1.5px solid rgba(217, 180, 91, 0.55);
+    box-shadow: 0 4px 14px rgba(7, 27, 69, 0.18);
+    padding: 5.5px 0;
+    user-select: none;
+    position: relative;
+  }
+  .ks-mq-track {
+    display: flex;
+    width: max-content;
+    animation: ksMarqueeScroll 32s linear infinite;
+  }
+  #ks-live-marquee:hover .ks-mq-track,
+  #ks-live-marquee:active .ks-mq-track {
+    animation-play-state: paused;
+  }
+  .ks-mq-group {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-right: 26px;
+  }
+  .ks-mq-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-head);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #EFF6FF;
+    white-space: nowrap;
+  }
+  @keyframes ksMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Big Blue Hero sits snug directly beneath the Marquee */
   #viewStorefront > main {
     max-width: 1580px !important;
     width: 100% !important;
     margin: 0 auto !important;
-    padding-top: 14px !important;
+    padding-top: 8px !important;
     padding-left: clamp(10px, 2vw, 28px) !important;
     padding-right: clamp(10px, 2vw, 28px) !important;
   }
-
-  /* 2. Full-Width Edge-to-Edge Top 2-Mode Switcher (ไม่ชิดแถบชื่อร้าน เต็มจอ 100% ทั้งมือถือและคอม) */
-  #ks-top-2modes-wrap {
-    position: sticky;
-    top: calc(64px + env(safe-area-inset-top, 0px));
-    z-index: 48;
-    width: 100%;
-    margin-top: 8px;
-    background: linear-gradient(180deg, rgba(7, 27, 69, 0.96) 0%, rgba(12, 46, 114, 0.97) 100%);
-    border-top: 1px solid rgba(147, 197, 253, 0.25);
-    border-bottom: 2px solid rgba(217, 180, 91, 0.65);
-    box-shadow: 0 10px 26px rgba(7, 27, 69, 0.22);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-  @media (min-width: 1024px) {
-    #ks-top-2modes-wrap {
-      top: 74px;
-      margin-top: 10px;
+  @media (max-width: 640px) {
+    #viewStorefront > main {
+      padding-top: 6px !important;
     }
   }
-  #ks-top-2modes {
-    max-width: 1580px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 8px clamp(10px, 2vw, 28px);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .ks-2m-btn {
-    position: relative;
-    overflow: hidden;
-    border-radius: 14px;
-    padding: 11px 14px;
-    font-family: var(--font-head);
-    font-size: 13.5px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ks-2m-btn.ks-2m-search {
-    background: rgba(255, 255, 255, 0.11);
-    border: 1.5px solid rgba(147, 197, 253, 0.45);
-    color: #F4F8FF;
-  }
-  /* ทำให้แท็บวางลิงก์/สแกนรูปโดดเด่นชัดเจน ไม่กลมกลืนไปกับพื้นหลัง */
-  .ks-2m-btn.ks-2m-scan {
-    background: linear-gradient(135deg, rgba(254, 240, 138, 0.22) 0%, rgba(217, 180, 91, 0.28) 100%);
-    border: 1.5px solid rgba(253, 224, 71, 0.82);
-    color: #FEF9C3;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  }
-  .ks-2m-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-  }
-  .ks-2m-btn.on {
-    background: linear-gradient(135deg, #FFF7C2 0%, #F5C84C 55%, #D99B22 100%) !important;
-    color: #071B45 !important;
-    border-color: #FFFFFF !important;
-    box-shadow: 0 6px 20px rgba(245, 200, 76, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-  }
-  .ks-2m-btn.on::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 45%;
-    background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
-    transform: translateX(-140%);
-    animation: ks916Shimmer 3.6s ease-in-out infinite;
-    pointer-events: none;
-  }
-  .ks-2m-ico {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .ks-2m-hot-pill {
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 9.5px;
-    font-weight: 900;
-    background: linear-gradient(135deg, #EF4444, #F97316);
-    color: #FFFFFF;
-    border: 1px solid #FEF08A;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45);
-  }
-  .ks-2m-btn.on .ks-2m-hot-pill {
-    background: #071B45;
-    color: #FEF08A;
-    border-color: #071B45;
-    box-shadow: none;
-  }
-  @media (max-width: 480px) {
-    #ks-top-2modes { padding: 7px 10px; gap: 7px; }
-    .ks-2m-btn { padding: 9.5px 8px; font-size: 12px; gap: 5px; border-radius: 12px; }
-    .ks-2m-hot-pill { font-size: 8.5px; padding: 1.5px 5.5px; }
+  @media (min-width: 1440px) {
+    .ks916-grid {
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    }
   }
 
-  /* 3. High-Contrast Hero Quick-Link / Scan Button (ตัดพื้นหลังเด่นชัด ไม่กลมกลืน) */
+  /* 2. HIGH-CONTRAST HERO QUICK-LINK CTA -> SCROLLS TO #secQuickOrder */
   .ks-hero-link-pop {
     position: relative;
     overflow: hidden;
@@ -17460,7 +17450,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     color: #071B45 !important;
     border: 2px solid #FFFFFF !important;
     box-shadow: 0 10px 26px rgba(7, 27, 69, 0.28), 0 0 0 1.5px rgba(245, 200, 76, 0.72) !important;
-    transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.16s ease;
+    transition: transform 0.16s ease, box-shadow 0.18s ease;
   }
   .ks-hero-link-pop::after {
     content: '';
@@ -17498,83 +17488,418 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     box-shadow: 0 4px 10px rgba(9, 53, 158, 0.24);
   }
 
-  /* 4. Animated Live Marquee Ticker */
-  #ks-live-marquee {
-    width: 100%;
-    overflow: hidden;
-    background: linear-gradient(90deg, #071B45 0%, #103D8C 50%, #071B45 100%);
-    border-bottom: 1px solid rgba(217, 180, 91, 0.42);
-    padding: 6.5px 0;
-    user-select: none;
+  /* 3. RESTORED & POLISHED #secQuickOrder (ALWAYS VISIBLE IN ORIGINAL POSITION!) */
+  #secQuickOrder {
+    display: block !important;
+    transition: box-shadow 0.3s ease, transform 0.25s ease;
   }
-  .ks-mq-track {
-    display: flex;
-    width: max-content;
-    animation: ksMarqueeScroll 32s linear infinite;
+  #secQuickOrder.ks-qo-focus-flash {
+    box-shadow: 0 0 0 4px rgba(245, 200, 76, 0.72), 0 18px 42px rgba(9, 53, 158, 0.26) !important;
   }
-  #ks-live-marquee:hover .ks-mq-track,
-  #ks-live-marquee:active .ks-mq-track {
-    animation-play-state: paused;
+  .ks-qo-inp-has-paste {
+    padding-right: 60px !important;
   }
-  .ks-mq-group {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    padding-right: 28px;
+  .ks-inp-has-paste {
+    padding-right: 58px !important;
   }
-  .ks-mq-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .ks-paste-mini-btn {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid #93C5FD;
+    background: linear-gradient(180deg, #EFF6FF, #DBEAFE);
+    color: #0E63E0;
+    border-radius: 9px;
+    padding: 5px 10px;
     font-family: var(--font-head);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #EBF4FF;
-    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.14s ease;
   }
-  @keyframes ksMarqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  .ks-paste-mini-btn:hover { background: #0E63E0; color: #FFFFFF; border-color: #0E63E0; }
+  .ks-paste-mini-btn:active { transform: translateY(-50%) scale(0.94); }
+  html[data-ks-theme="dark"] .ks-paste-mini-btn {
+    background: #143675;
+    border-color: #398BDF;
+    color: #FEF08A;
   }
 
-  /* 5. Full-Screen Mode Layout Rules */
-  body.ks-mode-search #secQuickOrder {
-    display: none !important;
-  }
-  body.ks-mode-search #ks-v916-hub {
-    width: 100% !important;
-    min-height: 62dvh;
-  }
-  body.ks-mode-scan #ksBentoTop,
-  body.ks-mode-scan #ksRoyalShowcases,
-  body.ks-mode-scan #ks-v916-hub,
-  body.ks-mode-scan #ksRateRailSection {
-    display: none !important;
-  }
-  body.ks-mode-scan #secQuickOrder {
-    display: block !important;
-    width: 100% !important;
-    min-height: calc(100dvh - 200px);
-    animation: ksModeEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  body.ks-mode-scan #secQuickOrder .ks-qo-body {
-    padding: clamp(16px, 2.5vw, 28px) !important;
-    gap: 16px !important;
-  }
-  body.ks-mode-scan #secQuickOrder .ks-qo-dropzone {
-    padding: clamp(32px, 6.5vh, 66px) 18px !important;
-  }
-  @keyframes ksModeEnter {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @media (min-width: 1440px) {
-    .ks916-grid {
-      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  /* 4. SLEEK REDESIGNED 4-MODE MOBILE BOTTOM DOCK (#ks-mob-dock) */
+  @media (max-width: 1023px) {
+    #ks-mob-dock {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+      position: fixed !important;
+      left: 10px !important;
+      right: 10px !important;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 55 !important;
+      padding: 6px 8px !important;
+      border-radius: 22px !important;
+      background: rgba(255, 255, 255, 0.94) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      border: 1.5px solid rgba(147, 197, 253, 0.72) !important;
+      box-shadow: 0 12px 32px rgba(7, 27, 69, 0.22), 0 2px 8px rgba(14, 99, 224, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    #ks-mob-dock .ks-md-btn {
+      position: relative !important;
+      border: none !important;
+      background: transparent !important;
+      color: #647BA3 !important;
+      border-radius: 16px !important;
+      padding: 6px 2px 5px !important;
+      min-height: 50px !important;
+      gap: 3px !important;
+      font-size: 10.5px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    #ks-mob-dock .ks-md-ind {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, #35A0FF, #0E63E0);
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: width 0.22s ease, opacity 0.22s ease;
+    }
+    #ks-mob-dock .ks-md-ico {
+      width: 26px !important;
+      height: 24px !important;
+      border-radius: 10px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease !important;
+    }
+    #ks-mob-dock .ks-md-btn.on {
+      background: linear-gradient(180deg, rgba(53, 160, 255, 0.15) 0%, rgba(14, 99, 224, 0.08) 100%) !important;
+      color: #0E63E0 !important;
+      box-shadow: inset 0 0 0 1px rgba(53, 160, 255, 0.32) !important;
+    }
+    #ks-mob-dock .ks-md-btn.on .ks-md-ind {
+      width: 26px;
+      opacity: 1;
+    }
+    #ks-mob-dock .ks-md-btn.on .ks-md-ico {
+      color: #0E63E0 !important;
+      transform: translateY(-1.5px) scale(1.08) !important;
+    }
+    #ks-mob-dock .ks-md-promo-ico {
+      color: #EA580C !important;
+    }
+    #ks-mob-dock .ks-md-btn.on .ks-md-promo-ico {
+      color: #DC2626 !important;
+    }
+    #ks-mob-dock .ks-md-badge {
+      top: 3px !important;
+      right: calc(50% - 21px) !important;
+      min-width: 18px !important;
+      height: 18px !important;
+      line-height: 18px !important;
+      font-size: 9.5px !important;
+      border: 1.5px solid #FFFFFF !important;
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.38) !important;
+    }
+    #ks-mob-dock .ks-md-promo-badge {
+      background: linear-gradient(135deg, #EF4444, #F97316) !important;
+      color: #FEF08A !important;
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock {
+      background: rgba(7, 25, 64, 0.94) !important;
+      border: 1.5px solid rgba(217, 180, 91, 0.55) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock .ks-md-btn {
+      color: #93B4E2 !important;
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock .ks-md-btn.on {
+      background: linear-gradient(180deg, rgba(245, 200, 76, 0.22) 0%, rgba(20, 85, 165, 0.45) 100%) !important;
+      color: #FEF08A !important;
+      box-shadow: inset 0 0 0 1px rgba(245, 200, 76, 0.5) !important;
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock .ks-md-ind {
+      background: linear-gradient(90deg, #FEF08A, #D9B45B);
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock .ks-md-btn.on .ks-md-ico {
+      color: #FEF08A !important;
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock .ks-md-promo-ico {
+      color: #FB923C !important;
+    }
+    html[data-ks-theme="dark"] #ks-mob-dock .ks-md-badge {
+      border-color: #071B45 !important;
+    }
+    /* Lift bottom-left wheel FAB nicely above the floating dock */
+    #ks-wheel-fab.ks-fab-super {
+      bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
     }
   }
 
-  /* 6. SUPER-PROMINENT BOTTOM-LEFT FLOATING LUCKY WHEEL (#ks-wheel-fab.ks-fab-super) */
+  /* 5. UPGRADED CART MODAL (#cartBackdrop) */
+  .ks-cart-shell {
+    background: #FFFFFF;
+    border-radius: 26px 26px 0 0;
+    border: 1.5px solid #BBD8FA;
+    box-shadow: 0 24px 60px rgba(4, 16, 43, 0.42);
+  }
+  @media (min-width: 640px) {
+    .ks-cart-shell { border-radius: 26px; }
+  }
+  .ks-cart-hdr {
+    background: linear-gradient(135deg, #071B45 0%, #1455A5 62%, #0D3C8F 100%);
+    border-bottom: 1.5px solid rgba(217, 180, 91, 0.62);
+  }
+  .ks-cart-hdr-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #FCE38A, #D9B45B);
+    color: #071B45;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(217, 180, 91, 0.4);
+  }
+  .ks-cart-cnt-pill {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(254, 240, 138, 0.22);
+    border: 1px solid rgba(254, 240, 138, 0.65);
+    color: #FEF08A;
+  }
+  .ks-cart-close-btn {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  }
+  .ks-cart-close-btn:hover { background: rgba(255, 255, 255, 0.28) !important; }
+  .ks-cart-body {
+    background: linear-gradient(180deg, #F0F6FF 0%, #F7FAFF 100%);
+  }
+  .ks-rkb-cart-row {
+    background: #FFFFFF !important;
+    border: 1.5px solid #D4E4FA !important;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 14px rgba(7, 27, 69, 0.06) !important;
+  }
+  .ks-cart-empty-ico {
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #EBF5FF, #DBEAFE);
+    border: 1.5px solid #93C5FD;
+    color: #1455A5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ks-cart-foot {
+    background: #FFFFFF;
+    border-top: 1.5px solid #D4E2F6;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .ks-cart-summary-card {
+    border-radius: 18px;
+    padding: 13px 15px;
+    background: linear-gradient(135deg, #071B45 0%, #1455A5 68%, #0E3C8C 100%);
+    border: 1.5px solid rgba(217, 180, 91, 0.72);
+    box-shadow: 0 8px 22px rgba(7, 27, 69, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ks-cart-go-btn {
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FCE38A 0%, #F5C84C 52%, #D99B22 100%);
+    color: #071B45;
+    box-shadow: 0 8px 22px rgba(217, 155, 34, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition: transform 0.14s ease, filter 0.15s ease;
+  }
+  .ks-cart-go-btn:hover { filter: brightness(1.05); }
+  .ks-cart-go-btn:active { transform: scale(0.98); }
+
+  html[data-ks-theme="dark"] .ks-cart-shell { background: #0D2558; border-color: #26519E; }
+  html[data-ks-theme="dark"] .ks-cart-body { background: #071B45; }
+  html[data-ks-theme="dark"] .ks-cart-foot { background: #0D2558; border-top-color: #1E4487; }
+  html[data-ks-theme="dark"] .ks-rkb-cart-row { background: #102B63 !important; border-color: #244F99 !important; }
+  html[data-ks-theme="dark"] .ks-cart-empty-ico { background: #13316E; border-color: #2C59A8; color: #FEF08A; }
+
+  /* 6. PROFESSIONAL CHECKOUT VIEW (STEP 1 RECIPIENT & STEP 2 PAYMENT/QR/SLIP) */
+  #viewCheckout header {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 255, 0.96) 100%) !important;
+    border-bottom: 1.5px solid #C8DCF6 !important;
+  }
+  #viewCheckout .ks-step-pill {
+    padding: 9px 8px;
+    border-radius: 14px;
+    font-size: 11.5px;
+  }
+  #coGiftModeBar {
+    background: #E2EEFF !important;
+    border: 1.5px solid #BDD6FA !important;
+    padding: 5px !important;
+    border-radius: 16px !important;
+  }
+  #coGiftModeBar > button {
+    border-radius: 12px !important;
+    padding: 10px 8px !important;
+    transition: all 0.18s ease !important;
+  }
+  #coGiftModeBar > button.bg-white {
+    background: linear-gradient(135deg, #09359E, #1565D8) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 5px 14px rgba(9, 53, 158, 0.28) !important;
+  }
+  #coGiftModeBar > button.bg-white svg {
+    color: #FEF08A !important;
+  }
+  #coTabId, #coTabQr, #coTabLink {
+    border-radius: 14px !important;
+    padding: 10px 6px !important;
+    border-width: 1.5px !important;
+    transition: all 0.16s ease !important;
+  }
+  #coTabId.muji-tab-on, #coTabQr.muji-tab-on, #coTabLink.muji-tab-on {
+    background: linear-gradient(135deg, #09359E 0%, #1565D8 100%) !important;
+    color: #FFFFFF !important;
+    border-color: #F5C84C !important;
+    box-shadow: 0 6px 16px rgba(9, 53, 158, 0.26) !important;
+  }
+  #coTabId.muji-tab-on svg, #coTabQr.muji-tab-on svg, #coTabLink.muji-tab-on svg {
+    color: #FEF08A !important;
+  }
+
+  /* Step 2 Payment QR Banking Card */
+  .ks-co-ico-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #09359E, #1565D8);
+    color: #FEF08A;
+    border: 1.5px solid rgba(217, 180, 91, 0.65);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 5px 12px rgba(9, 53, 158, 0.22);
+  }
+  .ks-pp-badge {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #09359E, #1565D8);
+    color: #FEF08A;
+    font-family: var(--font-head);
+    font-size: 10.5px;
+    font-weight: 800;
+    border: 1px solid rgba(245, 200, 76, 0.65);
+    box-shadow: 0 3px 10px rgba(9, 53, 158, 0.18);
+  }
+  .ks-qr-bank-shell {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 2px solid #9FC4F5;
+    box-shadow: 0 14px 32px rgba(7, 27, 69, 0.14);
+  }
+  .ks-qr-bank-top {
+    background: linear-gradient(135deg, #071B45 0%, #1455A5 100%);
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1.5px solid rgba(245, 200, 76, 0.65);
+  }
+  .ks-qr-scan-stage {
+    position: relative;
+    padding: 14px;
+    background: #FFFFFF !important;
+  }
+  .ks-qrb {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: #1565D8;
+    border-style: solid;
+    pointer-events: none;
+  }
+  .ks-qrb.tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; border-radius: 6px 0 0 0; }
+  .ks-qrb.tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; border-radius: 0 6px 0 0; }
+  .ks-qrb.bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; border-radius: 0 0 0 6px; }
+  .ks-qrb.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; border-radius: 0 0 6px 0; }
+  .ks-qr-acc-box {
+    background: #F4F8FF;
+    border-top: 1px solid #D4E2F6;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .ks-pay-act-primary {
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1565D8, #09359E);
+    color: #FFFFFF;
+    border: 1px solid rgba(245, 200, 76, 0.55);
+    box-shadow: 0 6px 16px rgba(9, 53, 158, 0.24);
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .ks-pay-act-primary:hover { filter: brightness(1.06); }
+  .ks-pay-act-primary:active { transform: scale(0.97); }
+  .ks-pay-act-sec {
+    border: 1.5px solid #B6D4F8;
+    border-radius: 14px;
+    background: #F4F8FF;
+    color: #071B45;
+    box-shadow: 0 4px 12px rgba(7, 27, 69, 0.06);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .ks-pay-act-sec:hover { border-color: #1565D8; background: #EBF4FF; }
+  .ks-pay-act-sec:active { transform: scale(0.97); }
+  .ks-pay-submit-btn {
+    border: 1.5px solid rgba(254, 240, 138, 0.72);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #16A34A 0%, #15803D 55%, #166534 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(21, 128, 61, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.14s ease, filter 0.15s ease;
+  }
+  .ks-pay-submit-btn:hover { filter: brightness(1.06); }
+  .ks-pay-submit-btn:active { transform: scale(0.98); }
+  .ks-pay-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  html[data-ks-theme="dark"] #viewCheckout header {
+    background: rgba(7, 27, 69, 0.96) !important;
+    border-bottom-color: rgba(217, 180, 91, 0.38) !important;
+  }
+  html[data-ks-theme="dark"] #coGiftModeBar {
+    background: #071B45 !important;
+    border-color: #21498F !important;
+  }
+  html[data-ks-theme="dark"] .ks-qr-bank-shell {
+    border-color: #D9B45B !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+  html[data-ks-theme="dark"] .ks-qr-acc-box {
+    background: #0E2960 !important;
+    border-top-color: #244F99 !important;
+  }
+  html[data-ks-theme="dark"] .ks-pay-act-sec {
+    background: #102B63 !important;
+    border-color: #2C59A8 !important;
+    color: #F4F8FF !important;
+  }
+
+  /* 7. SUPER-PROMINENT BOTTOM-LEFT FLOATING LUCKY WHEEL (#ks-wheel-fab.ks-fab-super) */
   @keyframes ksFabFloat {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-7px); }
@@ -17595,7 +17920,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   #ks-wheel-fab.ks-fab-super {
     left: 12px !important;
     right: auto !important;
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
     z-index: 56 !important;
     animation: ksFabFloat 3.2s ease-in-out infinite;
   }
@@ -17703,7 +18028,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     #ks-wheel-fab.ks-fab-super .ks-wheel-fab-tag { font-size: 10px !important; padding: 3px 9px !important; }
   }
 
-  /* 7. Interactive Motion Filter Bar (#ks916-fx-filter-box) + Alive Card Animations */
+  /* 8. INTERACTIVE MOTION FILTER BAR + ALIVE MICRO-ANIMATIONS */
   .ks916-fx-filters {
     display: flex;
     align-items: center;
@@ -17753,7 +18078,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     border-color: #D9B45B !important;
   }
 
-  /* Alive Micro-Animations: Drifting Sky Clouds + Staggered Cards + Sticker Bounce + Fly-to-Cart */
   @keyframes ksCloudDrift {
     0%, 100% { transform: translateX(0px); }
     50% { transform: translateX(18px); }
@@ -17784,7 +18108,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     animation: ksBadgeBreath 2.4s ease-in-out infinite;
   }
 
-  /* Fly-to-Cart Orb + Cart Bounce */
   .ks-fly-orb {
     position: fixed;
     z-index: 1000050;
@@ -17799,8 +18122,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
   @keyframes ksCartPop {
     0% { transform: scale(1); }
-    35% { transform: scale(1.28); }
-    70% { transform: scale(0.94); }
+    35% { transform: scale(1.26); }
+    70% { transform: scale(0.95); }
     100% { transform: scale(1); }
   }
   .ks-cart-pop-anim {
@@ -17823,19 +18146,29 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   .ks-x-fixed:hover {
     transform: rotate(90deg) scale(1.06);
   }
-  html[data-ks-theme="dark"] .ks-x-fixed:not(.ks-wheel-circle-btn):not(.ks-wheel-fab-x):not(.ks-pv-close) {
+  html[data-ks-theme="dark"] .ks-x-fixed:not(.ks-wheel-circle-btn):not(.ks-wheel-fab-x):not(.ks-pv-close):not(.ks-cart-close-btn) {
     background: #173775 !important;
     color: #F4F8FF !important;
     border: 1px solid rgba(217, 180, 91, 0.5) !important;
   }
 </style>
 
-<script id="ks-v113-luxury-js">
+<script id="ks-v114-pro-js">
 (function () {
   "use strict";
 
   const CLOSE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
   const CLOSE_SVG_SM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+  // Exact real-time sync of #ksMainHeader height -> zero gap between Shop Header and Live Marquee!
+  function syncHeaderFlushOffset() {
+    const hdr = document.getElementById("ksMainHeader");
+    if (!hdr) return;
+    const h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 30) {
+      document.documentElement.style.setProperty("--ks-hdr-h", h + "px");
+    }
+  }
 
   function ensureAllCloseButtonsHaveX() {
     const selectors = [
@@ -17856,29 +18189,59 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     });
   }
 
+  // Smoothly scroll to restored #secQuickOrder + brief golden spotlight ring
+  window.ksScrollToQuickOrder = function () {
+    const sec = document.getElementById("secQuickOrder");
+    if (!sec) return;
+    const hdr = document.getElementById("ksMainHeader");
+    const offset = (hdr ? hdr.offsetHeight : 64) + 12;
+    window.scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + window.scrollY - offset), behavior: "smooth" });
+    sec.classList.remove("ks-qo-focus-flash");
+    void sec.offsetWidth;
+    sec.classList.add("ks-qo-focus-flash");
+    setTimeout(() => sec.classList.remove("ks-qo-focus-flash"), 1400);
+  };
+
+  // Keep legacy callers working cleanly without ever hiding sections
   window.ksSwitchMainMode = function (mode, opts) {
     opts = opts || {};
-    const m = mode === "scan" ? "scan" : "search";
-    document.body.classList.toggle("ks-mode-search", m === "search");
-    document.body.classList.toggle("ks-mode-scan", m === "scan");
-
-    document.querySelectorAll("#ks-top-2modes .ks-2m-btn").forEach((b) => {
-      const active = b.dataset.mode === m;
-      b.classList.toggle("on", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
-    });
-
-    if (!opts.noScroll) {
-      const target = m === "scan"
-        ? document.getElementById("secQuickOrder")
-        : (document.getElementById("ks-v916-hub") || document.getElementById("viewStorefront"));
-      if (target) {
+    if (opts.noScroll) return;
+    if (mode === "scan") {
+      window.ksScrollToQuickOrder();
+    } else {
+      const hub = document.getElementById("ks-v916-hub");
+      if (hub) {
         const hdr = document.getElementById("ksMainHeader");
-        const bar = document.getElementById("ks-top-2modes-wrap");
-        const offset = (hdr ? hdr.offsetHeight : 66) + (bar ? bar.offsetHeight : 54) + 12;
-        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset), behavior: "smooth" });
+        const offset = (hdr ? hdr.offsetHeight : 64) + 10;
+        window.scrollTo({ top: Math.max(0, hub.getBoundingClientRect().top + window.scrollY - offset), behavior: "smooth" });
       }
     }
+  };
+
+  // 1-Tap Clipboard Paste Helper for Quick Order & Checkout ID/Link inputs
+  window.ksPasteIntoInput = async function (inputId, autoLookup) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        const txt = (await navigator.clipboard.readText() || "").trim();
+        if (!txt) {
+          if (typeof window.showToast === "function") window.showToast("คลิปบอร์ดว่างอยู่ครับ กรุณาคัดลอกก่อน");
+          el.focus();
+          return;
+        }
+        el.value = txt;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.focus();
+        if (typeof window.showToast === "function") window.showToast("วางข้อความเรียบร้อยแล้ว!");
+        if (autoLookup && typeof window.lookupQuickLink === "function") {
+          setTimeout(() => window.lookupQuickLink(), 120);
+        }
+        return;
+      }
+    } catch (e) {}
+    el.focus();
+    if (typeof window.showToast === "function") window.showToast("แตะค้างที่ช่องพิมพ์แล้วกด 'วาง' ได้เลยครับ");
   };
 
   // Fly-to-Cart Sparkle Orb Animation
@@ -17915,22 +18278,21 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     } catch (e) {}
   };
 
-  function bootV113() {
-    const rateRail = document.getElementById("rateRail");
-    if (rateRail && rateRail.closest("section")) {
-      rateRail.closest("section").id = "ksRateRailSection";
+  function bootV114() {
+    document.body.classList.remove("ks-mode-search", "ks-mode-scan");
+    syncHeaderFlushOffset();
+    window.addEventListener("resize", syncHeaderFlushOffset);
+    setTimeout(syncHeaderFlushOffset, 250);
+    setTimeout(syncHeaderFlushOffset, 900);
+
+    const hdr = document.getElementById("ksMainHeader");
+    if (hdr && typeof ResizeObserver === "function") {
+      try {
+        new ResizeObserver(syncHeaderFlushOffset).observe(hdr);
+      } catch (e) {}
     }
 
-    document.querySelectorAll("#ks-top-2modes .ks-2m-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        window.ksSwitchMainMode(btn.dataset.mode || "search");
-      });
-    });
-
-    document.body.classList.add("ks-mode-search");
     ensureAllCloseButtonsHaveX();
-
-    // Ensure bottom-left wheel stays pinned left & visible
     const fab = document.getElementById("ks-wheel-fab");
     if (fab) {
       fab.classList.add("pos-left", "ks-fab-super");
@@ -17944,13 +18306,13 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootV113);
+    document.addEventListener("DOMContentLoaded", bootV114);
   } else {
-    bootV113();
+    bootV114();
   }
 })();
 </script>
-<!-- === KS_V11_3_LUXURY_MOTION_UPGRADE_END === -->
+<!-- === KS_V11_4_PRO_POLISH_END === -->
 
 </body>
 </html>
