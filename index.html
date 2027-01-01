@@ -4947,7 +4947,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         <!-- Embedded Royal Search Bar inside Hero (syncs directly with live LINE Store search!) -->
         <form class="ks-rkb-hero-search relative z-10" onsubmit="event.preventDefault();window.ksHeroRunSearch && window.ksHeroRunSearch();">
           <svg class="w-4 h-4 text-[#1455A5] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="ksHeroSearchInp" type="search" placeholder="ค้นหาสติกเกอร์ อิโมจิ ธีม..." autocomplete="off" />
+          <input id="ksHeroSearchInp" type="search" placeholder="ค้นหาสติกเกอร์ อิโมจิ ธีม เพลง LINE..." autocomplete="off" />
           <button type="submit" class="ks-rkb-search-go font-head">ค้นหา</button>
         </form>
 
@@ -5252,7 +5252,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             <div class="ks-qo-inp-row">
               <div class="ks-qo-inp-wrap">
                 <span class="ks-qo-in-ico"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-                <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม ที่นี่..." class="ks-qo-inp ks-qo-inp-has-paste" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
+                <input id="quickLinkInput" type="text" placeholder="วางลิงก์ สติกเกอร์ / อิโมจิ / ธีม / เพลง LINE Melody ที่นี่..." class="ks-qo-inp ks-qo-inp-has-paste" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupQuickLink();}" />
                 <button type="button" onclick="window.ksPasteIntoInput && window.ksPasteIntoInput('quickLinkInput', true)" class="ks-paste-mini-btn" title="วางลิงก์จากคลิปบอร์ด">วาง</button>
               </div>
               <button type="button" onclick="lookupQuickLink()" class="ks-qo-check-btn">
@@ -5265,12 +5265,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
               <div class="flex items-start gap-2.5 min-w-0">
                 <span class="ks-qo-music-ico"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
                 <div class="min-w-0">
-                  <div class="text-[11.5px] sm:text-[12px] font-head font-extrabold text-[#071B45] leading-snug">สั่งเพลง LINE Melody วางลิงก์ไม่ได้นะครับ</div>
-                  <div data-cms-text="melodyNotice" class="text-[10.8px] sm:text-[11.5px] font-head font-semibold text-[#1455A5] leading-snug mt-0.5">กรุณาแคปหน้าจอเพลง แล้วใช้แท็บ <b>สแกนรูปแคปหน้าจอ</b> แทนได้เลยครับ</div>
+                  <div class="text-[11.5px] sm:text-[12px] font-head font-extrabold text-[#071B45] leading-snug">ใหม่! รองรับวางลิงก์เพลง LINE Melody แล้ว</div>
+                  <div data-cms-text="melodyNotice" class="text-[10.8px] sm:text-[11.5px] font-head font-semibold text-[#1455A5] leading-snug mt-0.5">วางลิงก์เพลงจากแอป/เว็บ LINE ด้านบน หรือเปิด <b>โหมดเพลงไลน์</b> เพื่อค้นหาและฟังตัวอย่างได้เลยครับ</div>
                 </div>
               </div>
-              <button type="button" onclick="setQuickTab('scan')" class="ks-qo-switch-btn">
-                <span>สแกนรูปเพลง</span>
+              <button type="button" onclick="window.ksJumpCatalogTab && window.ksJumpCatalogTab('melody','all')" class="ks-qo-switch-btn">
+                <span>เปิดโหมดเพลง</span>
                 <svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
             </div>
@@ -6255,7 +6255,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       recSectionTitle: "แนะนำ",
       quickOrderTitle: "สั่งซื้อด่วนนอกรายการ",
       quickOrderSub: "วางลิงก์จากแอป LINE หรือแนบรูปแคปหน้าจอได้ทันที",
-      melodyNotice: "กรุณาแคปหน้าจอเพลง แล้วใช้แท็บ สแกนรูปแคปหน้าจอ แทนได้เลยครับ",
+      melodyNotice: "วางลิงก์เพลง LINE Melody ด้านบน หรือเปิดโหมดเพลงไลน์เพื่อค้นหาและฟังเสียงได้เลยครับ",
       shopeeTitle: "มีหน้าร้านจริงใน Shopee",
       shopeeBadge: "ร้านแนะนำ ✓",
       shopeeShopName: "Kingstickerline_sofast",
@@ -10259,9 +10259,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           : (app.cart.some(x => x.source === "link") ? "link" : "catalog");
         fd.append("channel", orderChannel);
         fd.append("items", JSON.stringify(app.cart.map((x, itemIdx) => {
-          const normType = (x.catKey === "emoji" || x.type === "sticon" || /อิโมจิ|emoji|sticon/i.test(String(x.cat || "")))
-            ? "sticon"
-            : ((x.catKey === "theme" || x.type === "theme" || /ธีม|theme/i.test(String(x.cat || ""))) ? "theme" : "sticker");
+          const normType = (x.catKey === "melody" || x.type === "melody" || /เพลง|melody/i.test(String(x.cat || "")))
+            ? "melody"
+            : ((x.catKey === "emoji" || x.type === "sticon" || /อิโมจิ|emoji|sticon/i.test(String(x.cat || "")))
+              ? "sticon"
+              : ((x.catKey === "theme" || x.type === "theme" || /ธีม|theme/i.test(String(x.cat || ""))) ? "theme" : "sticker"));
           const isScan = x.source === "scan" || String(x.id || "").startsWith("scan_");
           const safeImg = isScan ? "" : String(x.rawImg || x.imgUrl || x.img || "");
           const rIdx = isMulti && (x.recipientUid in recUidToIdx) ? recUidToIdx[x.recipientUid] : 0;
@@ -12173,6 +12175,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   const SVG_ICONS = {
     sticker: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15.5 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8.5L15.5 3Z" fill="rgba(57,139,223,0.22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15 3v4a2 2 0 0 0 2 2h4" fill="rgba(253,224,71,0.45)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.2" cy="12.5" r="1.25" fill="currentColor"/><circle cx="14.8" cy="12.5" r="1.25" fill="currentColor"/><path d="M9.2 15.8c1.1 1.1 4.5 1.1 5.6 0" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/></svg>',
     sticon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="rgba(253,224,71,0.32)" stroke="currentColor" stroke-width="1.9"/><path d="M8.4 14.4a4.2 4.2 0 0 0 7.2 0" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="9.2" cy="9.6" r="1.35" fill="currentColor"/><circle cx="14.8" cy="9.6" r="1.35" fill="currentColor"/><circle cx="7.4" cy="12.2" r="1.1" fill="#FB7185" opacity="0.75"/><circle cx="16.6" cy="12.2" r="1.1" fill="#FB7185" opacity="0.75"/></svg>',
+    melody: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="rgba(6,199,85,0.28)" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="rgba(253,224,71,0.38)" stroke="currentColor" stroke-width="2"/></svg>',
     theme: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2.2C6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c1 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.7c3.1 0 5.6-2.5 5.6-5.6 0-4.9-4.4-8.6-9.8-8.6Z" fill="rgba(167,139,250,0.24)" stroke="currentColor" stroke-width="1.9"/><circle cx="8.2" cy="8.2" r="1.4" fill="#F59E0B"/><circle cx="13.2" cy="6.6" r="1.4" fill="#EC4899"/><circle cx="17.2" cy="10.2" r="1.4" fill="#38BDF8"/><circle cx="6.8" cy="12.8" r="1.3" fill="#22C55E"/></svg>',
     all: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2" fill="rgba(57,139,223,0.28)" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2" fill="rgba(253,224,71,0.32)" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2" fill="rgba(253,224,71,0.32)" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2" fill="rgba(57,139,223,0.28)" stroke="currentColor" stroke-width="2"/></svg>',
     newTab: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m12 2.5 2.3 6.2 6.2 2.3-6.2 2.3-2.3 6.2-2.3-6.2-6.2-2.3 6.2-2.3Z" fill="#FEF08A" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
@@ -12202,6 +12205,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       creator: ["หัวใจ", "แมว", "มินิมอล", "หมี", "ดอกไม้", "น่ารัก"],
       new: ["Cinnamoroll", "Kuromi", "หัวใจ", "มินิมอล", "แมว"]
     },
+    melody: {
+      all: ["ไม่ได้", "รัก", "คิดถึง", "PORZAX", "บอย สมภพ", "Bowkylion", "Three Man Down", "Together"],
+      official: ["ไม่ได้", "รัก", "คิดถึง", "PORZAX", "บอย สมภพ", "Bodyslam"],
+      creator: ["ไม่ได้", "รัก", "คิดถึง", "เธอ", "ขอโทษ"],
+      new: ["ไม่ได้", "รัก", "PORZAX", "คิดถึง"]
+    },
     theme: {
       all: ["Cinnamoroll", "Kuromi", "มินิมอล", "สีดำ", "Snoopy", "พาสเทล"],
       official: ["Cinnamoroll", "Kuromi", "Snoopy", "Hello Kitty", "Pooh", "Miffy"],
@@ -12214,7 +12223,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const applySrc = (src) => {
       if(!src || typeof src !== "object") return;
       if(src.defaultChipMode) base.defaultChipMode = String(src.defaultChipMode);
-      ["sticker", "sticon", "theme"].forEach(cat => {
+      ["sticker", "sticon", "theme", "melody"].forEach(cat => {
         if(!src[cat]) return;
         if(Array.isArray(src[cat])){
           base[cat].all = src[cat].slice();
@@ -12243,7 +12252,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   };
 
   let pubConfig = null;
-  let adminCatalog = { sticker:{new:[],official:[],creator:[]}, sticon:{new:[],official:[],creator:[]}, theme:{new:[],official:[],creator:[]} };
+  let adminCatalog = { sticker:{new:[],official:[],creator:[]}, sticon:{new:[],official:[],creator:[]}, theme:{new:[],official:[],creator:[]}, melody:{new:[],official:[],creator:[]} };
+  let melodyTrendingCache = [];
+  let melodyTrendingLoading = false;
   let activeCat = "sticker";
   let activeSub = "all";
   let activeFxFilter = "all";
@@ -12318,6 +12329,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         for(let v = 1; v <= 4; v++) pushU(base + "/" + v + "/WEBSTORE/icon_198x278.png");
         pushU(base + "/1/WEBSTORE/image_01.png");
       }
+    } else if(t === "melody"){
+      if(raw) pushU(raw);
     } else if(/^\d{3,14}$/.test(cid)){
       pushU("https://stickershop.line-scdn.net/stickershop/v1/product/" + cid + "/LINEStorePC/main.png");
       pushU("https://stickershop.line-scdn.net/stickershop/v1/product/" + cid + "/android/main.png");
@@ -12397,6 +12410,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       }catch(e){}
     }
     let m;
+    if((m = s.match(/melody\.line\.me\/(?:[a-z]{2}\/)?melody\/(\d{3,10})/i)) || (m = s.match(/line\.me\/[SR]\/melody\/(\d{3,10})/i)) || (m = s.match(/liff\.line\.me\/[^\s"']*?\/melody\/(\d{3,10})/i))) return { type: "melody", id: m[1] };
     if((m = s.match(/stickershop\/v1\/product\/(\d+)/i))) return { type: "sticker", id: m[1] };
     if((m = s.match(/sticonshop\/v1\/product\/([a-f0-9]{24})/i))) return { type: "sticon", id: m[1] };
     if((m = s.match(/sticonshop\/v1\/sticon\/([a-f0-9]{24})/i))) return { type: "sticon", id: m[1] };
@@ -12416,9 +12430,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
   function extractRawLineLink(txt){
     const s = String(txt || "");
-    const m = s.match(/https?:\/\/(?:store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
+    const m = s.match(/https?:\/\/(?:melody\.line\.me|store\.line\.me|liff\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
     if(m) return m[0].replace(/[).,;]+$/, "");
-    const b = s.match(/(?:store\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
+    const b = s.match(/(?:melody\.line\.me|store\.line\.me|liff\.line\.me|line\.me\/[SR]\/|lin\.ee\/)[^\s"'<>]+/i);
     return b ? ("https://" + b[0].replace(/[).,;]+$/, "")) : "";
   }
 
@@ -12602,7 +12616,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const key = el.getAttribute("data-cms-text");
       if(key && mergedTextMap[key] !== undefined && mergedTextMap[key] !== null){
         const val = String(mergedTextMap[key]).trim();
-        if(val !== "" || key === "bankAccountNumber"){
+        if((val !== "" || key === "bankAccountNumber") && !(key === "melodyNotice" && /วางลิงก์ไม่ได้/.test(val))){
           if(el.id === "ksBrandNameHdr"){
             el.innerHTML = ksFormatTwoToneBrand(val);
           } else {
@@ -13340,7 +13354,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     stopPvAudio();
     if(pvKeyHandler){ window.removeEventListener("keydown", pvKeyHandler); pvKeyHandler = null; }
     const bg = ensurePreviewLightbox();
-    const cat = (type === "emoji" || type === "sticon") ? "sticon" : (type === "theme" ? "theme" : "sticker");
+    const cat = type === "melody" ? "melody" : ((type === "emoji" || type === "sticon") ? "sticon" : (type === "theme" ? "theme" : "sticker"));
+    if(cat === "melody" && itemObj && typeof window.KS_PLAY_MELODY === "function"){
+      window.KS_PLAY_MELODY(itemObj);
+      return;
+    }
     const isTheme = cat === "theme";
     const isEmoji = cat === "sticon";
 
@@ -13766,9 +13784,9 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         return;
       }
       const rawIt = d.item;
-      const catKey = (rawIt.type === "sticon" || rawIt.type === "emoji") ? "emoji" : (rawIt.type === "theme" ? "theme" : "sticker");
-      const catTh = catKey === "emoji" ? "อิโมจิ" : (catKey === "theme" ? "ธีม" : "สติกเกอร์");
-      const c = Number(rawIt.coins || rawIt.c) || (catKey === "theme" ? 150 : 50);
+      const catKey = rawIt.type === "melody" ? "melody" : ((rawIt.type === "sticon" || rawIt.type === "emoji") ? "emoji" : (rawIt.type === "theme" ? "theme" : "sticker"));
+      const catTh = catKey === "melody" ? "เพลงไลน์" : (catKey === "emoji" ? "อิโมจิ" : (catKey === "theme" ? "ธีม" : "สติกเกอร์"));
+      const c = Number(rawIt.coins || rawIt.c) || (catKey === "theme" ? 150 : (catKey === "melody" ? 85 : 50));
       const p = coinPrice(c);
       const STORE_WEB_THB = { 50:31, 70:44, 85:55, 100:65, 120:79, 130:85, 150:99 };
       const web = Number(rawIt.storeThb || rawIt.web || STORE_WEB_THB[c]) || Math.round(p * 1.6);
@@ -13781,6 +13799,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         c, coins: c, p, price: p, web,
         imgUrl: img, img, rawImg: String(rawIt.rawImg || ""),
         lineUrl: rawIt.url || cleanLink, url: rawIt.url || cleanLink,
+        artist: String(rawIt.artist || ""), audioUrl: String(rawIt.audioUrl || ""), audioDirectUrl: String(rawIt.audioDirectUrl || ""), previewPath: String(rawIt.previewPath || ""), hasSound: Boolean(rawIt.hasSound || catKey === "melody"),
         source: "link", priceLocked: true, priceVerified: true
       };
       lastLinkItem = it;
@@ -13800,14 +13819,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
             '</div>' +
           '</div>' +
           '<div class="grid grid-cols-2 gap-2">' +
-            '<button type="button" id="ks-v916-ql-pv" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer inline-flex items-center justify-center gap-1">' + SVG_ICONS.eye + ' ดูตัวอย่างด้านใน</button>' +
+            (it.type === "melody" ? ('<button type="button" id="ks-v916-ql-pv" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer inline-flex items-center justify-center gap-1">▶ ฟังตัวอย่างเพลง</button>') : ('<button type="button" id="ks-v916-ql-pv" class="muji-btn-sage font-head font-bold text-[12px] py-2 cursor-pointer inline-flex items-center justify-center gap-1">' + SVG_ICONS.eye + ' ดูตัวอย่างด้านใน</button>')) +
             '<button type="button" id="ks-v916-ql-add" class="muji-btn-primary font-head font-extrabold text-[12px] py-2 cursor-pointer">+ ใส่ตะกร้า (' + it.p + '฿)</button>' +
           '</div>' +
         '</div>';
       document.getElementById("ks-v916-ql-img").onclick = () => window.KS_OPEN_PREVIEW(it.type, it.id, it.name, it);
-      document.getElementById("ks-v916-ql-pv").onclick = () => window.KS_OPEN_PREVIEW(it.type, it.id, it.name, it);
+      document.getElementById("ks-v916-ql-pv").onclick = () => { if(it.type === "melody" && typeof window.KS_PLAY_MELODY === "function") window.KS_PLAY_MELODY(it); else window.KS_OPEN_PREVIEW(it.type, it.id, it.name, it); };
       document.getElementById("ks-v916-ql-add").onclick = () => addUnifiedItemToCart(it);
-      if(it.type !== "theme"){
+      if(it.type === "melody"){ const fxEl = document.getElementById("ks-v916-ql-fx"); if(fxEl && it.artist) fxEl.innerHTML = '<span class="ks916-fx-pill ks916-fx-sound">🎤 ' + esc(it.artist) + '</span>'; } else if(it.type !== "theme"){
         fetchProductDetailSmart(it.type, it.id).then(det => {
           const fxEl = document.getElementById("ks-v916-ql-fx");
           if(fxEl && det){ const h = buildFxBadgesHtml(det); if(h) fxEl.innerHTML = h; }
@@ -14067,8 +14086,26 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     document.head.appendChild(st);
   }
 
+  function ensureMelodyTrendingLoaded(){
+    if(melodyTrendingCache.length || melodyTrendingLoading) return;
+    melodyTrendingLoading = true;
+    origFetch(WORKER_BASE + "/v7/melody/trending?limit=24").then(r => r.json()).then(d => {
+      if(d && d.ok && Array.isArray(d.items) && d.items.length){
+        melodyTrendingCache = d.items;
+        if(activeCat === "melody" && !searchQuery) renderUnifiedHub();
+      }
+    }).catch(() => {}).finally(() => { melodyTrendingLoading = false; });
+  }
   function getStoreItemsFor(cat, sub){
     const grp = adminCatalog[cat] || { new: [], official: [], creator: [] };
+    if(cat === "melody"){
+      const localAll = mergeUniqueItems([grp.new || [], grp.official || [], grp.creator || []]);
+      if(sub === "all" || sub === "official"){
+        if(!melodyTrendingCache.length) ensureMelodyTrendingLoaded();
+        return mergeUniqueItems([localAll, melodyTrendingCache]);
+      }
+      return grp[sub] || [];
+    }
     if(sub === "all"){
       const seen = new Set(), all = [];
       [].concat(grp.new || [], grp.official || [], grp.creator || []).forEach(it => {
@@ -14083,12 +14120,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   function addUnifiedItemToCart(item){
     const c = Number(item.coins || item.c) || 50;
     const p = Number(item.price || item.p) || coinPrice(c);
-    const catKey = (item.catKey === "emoji" || item.type === "sticon" || item.type === "emoji") ? "emoji" : ((item.catKey === "theme" || item.type === "theme") ? "theme" : "sticker");
-    const catTh = catKey === "emoji" ? "อิโมจิ" : (catKey === "theme" ? "ธีม" : "สติกเกอร์");
+    const catKey = (item.catKey === "melody" || item.type === "melody") ? "melody" : ((item.catKey === "emoji" || item.type === "sticon" || item.type === "emoji") ? "emoji" : ((item.catKey === "theme" || item.type === "theme") ? "theme" : "sticker"));
+    const catTh = catKey === "melody" ? "เพลงไลน์" : (catKey === "emoji" ? "อิโมจิ" : (catKey === "theme" ? "ธีม" : "สติกเกอร์"));
     const norm = {
       id: String(item.id || item.productId),
       productId: String(item.productId || item.id),
-      name: item.name || item.title || String(item.id),
+      name: (catKey === "melody" && item.artist && !String(item.name || item.title || "").includes(item.artist)) ? ((item.title || item.name) + " — " + item.artist) : (item.name || item.title || String(item.id)),
       title: item.title || item.name || String(item.id),
       cat: catTh, catKey, type: item.type || (catKey === "emoji" ? "sticon" : catKey),
       c, coins: c, p, price: p,
@@ -14345,7 +14382,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     const reqKey = activeCat + "|" + q.toLowerCase();
-    const isDirectLink = /line\.me|lin\.ee|^\d{4,12}$|^[a-f0-9]{24}$/i.test(q);
+    const isDirectLink = /melody\.line\.me|liff\.line\.me|line\.me|lin\.ee|^\d{4,12}$|^[a-f0-9]{24}$/i.test(q);
 
     if(!isDirectLink && searchCacheKey === reqKey && !opts.forceRefresh){
       searchLoading = false;
@@ -14482,7 +14519,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const p = Number(it.price || it.p) || coinPrice(c);
     const appP = APP_PRICE_HINT[c] || Math.round(p * 1.6);
     const rawType = String(it.type || it.cat || activeCat || "").toLowerCase();
-    const itemCat = (rawType === "emoji" || rawType === "sticon" || rawType.includes("อิโมจิ")) ? "sticon" : ((rawType === "theme" || rawType.includes("ธีม")) ? "theme" : "sticker");
+    const itemCat = (rawType === "melody" || rawType.includes("เพลง")) ? "melody" : ((rawType === "emoji" || rawType === "sticon" || rawType.includes("อิโมจิ")) ? "sticon" : ((rawType === "theme" || rawType.includes("ธีม")) ? "theme" : "sticker"));
     const rawCardImg = String(it.rawImg || it.img || it.imgUrl || "");
     const img = toDirectCardImgUrl(rawCardImg, itemCat, it.id);
     const isNewItem = (!searchQuery && activeSub === "new") || isNewCatalogItem(itemCat, it.id);
@@ -14502,11 +14539,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       '<div class="ks916-imgbox" data-idx="' + idx + '" data-fx-cat="' + esc(itemCat) + '" data-fx-id="' + esc(it.id || "") + '">' +
         topLeftTag +
         '<img referrerpolicy="no-referrer" loading="lazy" decoding="async" data-ks-managed="1" data-cat="' + esc(itemCat) + '" data-id="' + esc(it.id || "") + '" data-raw="' + esc(rawCardImg) + '" data-try="0" src="' + esc(img) + '" onload="if(this.naturalWidth>0&&this.naturalWidth<=2)window.KS_IMG_RECOVER(this)" onerror="window.KS_IMG_RECOVER(this)" alt="' + esc(it.title || it.name || "") + '">' +
-        '<button type="button" class="ks916-pv-btn" data-idx="' + idx + '">' + SVG_ICONS.eye + ' ตัวอย่าง</button>' +
+        (itemCat === "melody"
+          ? ('<button type="button" class="ks-mel-play-btn" data-mel-play-idx="' + idx + '" data-mel-play-id="' + esc(it.id || "") + '" title="ฟังตัวอย่างเสียงเพลง"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5v14l11-7z"/></svg></button>')
+          : ('<button type="button" class="ks916-pv-btn" data-idx="' + idx + '">' + SVG_ICONS.eye + ' ตัวอย่าง</button>')) +
 
         '<div class="ks916-fx-row">' + initialFxHtml + '</div>' +
       '</div>' +
       '<div class="ks916-name">' + esc(it.title || it.name || it.id) + '</div>' +
+      (itemCat === "melody" && it.artist ? ('<div class="ks-mel-artist">🎤 ' + esc(it.artist) + '</div>') : '') +
       '<div class="ks916-foot">' +
         '<div><div style="font-size:10.5px;color:#85776A">' + c + ' เหรียญ • <span style="text-decoration:line-through">' + appP + '฿</span></div><div style="font-size:16px;font-weight:800;color:#B44B28;line-height:1.15">' + p + '฿</div></div>' +
         '<button type="button" class="ks916-buy" data-bidx="' + idx + '">+ ตะกร้า</button>' +
@@ -14626,7 +14666,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   };
 
   window.ksJumpCatalogTab = function(catKey, subKey){
-    activeCat = (catKey === "theme" || catKey === "sticon") ? catKey : "sticker";
+    activeCat = (catKey === "theme" || catKey === "sticon" || catKey === "melody") ? catKey : "sticker";
     activeSub = ["all", "new", "official", "creator"].includes(subKey) ? subKey : "all";
     visibleLimit = HUB_PAGE_INITIAL;
     searchQuery = "";
@@ -14746,6 +14786,14 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   }
 
   function getTypingPhrasesForCat(cat){
+    if(cat === "melody"){
+      return [
+        "ค้นหาเพลง LINE Melody...",
+        'ลองพิมพ์ "ไม่ได้" / "รัก"...',
+        'ลองพิมพ์ชื่อศิลปิน "PORZAX"...',
+        "หรือวางลิงก์เพลง LINE ได้เลย..."
+      ];
+    }
     if(cat === "sticon"){
       return [
         "ค้นหาอิโมจิใน LINE...",
@@ -14898,7 +14946,8 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const catsMeta = [
       { k: "sticker", lbl: "สติกเกอร์", icon: SVG_ICONS.sticker },
       { k: "sticon", lbl: "อิโมจิ", icon: SVG_ICONS.sticon },
-      { k: "theme", lbl: "ธีมไลน์", icon: SVG_ICONS.theme }
+      { k: "theme", lbl: "ธีมไลน์", icon: SVG_ICONS.theme },
+      { k: "melody", lbl: "เพลงไลน์", icon: SVG_ICONS.melody }
     ];
 
     const catsBox = hub.querySelector("#ks916-cats-box");
@@ -15179,6 +15228,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset), behavior: "smooth" });
       }
     };
+    resBox.querySelectorAll("[data-mel-play-idx]").forEach(pb => pb.onclick = (ev) => {
+      ev.stopPropagation();
+      const it = currentDisplayList[Number(pb.dataset.melPlayIdx)];
+      if(it && typeof window.KS_PLAY_MELODY === "function") window.KS_PLAY_MELODY(it);
+    });
+    if(typeof window.KS_SYNC_MELODY_BUTTONS === "function") window.KS_SYNC_MELODY_BUTTONS();
     resBox.querySelectorAll("[data-idx]").forEach(el => el.onclick = (ev) => {
       ev.stopPropagation();
       const it = currentDisplayList[Number(el.dataset.idx)];
@@ -18582,6 +18637,276 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 })();
 </script>
 <!-- === KS_V11_5_PRO_POLISH_END === -->
+
+
+
+<!-- === KS_V107_MELODY_UI_START === -->
+<style id="ks-v107-melody-css">
+  .ks916-cats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  @media (max-width: 420px) {
+    .ks916-cat { font-size: 11px !important; padding: 8px 3px !important; }
+    .ks916-cat-cnt { font-size: 9px !important; }
+  }
+  .ks-mel-play-btn {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    background: linear-gradient(135deg, #06C755 0%, #15803D 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(6, 199, 85, 0.42);
+    transition: transform 0.14s ease, background 0.16s ease;
+  }
+  .ks-mel-play-btn:hover { transform: scale(1.08); }
+  .ks-mel-play-btn:active { transform: scale(0.92); }
+  .ks-mel-play-btn.playing {
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+  }
+  .ks-mel-artist {
+    font-size: 10.5px;
+    color: #526787;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: -2px;
+  }
+  html[data-ks-theme="dark"] .ks-mel-artist { color: #9DB8E0 !important; }
+
+  @keyframes ksMelEq {
+    0%, 100% { transform: scaleY(0.28); }
+    50% { transform: scaleY(1); }
+  }
+  .ks-mel-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+  .ks-mel-eq span {
+    width: 3px;
+    border-radius: 999px;
+    background: #4ADE80;
+    transform-origin: bottom;
+    animation: ksMelEq 0.72s ease-in-out infinite;
+  }
+  .ks-mel-eq span:nth-child(1) { height: 9px; }
+  .ks-mel-eq span:nth-child(2) { height: 13px; animation-delay: 0.15s; }
+  .ks-mel-eq span:nth-child(3) { height: 11px; animation-delay: 0.3s; }
+
+  #ks-melody-mini-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 62;
+    width: calc(100% - 20px);
+    max-width: 560px;
+    background: linear-gradient(135deg, #071B45 0%, #1455A5 62%, #0A2E75 100%);
+    color: #FFFFFF;
+    border: 1.5px solid #D9B45B;
+    border-radius: 18px;
+    padding: 9px 11px;
+    box-shadow: 0 14px 36px rgba(4, 14, 38, 0.45);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+  }
+  @media (max-width: 1023px) {
+    #ks-melody-mini-bar {
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  body.ks-in-checkout #ks-melody-mini-bar { display: none !important; }
+  #ks-melody-mini-bar input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    outline: none;
+  }
+  #ks-melody-mini-bar input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #FEF08A;
+    cursor: pointer;
+  }
+</style>
+<script id="ks-v107-melody-player-js">
+(function () {
+  "use strict";
+  if (window.__KS_MELODY_PLAYER_V107__) return;
+  window.__KS_MELODY_PLAYER_V107__ = true;
+
+  var WORKER_BASE = String(window.KS_WORKER_BASE || window.KS_API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
+  var audio = new Audio();
+  audio.preload = "none";
+  var curTrack = null;
+  var playing = false;
+
+  function fmtSec(s) {
+    var n = Math.max(0, Math.floor(Number(s) || 0));
+    var m = Math.floor(n / 60);
+    var r = n % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function ensureBar() {
+    var bar = document.getElementById("ks-melody-mini-bar");
+    if (bar) return bar;
+    bar = document.createElement("div");
+    bar.id = "ks-melody-mini-bar";
+    bar.innerHTML =
+      '<img id="ksMelMpImg" src="" alt="" style="width:42px;height:42px;border-radius:11px;object-fit:cover;border:1px solid rgba(254,240,138,.6);background:#071B45;flex-shrink:0">' +
+      '<div style="min-width:0;flex:1">' +
+        '<div style="display:flex;align-items:center;gap:6px">' +
+          '<span id="ksMelMpEq" class="ks-mel-eq" style="display:none"><span></span><span></span><span></span></span>' +
+          '<div id="ksMelMpTitle" style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">-</div>' +
+        '</div>' +
+        '<div id="ksMelMpArtist" style="font-size:10.5px;color:#BFD8FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">-</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;margin-top:3px">' +
+          '<span id="ksMelMpCur" style="font-size:9.5px;font-family:monospace;opacity:.85">0:00</span>' +
+          '<input id="ksMelMpSeek" type="range" min="0" max="100" value="0" style="flex:1">' +
+          '<span id="ksMelMpDur" style="font-size:9.5px;font-family:monospace;opacity:.85">0:00</span>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0">' +
+        '<button type="button" id="ksMelMpToggle" style="width:36px;height:36px;border-radius:999px;border:none;background:#06C755;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(6,199,85,.35)">▶</button>' +
+        '<button type="button" id="ksMelMpAdd" style="border:none;border-radius:10px;padding:7px 10px;background:linear-gradient(135deg,#FEF08A,#F5C84C);color:#071B45;font-family:Prompt,sans-serif;font-weight:800;font-size:11px;cursor:pointer">+ สั่ง</button>' +
+        '<button type="button" id="ksMelMpClose" style="width:28px;height:28px;border-radius:9px;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:800;cursor:pointer">✕</button>' +
+      '</div>';
+    document.body.appendChild(bar);
+
+    document.getElementById("ksMelMpToggle").onclick = function () {
+      if (!curTrack) return;
+      if (playing) audio.pause();
+      else audio.play().catch(function () {});
+    };
+    document.getElementById("ksMelMpClose").onclick = function () {
+      audio.pause();
+      audio.currentTime = 0;
+      playing = false;
+      curTrack = null;
+      bar.style.display = "none";
+      syncButtons();
+    };
+    document.getElementById("ksMelMpAdd").onclick = function () {
+      if (!curTrack) return;
+      if (typeof window.addToCart === "function") {
+        window.addToCart({
+          id: String(curTrack.id),
+          productId: String(curTrack.id),
+          name: String(curTrack.title || curTrack.name || ("เพลง #" + curTrack.id)) + (curTrack.artist ? (" — " + curTrack.artist) : ""),
+          cat: "เพลงไลน์",
+          catKey: "melody",
+          type: "melody",
+          c: Number(curTrack.coins || curTrack.c || 85),
+          p: Number(curTrack.price || curTrack.p || 38),
+          web: Number(curTrack.storeThb || curTrack.web || 59),
+          imgUrl: String(curTrack.img || curTrack.imgUrl || ""),
+          rawImg: String(curTrack.rawImg || ""),
+          lineUrl: String(curTrack.url || curTrack.lineUrl || ("https://melody.line.me/melody/" + curTrack.id)),
+          source: "store",
+          priceLocked: true,
+          priceVerified: true
+        });
+      }
+    };
+    document.getElementById("ksMelMpSeek").oninput = function (ev) {
+      if (audio.duration && isFinite(audio.duration)) {
+        audio.currentTime = (Number(ev.target.value) / 100) * audio.duration;
+      }
+    };
+    return bar;
+  }
+
+  function syncButtons() {
+    var eq = document.getElementById("ksMelMpEq");
+    var tgl = document.getElementById("ksMelMpToggle");
+    if (eq) eq.style.display = playing ? "inline-flex" : "none";
+    if (tgl) tgl.textContent = playing ? "❚❚" : "▶";
+    document.querySelectorAll("[data-mel-play-id]").forEach(function (btn) {
+      var on = Boolean(playing && curTrack && String(curTrack.id) === String(btn.getAttribute("data-mel-play-id")));
+      btn.classList.toggle("playing", on);
+      btn.innerHTML = on
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5v14l11-7z"/></svg>';
+    });
+  }
+
+  audio.addEventListener("play", function () { playing = true; syncButtons(); });
+  audio.addEventListener("pause", function () { playing = false; syncButtons(); });
+  audio.addEventListener("ended", function () { playing = false; syncButtons(); });
+  audio.addEventListener("timeupdate", function () {
+    var curEl = document.getElementById("ksMelMpCur");
+    var durEl = document.getElementById("ksMelMpDur");
+    var sk = document.getElementById("ksMelMpSeek");
+    if (curEl) curEl.textContent = fmtSec(audio.currentTime);
+    if (durEl && isFinite(audio.duration)) durEl.textContent = fmtSec(audio.duration);
+    if (sk && audio.duration && isFinite(audio.duration)) {
+      sk.value = String(Math.round((audio.currentTime / audio.duration) * 100));
+    }
+  });
+
+  window.KS_PLAY_MELODY = function (item) {
+    if (!item) return;
+    var bar = ensureBar();
+    var idStr = String(item.id || item.productId || "");
+    if (curTrack && String(curTrack.id) === idStr) {
+      if (playing) audio.pause();
+      else audio.play().catch(function () {});
+      return;
+    }
+    var src = String(item.audioUrl || item.audioDirectUrl || "").trim();
+    if (!src && item.previewPath) {
+      src = WORKER_BASE + "/v7/melody/audio?path=" + encodeURIComponent(item.previewPath);
+    }
+    if (!src) {
+      if (typeof window.showToast === "function") window.showToast("เพลงนี้ยังไม่มีไฟล์เสียงตัวอย่างครับ");
+      return;
+    }
+    curTrack = Object.assign({ id: idStr }, item);
+    document.getElementById("ksMelMpImg").src = item.img || item.imgUrl || item.rawImg || "";
+    document.getElementById("ksMelMpTitle").textContent = item.title || item.name || ("เพลง #" + idStr);
+    document.getElementById("ksMelMpArtist").textContent = (item.artist || "LINE MELODY") + " • " + (item.coins || item.c || 85) + "C (" + (item.price || item.p || 38) + "฿)";
+    document.getElementById("ksMelMpAdd").textContent = "+ " + (item.price || item.p || 38) + "฿";
+    document.getElementById("ksMelMpSeek").value = "0";
+    document.getElementById("ksMelMpCur").textContent = "0:00";
+    document.getElementById("ksMelMpDur").textContent = "0:00";
+    bar.style.display = "flex";
+
+    var triedDirect = false;
+    audio.onerror = function () {
+      if (!triedDirect && item.audioDirectUrl && audio.src !== item.audioDirectUrl) {
+        triedDirect = true;
+        audio.src = item.audioDirectUrl;
+        audio.play().catch(function () {});
+      }
+    };
+    audio.src = src;
+    audio.play().catch(function () {
+      if (typeof window.showToast === "function") window.showToast("แตะปุ่ม ▶ อีกครั้งเพื่อเล่นเสียงเพลงครับ");
+    });
+    syncButtons();
+  };
+  window.KS_SYNC_MELODY_BUTTONS = syncButtons;
+})();
 
 </body>
 </html>
