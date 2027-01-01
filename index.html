@@ -5529,7 +5529,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           <div id="s1OrderItems" class="hidden space-y-2 pt-1 border-t border-[#E4EEFC]"></div>
 
           <div id="coPromoSectionWrap" class="pt-2 border-t border-[#E4EEFC] space-y-2">
-            <div class="flex gap-1.5">
+            <div id="coPromoInputRow" class="flex gap-1.5">
               <div class="ks-inp-wrap flex-1">
                 <span class="ks-inp-ico">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
@@ -5537,6 +5537,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
                 <input id="coPromoInput" type="text" placeholder="กรอกโค้ดส่วนลด (ถ้ามี)..." class="ks-inp-field uppercase" style="padding-top:9px;padding-bottom:9px;font-size:12.5px" />
               </div>
               <button type="button" onclick="applyTypedPromo()" class="muji-btn-sage font-head font-bold text-[12px] px-4 shrink-0 cursor-pointer">ใช้โค้ด</button>
+            </div>
+            <div id="coPromoFlashBlockedBar" class="hidden flex items-start gap-2 rounded-xl px-3 py-2 text-[11.5px] bg-[#FDF2F2] border border-[#F5C6C6] text-[#991B1B]">
+              <svg class="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              <span class="font-head font-bold leading-snug">สินค้าลดราคาพิเศษไม่สามารถใช้โค้ดส่วนลดเพิ่มได้ (หากต้องการใช้โค้ดกับสินค้าราคาปกติ กรุณาสั่งแยกบิลครับ)</span>
             </div>
             <div id="coPromoAppliedBar" class="hidden flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-[11.5px] bg-[#EBF5FF] border border-[#BBD8FA] text-[#1455A5]">
               <span id="coPromoAppliedTxt" class="font-head font-bold"></span>
@@ -6088,7 +6092,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       <div class="ks-cart-foot p-3.5 space-y-2.5">
         <div id="cartPromoRow" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[11.5px] bg-[#EBF5FF] border border-[#93C5FD] text-[#0E63E0]">
           <span id="cartPromoTxt" class="font-head font-bold"></span>
-          <button type="button" onclick="clearCartPromo()" class="font-head font-bold underline cursor-pointer">เอาออก</button>
+          <button type="button" id="cartPromoClearBtn" onclick="clearCartPromo()" class="font-head font-bold underline cursor-pointer shrink-0">เอาออก</button>
         </div>
         <div id="cartBreakdownMini" class="text-[11.5px] text-[#526787] space-y-0.5 px-1"></div>
         <div class="ks-cart-summary-card">
@@ -9043,8 +9047,27 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         });
     }
 
+    function isFlashSaleCartItem(it) {
+      if (!it) return false;
+      return Boolean(
+        String(it.source || "").toLowerCase() === "flash_promo" ||
+        String(it.flashPromoId || "").trim() !== "" ||
+        /\[โปรลด\]/.test(String(it.name || it.title || ""))
+      );
+    }
+
+    function hasFlashSaleInCart() {
+      return Array.isArray(app.cart) && app.cart.some(isFlashSaleCartItem);
+    }
+    window.isFlashSaleCartItem = isFlashSaleCartItem;
+    window.hasFlashSaleInCart = hasFlashSaleInCart;
+
     function applyLuckyToCart() {
       if (!app.luckyWon || !app.luckyWon.code || !(Number(app.luckyWon.discount) > 0)) return;
+      if (hasFlashSaleInCart()) {
+        showToast("สินค้าลดราคาพิเศษไม่สามารถใช้โค้ดส่วนลดร่วมกันได้ครับ (สั่งแยกบิลเพื่อใช้โค้ดนี้ได้)");
+        return;
+      }
       app.appliedPromo = {
         code: app.luckyWon.code,
         discount: Number(app.luckyWon.discount || 0),
@@ -9066,16 +9089,18 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     function getCartTotals() {
       const cnt = app.cart.length;
       const sub = app.cart.reduce((s, x) => s + Math.max(0, Number(x.p || 0)), 0);
+      const hasFlash = hasFlashSaleInCart();
+      const promoBlockedByFlash = Boolean(hasFlash && app.appliedPromo);
       const minReq = (app.appliedPromo && Number(app.appliedPromo.minOrder || app.appliedPromo.min || 0)) || 0;
-      const promoMinMet = !(minReq > 0 && sub < minReq);
-      const rawDisc = (app.appliedPromo && cnt > 0 && promoMinMet) ? Math.max(0, Number(app.appliedPromo.discount || 0)) : 0;
+      const promoMinMet = !hasFlash && !(minReq > 0 && sub < minReq);
+      const rawDisc = (!hasFlash && app.appliedPromo && cnt > 0 && promoMinMet) ? Math.max(0, Number(app.appliedPromo.discount || 0)) : 0;
       const disc = Math.min(sub, rawDisc);
       const net = Math.max(0, sub - disc);
       const web = app.cart.reduce((s, x) => s + Math.max(0, Number(x.web || x.p || 0)), 0);
       const saved = Math.max(0, web - net);
-      const promoCode = (app.appliedPromo && disc > 0) ? String(app.appliedPromo.code || "").toUpperCase() : "";
-      const promoPendingNeed = (app.appliedPromo && !promoMinMet) ? Math.max(0, minReq - sub) : 0;
-      return { cnt, sub, disc, net, web, saved, promoCode, minReq, promoMinMet, promoPendingNeed };
+      const promoCode = (!hasFlash && app.appliedPromo && disc > 0) ? String(app.appliedPromo.code || "").toUpperCase() : "";
+      const promoPendingNeed = (!hasFlash && app.appliedPromo && !promoMinMet) ? Math.max(0, minReq - sub) : 0;
+      return { cnt, sub, disc, net, web, saved, promoCode, minReq, promoMinMet, promoPendingNeed, hasFlash, promoBlockedByFlash };
     }
 
     function buildBreakdownLinesText(t) {
@@ -9127,7 +9152,11 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       app.cart.push(clean);
       saveCartStorage();
       syncCartUi();
-      showToast(`เพิ่ม "${clean.name.slice(0, 22)}" (${clean.p}฿) ลงตะกร้าแล้ว`);
+      if (isFlashSaleCartItem(clean) && app.appliedPromo) {
+        showToast(`เพิ่มสินค้าโปรลดแล้ว (งดใช้โค้ด ${app.appliedPromo.code} ชั่วคราว เพราะสินค้าลดราคาไม่ร่วมโค้ดครับ)`);
+      } else {
+        showToast(`เพิ่ม "${clean.name.slice(0, 22)}" (${clean.p}฿) ลงตะกร้าแล้ว`);
+      }
     }
 
     function removeCartIdx(idx) {
@@ -9226,14 +9255,29 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       document.getElementById("modalSavePill").textContent = t.saved > 0 ? `ประหยัดรวม ${t.saved} บาท` : "เหรียญแท้ 100%";
 
       const prRow = document.getElementById("cartPromoRow");
-      if (t.disc > 0) {
-        prRow.classList.remove("hidden");
-        document.getElementById("cartPromoTxt").textContent = `ใช้โค้ด ${t.promoCode} ลดเพิ่ม -${t.disc}฿`;
-      } else if (app.appliedPromo && t.promoPendingNeed > 0) {
-        prRow.classList.remove("hidden");
-        document.getElementById("cartPromoTxt").textContent = `เก็บโค้ด ${app.appliedPromo.code} แล้ว • เพิ่มอีก ${t.promoPendingNeed}฿ (ครบ ${t.minReq}฿) รับส่วนลด -${app.appliedPromo.discount}฿`;
-      } else {
-        prRow.classList.add("hidden");
+      const prClrBtn = document.getElementById("cartPromoClearBtn");
+      if (prRow) {
+        if (t.hasFlash) {
+          prRow.classList.remove("hidden", "bg-[#EBF5FF]", "border-[#93C5FD]", "text-[#0E63E0]");
+          prRow.classList.add("bg-[#FDF2F2]", "border-[#F5C6C6]", "text-[#991B1B]");
+          document.getElementById("cartPromoTxt").textContent = t.promoBlockedByFlash
+            ? `สินค้าลดราคาพิเศษไม่ร่วมโค้ดส่วนลด (งดใช้โค้ด ${app.appliedPromo.code} ชั่วคราว)`
+            : `สินค้าลดราคาพิเศษในตะกร้า • ไม่สามารถใช้โค้ดส่วนลดเพิ่มได้`;
+          if (prClrBtn) prClrBtn.classList.toggle("hidden", !t.promoBlockedByFlash);
+        } else {
+          prRow.classList.remove("bg-[#FDF2F2]", "border-[#F5C6C6]", "text-[#991B1B]");
+          prRow.classList.add("bg-[#EBF5FF]", "border-[#93C5FD]", "text-[#0E63E0]");
+          if (prClrBtn) prClrBtn.classList.remove("hidden");
+          if (t.disc > 0) {
+            prRow.classList.remove("hidden");
+            document.getElementById("cartPromoTxt").textContent = `ใช้โค้ด ${t.promoCode} ลดเพิ่ม -${t.disc}฿`;
+          } else if (app.appliedPromo && t.promoPendingNeed > 0) {
+            prRow.classList.remove("hidden");
+            document.getElementById("cartPromoTxt").textContent = `เก็บโค้ด ${app.appliedPromo.code} แล้ว • เพิ่มอีก ${t.promoPendingNeed}฿ (ครบ ${t.minReq}฿) รับส่วนลด -${app.appliedPromo.discount}฿`;
+          } else {
+            prRow.classList.add("hidden");
+          }
+        }
       }
 
       const miniBd = document.getElementById("cartBreakdownMini");
@@ -9420,8 +9464,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         </div>
       `).join("");
 
+      const pInpRow = document.getElementById("coPromoInputRow");
+      const pFlashBar = document.getElementById("coPromoFlashBlockedBar");
+      const nupChip = document.getElementById("ks-v103-co-nup-chip");
+      if (pInpRow) pInpRow.classList.toggle("hidden", Boolean(t.hasFlash));
+      if (pFlashBar) pFlashBar.classList.toggle("hidden", !t.hasFlash);
+      if (nupChip) nupChip.style.display = t.hasFlash ? "none" : "";
+
       const pBar = document.getElementById("coPromoAppliedBar");
-      if (t.disc > 0) {
+      if (t.hasFlash) {
+        pBar.classList.add("hidden");
+      } else if (t.disc > 0) {
         pBar.classList.remove("hidden");
         document.getElementById("coPromoAppliedTxt").textContent = `ใช้โค้ด ${t.promoCode} ลด -${t.disc}฿`;
       } else if (app.appliedPromo && t.promoPendingNeed > 0) {
@@ -9439,12 +9492,16 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     }
 
     function applyTypedPromo() {
+      if (hasFlashSaleInCart()) {
+        showToast("สินค้าลดราคาพิเศษไม่สามารถใช้โค้ดส่วนลดร่วมกันได้ครับ (สั่งแยกบิลได้)");
+        return;
+      }
       const code = String((document.getElementById("coPromoInput") || {}).value || "").trim().toUpperCase();
       if (!code) return showToast("กรุณากรอกโค้ดส่วนลดก่อนครับ");
       const subTotal = app.cart.reduce((s, x) => s + Math.max(0, Number(x.p || 0)), 0);
       const lid = String((document.getElementById("coLineId") || {}).value || "").trim().replace(/^@+/, "");
       const bid = String((document.getElementById("coBuyerId") || {}).value || "").trim().replace(/^@+/, "");
-      const url = `${API_BASE}/promo/check?code=${encodeURIComponent(code)}&deviceId=${encodeURIComponent(app.deviceId)}&subTotal=${encodeURIComponent(subTotal)}&lineId=${encodeURIComponent(lid)}&buyerId=${encodeURIComponent(bid)}`;
+      const url = `${API_BASE}/promo/check?code=${encodeURIComponent(code)}&deviceId=${encodeURIComponent(app.deviceId)}&subTotal=${encodeURIComponent(subTotal)}&lineId=${encodeURIComponent(lid)}&buyerId=${encodeURIComponent(bid)}&hasFlash=${hasFlashSaleInCart() ? 1 : 0}`;
       fetch(url)
         .then(r => r.json().catch(() => ({ ok: false })))
         .then(d => {
@@ -10131,7 +10188,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         fd.append("deviceId", app.deviceId);
         fd.append("subTotal", String(t.sub));
         fd.append("promoCode", t.promoCode);
-        fd.append("promoSource", (app.appliedPromo && app.appliedPromo.source) ? String(app.appliedPromo.source) : "");
+        fd.append("promoSource", (t.promoCode && app.appliedPromo && app.appliedPromo.source) ? String(app.appliedPromo.source) : "");
         fd.append("promoDiscount", String(t.disc));
         fd.append("discount", String(t.disc));
         fd.append("netTotal", String(t.net));
@@ -10331,6 +10388,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
     function redeemStampDiscount20() {
       if (app.stamps < 10) return showToast("ต้องสะสมครบ 10 ดวงก่อนครับ");
+      if (hasFlashSaleInCart()) return showToast("สินค้าลดราคาพิเศษไม่สามารถใช้โค้ดส่วนลดร่วมกันได้ครับ (สั่งแยกบิลได้)");
       app.appliedPromo = { code: "STAMP20", discount: 20, source: "stamp", date: getThaiDateStr() };
       saveCartStorage();
       syncCartUi();
@@ -16598,6 +16656,10 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
       const claimNewUserCode = async () => {
         try{
+          if(typeof window.hasFlashSaleInCart === "function" && window.hasFlashSaleInCart()){
+            if(typeof showToast === "function") showToast("สินค้าลดราคาพิเศษไม่สามารถใช้โค้ดส่วนลดร่วมกันได้ครับ (สั่งแยกบิลเพื่อใช้โค้ดลูกค้าใหม่ได้)");
+            return;
+          }
           const devId = (typeof app !== "undefined" && app && app.deviceId) ? String(app.deviceId) : "";
           const lid = (typeof document !== "undefined" && document.getElementById("coLineId")) ? String(document.getElementById("coLineId").value || "").trim().replace(/^@+/, "") : "";
           const bid = (typeof document !== "undefined" && document.getElementById("coBuyerId")) ? String(document.getElementById("coBuyerId").value || "").trim().replace(/^@+/, "") : "";
@@ -16661,7 +16723,12 @@ window.KS_HOT_KEYWORDS_CONFIG = {
           coWrap.appendChild(chip);
         }
         chip.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;min-width:0"><span style="color:#FDE047;flex-shrink:0"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><span>ลูกค้าใหม่ครั้งแรก: ใช้โค้ด <b style="color:#FEF08A">' + esc(code) + '</b> ลด ' + disc + '฿' + (minOrd > 0 ? (' (ครบ ' + minOrd + '฿)') : '') + '</span></span><span style="background:linear-gradient(135deg,#FCE38A,#D9B45B);color:#071B45;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:900;flex-shrink:0">ใช้เลย</span>';
+        if(typeof window.hasFlashSaleInCart === "function" && window.hasFlashSaleInCart()) chip.style.display = "none";
         chip.onclick = () => {
+          if(typeof window.hasFlashSaleInCart === "function" && window.hasFlashSaleInCart()){
+            if(typeof showToast === "function") showToast("สินค้าลดราคาพิเศษไม่สามารถใช้โค้ดส่วนลดร่วมกันได้ครับ (สั่งแยกบิลได้)");
+            return;
+          }
           const inp = document.getElementById("coPromoInput");
           if(inp) inp.value = code;
           if(typeof applyTypedPromo === "function") applyTypedPromo();
@@ -17249,7 +17316,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D4E2F6;padding-bottom:10px;margin-bottom:12px">' +
           '<div style="display:flex;align-items:center;gap:9px">' +
             '<span style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#EF4444,#F97316);color:#FEF08A;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(239,68,68,.35)"><svg class="ks-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>' +
-            '<div><b style="font-size:15.5px;color:#071B45;display:block;line-height:1.15">โปรโมชั่นสินค้าลดราคาพิเศษ</b><span id="ks-v106-promo-sub" style="font-size:11px;color:#526787">สินค้าราคาพิเศษมีเวลาจำกัด หยิบใส่ตะกร้าลดทันที</span></div>' +
+            '<div><b style="font-size:15.5px;color:#071B45;display:block;line-height:1.15">โปรโมชั่นสินค้าลดราคาพิเศษ</b><span id="ks-v106-promo-sub" style="font-size:11px;color:#526787">สินค้าราคาพิเศษมีเวลาจำกัด หยิบใส่ตะกร้าลดทันที • ไม่ร่วมโค้ดส่วนลด</span></div>' +
           '</div>' +
           '<button id="ks-v106-promo-x" type="button" aria-label="ปิด" class="ks-x-fixed" style="border:none;background:#E9F1FD;color:#071B45;border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
         '</div>' +
@@ -17267,7 +17334,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if(!body) return;
     const now = Date.now();
     const active = flashPromosList.filter(p => p && p.active !== false && (!p.endsAtMs || p.endsAtMs > now));
-    if(sub) sub.textContent = active.length ? ("กำลังลดราคาพิเศษ " + active.length + " รายการ — แตะเพื่อดูตัวอย่างหรือสั่งซื้อทันที") : "อัปเดตโปรโมชั่นใหม่เร็วๆ นี้";
+    if(sub) sub.textContent = active.length ? ("กำลังลดราคาพิเศษ " + active.length + " รายการ — ลดแรงแล้ว (ไม่ร่วมโค้ดส่วนลด)") : "อัปเดตโปรโมชั่นใหม่เร็วๆ นี้";
 
     if(!active.length){
       body.innerHTML =
