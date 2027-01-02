@@ -13353,7 +13353,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const bg = ensurePreviewLightbox();
     const cat = type === "melody" ? "melody" : ((type === "emoji" || type === "sticon") ? "sticon" : (type === "theme" ? "theme" : "sticker"));
     if(cat === "melody" && typeof window.KS_OPEN_MELODY_MODAL === "function"){
-      const _cm = (window.__KS_MELODY_BY_ID__ && id) ? window.__KS_MELODY_BY_ID__[String(id)] : null; window.KS_OPEN_MELODY_MODAL(Object.assign({ id, title: title || "", type: "melody" }, _cm || {}, itemObj || {}));
+      window.KS_OPEN_MELODY_MODAL(itemObj || { id, title: name, type: "melody" });
       return;
     }
     const isTheme = cat === "theme";
@@ -13783,21 +13783,20 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       const c = Number(rawIt.coins || rawIt.c) || (catKey === "theme" ? 150 : (catKey === "melody" ? 85 : 50));
       const p = coinPrice(c);
       const STORE_WEB_THB = { 50:31, 70:44, 85:55, 100:65, 120:79, 130:85, 150:99 };
-      const web = Number(rawIt.storeThb || rawIt.web || (catKey === "melody" ? (c <= 50 ? 35 : 59) : STORE_WEB_THB[c])) || Math.round(p * 1.6);
-      const img = (catKey === "melody") ? (String(rawIt.img || rawIt.imgUrl || "").trim() || toProxyUrl(rawIt.rawImg || "", "melody", rawIt.id)) : toProxyUrl(rawIt.rawImg || rawIt.img || rawIt.imgUrl, rawIt.type, rawIt.id);
+      const web = Number(rawIt.storeThb || rawIt.web || STORE_WEB_THB[c]) || Math.round(p * 1.6);
+      const img = toProxyUrl(rawIt.rawImg || rawIt.img || rawIt.imgUrl, rawIt.type, rawIt.id);
       const it = {
         id: String(rawIt.id), productId: String(rawIt.id),
         name: rawIt.title || rawIt.name || ("สินค้า #" + rawIt.id),
         title: rawIt.title || rawIt.name || ("สินค้า #" + rawIt.id),
         cat: catTh, catKey, type: rawIt.type || (catKey === "emoji" ? "sticon" : catKey),
-        c, coins: c, origCoins: Number(rawIt.origCoins || c), isPromo: Boolean(rawIt.isPromo || (catKey === "melody" && c <= 50)), p, price: p, web,
+        c, coins: c, p, price: p, web,
         imgUrl: img, img, rawImg: String(rawIt.rawImg || ""),
         lineUrl: rawIt.url || cleanLink, url: rawIt.url || cleanLink,
         artist: String(rawIt.artist || ""), audioUrl: String(rawIt.audioUrl || ""), audioDirectUrl: String(rawIt.audioDirectUrl || ""), previewPath: String(rawIt.previewPath || ""), hasSound: Boolean(rawIt.hasSound || catKey === "melody"),
         source: "link", priceLocked: true, priceVerified: true
       };
       lastLinkItem = it;
-      if (it.type === "melody" && it.id) { window.__KS_MELODY_BY_ID__ = window.__KS_MELODY_BY_ID__ || {}; window.__KS_MELODY_BY_ID__[String(it.id)] = it; }
       try{ if(typeof app !== "undefined" && app) app.quickLinkItem = it; }catch(e){}
       box.innerHTML =
         '<div class="rounded-2xl p-3 bg-[#FFFDF9] border border-[#C5D6C0] space-y-2.5">' +
@@ -14094,13 +14093,17 @@ window.KS_HOT_KEYWORDS_CONFIG = {
   function getStoreItemsFor(cat, sub){
     const grp = adminCatalog[cat] || { new: [], official: [], creator: [] };
     if(cat === "melody"){
-      const wkLive = Array.isArray(window.__KS_MELODY_WEEKLY_CHART__) ? window.__KS_MELODY_WEEKLY_CHART__ : [];
-      if(!wkLive.length && typeof window.KS_LOAD_WEEKLY_MELODY === "function"){
-        window.KS_LOAD_WEEKLY_MELODY(() => { try { renderUnifiedHub(); } catch(_e){} });
+      if(sub === "official"){
+        /* เพลงฮิตประจำสัปดาห์: แสดงเฉพาะเพลงที่แอดมินใส่เอง 100% */
+        return grp.official || [];
       }
-      if(sub === "official") return mergeUniqueItems([grp.official || [], grp.new || [], wkLive]);
       if(!melodyTrendingCache.length) ensureMelodyTrendingLoaded();
-      return mergeUniqueItems([grp.official || [], grp.new || [], wkLive, melodyTrendingCache]);
+      if(sub === "new"){
+        /* เพลงแนะนำ: เพลงแนะนำของแอดมิน + เพลงจาก LINE Melody API */
+        return mergeUniqueItems([grp.new || [], melodyTrendingCache]);
+      }
+      /* ทั้งหมด: เพลงฮิตประจำสัปดาห์ + เพลงแนะนำ + เพลงจาก LINE Melody API */
+      return mergeUniqueItems([grp.official || [], grp.new || [], melodyTrendingCache]);
     }
     if(sub === "all"){
       const seen = new Set(), all = [];
@@ -14542,7 +14545,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '<div class="ks916-fx-row">' + initialFxHtml + '</div>' +
       '</div>' +
       '<div class="ks916-name">' + esc(it.title || it.name || it.id) + '</div>' +
-      (itemCat === "melody" && it.artist ? ('<div class="ks-mel-artist"><span>' + esc(it.artist) + '</span>' + (it.isPromo ? ' <span class="ks-mel-promo-tag">โปรลด</span>' : '') + '</div>') : '') +
+      (itemCat === "melody" && it.artist ? ('<div class="ks-mel-artist">🎤 ' + esc(it.artist) + '</div>') : '') +
       '<div class="ks916-foot">' +
         '<div><div style="font-size:10.5px;color:#85776A">' + c + ' เหรียญ • <span style="text-decoration:line-through">' + appP + '฿</span></div><div style="font-size:16px;font-weight:800;color:#B44B28;line-height:1.15">' + p + '฿</div></div>' +
         '<button type="button" class="ks916-buy" data-bidx="' + idx + '">+ ตะกร้า</button>' +
@@ -14990,29 +14993,15 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     const cntCreS = searchQuery && !searchLoading ? getSearchListForSub(activeCat, "creator", searchQuery).length : getStoreItemsFor(activeCat, "creator").length;
     const modeCounts = { all: cntAllS, new: cntNewS, official: cntOffS, creator: cntCreS };
 
-    hub.classList.toggle("ks-melody-hub-active", activeCat === "melody");
     const modesBox = hub.querySelector("#ks916-modes-box");
-    if(activeCat === "melody"){
-      if(activeSub !== "official" && activeSub !== "all") activeSub = "official";
-      modesBox.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
-      const melWeeklyCnt = searchQuery && !searchLoading ? getSearchListForSub("melody", "official", searchQuery).length : getStoreItemsFor("melody", "official").length;
-      const melAllCnt = searchQuery && !searchLoading ? getSearchListForSub("melody", "all", searchQuery).length : getStoreItemsFor("melody", "all").length;
-      const icoFlame = '<span class="ks-svg-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>';
-      const icoDisc = '<span class="ks-svg-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span>';
-      modesBox.innerHTML =
-        '<button type="button" class="ks916-mode ks-sub-weekly-hot' + (activeSub === "official" ? " on" : "") + '" data-usub="official">' + icoFlame + '<span>เพลงใหม่ • ยอดฮิตประจำสัปดาห์</span><span class="m-cnt">' + melWeeklyCnt + '</span></button>' +
-        '<button type="button" class="ks916-mode ks-sub-melody-all' + (activeSub === "all" ? " on" : "") + '" data-usub="all">' + icoDisc + '<span>ทั้งหมด</span><span class="m-cnt">' + melAllCnt + '</span></button>';
-    } else {
-      modesBox.style.gridTemplateColumns = "";
-      modesBox.innerHTML = ["all", "new", "official", "creator"].map(mk => {
-        const meta = MODE_META[mk];
-        const on = activeSub === mk ? " on" : "";
-        const newCls = mk === "new" ? " ks916-mode-new" : "";
-        const newDot = mk === "new" ? '<span class="ks916-new-dot"></span>' : '';
-        return '<button type="button" class="ks916-mode' + newCls + on + '" data-usub="' + mk + '">' +
-          newDot + meta.icon + '<span>' + meta.label + '</span><span class="m-cnt">' + modeCounts[mk] + '</span></button>';
-      }).join("");
-    }
+    modesBox.innerHTML = ["all", "new", "official", "creator"].map(mk => {
+      const meta = MODE_META[mk];
+      const on = activeSub === mk ? " on" : "";
+      const newCls = mk === "new" ? " ks916-mode-new" : "";
+      const newDot = mk === "new" ? '<span class="ks916-new-dot"></span>' : '';
+      return '<button type="button" class="ks916-mode' + newCls + on + '" data-usub="' + mk + '">' +
+        newDot + meta.icon + '<span>' + meta.label + '</span><span class="m-cnt">' + modeCounts[mk] + '</span></button>';
+    }).join("");
 
     const catLbl = (catsMeta.find(x => x.k === activeCat) || catsMeta[0]).lbl;
     const modeInfo = MODE_META[activeSub] || MODE_META.all;
@@ -18635,8 +18624,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       fab.classList.remove("pos-right");
     }
 
-    let _moTm = 0;
-    const mo = new MutationObserver(() => { if (_moTm) return; _moTm = setTimeout(() => { _moTm = 0; ensureAllCloseButtonsHaveX(); }, 150); });
+    const mo = new MutationObserver(() => { ensureAllCloseButtonsHaveX(); });
     mo.observe(document.body, { childList: true, subtree: true });
   }
 
@@ -18653,217 +18641,287 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
 
 
-
-<!-- === KS_V117_MELODY_UI_START === -->
-<style id="ks-v117-melody-css">
-  .ks916-cats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+<!-- === KS_V108_MELODY_UI_START === -->
+<style id="ks-v108-melody-css">
+  .ks916-cats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
   @media (max-width: 420px) {
     .ks916-cat { font-size: 11px !important; padding: 8px 3px !important; }
     .ks916-cat-cnt { font-size: 9px !important; }
   }
-  .ks-svg-ico { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex-shrink: 0; }
-  .ks-melody-hub-active #ks916-chips-box,
-  .ks-melody-hub-active #ks916-fx-filter-box,
-  .ks-melody-hub-active [data-usub="creator"],
-  .ks-melody-hub-active [data-usub="new"] { display: none !important; }
-  .ks-melody-hub-active #ks916-modes-box { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
-  .ks-melody-hub-active [data-usub="official"] { order: 1; }
-  .ks-melody-hub-active [data-usub="all"] { order: 2; }
-  .ks-melody-hub-active .ks916-mode {
-    border-radius: 14px !important; padding: 10px 12px !important; font-weight: 800 !important;
-    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 7px !important;
+
+  /* เฉพาะโหมดเพลงไลน์: เหลือ 3 แท็บย่อย + ไฮไลท์ "เพลงฮิตประจำสัปดาห์" ให้เด่นสะดุดตา */
+  .ks-melody-hub-active [data-sub="creator"] {
+    display: none !important;
   }
-  .ks-melody-hub-active [data-usub="official"].ks-sub-weekly-hot {
-    background: linear-gradient(135deg, #0B2559 0%, #1648A8 54%, #0E7490 100%) !important;
-    color: #F8FAFC !important; border: 1.5px solid rgba(254, 240, 138, 0.78) !important;
-    box-shadow: 0 8px 20px rgba(11, 37, 89, 0.24) !important;
+  .ks-melody-hub-active .ks916-subs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    align-items: center !important;
   }
-  .ks-melody-hub-active [data-usub="official"].ks-sub-weekly-hot.on {
-    background: linear-gradient(135deg, #071B45 0%, #1455A5 50%, #0694A2 100%) !important;
-    color: #FEF08A !important; border: 2px solid #FEF08A !important; transform: translateY(-1px);
+  .ks-melody-hub-active [data-sub="all"] { order: 1; }
+  .ks-melody-hub-active [data-sub="official"] { order: 2; }
+  .ks-melody-hub-active [data-sub="new"] { order: 3; }
+
+  @keyframes ksWeeklyPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5), 0 6px 16px rgba(185, 28, 28, 0.28); }
+    50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0), 0 8px 20px rgba(234, 88, 12, 0.48); }
   }
-  .ks-melody-hub-active [data-usub="all"].ks-sub-melody-all {
-    background: linear-gradient(180deg, #FFFFFF 0%, #F1F6FF 100%) !important;
-    color: #0B2559 !important; border: 1.5px solid #C5DAF7 !important;
+  .ks-melody-hub-active [data-sub="official"].ks-sub-weekly-hot {
+    background: linear-gradient(135deg, #B91C1C 0%, #EA580C 52%, #D97706 100%) !important;
+    color: #FEF9C3 !important;
+    border: 1.5px solid #FDE047 !important;
+    font-weight: 800 !important;
+    animation: ksWeeklyPulse 2.2s ease-in-out infinite !important;
+    position: relative;
   }
-  .ks-melody-hub-active [data-usub="all"].ks-sub-melody-all.on {
-    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%) !important;
-    color: #FEF08A !important; border: 2px solid #D9B45B !important; transform: translateY(-1px);
+  .ks-melody-hub-active [data-sub="official"].ks-sub-weekly-hot.on,
+  .ks-melody-hub-active [data-sub="official"].ks-sub-weekly-hot.active {
+    background: linear-gradient(135deg, #991B1B 0%, #DC2626 48%, #F59E0B 100%) !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FEF08A !important;
+    transform: translateY(-1px);
   }
-  html[data-ks-theme="dark"] .ks-melody-hub-active [data-usub="all"].ks-sub-melody-all {
-    background: linear-gradient(180deg, #102349 0%, #0A1835 100%) !important; color: #DBEAFE !important; border-color: #2B4C8A !important;
-  }
-  .ks-sub-weekly-hot .m-cnt, .ks-sub-melody-all.on .m-cnt { background: rgba(255, 255, 255, 0.2) !important; color: #FFFFFF !important; }
-  .ks-mel-promo-tag {
-    display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px;
-    background: linear-gradient(135deg, #DC2626 0%, #EA580C 100%); color: #FEF9C3;
-    font-size: 9.5px; font-weight: 800; box-shadow: 0 3px 8px rgba(220, 38, 38, 0.32);
-  }
+
   .ks-mel-play-btn {
-    position: absolute; bottom: 7px; right: 7px; z-index: 6; width: 36px; height: 36px; border-radius: 999px;
-    border: 2px solid #FFFFFF; background: linear-gradient(135deg, #06C755 0%, #15803D 100%); color: #FFFFFF;
-    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(6, 199, 85, 0.42); transition: transform 0.14s ease, background 0.16s ease;
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+    z-index: 6;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    background: linear-gradient(135deg, #06C755 0%, #15803D 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(6, 199, 85, 0.42);
+    transition: transform 0.14s ease, background 0.16s ease;
   }
   .ks-mel-play-btn:hover { transform: scale(1.08); }
-  .ks-mel-play-btn.playing { background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%); }
-  .ks-mel-artist { font-size: 10.5px; color: #526787; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -2px; display: flex; align-items: center; gap: 4px; }
+  .ks-mel-play-btn:active { transform: scale(0.92); }
+  .ks-mel-play-btn.playing {
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+  }
+  .ks-mel-artist {
+    font-size: 10.5px;
+    color: #526787;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: -2px;
+  }
   html[data-ks-theme="dark"] .ks-mel-artist { color: #9DB8E0 !important; }
-  @keyframes ksMelEq { 0%, 100% { transform: scaleY(0.24); } 50% { transform: scaleY(1); } }
-  .ks-mel-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; flex-shrink: 0; }
-  .ks-mel-eq span { width: 3px; border-radius: 999px; background: #4ADE80; transform-origin: bottom; animation: ksMelEq 0.72s ease-in-out infinite; }
+
+  @keyframes ksMelEq {
+    0%, 100% { transform: scaleY(0.28); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes ksVinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .ks-mel-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+  .ks-mel-eq span {
+    width: 3px;
+    border-radius: 999px;
+    background: #4ADE80;
+    transform-origin: bottom;
+    animation: ksMelEq 0.72s ease-in-out infinite;
+  }
   .ks-mel-eq span:nth-child(1) { height: 9px; }
   .ks-mel-eq span:nth-child(2) { height: 13px; animation-delay: 0.15s; }
   .ks-mel-eq span:nth-child(3) { height: 11px; animation-delay: 0.3s; }
+
+  /* หน้าต่างตัวอย่างเพลงเฉพาะทาง (Melody Preview Modal) */
   #ks-melody-preview-modal {
-    position: fixed; inset: 0; z-index: 9990; background: rgba(3, 10, 28, 0.84);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    display: none; align-items: center; justify-content: center; padding: 14px;
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: rgba(4, 16, 43, 0.76);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
     font-family: var(--font-head, 'Prompt', sans-serif);
   }
   #ks-melody-preview-modal.open { display: flex; }
   .ks-mel-mod-box {
-    width: 100%; max-width: 432px; background: #06132E; border-radius: 28px;
-    border: 1.5px solid rgba(217, 180, 91, 0.85); overflow: hidden;
-    box-shadow: 0 30px 76px rgba(2, 8, 24, 0.76); color: #FFFFFF;
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    border: 2px solid #D9B45B;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(4, 16, 43, 0.55);
   }
-  .ks-mel-mod-hero { position: relative; overflow: hidden; padding: 18px 18px 16px; text-align: center; }
-  .ks-mel-mod-backdrop { position: absolute; inset: -18px; width: calc(100% + 36px); height: calc(100% + 36px); object-fit: cover; filter: blur(28px) saturate(1.3); opacity: 0.45; pointer-events: none; }
-  .ks-mel-mod-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 16, 43, 0.62) 0%, rgba(7, 27, 69, 0.82) 64%, #06132E 100%); pointer-events: none; }
-  .ks-mel-mod-inner { position: relative; z-index: 2; }
-  .ks-mel-mod-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .ks-mel-mod-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-  .ks-mel-cover-wrap { position: relative; width: 182px; height: 182px; margin: 0 auto 14px; }
-  .ks-mel-cover-img { width: 182px; height: 182px; border-radius: 24px; object-fit: cover; border: 2.5px solid rgba(254, 240, 138, 0.88); box-shadow: 0 20px 44px rgba(0,0,0,0.58); background: #0A2254; transition: transform 0.28s ease; display: block; }
-  .ks-mel-cover-img.playing { transform: scale(1.03); border-color: #4ADE80; }
-  .ks-mel-playing-pill { display: none; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); background: #06C755; color: #FFFFFF; border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 3px 11px; font-size: 10px; font-weight: 800; align-items: center; gap: 6px; white-space: nowrap; }
-  .ks-mel-playing-pill.on { display: inline-flex; }
-  .ks-mel-wave { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 28px; margin: 12px auto 10px; }
-  .ks-mel-wave span { width: 4px; border-radius: 999px; background: linear-gradient(180deg, #FEF08A 0%, #06C755 100%); transform-origin: bottom; animation: ksMelEq 0.78s ease-in-out infinite; animation-play-state: paused; }
-  .ks-mel-wave.playing span { animation-play-state: running; }
-  .ks-mel-mod-player { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 12px; }
-  .ks-mel-mod-player input[type="range"] { -webkit-appearance: none; appearance: none; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.28); outline: none; }
-  .ks-mel-mod-player input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 999px; background: #FEF08A; border: 2px solid #071B45; cursor: pointer; }
-  .ks-mel-ctrl-row { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
-  .ks-mel-icon-btn { height: 38px; min-width: 38px; padding: 0 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.11); color: #E2EEFF; font-family: var(--font-head, 'Prompt', sans-serif); font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-  .ks-mel-icon-btn.active { background: rgba(254, 240, 138, 0.22); border-color: #FEF08A; color: #FEF08A; }
-  .ks-mel-mod-foot { background: #FFFFFF; color: #071B45; padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 11px; }
-  html[data-ks-theme="dark"] .ks-mel-mod-foot { background: #0D1E42; color: #F1F5FF; }
+  html[data-ks-theme="dark"] .ks-mel-mod-box {
+    background: #0B1936;
+    color: #F1F5FF;
+  }
+  .ks-mel-mod-hero {
+    background: linear-gradient(135deg, #071B45 0%, #1455A5 58%, #0A2E75 100%);
+    color: #FFFFFF;
+    padding: 18px 18px 16px;
+    position: relative;
+    text-align: center;
+  }
+  .ks-mel-mod-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ks-mel-art-stage {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    margin: 10px auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ks-mel-vinyl {
+    position: absolute;
+    right: -18px;
+    width: 118px;
+    height: 118px;
+    border-radius: 999px;
+    background: radial-gradient(circle at center, #06C755 0%, #06C755 14%, #FEF08A 15%, #FEF08A 20%, #0F172A 21%, #1E293B 45%, #020617 70%, #1E293B 100%);
+    border: 2px solid rgba(217, 180, 91, 0.7);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    animation: ksVinylSpin 7s linear infinite;
+    animation-play-state: paused;
+  }
+  .ks-mel-vinyl.spinning { animation-play-state: running; }
+  .ks-mel-cover-img {
+    position: relative;
+    z-index: 2;
+    width: 132px;
+    height: 132px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.42);
+    background: #071B45;
+  }
+  .ks-mel-mod-player {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+  .ks-mel-mod-player input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.28);
+    outline: none;
+  }
+  .ks-mel-mod-player input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    background: #FEF08A;
+    cursor: pointer;
+  }
+
   #ks-melody-mini-bar {
-    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 62;
-    width: calc(100% - 20px); max-width: 560px;
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 62;
+    width: calc(100% - 20px);
+    max-width: 560px;
     background: linear-gradient(135deg, #071B45 0%, #1455A5 62%, #0A2E75 100%);
-    color: #FFFFFF; border: 1.5px solid #D9B45B; border-radius: 18px; padding: 9px 11px;
-    box-shadow: 0 14px 36px rgba(4, 14, 38, 0.45); display: none; align-items: center; gap: 10px;
+    color: #FFFFFF;
+    border: 1.5px solid #D9B45B;
+    border-radius: 18px;
+    padding: 9px 11px;
+    box-shadow: 0 14px 36px rgba(4, 14, 38, 0.45);
+    display: none;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-head, 'Prompt', sans-serif);
   }
-  @media (max-width: 1023px) { #ks-melody-mini-bar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 1023px) {
+    #ks-melody-mini-bar {
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+  }
   body.ks-in-checkout #ks-melody-mini-bar { display: none !important; }
-  #ks-melody-mini-bar input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.28); outline: none; }
-  #ks-melody-mini-bar input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 999px; background: #FEF08A; cursor: pointer; }
+  #ks-melody-mini-bar input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    outline: none;
+  }
+  #ks-melody-mini-bar input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #FEF08A;
+    cursor: pointer;
+  }
 </style>
-<script id="ks-v117-melody-runtime-js">
+<script id="ks-v108-melody-runtime-js">
 (function () {
   "use strict";
-  if (window.__KS_MELODY_RUNTIME_V117__) return;
-  window.__KS_MELODY_RUNTIME_V117__ = true;
+  if (window.__KS_MELODY_RUNTIME_V108__) return;
+  window.__KS_MELODY_RUNTIME_V108__ = true;
 
   var WORKER_BASE = String(window.KS_WORKER_BASE || window.KS_API_BASE || "https://kingsticker-api.rarkzaza12346.workers.dev").replace(/\/+$/, "");
-  window.__KS_MELODY_BY_ID__ = window.__KS_MELODY_BY_ID__ || {};
-  window.__KS_MELODY_WEEKLY_CHART__ = window.__KS_MELODY_WEEKLY_CHART__ || [];
-
-  var SVG = {
-    music: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
-    mic: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>',
-    play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
-    loop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
-    volOn: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
-    volOff: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>',
-    close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
-    cart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
-    link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-    ext: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>',
-    tag: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>'
-  };
-
   var audio = new Audio();
   audio.preload = "none";
   var curTrack = null;
   var modalTrack = null;
-  var modalOpenSeq = 0;
   var playing = false;
   var detailCache = {};
-  var weeklyLoaded = false;
-  var FALLBACK_COVER = "https://placehold.co/320x320/071B45/FEF08A?text=LINE+MELODY";
-
-  window.KS_LOAD_WEEKLY_MELODY = function (cb) {
-    if (weeklyLoaded) {
-      if (typeof cb === "function") cb(window.__KS_MELODY_WEEKLY_CHART__);
-      return;
-    }
-    weeklyLoaded = true;
-    fetch(WORKER_BASE + "/v7/melody/weekly?limit=36")
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && d.ok && Array.isArray(d.items) && d.items.length) {
-          window.__KS_MELODY_WEEKLY_CHART__ = d.items;
-          d.items.forEach(function (x) { if (x && x.id) window.__KS_MELODY_BY_ID__[String(x.id)] = x; });
-          if (typeof cb === "function") cb(d.items);
-        }
-      })
-      .catch(function () {});
-  };
-
-  function getMelodyCoinsAndPrices(it) {
-    var rawC = Number((it && (it.coins || it.c)) || 0);
-    var rawWeb = Number((it && (it.storeThb || it.web)) || 0);
-    var coins = rawC > 0 ? rawC : (rawWeb > 0 && rawWeb <= 42 ? 50 : 85);
-    var rates = (window.KS_RATES && typeof window.KS_RATES === "object") ? window.KS_RATES : { 50: 20, 70: 35, 85: 38, 100: 40, 150: 60 };
-    var price = Number((it && (it.price || it.p)) || rates[coins] || (coins <= 50 ? 20 : 38));
-    var web = rawWeb > 0 ? rawWeb : (coins <= 50 ? 35 : 59);
-    var origCoins = Number((it && it.origCoins) || coins);
-    var isPromo = Boolean((it && it.isPromo) || (coins <= 50 && origCoins > coins));
-    return { coins: coins, origCoins: origCoins, isPromo: isPromo, price: price, web: web };
-  }
+  var FALLBACK_COVER = "https://placehold.co/240x240/071B45/FEF08A?text=LINE+MELODY";
 
   function fmtSec(s) {
     var n = Math.max(0, Math.floor(Number(s) || 0));
-    var m = Math.floor(n / 60), r = n % 60;
+    var m = Math.floor(n / 60);
+    var r = n % 60;
     return m + ":" + (r < 10 ? "0" : "") + r;
   }
 
-  function isMelodyHubActiveNow() {
-    var hub = document.getElementById("ks-v916-hub");
-    if (!hub) return false;
-    var btn = hub.querySelector('[data-ucat="melody"], [data-cat="melody"]');
-    return Boolean(btn && (btn.classList.contains("on") || btn.classList.contains("active")));
-  }
-
-  function isMelodyObj(type, obj, id) {
+  function isMelodyObj(type, obj) {
     if (String(type || "").toLowerCase() === "melody") return true;
-    if (obj) {
-      var t = String(obj.type || obj.cat || obj.catKey || obj.category || "").toLowerCase();
-      if (t === "melody" || t.indexOf("เพลง") >= 0) return true;
-      if (/melody\.line\.me|\/melody\/|\/musics\/public\/|\/music_files\/public\//i.test(String(obj.url || obj.lineUrl || obj.img || obj.audioUrl || ""))) return true;
-    }
-    var idStr = String(id || (obj && (obj.id || obj.productId)) || "").replace(/\D/g, "");
-    return Boolean(idStr && window.__KS_MELODY_BY_ID__[idStr] && isMelodyHubActiveNow());
-  }
-
-  function getBestCoverUrl(item) {
-    if (!item) return FALLBACK_COVER;
-    var cand = [item.img, item.imgUrl, item.thumbnail, item.rawImg];
-    for (var i = 0; i < cand.length; i++) {
-      var u = String(cand[i] || "").trim();
-      if (u && !/stickershop\.line-scdn\.net|themeshop\/v1|sticonshop/i.test(u)) {
-        if (u.indexOf("/v7/melody/cover") >= 0) return u.indexOf("http") === 0 ? u : (WORKER_BASE + u);
-        var m = u.match(/(\/musics\/public\/[a-zA-Z0-9._\/-]+\.(?:avif|jpe?g|png|webp))/i);
-        if (m) return WORKER_BASE + "/v7/melody/cover?path=" + encodeURIComponent(m[1]);
-        return u;
-      }
-    }
-    return FALLBACK_COVER;
+    if (!obj) return false;
+    var t = String(obj.type || obj.cat || obj.catKey || obj.category || "").toLowerCase();
+    if (t === "melody" || t.indexOf("เพลง") >= 0) return true;
+    if (/melody\.line\.me|\/melody\//i.test(String(obj.url || obj.lineUrl || ""))) return true;
+    return false;
   }
 
   function addMelodyToCart(it) {
@@ -18871,34 +18929,44 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     var idStr = String(it.id || it.productId || "");
     var title = String(it.title || it.name || ("เพลง #" + idStr));
     var fullName = (it.artist && title.indexOf(it.artist) < 0) ? (title + " — " + it.artist) : title;
-    var pr = getMelodyCoinsAndPrices(it);
     window.addToCart({
-      id: idStr, productId: idStr, name: fullName, cat: "เพลงไลน์", catKey: "melody", type: "melody",
-      c: pr.coins, p: pr.price, web: pr.web, imgUrl: getBestCoverUrl(it), rawImg: String(it.rawImg || ""),
+      id: idStr,
+      productId: idStr,
+      name: fullName,
+      cat: "เพลงไลน์",
+      catKey: "melody",
+      type: "melody",
+      c: Number(it.coins || it.c || 85),
+      p: Number(it.price || it.p || 38),
+      web: Number(it.storeThb || it.web || (Number(it.coins || it.c || 85) <= 50 ? 35 : 59)),
+      imgUrl: String(it.img || it.imgUrl || it.rawImg || ""),
+      rawImg: String(it.rawImg || ""),
       lineUrl: String(it.url || it.lineUrl || ("https://melody.line.me/melody/" + idStr)),
-      artist: String(it.artist || ""), audioUrl: String(it.audioUrl || ""), audioDirectUrl: String(it.audioDirectUrl || ""),
-      previewPath: String(it.previewPath || ""), source: "store", priceLocked: true, priceVerified: true
+      artist: String(it.artist || ""),
+      audioUrl: String(it.audioUrl || ""),
+      audioDirectUrl: String(it.audioDirectUrl || ""),
+      previewPath: String(it.previewPath || ""),
+      source: "store",
+      priceLocked: true,
+      priceVerified: true
     });
   }
 
   async function hydrateMelodyTrack(item) {
     var idStr = String((item && (item.id || item.productId)) || "").replace(/\D/g, "");
-    var base = (idStr && window.__KS_MELODY_BY_ID__[idStr]) ? Object.assign({}, window.__KS_MELODY_BY_ID__[idStr], item || {}) : Object.assign({}, item || {});
-    if (idStr) base.id = idStr;
-    var hasValidCover = Boolean(base.img && !/stickershop|themeshop|sticonshop/i.test(String(base.img)));
-    if ((base.audioUrl || base.previewPath) && hasValidCover && base.artist && Number(base.coins || base.c) > 0) return base;
-    if (!idStr) return base;
-    if (detailCache[idStr]) return Object.assign({}, base, detailCache[idStr]);
+    var merged = Object.assign({ id: idStr }, item || {});
+    if (merged.audioUrl || merged.previewPath) return merged;
+    if (!idStr) return merged;
+    if (detailCache[idStr]) return Object.assign({}, merged, detailCache[idStr]);
     try {
       var res = await fetch(WORKER_BASE + "/v7/melody/detail?id=" + encodeURIComponent(idStr));
       var data = await res.json();
-      if (data && data.ok && data.item && String(data.item.id) === idStr) {
+      if (data && data.ok && data.item) {
         detailCache[idStr] = data.item;
-        window.__KS_MELODY_BY_ID__[idStr] = Object.assign({}, base, data.item);
-        return window.__KS_MELODY_BY_ID__[idStr];
+        return Object.assign({}, merged, data.item);
       }
     } catch (e) {}
-    return base;
+    return merged;
   }
 
   function ensureBar() {
@@ -18921,23 +18989,34 @@ window.KS_HOT_KEYWORDS_CONFIG = {
         '</div>' +
       '</div>' +
       '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0">' +
-        '<button type="button" id="ksMelMpToggle" style="width:36px;height:36px;border-radius:999px;border:none;background:#06C755;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">' + SVG.play + '</button>' +
+        '<button type="button" id="ksMelMpToggle" style="width:36px;height:36px;border-radius:999px;border:none;background:#06C755;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(6,199,85,.35)">▶</button>' +
         '<button type="button" id="ksMelMpAdd" style="border:none;border-radius:10px;padding:7px 10px;background:linear-gradient(135deg,#FEF08A,#F5C84C);color:#071B45;font-family:Prompt,sans-serif;font-weight:800;font-size:11px;cursor:pointer">+ สั่ง</button>' +
-        '<button type="button" id="ksMelMpClose" style="width:28px;height:28px;border-radius:9px;border:none;background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">' + SVG.close + '</button>' +
+        '<button type="button" id="ksMelMpClose" style="width:28px;height:28px;border-radius:9px;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:800;cursor:pointer">✕</button>' +
       '</div>';
     document.body.appendChild(bar);
+
     document.getElementById("ksMelMpImg").onclick = function () { if (curTrack) window.KS_OPEN_MELODY_MODAL(curTrack); };
     document.getElementById("ksMelMpMeta").onclick = function (e) { if (e.target.tagName !== "INPUT" && curTrack) window.KS_OPEN_MELODY_MODAL(curTrack); };
-    document.getElementById("ksMelMpToggle").onclick = function () { if (curTrack) { if (playing) audio.pause(); else audio.play().catch(function () {}); } };
-    document.getElementById("ksMelMpClose").onclick = function () { audio.pause(); audio.currentTime = 0; playing = false; curTrack = null; bar.style.display = "none"; syncAllUi(); };
+    document.getElementById("ksMelMpToggle").onclick = function () {
+      if (!curTrack) return;
+      if (playing) audio.pause();
+      else audio.play().catch(function () {});
+    };
+    document.getElementById("ksMelMpClose").onclick = function () {
+      audio.pause();
+      audio.currentTime = 0;
+      playing = false;
+      curTrack = null;
+      bar.style.display = "none";
+      syncAllUi();
+    };
     document.getElementById("ksMelMpAdd").onclick = function () { if (curTrack) addMelodyToCart(curTrack); };
-    document.getElementById("ksMelMpSeek").oninput = function (ev) { if (audio.duration && isFinite(audio.duration)) audio.currentTime = (Number(ev.target.value) / 100) * audio.duration; };
+    document.getElementById("ksMelMpSeek").oninput = function (ev) {
+      if (audio.duration && isFinite(audio.duration)) {
+        audio.currentTime = (Number(ev.target.value) / 100) * audio.duration;
+      }
+    };
     return bar;
-  }
-
-  function buildWaveSpans() {
-    var hs = [12,22,16,25,18,26,14,23,25,15,22,19,24,14,20,11];
-    return hs.map(function (h, i) { return '<span style="height:' + h + 'px;animation-delay:' + ((i % 6) * 0.08).toFixed(2) + 's"></span>'; }).join("");
   }
 
   function ensureModal() {
@@ -18948,307 +19027,312 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     mod.innerHTML =
       '<div class="ks-mel-mod-box">' +
         '<div class="ks-mel-mod-hero">' +
-          '<img class="ks-mel-mod-backdrop" id="ksMelModBackdrop" src="" alt="">' +
-          '<div class="ks-mel-mod-grad"></div>' +
-          '<div class="ks-mel-mod-inner">' +
-            '<div class="ks-mel-mod-top">' +
-              '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(254,240,138,.5);color:#FEF08A;font-size:10.5px;font-weight:700">' + SVG.music + '<span>LINE MELODY STUDIO</span></div>' +
-              '<div style="display:flex;align-items:center;gap:6px">' +
-                '<span id="ksMelModId" style="font-size:10px;font-family:monospace;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16);color:#DBEAFE">#0</span>' +
-                '<button type="button" class="ks-mel-mod-close" id="ksMelModClose">' + SVG.close + '</button>' +
-              '</div>' +
+          '<button type="button" class="ks-mel-mod-close" id="ksMelModClose">✕</button>' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(254,240,138,.55);color:#FEF08A;font-size:11px;font-weight:700">🎵 ตัวอย่างเพลง LINE MELODY</div>' +
+          '<div class="ks-mel-art-stage">' +
+            '<div class="ks-mel-vinyl" id="ksMelModVinyl"></div>' +
+            '<img class="ks-mel-cover-img" id="ksMelModCover" src="" alt="cover">' +
+          '</div>' +
+          '<div id="ksMelModTitle" style="font-size:17px;font-weight:800;line-height:1.3;margin-top:4px">-</div>' +
+          '<div id="ksMelModArtist" style="font-size:12px;color:#BFD8FA;margin-top:2px">🎤 -</div>' +
+          '<div class="ks-mel-mod-player">' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+              '<span id="ksMelModCur" style="font-size:10.5px;font-family:monospace;min-width:30px;text-align:left">0:00</span>' +
+              '<input id="ksMelModSeek" type="range" min="0" max="100" value="0" style="flex:1">' +
+              '<span id="ksMelModDur" style="font-size:10.5px;font-family:monospace;min-width:30px;text-align:right">0:00</span>' +
             '</div>' +
-            '<div class="ks-mel-cover-wrap">' +
-              '<img class="ks-mel-cover-img" id="ksMelModCover" src="" alt="cover">' +
-              '<div class="ks-mel-playing-pill" id="ksMelModPlayPill"><span class="ks-mel-eq"><span style="background:#fff"></span><span style="background:#fff"></span><span style="background:#fff"></span></span><span>กำลังเล่นตัวอย่าง</span></div>' +
-            '</div>' +
-            '<div id="ksMelModTitle" style="font-size:18px;font-weight:800;line-height:1.3;margin-top:4px;word-break:break-word">-</div>' +
-            '<div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:12px;color:#BFD8FA">' +
-              '<span id="ksMelModArtist" style="display:inline-flex;align-items:center;gap:4px">' + SVG.mic + '<span>-</span></span>' +
-              '<span style="opacity:.45">•</span>' +
-              '<span id="ksMelModGenre" style="padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#FEF08A;font-size:10.5px">Melody</span>' +
-            '</div>' +
-            '<div class="ks-mel-wave" id="ksMelModWave">' + buildWaveSpans() + '</div>' +
-            '<div class="ks-mel-mod-player">' +
-              '<div style="display:flex;align-items:center;gap:8px">' +
-                '<span id="ksMelModCur" style="font-size:10.5px;font-family:monospace;min-width:30px;text-align:left">0:00</span>' +
-                '<input id="ksMelModSeek" type="range" min="0" max="100" value="0" style="flex:1">' +
-                '<span id="ksMelModDur" style="font-size:10.5px;font-family:monospace;min-width:30px;text-align:right">0:00</span>' +
-              '</div>' +
-              '<div class="ks-mel-ctrl-row">' +
-                '<button type="button" class="ks-mel-icon-btn" id="ksMelModLoop" title="เล่นวนซ้ำ">' + SVG.loop + '</button>' +
-                '<button type="button" class="ks-mel-icon-btn" id="ksMelModBack5">-5วิ</button>' +
-                '<button type="button" id="ksMelModPlayBtn" style="flex:1;height:42px;border:none;border-radius:14px;background:linear-gradient(135deg,#06C755,#15803D);color:#fff;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px">' + SVG.play + '<span>ฟังตัวอย่างเสียง</span></button>' +
-                '<button type="button" class="ks-mel-icon-btn" id="ksMelModFwd5">+5วิ</button>' +
-                '<button type="button" class="ks-mel-icon-btn" id="ksMelModMute">' + SVG.volOn + '</button>' +
-              '</div>' +
-            '</div>' +
+            '<button type="button" id="ksMelModPlayBtn" style="width:100%;border:none;border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#06C755,#15803D);color:#fff;font-family:Prompt,sans-serif;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 16px rgba(6,199,85,.35)">▶ ฟังตัวอย่างเสียงเพลง</button>' +
           '</div>' +
         '</div>' +
-        '<div class="ks-mel-mod-foot">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+        '<div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between">' +
             '<div>' +
-              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-                '<span id="ksMelModCoins" style="display:inline-block;padding:2px 10px;border-radius:999px;background:#EFF6FF;color:#1455A5;border:1px solid #BFDBFE;font-size:11px;font-weight:700">85 เหรียญ</span>' +
-                '<span id="ksMelModPromo" class="ks-mel-promo-tag" style="display:none">' + SVG.tag + '<span>โปรลดราคา LINE</span></span>' +
-                '<span id="ksMelModSave" style="display:inline-block;padding:2px 8px;border-radius:999px;background:#ECFDF5;color:#15803D;border:1px solid #A7F3D0;font-size:10.5px;font-weight:700">ประหยัด 21฿</span>' +
-              '</div>' +
-              '<div style="font-size:11px;opacity:.7;margin-top:4px">เหรียญแท้ 100% จาก LINE MELODY • ส่งไว 1-3 นาที</div>' +
+              '<span id="ksMelModCoins" style="display:inline-block;padding:2px 10px;border-radius:999px;background:#EFF6FF;color:#1455A5;border:1px solid #BFDBFE;font-size:11px;font-weight:700">85 เหรียญ</span>' +
+              '<div style="font-size:11px;opacity:.72;margin-top:3px">เหรียญแท้ 100% จาก LINE MELODY</div>' +
             '</div>' +
-            '<div style="text-align:right;flex-shrink:0">' +
+            '<div style="text-align:right">' +
               '<div id="ksMelModWeb" style="font-size:11px;opacity:.55;text-decoration:line-through">เว็บ 59฿</div>' +
-              '<div id="ksMelModPrice" style="font-size:22px;font-weight:800;color:#DC2626;line-height:1.05">38฿</div>' +
+              '<div id="ksMelModPrice" style="font-size:20px;font-weight:800;color:#DC2626;line-height:1.1">38 บาท</div>' +
             '</div>' +
           '</div>' +
-          '<button type="button" id="ksMelModAdd" style="width:100%;border:none;border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#1455A5,#071B45);color:#FEF08A;font-family:Prompt,sans-serif;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px">' + SVG.cart + '<span>เพิ่มลงตะกร้า</span></button>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-            '<button type="button" id="ksMelModCopy" style="padding:9px 8px;border-radius:12px;border:1.5px solid #D4E2F6;color:#334155;background:#F8FAFC;font-family:Prompt,sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px">' + SVG.link + '<span>คัดลอกลิงก์เพลง</span></button>' +
-            '<a id="ksMelModExt" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;padding:9px 8px;border-radius:12px;border:1.5px solid #C8DCF6;color:#1455A5;background:#F4F8FF;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px"><span>เปิด LINE MELODY</span>' + SVG.ext + '</a>' +
+          '<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:8px">' +
+            '<a id="ksMelModExt" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;padding:10px 8px;border-radius:12px;border:1.5px solid #C8DCF6;color:#1455A5;background:#F4F8FF;font-size:12px;font-weight:700">เปิด LINE MELODY ↗</a>' +
+            '<button type="button" id="ksMelModAdd" style="border:none;border-radius:12px;padding:10px 10px;background:linear-gradient(135deg,#1455A5,#071B45);color:#FEF08A;font-family:Prompt,sans-serif;font-weight:800;font-size:12.5px;cursor:pointer">+ เพิ่มลงตะกร้า</button>' +
           '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(mod);
+
     mod.onclick = function (ev) { if (ev.target === mod) mod.classList.remove("open"); };
     document.getElementById("ksMelModClose").onclick = function () { mod.classList.remove("open"); };
-    document.getElementById("ksMelModPlayBtn").onclick = function () { if (modalTrack) window.KS_PLAY_MELODY(modalTrack); };
-    document.getElementById("ksMelModBack5").onclick = function () { if (curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id)) audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5); };
-    document.getElementById("ksMelModFwd5").onclick = function () { if (curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id) && isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 5); };
-    document.getElementById("ksMelModLoop").onclick = function () { audio.loop = !audio.loop; syncAllUi(); };
-    document.getElementById("ksMelModMute").onclick = function () { audio.muted = !audio.muted; syncAllUi(); };
-    document.getElementById("ksMelModCopy").onclick = function () {
-      if (!modalTrack) return;
-      var u = String(modalTrack.url || modalTrack.lineUrl || ("https://melody.line.me/melody/" + modalTrack.id));
-      if (typeof window.copyTextSafe === "function") window.copyTextSafe(u, "คัดลอกลิงก์เพลงเรียบร้อยแล้ว!");
+    document.getElementById("ksMelModPlayBtn").onclick = function () {
+      if (modalTrack) window.KS_PLAY_MELODY(modalTrack);
     };
-    document.getElementById("ksMelModAdd").onclick = function () { if (modalTrack) { addMelodyToCart(modalTrack); mod.classList.remove("open"); } };
-    document.getElementById("ksMelModSeek").oninput = function (ev) { if (curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id) && audio.duration && isFinite(audio.duration)) audio.currentTime = (Number(ev.target.value) / 100) * audio.duration; };
+    document.getElementById("ksMelModAdd").onclick = function () {
+      if (modalTrack) {
+        addMelodyToCart(modalTrack);
+        mod.classList.remove("open");
+      }
+    };
+    document.getElementById("ksMelModSeek").oninput = function (ev) {
+      if (curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id) && audio.duration && isFinite(audio.duration)) {
+        audio.currentTime = (Number(ev.target.value) / 100) * audio.duration;
+      }
+    };
     return mod;
   }
 
-  function applyModalFields(it) {
-    if (!it) return;
-    var idStr = String(it.id || it.productId || "");
-    var cov = getBestCoverUrl(it);
-    var pr = getMelodyCoinsAndPrices(it);
-    var covEl = document.getElementById("ksMelModCover"), bgEl = document.getElementById("ksMelModBackdrop");
-    covEl.onerror = function () { covEl.src = (it.rawImg && covEl.src !== it.rawImg) ? it.rawImg : FALLBACK_COVER; };
-    covEl.src = cov; bgEl.src = cov;
-    document.getElementById("ksMelModId").textContent = "#" + (idStr || "MELODY");
-    document.getElementById("ksMelModTitle").textContent = String(it.title || it.name || ("เพลง #" + idStr));
-    var artSpan = document.querySelector("#ksMelModArtist span");
-    if (artSpan) artSpan.textContent = String(it.artist || "LINE MELODY");
-    document.getElementById("ksMelModGenre").textContent = String(it.genre || "LINE Melody");
-    document.getElementById("ksMelModCoins").textContent = pr.coins + " เหรียญ";
-    var promoEl = document.getElementById("ksMelModPromo");
-    if (promoEl) promoEl.style.display = pr.isPromo ? "inline-flex" : "none";
-    document.getElementById("ksMelModSave").textContent = (pr.web - pr.price) > 0 ? ("ประหยัด " + (pr.web - pr.price) + "฿") : "ราคาพิเศษ";
-    document.getElementById("ksMelModWeb").textContent = "เว็บ " + pr.web + "฿";
-    document.getElementById("ksMelModPrice").textContent = pr.price + "฿";
-    document.getElementById("ksMelModAdd").innerHTML = SVG.cart + '<span>เพิ่มลงตะกร้า (' + pr.price + '฿)</span>';
-    document.getElementById("ksMelModExt").href = String(it.url || it.lineUrl || ("https://melody.line.me/melody/" + idStr));
-  }
-
   function syncAllUi() {
-    var eq = document.getElementById("ksMelMpEq"), tgl = document.getElementById("ksMelMpToggle");
+    var eq = document.getElementById("ksMelMpEq");
+    var tgl = document.getElementById("ksMelMpToggle");
     if (eq) eq.style.display = playing ? "inline-flex" : "none";
-    if (tgl) tgl.innerHTML = playing ? SVG.pause : SVG.play;
+    if (tgl) tgl.textContent = playing ? "❚❚" : "▶";
+
     document.querySelectorAll("[data-mel-play-id]").forEach(function (btn) {
       var on = Boolean(playing && curTrack && String(curTrack.id) === String(btn.getAttribute("data-mel-play-id")));
       btn.classList.toggle("playing", on);
-      btn.innerHTML = on ? SVG.pause : SVG.play;
+      btn.innerHTML = on
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5v14l11-7z"/></svg>';
     });
-    var modOn = Boolean(playing && curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id));
-    var covEl = document.getElementById("ksMelModCover"), playPill = document.getElementById("ksMelModPlayPill"), wave = document.getElementById("ksMelModWave");
-    var mPlayBtn = document.getElementById("ksMelModPlayBtn"), loopBtn = document.getElementById("ksMelModLoop"), muteBtn = document.getElementById("ksMelModMute");
-    if (covEl) covEl.classList.toggle("playing", modOn);
-    if (playPill) playPill.classList.toggle("on", modOn);
-    if (wave) wave.classList.toggle("playing", modOn);
-    if (loopBtn) loopBtn.classList.toggle("active", Boolean(audio.loop));
-    if (muteBtn) { muteBtn.innerHTML = audio.muted ? SVG.volOff : SVG.volOn; muteBtn.classList.toggle("active", Boolean(audio.muted)); }
+
+    var vinyl = document.getElementById("ksMelModVinyl");
+    var mPlayBtn = document.getElementById("ksMelModPlayBtn");
+    var modActivePlaying = Boolean(playing && curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id));
+    if (vinyl) vinyl.classList.toggle("spinning", modActivePlaying);
     if (mPlayBtn) {
-      mPlayBtn.innerHTML = modOn ? (SVG.pause + '<span>หยุดเสียงชั่วคราว</span>') : (SVG.play + '<span>ฟังตัวอย่างเสียง</span>');
-      mPlayBtn.style.background = modOn ? "linear-gradient(135deg,#DC2626,#B91C1C)" : "linear-gradient(135deg,#06C755,#15803D)";
+      mPlayBtn.textContent = modActivePlaying ? "❚❚ หยุดเสียงตัวอย่างชั่วคราว" : "▶ ฟังตัวอย่างเสียงเพลง";
+      mPlayBtn.style.background = modActivePlaying
+        ? "linear-gradient(135deg,#DC2626,#B91C1C)"
+        : "linear-gradient(135deg,#06C755,#15803D)";
     }
   }
-  window.KS_SYNC_MELODY_BUTTONS = syncAllUi;
 
   audio.addEventListener("play", function () { playing = true; syncAllUi(); });
   audio.addEventListener("pause", function () { playing = false; syncAllUi(); });
   audio.addEventListener("ended", function () { playing = false; syncAllUi(); });
   audio.addEventListener("timeupdate", function () {
     var pct = (audio.duration && isFinite(audio.duration)) ? String(Math.round((audio.currentTime / audio.duration) * 100)) : "0";
-    var curTxt = fmtSec(audio.currentTime), durTxt = (audio.duration && isFinite(audio.duration)) ? fmtSec(audio.duration) : "0:00";
-    var c1 = document.getElementById("ksMelMpCur"), d1 = document.getElementById("ksMelMpDur"), s1 = document.getElementById("ksMelMpSeek");
-    if (c1) c1.textContent = curTxt; if (d1) d1.textContent = durTxt; if (s1) s1.value = pct;
+    var curTxt = fmtSec(audio.currentTime);
+    var durTxt = (audio.duration && isFinite(audio.duration)) ? fmtSec(audio.duration) : "0:00";
+
+    var curEl = document.getElementById("ksMelMpCur");
+    var durEl = document.getElementById("ksMelMpDur");
+    var sk = document.getElementById("ksMelMpSeek");
+    if (curEl) curEl.textContent = curTxt;
+    if (durEl) durEl.textContent = durTxt;
+    if (sk) sk.value = pct;
+
     if (curTrack && modalTrack && String(curTrack.id) === String(modalTrack.id)) {
-      var c2 = document.getElementById("ksMelModCur"), d2 = document.getElementById("ksMelModDur"), s2 = document.getElementById("ksMelModSeek");
-      if (c2) c2.textContent = curTxt; if (d2) d2.textContent = durTxt; if (s2) s2.value = pct;
+      var mCur = document.getElementById("ksMelModCur");
+      var mDur = document.getElementById("ksMelModDur");
+      var mSk = document.getElementById("ksMelModSeek");
+      if (mCur) mCur.textContent = curTxt;
+      if (mDur) mDur.textContent = durTxt;
+      if (mSk) mSk.value = pct;
     }
   });
 
   window.KS_PLAY_MELODY = async function (rawItem) {
     if (!rawItem) return;
     var bar = ensureBar();
-    var idStr = String(rawItem.id || rawItem.productId || "").replace(/\D/g, "");
-    if (curTrack && idStr && String(curTrack.id) === idStr && audio.src) {
-      if (playing) audio.pause(); else audio.play().catch(function () {});
+    var idStr = String(rawItem.id || rawItem.productId || "");
+    if (curTrack && String(curTrack.id) === idStr && audio.src) {
+      if (playing) audio.pause();
+      else audio.play().catch(function () {});
       return;
     }
+
     var item = await hydrateMelodyTrack(rawItem);
-    if (modalTrack && idStr && String(modalTrack.id) === idStr) { modalTrack = item; applyModalFields(item); }
+    if (modalTrack && String(modalTrack.id) === String(item.id)) modalTrack = item;
+
     var src = String(item.audioUrl || item.audioDirectUrl || "").trim();
-    if (!src && item.previewPath) src = WORKER_BASE + "/v7/melody/audio?path=" + encodeURIComponent(item.previewPath);
-    if (!src) { if (typeof window.showToast === "function") window.showToast("เพลงนี้ยังไม่มีไฟล์เสียงตัวอย่างจาก LINE ครับ"); return; }
+    if (!src && item.previewPath) {
+      src = WORKER_BASE + "/v7/melody/audio?path=" + encodeURIComponent(item.previewPath);
+    }
+    if (!src) {
+      if (typeof window.showToast === "function") window.showToast("เพลงนี้ยังไม่มีไฟล์เสียงตัวอย่างจาก LINE ครับ");
+      return;
+    }
+
     curTrack = Object.assign({ id: idStr || String(item.id || "") }, item);
-    var prBar = getMelodyCoinsAndPrices(item);
     var coverImg = document.getElementById("ksMelMpImg");
-    coverImg.onerror = function () { coverImg.src = (item.rawImg && coverImg.src !== item.rawImg) ? item.rawImg : FALLBACK_COVER; };
-    coverImg.src = getBestCoverUrl(item);
+    coverImg.onerror = function () { if (item.rawImg && coverImg.src !== item.rawImg) coverImg.src = item.rawImg; else coverImg.src = FALLBACK_COVER; };
+    coverImg.src = item.img || item.imgUrl || item.rawImg || FALLBACK_COVER;
     document.getElementById("ksMelMpTitle").textContent = item.title || item.name || ("เพลง #" + curTrack.id);
-    document.getElementById("ksMelMpArtist").textContent = (item.artist || "LINE MELODY") + " • " + prBar.coins + "C (" + prBar.price + "฿)";
-    document.getElementById("ksMelMpAdd").textContent = "+ " + prBar.price + "฿";
+    document.getElementById("ksMelMpArtist").textContent = (item.artist || "LINE MELODY") + " • " + (item.coins || item.c || 85) + "C (" + (item.price || item.p || 38) + "฿)";
+    document.getElementById("ksMelMpAdd").textContent = "+ " + (item.price || item.p || 38) + "฿";
+    document.getElementById("ksMelMpSeek").value = "0";
+    document.getElementById("ksMelMpCur").textContent = "0:00";
+    document.getElementById("ksMelMpDur").textContent = "0:00";
     bar.style.display = "flex";
+
     var triedDirect = false;
-    audio.onerror = function () { if (!triedDirect && item.audioDirectUrl && audio.src !== item.audioDirectUrl) { triedDirect = true; audio.src = item.audioDirectUrl; audio.play().catch(function () {}); } };
+    audio.onerror = function () {
+      if (!triedDirect && item.audioDirectUrl && audio.src !== item.audioDirectUrl) {
+        triedDirect = true;
+        audio.src = item.audioDirectUrl;
+        audio.play().catch(function () {});
+      }
+    };
     audio.src = src;
-    audio.play().catch(function () { if (typeof window.showToast === "function") window.showToast("แตะปุ่มเล่นอีกครั้งเพื่อฟังเสียงตัวอย่างครับ"); });
+    audio.play().catch(function () {
+      if (typeof window.showToast === "function") window.showToast("แตะปุ่ม ▶ อีกครั้งเพื่อเล่นเสียงตัวอย่างครับ");
+    });
     syncAllUi();
   };
 
   window.KS_OPEN_MELODY_MODAL = async function (rawItem) {
-    if (!rawItem) return;
     var mod = ensureModal();
-    var mySeq = ++modalOpenSeq;
-    var idStr = String(rawItem.id || rawItem.productId || "").replace(/\D/g, "");
-    var exactSeed = (idStr && window.__KS_MELODY_BY_ID__[idStr]) ? Object.assign({}, window.__KS_MELODY_BY_ID__[idStr], rawItem) : Object.assign({}, rawItem);
-    if (idStr) exactSeed.id = idStr;
-    modalTrack = exactSeed;
-    applyModalFields(exactSeed);
+    var item = Object.assign({}, rawItem || {});
+    var idStr = String(item.id || item.productId || "");
+    modalTrack = item;
+
+    function fillModal(it) {
+      var coins = Number(it.coins || it.c || 85);
+      var price = Number(it.price || it.p || (coins <= 50 ? 20 : 38));
+      var web = Number(it.storeThb || it.web || (coins <= 50 ? 35 : 59));
+      var cov = document.getElementById("ksMelModCover");
+      cov.onerror = function () { if (it.rawImg && cov.src !== it.rawImg) cov.src = it.rawImg; else cov.src = FALLBACK_COVER; };
+      cov.src = it.img || it.imgUrl || it.rawImg || FALLBACK_COVER;
+      document.getElementById("ksMelModTitle").textContent = it.title || it.name || ("เพลง #" + idStr);
+      document.getElementById("ksMelModArtist").textContent = "🎤 " + (it.artist || "LINE MELODY");
+      document.getElementById("ksMelModCoins").textContent = coins + " เหรียญ";
+      document.getElementById("ksMelModWeb").textContent = "เว็บ " + web + "฿";
+      document.getElementById("ksMelModPrice").textContent = price + " บาท";
+      document.getElementById("ksMelModAdd").textContent = "+ เพิ่มลงตะกร้า (" + price + "฿)";
+      document.getElementById("ksMelModExt").href = it.url || it.lineUrl || ("https://melody.line.me/melody/" + idStr);
+      if (!curTrack || String(curTrack.id) !== String(it.id)) {
+        document.getElementById("ksMelModCur").textContent = "0:00";
+        document.getElementById("ksMelModDur").textContent = "0:00";
+        document.getElementById("ksMelModSeek").value = "0";
+      }
+      syncAllUi();
+    }
+
+    fillModal(item);
     mod.classList.add("open");
-    syncAllUi();
-    var hydrated = await hydrateMelodyTrack(exactSeed);
-    if (mySeq !== modalOpenSeq) return;
-    if (idStr && String(hydrated.id || "") !== idStr) return;
-    modalTrack = hydrated;
-    applyModalFields(hydrated);
-    syncAllUi();
+
+    var hydrated = await hydrateMelodyTrack(item);
+    if (modalTrack && String(modalTrack.id || modalTrack.productId || "") === String(hydrated.id || idStr)) {
+      modalTrack = hydrated;
+      fillModal(hydrated);
+    }
   };
 
+  window.KS_SYNC_MELODY_BUTTONS = syncAllUi;
+
   function wrapOpenPreview() {
-    var orig = window.KS_OPEN_PREVIEW;
-    if (typeof orig !== "function" || orig.__ksMelWrappedV117) return;
+    if (typeof window.KS_OPEN_PREVIEW !== "function" || window.KS_OPEN_PREVIEW.__ksMelWrapped) return;
+    var origPv = window.KS_OPEN_PREVIEW;
     var wrapped = function (type, id, name, itemObj) {
-      var idStr = String(id || (itemObj && (itemObj.id || itemObj.productId)) || "").replace(/\D/g, "");
-      var cached = idStr ? window.__KS_MELODY_BY_ID__[idStr] : null;
-      if (isMelodyObj(type, itemObj || cached, idStr)) {
-        var exact = Object.assign({ id: idStr, title: name || "", type: "melody" }, cached || {}, itemObj || {});
-        if (idStr) exact.id = idStr;
-        window.KS_OPEN_MELODY_MODAL(exact);
+      if (isMelodyObj(type, itemObj)) {
+        window.KS_OPEN_MELODY_MODAL(Object.assign({ id: id, title: name, type: "melody" }, itemObj || {}));
         return;
       }
-      return orig.apply(this, arguments);
+      return origPv.apply(this, arguments);
     };
-    wrapped.__ksMelWrappedV117 = true;
+    wrapped.__ksMelWrapped = true;
     window.KS_OPEN_PREVIEW = wrapped;
+  }
+
+  /* จัดการแถบแท็บย่อยเฉพาะโหมดเพลง (เหลือ 3 แท็บ + ไฮไลท์ "🔥 เพลงฮิตประจำสัปดาห์") + รีเซ็ตคำค้นหาเมื่อเข้าโหมดเพลง */
+  var prevIsMelody = false;
+
+  function resetHubSearchForMelody(hub, clickClearBtn) {
+    if (!hub) return;
+    try {
+      var inputs = hub.querySelectorAll('input[type="search"], input[type="text"], #ks916-q, .ks916-inp');
+      inputs.forEach(function (inp) {
+        if (inp.value) {
+          inp.value = "";
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        inp.setAttribute("placeholder", "ค้นหาเพลง LINE Melody / ชื่อศิลปิน (เช่น ไม่ได้, รัก, PORZAX)...");
+      });
+      if (clickClearBtn) {
+        var clrBtn = hub.querySelector('.ks916-clr, .ks916-clear, #ks916-clr, #ks916-clear, [data-clear-search]');
+        if (clrBtn && clrBtn.offsetParent !== null) clrBtn.click();
+      }
+    } catch (e) {}
   }
 
   function syncMelodySubTabsDom() {
     var hub = document.getElementById("ks-v916-hub");
     if (!hub) return;
-    var melCatBtn = hub.querySelector('[data-ucat="melody"], [data-cat="melody"]');
+    var melCatBtn = hub.querySelector('[data-cat="melody"]');
     var isMelodyActive = Boolean(melCatBtn && (melCatBtn.classList.contains("on") || melCatBtn.classList.contains("active")));
-    if (hub.classList.contains("ks-melody-hub-active") !== isMelodyActive) hub.classList.toggle("ks-melody-hub-active", isMelodyActive);
-    var nextDisp = isMelodyActive ? "none" : "";
-    var chipsBox = document.getElementById("ks916-chips-box"), fxBox = document.getElementById("ks916-fx-filter-box");
-    if (chipsBox && chipsBox.style.display !== nextDisp) chipsBox.style.display = nextDisp;
-    if (fxBox && fxBox.style.display !== nextDisp) fxBox.style.display = nextDisp;
+    hub.classList.toggle("ks-melody-hub-active", isMelodyActive);
 
-    // Non-destructively style the existing Official & All sub-tab buttons (NEVER replace innerHTML of modesBox so original onclick stays intact!)
-    var btnOff = hub.querySelector('[data-usub="official"]');
-    var btnAll = hub.querySelector('[data-usub="all"]');
-    if (btnOff) {
-      btnOff.classList.toggle("ks-sub-weekly-hot", isMelodyActive);
-      var lblOff = btnOff.querySelector("span:not(.m-cnt):not(.ks916-new-dot)");
-      if (lblOff) {
-        if (!lblOff.dataset.ksOrigLbl) lblOff.dataset.ksOrigLbl = lblOff.textContent || "";
-        var wantOff = isMelodyActive ? "เพลงใหม่ • ยอดฮิตประจำสัปดาห์" : lblOff.dataset.ksOrigLbl;
-        if (lblOff.textContent !== wantOff) lblOff.textContent = wantOff;
-      }
+    if (isMelodyActive && !prevIsMelody) {
+      resetHubSearchForMelody(hub, false);
     }
-    if (btnAll) {
-      btnAll.classList.toggle("ks-sub-melody-all", isMelodyActive);
-    }
-    if (isMelodyActive && btnOff) {
-      var activeHidden = hub.querySelector('[data-usub="new"].on, [data-usub="creator"].on');
-      if (activeHidden && !hub.__ksMelAutoSwitched) {
-        hub.__ksMelAutoSwitched = true;
-        setTimeout(function () {
-          try { btnOff.click(); } catch (e) {}
-          setTimeout(function () { hub.__ksMelAutoSwitched = false; }, 300);
-        }, 10);
-      }
-    }
+    prevIsMelody = isMelodyActive;
 
-    var noteTitle = hub.querySelector("#ks916-all-note-cta .ks916-note-title");
-    var noteSub = hub.querySelector("#ks916-all-note-cta .ks916-note-sub");
-    if (noteTitle) {
-      if (!noteTitle.dataset.ksOrigTxt) noteTitle.dataset.ksOrigTxt = noteTitle.textContent || "";
-      var nt = isMelodyActive ? "ค้นหาได้ทุกเพลงและชื่อนักร้องใน LINE MELODY" : noteTitle.dataset.ksOrigTxt;
-      if (noteTitle.textContent !== nt) noteTitle.textContent = nt;
-    }
-    if (noteSub) {
-      if (!noteSub.dataset.ksOrigTxt) noteSub.dataset.ksOrigTxt = noteSub.textContent || "";
-      var ns = isMelodyActive ? "ราคาตรงตามระบบ LINE (รวมโปรลด 50 เหรียญ = 20฿) • กดฟังตัวอย่างเสียงได้เลย" : noteSub.dataset.ksOrigTxt;
-      if (noteSub.textContent !== ns) noteSub.textContent = ns;
+    var subAll = hub.querySelector('[data-sub="all"]');
+    var subOff = hub.querySelector('[data-sub="official"]');
+    var subNew = hub.querySelector('[data-sub="new"]');
+    var subCre = hub.querySelector('[data-sub="creator"]');
+
+    if (isMelodyActive) {
+      if (subAll && !subAll.dataset.ksOrigTxt) subAll.dataset.ksOrigTxt = subAll.innerHTML;
+      if (subOff && !subOff.dataset.ksOrigTxt) subOff.dataset.ksOrigTxt = subOff.innerHTML;
+      if (subNew && !subNew.dataset.ksOrigTxt) subNew.dataset.ksOrigTxt = subNew.innerHTML;
+
+      if (subAll) subAll.innerHTML = "🎵 ทั้งหมด";
+      if (subOff) {
+        subOff.innerHTML = "🔥 เพลงฮิตประจำสัปดาห์";
+        subOff.classList.add("ks-sub-weekly-hot");
+      }
+      if (subNew) subNew.innerHTML = "✨ เพลงแนะนำ";
+      if (subCre && (subCre.classList.contains("on") || subCre.classList.contains("active"))) {
+        if (subAll) subAll.click();
+      }
+    } else {
+      if (subAll && subAll.dataset.ksOrigTxt) subAll.innerHTML = subAll.dataset.ksOrigTxt;
+      if (subOff) {
+        subOff.classList.remove("ks-sub-weekly-hot");
+        if (subOff.dataset.ksOrigTxt) subOff.innerHTML = subOff.dataset.ksOrigTxt;
+      }
+      if (subNew && subNew.dataset.ksOrigTxt) subNew.innerHTML = subNew.dataset.ksOrigTxt;
     }
   }
 
-  // Safe delegated click handler for Melody play buttons (NEVER modifies renderUnifiedHub internals)
-  if (!window.__KS_MEL_PLAY_DELEGATED__) {
-    window.__KS_MEL_PLAY_DELEGATED__ = true;
-    document.addEventListener("click", function (ev) {
-      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-mel-play-id], [data-mel-play-idx]") : null;
-      if (!btn) return;
-      ev.preventDefault();
-      ev.stopPropagation();
-      var mid = String(btn.getAttribute("data-mel-play-id") || "").replace(/\D/g, "");
-      if (!mid) {
-        var card = btn.closest("[data-id], [data-pid], .ks916-card");
-        if (card) mid = String(card.getAttribute("data-id") || card.getAttribute("data-pid") || "").replace(/\D/g, "");
-      }
-      var cached = mid ? window.__KS_MELODY_BY_ID__[mid] : null;
-      if (cached || mid) window.KS_PLAY_MELODY(cached || { id: mid, type: "melody" });
-    }, true);
-  }
-
-  var __ksHubObs = null, __ksSyncTimer = 0;
-  function safeSyncMelodySubTabs() {
-    var hub = document.getElementById("ks-v916-hub");
-    if (__ksHubObs) { try { __ksHubObs.disconnect(); } catch (e) {} }
-    try { wrapOpenPreview(); syncMelodySubTabsDom(); } finally {
-      if (__ksHubObs && hub) { try { __ksHubObs.observe(hub, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }); } catch (e) {} }
-    }
-  }
-  window.KS_SYNC_MELODY_SUBTABS = safeSyncMelodySubTabs;
+  window.KS_SYNC_MELODY_SUBTABS = syncMelodySubTabsDom;
 
   function bootRuntime() {
-    window.KS_LOAD_WEEKLY_MELODY();
-    safeSyncMelodySubTabs();
+    wrapOpenPreview();
+    syncMelodySubTabsDom();
     var hub = document.getElementById("ks-v916-hub");
+    if (hub && !hub.__ksMelCaptureBound) {
+      hub.__ksMelCaptureBound = true;
+      hub.addEventListener("click", function (ev) {
+        var melBtn = ev.target && ev.target.closest ? ev.target.closest('[data-cat="melody"]') : null;
+        if (melBtn && !melBtn.classList.contains("on") && !melBtn.classList.contains("active")) {
+          resetHubSearchForMelody(hub, true);
+        }
+      }, true);
+    }
     if (hub && !hub.__ksMelObs) {
       hub.__ksMelObs = true;
-      __ksHubObs = new MutationObserver(function () {
-        if (__ksSyncTimer) return;
-        __ksSyncTimer = setTimeout(function () { __ksSyncTimer = 0; safeSyncMelodySubTabs(); }, 50);
+      var obs = new MutationObserver(function () {
+        wrapOpenPreview();
+        syncMelodySubTabsDom();
       });
-      __ksHubObs.observe(hub, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      obs.observe(hub, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootRuntime);
-  else bootRuntime();
-  setTimeout(bootRuntime, 450);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootRuntime);
+  } else {
+    bootRuntime();
+  }
+  setTimeout(bootRuntime, 400);
+  setTimeout(bootRuntime, 1500);
 })();
 </script>
-<!-- === KS_V117_MELODY_UI_END === -->
+<!-- === KS_V108_MELODY_UI_END === -->
+  
 </body>
 </html>
