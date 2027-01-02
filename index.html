@@ -18611,6 +18611,7 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
 
 
+
 <!-- === KS_V111_MELODY_UI_START === -->
 <style id="ks-v111-melody-css">
   .ks916-cats {
@@ -19511,38 +19512,66 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     if (!hub) return;
     var melCatBtn = hub.querySelector('[data-ucat="melody"], [data-cat="melody"]');
     var isMelodyActive = Boolean(melCatBtn && (melCatBtn.classList.contains("on") || melCatBtn.classList.contains("active")));
-    hub.classList.toggle("ks-melody-hub-active", isMelodyActive);
 
+    if (hub.classList.contains("ks-melody-hub-active") !== isMelodyActive) {
+      hub.classList.toggle("ks-melody-hub-active", isMelodyActive);
+    }
+
+    var nextDisp = isMelodyActive ? "none" : "";
     var chipsBox = document.getElementById("ks916-chips-box");
     var fxBox = document.getElementById("ks916-fx-filter-box");
-    if (chipsBox) chipsBox.style.display = isMelodyActive ? "none" : "";
-    if (fxBox) fxBox.style.display = isMelodyActive ? "none" : "";
+    if (chipsBox && chipsBox.style.display !== nextDisp) chipsBox.style.display = nextDisp;
+    if (fxBox && fxBox.style.display !== nextDisp) fxBox.style.display = nextDisp;
 
     var noteTitle = hub.querySelector("#ks916-all-note-cta .ks916-note-title");
     var noteSub = hub.querySelector("#ks916-all-note-cta .ks916-note-sub");
     if (noteTitle) {
-      if (!noteTitle.dataset.ksOrigTxt) noteTitle.dataset.ksOrigTxt = noteTitle.textContent;
-      noteTitle.textContent = isMelodyActive ? "ค้นหาได้ทุกเพลงใน LINE MELODY" : noteTitle.dataset.ksOrigTxt;
+      if (!noteTitle.dataset.ksOrigTxt) noteTitle.dataset.ksOrigTxt = noteTitle.textContent || "";
+      var nextTitle = isMelodyActive ? "ค้นหาได้ทุกเพลงใน LINE MELODY" : noteTitle.dataset.ksOrigTxt;
+      if (noteTitle.textContent !== nextTitle) noteTitle.textContent = nextTitle;
     }
     if (noteSub) {
-      if (!noteSub.dataset.ksOrigTxt) noteSub.dataset.ksOrigTxt = noteSub.textContent;
-      noteSub.textContent = isMelodyActive ? "พิมพ์ชื่อเพลงหรือชื่อศิลปิน ค้นหาตรงชื่อไม่ปนเพลงอื่น • ฟังตัวอย่างเสียงได้เลย" : noteSub.dataset.ksOrigTxt;
+      if (!noteSub.dataset.ksOrigTxt) noteSub.dataset.ksOrigTxt = noteSub.textContent || "";
+      var nextSub = isMelodyActive ? "พิมพ์ชื่อเพลงหรือชื่อศิลปิน ค้นหาตรงชื่อไม่ปนเพลงอื่น • ฟังตัวอย่างเสียงได้เลย" : noteSub.dataset.ksOrigTxt;
+      if (noteSub.textContent !== nextSub) noteSub.textContent = nextSub;
     }
   }
 
-  window.KS_SYNC_MELODY_SUBTABS = syncMelodySubTabsDom;
+  var __ksHubObs = null;
+  var __ksSyncTimer = 0;
+
+  function safeSyncMelodySubTabs() {
+    var hub = document.getElementById("ks-v916-hub");
+    if (__ksHubObs) {
+      try { __ksHubObs.disconnect(); } catch (e) {}
+    }
+    try {
+      wrapOpenPreview();
+      syncMelodySubTabsDom();
+    } finally {
+      if (__ksHubObs && hub) {
+        try {
+          __ksHubObs.observe(hub, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+        } catch (e) {}
+      }
+    }
+  }
+
+  window.KS_SYNC_MELODY_SUBTABS = safeSyncMelodySubTabs;
 
   function bootRuntime() {
-    wrapOpenPreview();
-    syncMelodySubTabsDom();
+    safeSyncMelodySubTabs();
     var hub = document.getElementById("ks-v916-hub");
     if (hub && !hub.__ksMelObs) {
       hub.__ksMelObs = true;
-      var obs = new MutationObserver(function () {
-        wrapOpenPreview();
-        syncMelodySubTabsDom();
+      __ksHubObs = new MutationObserver(function () {
+        if (__ksSyncTimer) return;
+        __ksSyncTimer = setTimeout(function () {
+          __ksSyncTimer = 0;
+          safeSyncMelodySubTabs();
+        }, 30);
       });
-      obs.observe(hub, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      __ksHubObs.observe(hub, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     }
   }
 
