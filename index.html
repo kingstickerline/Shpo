@@ -18653,34 +18653,6 @@ window.KS_HOT_KEYWORDS_CONFIG = {
 
 
 
-<!-- === KS_V117_SAFE_SHIMS_START === -->
-<script id="ks-v117-safe-shims">
-(function () {
-  "use strict";
-  if (typeof window.escH !== "function") {
-    window.escH = function (s) {
-      if (typeof window.esc === "function") return window.esc(s);
-      var A = String.fromCharCode(38);
-      return String(s == null ? "" : s)
-        .replace(/&/g, A + "amp;").replace(/</g, A + "lt;").replace(/>/g, A + "gt;")
-        .replace(/"/g, A + "quot;").replace(/'/g, A + "#39;");
-    };
-  }
-  if (typeof window.toImgProxyUrl !== "function") {
-    window.toImgProxyUrl = function (u, t, id) {
-      if (typeof window.KS_PROXY_IMG === "function") return window.KS_PROXY_IMG(u, t, id);
-      return String(u || "");
-    };
-  }
-  if (typeof window.openProductPreviewModal !== "function") {
-    window.openProductPreviewModal = function (it, t) {
-      if (!it || typeof window.KS_OPEN_PREVIEW !== "function") return;
-      window.KS_OPEN_PREVIEW(t || it.catKey || it.type || "sticker", it.id || it.productId || "", it.title || it.name || "", it);
-    };
-  }
-})();
-</script>
-<!-- === KS_V117_SAFE_SHIMS_END === -->
 
 <!-- === KS_V117_MELODY_UI_START === -->
 <style id="ks-v117-melody-css">
@@ -19190,6 +19162,33 @@ window.KS_HOT_KEYWORDS_CONFIG = {
     var chipsBox = document.getElementById("ks916-chips-box"), fxBox = document.getElementById("ks916-fx-filter-box");
     if (chipsBox && chipsBox.style.display !== nextDisp) chipsBox.style.display = nextDisp;
     if (fxBox && fxBox.style.display !== nextDisp) fxBox.style.display = nextDisp;
+
+    // Non-destructively style the existing Official & All sub-tab buttons (NEVER replace innerHTML of modesBox so original onclick stays intact!)
+    var btnOff = hub.querySelector('[data-usub="official"]');
+    var btnAll = hub.querySelector('[data-usub="all"]');
+    if (btnOff) {
+      btnOff.classList.toggle("ks-sub-weekly-hot", isMelodyActive);
+      var lblOff = btnOff.querySelector("span:not(.m-cnt):not(.ks916-new-dot)");
+      if (lblOff) {
+        if (!lblOff.dataset.ksOrigLbl) lblOff.dataset.ksOrigLbl = lblOff.textContent || "";
+        var wantOff = isMelodyActive ? "เพลงใหม่ • ยอดฮิตประจำสัปดาห์" : lblOff.dataset.ksOrigLbl;
+        if (lblOff.textContent !== wantOff) lblOff.textContent = wantOff;
+      }
+    }
+    if (btnAll) {
+      btnAll.classList.toggle("ks-sub-melody-all", isMelodyActive);
+    }
+    if (isMelodyActive && btnOff) {
+      var activeHidden = hub.querySelector('[data-usub="new"].on, [data-usub="creator"].on');
+      if (activeHidden && !hub.__ksMelAutoSwitched) {
+        hub.__ksMelAutoSwitched = true;
+        setTimeout(function () {
+          try { btnOff.click(); } catch (e) {}
+          setTimeout(function () { hub.__ksMelAutoSwitched = false; }, 300);
+        }, 10);
+      }
+    }
+
     var noteTitle = hub.querySelector("#ks916-all-note-cta .ks916-note-title");
     var noteSub = hub.querySelector("#ks916-all-note-cta .ks916-note-sub");
     if (noteTitle) {
@@ -19202,6 +19201,24 @@ window.KS_HOT_KEYWORDS_CONFIG = {
       var ns = isMelodyActive ? "ราคาตรงตามระบบ LINE (รวมโปรลด 50 เหรียญ = 20฿) • กดฟังตัวอย่างเสียงได้เลย" : noteSub.dataset.ksOrigTxt;
       if (noteSub.textContent !== ns) noteSub.textContent = ns;
     }
+  }
+
+  // Safe delegated click handler for Melody play buttons (NEVER modifies renderUnifiedHub internals)
+  if (!window.__KS_MEL_PLAY_DELEGATED__) {
+    window.__KS_MEL_PLAY_DELEGATED__ = true;
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-mel-play-id], [data-mel-play-idx]") : null;
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var mid = String(btn.getAttribute("data-mel-play-id") || "").replace(/\D/g, "");
+      if (!mid) {
+        var card = btn.closest("[data-id], [data-pid], .ks916-card");
+        if (card) mid = String(card.getAttribute("data-id") || card.getAttribute("data-pid") || "").replace(/\D/g, "");
+      }
+      var cached = mid ? window.__KS_MELODY_BY_ID__[mid] : null;
+      if (cached || mid) window.KS_PLAY_MELODY(cached || { id: mid, type: "melody" });
+    }, true);
   }
 
   var __ksHubObs = null, __ksSyncTimer = 0;
